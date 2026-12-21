@@ -1,0 +1,139 @@
+# Version 1.1.3 verification
+
+A fresh installation on Linux used Node 24.24.0, npm 11.21.3, Jest 30.5.2 and Playwright 1.56.1. After extraction into a path containing a space, `npm run setup` installed 447 locked packages and started Vite on loopback. The example had 36 editable fields. The final local `CI=1 npm run check` used two browser workers and zero retries.
+
+| Check | Result |
+| --- | --- |
+| Jest | 994 cases in 38 suites, including component integration tests |
+| Application statements | 1,366 of 1,366 |
+| Branches | 579 of 579 |
+| Functions | 317 of 317 |
+| Lines | 1,224 of 1,224 |
+| CRAP | 317 functions, maximum 10 in `prepareBatch` and `ExportPanel`, threshold 30 |
+| Node test runner | 8 risk checks and 20 documentation checks |
+| Playwright | 84 scenarios on five profiles, 420 runs |
+| TypeDoc | 97 application modules, including private members |
+| Offline HTML | 136,289 bytes |
+
+A rebuild produced two identical HTML files in `dist`. Both files and the separate download share the following SHA-256 digest.
+
+```text
+85803dc38b2d9b82af9566ad417ca699903f7231e8ad49ab17c9b56560721f1d
+```
+
+Jest measures TypeScript and TSX in `src`. CSS, tests, build scripts and generated files are outside this metric. Browser checks run separately. Coverage thresholds remain at 95% for branches and 98% for the other three measures. The [audit follow-up](audit-response.md) links each change to its regression tests.
+
+## Audit checks
+
+The comparison started with the 414 files in the original 1.1.2 archive. Its SHA-256 digest, the standalone page and the verification report matched the three identifiers in the audit. The previous release was tested separately from the candidate. All seven new Jest cases and all ten retry runs failed on the original as expected. The separate audit suite then passed all seven Jest cases and 20 browser runs against 1.1.3. These overlap the integrated suite. Do not add them to the project totals.
+
+The project includes the original 78 browser scenarios, four from this audit and two more for keyboard navigation. Each runs in Chromium 141, Firefox 142, WebKit 26 and the Pixel 7 and iPhone 13 profiles. The suite covers both the production preview and the standalone HTML opened from disk. Mobile profiles are simulations on Linux.
+
+Several browser suites ran concurrently during development. A Jest process was killed, a WebKit target crashed, a Firefox page closed and a separate Pixel 7 check timed out. These interrupted attempts are excluded from the final counts. The complete project run in the table used the original CI settings. No tests were skipped and the project timeouts were unchanged.
+
+### D1. A failure after a confirmed download
+
+The test verifies the first download and confirms receipt. It makes the next Blob URL allocation fail exactly once before dispatch. The latest error replaces the confirmation on screen without revoking the receipt for the earlier file. The next download matches the expected bytes and clears the error. A new edit requires confirmation again. This test cannot observe every cancellation after the browser takes over.
+
+### D2. A warning below the last visible player
+
+Seven players each received one general. Player eight received 600 in each of two warehouses. The net increase was +1,200. At 1,280 by 768 and 360 by 640 on the original page, zero pixels of that player's warning intersected the list viewport in all three desktop engines. The new heading warning is outside that viewport. The project tests check that it stays readable in English and Czech at both ends of the list, describes the download button and disappears on undo. At the bottom of the page, the heading itself could disappear behind the toolbar at 360 by 640. After a download, Firefox could also scroll the heading behind the toolbar on wider screens. The download button now repeats the advisory at all widths. A browser check verifies the entire button and the advisory in both languages after the page scrolls to the bottom. Its name stays the same and it exposes the warning as a single description. Valid exports remain enabled.
+
+A wrapped receipt could clip the top seven pixels of the warning on a 1,152 by 744 laptop when the panel was scrolled to its lower limit. The new assertion failed in Chromium before the spacing adjustment. It checks the warning and the confirmation button together, without clicking either one to reveal it. A further pass scrolled both the page and the panel to their lower limits after the download. It checked the warning inside the retry button, the button itself and the confirmation control at three points each. All 96 combinations passed across 16 laptop sizes, two languages and three desktop engines.
+
+### D3. Source identity and cached totals
+
+A storage slot numbered 0 had 40 privates in one save and 22 in another. Calling the internal summary function with a building from the second save and a session from the first yielded +18 in 1.1.2. The result persisted after supplying the correct building. The normal UI does not combine unrelated inputs this way.
+
+The independent check paired all four real saves in both directions. For each matching storage ID it started with an empty cache and then repeated the experiment in a fresh session with a primed cache. Of 68 calls with foreign buildings, 30 left an incorrect value in the old cache. The new version rejected all 68 through both summary functions. A subsequent call using the correct building always returned zero and the session stayed clean.
+
+### Keyboard and accessibility checks
+
+- The Firefox tests reproduced a clipped upper edge at 640 by 360 and a clipped lower edge inside the directory at 768 by 1,024. The new checks require the whole row without activating it. A separate WebKit case checks the amount field when moving back from Apply.
+- Two keyboard walks started at an invalid field, continued eight steps forward and 26 back and sampled the top, center and bottom of the active control. The first covered only quantity fields. The second started at boards and continued through the bulk controls, shortcuts, selectors and building list. Both walks ran on the three desktop engines at 320 by 568, 360 by 640, 640 by 360, 768 by 1,024, 1,280 by 768 and 1,366 by 768. Each completed 630 checks. The walks overlap and are reported separately. Repeating the second walk in English also passed all 630 checks.
+- Map pin names include the visible number. The accessible description of a valid input identifies the original quantity. Invalid fields announce the hint first. Browser checks caught a decorative multiplication sign that jsdom had excluded. The sign is now outside the element referenced by the input.
+- The folder picker still requires both delivery and the correct slot, including late driver failures. A previous 1.1.2 stress run had a timeout also seen on a plain file picker. A stress run on the final 1.1.3 HTML using the supplied iPhone 13 profile passed 11 of 12 attempts while other suites ran. The first call to `fileChooser.setFiles` timed out after 12.5 seconds. The editor showed TRANS901.DAT and 321 boards and those assertions passed before the driver error was reported. This still counts as a failure. A separate run after the other suites finished passed 12 of 12 with the same timeout and no retries. The cause remains unresolved. Test the selection on an actual iPhone before claiming mobile support.
+
+### Fault injection
+
+Each experiment changed one behavior in an isolated copy. Counts refer to selected tests that correctly failed. These experiments do not estimate project-wide mutation coverage.
+
+| Deliberate fault | Detection |
+| --- | --- |
+| Display an earlier receipt while the retry error is visible | 2 of 2 receipt tests |
+| Warn at exactly 1,000 soldiers | 1 of 7 army review tests |
+| Look at only the first player when deciding whether to show the indicator | 1 of 7 army review tests and both Chromium scenarios with eight players. The first six Jest cases missed it, so a seventh now exercises this case directly. |
+| Require every displayed player to exceed the limit | 2 of 7 army review tests |
+| Check only the storage ID | 5 of 7 summary ownership tests |
+| Read starting stock from the mutable caller | 2 of 7 summary ownership tests |
+| Stop validating identities after an incomplete rank | 1 of 7 summary ownership tests |
+| Keep only the last building's delta | 13 of 15 army tests |
+
+## Independent checks
+
+The nine binary codec modules are unchanged from 1.1.2. The checks below use data and expectations outside the production writer.
+
+- A separate reference model compared each of eight player totals in 2,914 states across 200 buildings. All 23,312 comparisons agreed, including incomplete ranks and net changes from -75 to +1,249,800. Those inputs exercise arithmetic only.
+- A reference model agreed on 5,101 history states over 5,000 actions followed by exhaustion of the 100-step undo history.
+- Eleven candidate values were applied independently to each of 900 fields in four known saves. All 9,900 results were as expected. There were 3,805 valid writes, 695 unchanged proposals and 5,400 invalid proposals. Only the valid writes produced a file.
+- The [corpus tests](../tests/unit/core/Corpus.test.ts) exercise 256 layouts, 256 deliberately low building counts, 230 collision sets, 200 full inventories and refusal of 201 slots.
+- Four existing DOS saves contained 2, 4, 5 and 14 inventories. Each desktop engine changed all 900 quantities. All 12 downloads matched the independent binary references, reopened correctly and left the inputs untouched. The comparison detected no HTTP or HTTPS requests.
+
+Each additional check used a fresh copy of the same 204,619-byte input on all three desktop engines. Offsets are zero-based and specific to this file.
+
+| Check | Result |
+| --- | --- |
+| Add 15,000 to each of three construction goods at headquarters | The sum changed from 216 to 45,216. The six changed bytes matched the independent expectation. |
+| Add one board at warehouse (23, 23) | Only the value at 94,201 changed from 0 to 1. Reopening confirmed it. |
+| Add one general at warehouse (23, 23) | Only the value at 94,313 changed from 0 to 1. Reopening confirmed it. |
+| Add 600 generals at (23, 23) and 600 at (43, 29) | The player summary showed +1,200 and the advisory. Each warehouse remained below the local threshold. Only the words at 94,313 and 94,736 changed. Reopening confirmed both quantities and a clean review. |
+| Raise headquarters logs from 47 to 64 and use native Undo in the warehouse | Both words at 93,494 and 94,199 remained 64. |
+
+Personal saves are excluded from the archive. The included pictures use the fictional example. The results describe exported bytes and editor behavior only.
+
+To repeat the 36-field comparison after a build, pass a directory of known good copies to the following command. The script expects complete, unambiguous records with stock that can be changed to its test values. It never writes to the input directory. Browser downloads are temporary. Keep the directory outside the project.
+
+```sh
+npm run test:saves -- "/path/to/copies"
+```
+
+## Input timing on a dense save
+
+This comparison used headless Chromium 141 at 1,280 by 800 on the same synthetic save with 200 buildings. The order was 1.1.2, 1.1.3, 1.1.3, 1.1.2. Each cell reports the first and second pass for that version. Each pass measured 100 edits of the logs field after five warm-up edits. The dense case first set all 31 goods to 511 in each building. Both versions kept the review at 231 buttons for 6,200 changes.
+
+| Version | Changed fields | Median | 95th percentile | Maximum |
+| --- | --- | --- | --- | --- |
+| 1.1.2 | 1 | 2.6 and 2.4 ms | 5.2 and 8.4 ms | 11.6 and 46.9 ms |
+| 1.1.3 | 1 | 2.6 and 2.8 ms | 7.1 and 8.9 ms | 47.4 and 32.2 ms |
+| 1.1.2 | 6,200 | 4.5 and 4.6 ms | 7.1 and 6.5 ms | 42.5 and 14.9 ms |
+| 1.1.3 | 6,200 | 5.4 and 4.8 ms | 7.7 and 7.5 ms | 80.1 and 18.4 ms |
+
+The timings cover a synthetic input event, an update of the page and a forced layout read. They exclude the wait for the next frame, keyboard hardware and painting. The comparison ran separately from the automated browser suites. Variation on the shared machine prevents drawing a conclusion about long-term speed or phone latency.
+
+## Manual acceptance still required
+
+The automated checks do not prove that the game accepts every edited population.
+
+1. Quit DOS 1.51 and back up the entire SAVE folder for a skirmish with a headquarters, an additional warehouse and a visible opponent. Prepare two independent working copies. Keep the original backup intact.
+2. In the first copy, add one board to just the second warehouse. Verify the download, replace the matching TRANS and load the same slot with F1. Check the warehouse, headquarters and opponent.
+3. In the second copy, add one general at the same warehouse. Verify the download, replace the matching TRANS and load the same slot with F1. Inspect both buildings, the opponent, reserves and any deployments.
+4. For each copy, save in a different slot, reload that slot in the game and reopen its TRANS in the editor. Match the inventories by owner and coordinates. Record the game build, source and destination slots, player, filename, building coordinates, quantities before and after each load and any unexplained differences. Stop the release if any difference is unexplained. Restore the backup after testing.
+5. On a physical Android phone and iPhone, open the local HTML and pick a file. Read both selectors in each language. Check field visibility with the keyboard open, rotation at 400% map zoom, native Undo after switching buildings, download cancellation and the actual file in the file manager. Repeat keyboard Undo with Command+Z on a Mac.
+6. With a screen reader, inspect a numbered marker, a valid quantity and an invalid one. Check the original quantity, the order of the validation hint and the single description on the download button in both languages.
+7. Rebuild and compare the final distribution again after any changes. Run the VS Code tasks on Windows and check a hosted GitHub Actions run. Physical devices, assistive technology, macOS, Windows, the game and hosted CI were outside the local test environment.
+
+### DOS 1.51 acceptance record
+
+Keep the filled record outside the public repository. Use a fresh copy of the same original SAVE folder for each run. Note the save slot and the exact coordinates instead of relying on the map number, which can change after the game resaves.
+
+| Observation | Add one board | Add one general |
+| --- | --- | --- |
+| Game build, operating system and emulator | | |
+| Source slot and target TRANS filename | | |
+| New slot after saving in the game and matching TRANS filename | | |
+| Player, building coordinates and rank if applicable | | |
+| Baseline at warehouse, headquarters and opponent | | |
+| After first load, including reserves or departures | | |
+| After saving and reloading the new slot | | |
+| Quantities in the new TRANS reopened in the editor | | |
+| Unexpected differences and verdict | | |

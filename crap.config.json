@@ -1,0 +1,13 @@
+{
+  "threshold": 30,
+  "base": "origin/main",
+  "include": ["src/**/*.ts", "src/**/*.tsx"],
+  "packages": [
+    {
+      "root": ".",
+      "test": "npm run coverage",
+      "testAll": "npm run coverage",
+      "coverage": "coverage/lcov.info"
+    }
+  ]
+}

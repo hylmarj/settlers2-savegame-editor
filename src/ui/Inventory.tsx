@@ -1,0 +1,120 @@
+import { useContext } from 'preact/hooks';
+import { Locale } from '../i18n/locale';
+import { icon } from '../icons/icon';
+import { summarizeStock } from '../domain/summarizeStock';
+import { count, numbers } from '../i18n/numbers';
+import { limitFor, RANK_LIMIT, GOODS_LIMIT } from '../model/limits';
+import { ranks } from '../model/items';
+import type { ItemId } from '../model/ItemId';
+import { sections } from '../model/sections';
+import type { EditorProps } from './EditorProps';
+
+/**
+ * Preserve invalid drafts, including the empty string, while leaving the
+ * original amount visible. Edits made before blur share one undo step.
+ * Focusing a field alone does not change history.
+ * Announce any validation advice first, followed by the imported count.
+ * @param props - Document and stable item key.
+ * @returns One labeled field with translated validation and original value.
+ */
+function Field({ doc, item }: EditorProps & { item: ItemId }) {
+  const t = useContext(Locale);
+  const { selected, session } = doc;
+  const original = selected.stock[item];
+  const text = session.text(selected.id, item);
+  const limit = limitFor(item);
+  const value = session.value(selected.id, item);
+  const invalid = value === null;
+  const originalId = 'original-' + item;
+  const hintId = 'hint-' + item;
+  return (
+    <div class={'field' + (invalid ? ' bad' : value !== original ? ' edited' : '')}>
+      <img src={icon(item)} alt="" />
+      <label for={item}>{t.items[item]}</label>
+      <small title={t.original}>
+        {/* Keep the decorative rank prefix outside the accessible description. */}
+        <span id={originalId}>
+          <span class="sr">{t.original} </span>
+          {count(t, original)}
+        </span>
+      </small>
+      <input
+        id={item}
+        data-testid={'item-' + item}
+        aria-label={t.items[item]}
+        aria-invalid={invalid}
+        aria-describedby={invalid ? hintId + ' ' + originalId : originalId}
+        value={text}
+        inputMode="numeric"
+        autoComplete="off"
+        spellcheck={false}
+        onFocus={(e) => {
+          const field = e.currentTarget;
+          field.select();
+          // WebKit can leave the keyboard target behind the sticky player bar.
+          field.scrollIntoView?.({ block: 'nearest', inline: 'nearest' });
+        }}
+        onInput={(e) => doc.edit(item, e.currentTarget.value)}
+        onBlur={() => doc.commit()}
+      />
+      {invalid && (
+        <small class="validation" id={hintId}>
+          {numbers(t, t.whole, { limit })}
+        </small>
+      )}
+    </div>
+  );
+}
+
+/**
+ * Use the same keys for visible inventory groups and bulk operations.
+ * @param props - Active document with its selected building and draft values.
+ * @returns All soldier ranks followed by the five goods groups.
+ */
+export function Inventory(props: EditorProps) {
+  const t = useContext(Locale);
+  const { army, initialArmy, large } = summarizeStock(props.doc.session, props.doc.selected);
+  return (
+    <>
+      <section class="panel stock" id="army">
+        <div class="bar">
+          <h2>{t.soldiers}</h2>
+          <strong data-testid="army-total">
+            {t.total} {count(t, initialArmy)}
+            {army !== initialArmy && <> → {army === null ? t.fix : count(t, army)}</>}
+          </strong>
+        </div>
+        <p>{numbers(t, t.armyHint, { limit: RANK_LIMIT })}</p>
+        {large && (
+          <p data-testid="large" class="notice">
+            {t.large}
+          </p>
+        )}
+        <div class="ranks">
+          {ranks.map((item) => (
+            <Field key={item} item={item} {...props} />
+          ))}
+        </div>
+      </section>
+      <section class="panel stock" id="goods">
+        <h2>{t.goods}</h2>
+        <p>{numbers(t, t.stockHint, { limit: GOODS_LIMIT })}</p>
+        {(Object.keys(sections) as (keyof typeof sections)[]).map((group) => (
+          <section class="category" key={group}>
+            <div class="bar">
+              <h3>{t.groups[group]}</h3>
+              <small>
+                {t.original} <span aria-hidden="true">→</span> {t.quantity}
+              </small>
+            </div>
+            <div class="goods">
+              {sections[group].map((item) => (
+                <Field key={item} item={item} {...props} />
+              ))}
+            </div>
+          </section>
+        ))}
+      </section>
+    </>
+  );
+}

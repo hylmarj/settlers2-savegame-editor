@@ -1,0 +1,63 @@
+/* Keep the totals inside the scrollable review so eight players cannot push
+   the download controls out of a short laptop viewport. */
+.army-changes {
+  padding: 5px 8px 8px;
+  font-size: 0.84rem;
+}
+.army-changes h3 {
+  font-size: 1rem;
+}
+.army-changes dl,
+.army-changes dd {
+  margin: 0;
+}
+.army-changes dl > div {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 4px;
+  margin-top: 5px;
+}
+.army-changes dd:first-of-type {
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+}
+.army-changes .notice {
+  grid-column: 1/-1;
+}
+
+/* Leave the total and the advisory outside the scrollable player list.
+   On narrow panels the advisory wraps below the heading and edit count. */
+.army-indicator {
+  color: #773a08;
+  background: #ffedc8;
+  border-radius: 4px;
+  padding: 4px 6px;
+  font-size: 0.78rem;
+  font-weight: 650;
+}
+
+/* Keep room for the backup checkbox and the download beneath the list. */
+@media (max-width: 500px) {
+  .review {
+    gap: 9px;
+    padding: 14px;
+  }
+  .review .entries {
+    max-height: clamp(110px, 20vh, 145px);
+  }
+}
+
+/* When the page reaches its footer, even the desktop heading can slide
+   behind the toolbar. Repeat the warning where the file is requested.
+   A wrapped button needs its full content height inside the grid. */
+.review button[aria-describedby='army-growth'] {
+  flex-wrap: wrap;
+  gap: 6px;
+  min-height: max-content;
+  padding: 10px 6px;
+}
+
+/* Make room for the longer retry label without shrinking the warning. */
+.review .retry[aria-describedby='army-growth'] svg {
+  display: none;
+}

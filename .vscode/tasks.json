@@ -1,0 +1,58 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Install dependencies",
+      "type": "shell",
+      "command": "npm",
+      "windows": { "command": "npm.cmd" },
+      "args": ["ci"],
+      "problemMatcher": []
+    },
+    {
+      "label": "Start editor",
+      "type": "npm",
+      "script": "dev",
+      "problemMatcher": [],
+      "presentation": { "panel": "dedicated", "reveal": "always" }
+    },
+    {
+      "label": "Install and start editor",
+      "dependsOrder": "sequence",
+      "dependsOn": ["Install dependencies", "Start editor"],
+      "problemMatcher": []
+    },
+    {
+      "label": "Install Playwright browsers",
+      "type": "npm",
+      "script": "browsers",
+      "problemMatcher": []
+    },
+    {
+      "label": "Build offline editor",
+      "type": "npm",
+      "script": "build",
+      "group": { "kind": "build", "isDefault": true },
+      "problemMatcher": "$tsc"
+    },
+    {
+      "label": "Run unit tests",
+      "type": "npm",
+      "script": "test",
+      "problemMatcher": []
+    },
+    {
+      "label": "Run all checks",
+      "type": "npm",
+      "script": "check",
+      "group": { "kind": "test", "isDefault": true },
+      "problemMatcher": "$tsc"
+    },
+    {
+      "label": "Generate API documentation",
+      "type": "npm",
+      "script": "docs",
+      "problemMatcher": []
+    }
+  ]
+}

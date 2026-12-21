@@ -1,0 +1,6 @@
+package-lock.json
+docs/api
+dist
+coverage
+playwright-report
+test-results

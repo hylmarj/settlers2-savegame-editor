@@ -1,0 +1,122 @@
+.s2-map {
+  min-width: 0;
+  container-type: inline-size;
+}
+.s2-viewer {
+  display: grid;
+  grid-template-areas: 'drawing' 'tools';
+  grid-template-columns: minmax(0, 1fr);
+  gap: 8px;
+  align-items: center;
+}
+.s2-map-tools {
+  grid-area: tools;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+}
+.s2-map-tools button {
+  width: 44px;
+  min-height: 44px;
+  padding: 0;
+}
+.s2-map-tools output {
+  font-size: 0.8rem;
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+  min-width: 48px;
+  line-height: 1.8;
+}
+@container (min-width: 500px) {
+  .s2-viewer {
+    grid-template-areas: 'drawing tools';
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+  .s2-map-tools {
+    flex-direction: column;
+  }
+}
+.s2-map-scroll {
+  --line-fine: rgba(99, 85, 44, 0.065);
+  --line-bold: rgba(99, 85, 44, 0.095);
+  --s2-height: 255px;
+  grid-area: drawing;
+  aspect-ratio: 416 / 240;
+  width: 100%;
+  max-height: var(--s2-height);
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+  overflow-anchor: none;
+  background-attachment: local;
+  background-color: #f5edd6;
+  background-image:
+    radial-gradient(ellipse at 42% 42%, transparent 36%, rgba(166, 120, 41, 0.085)),
+    linear-gradient(var(--line-bold) 1px, transparent 1px),
+    linear-gradient(90deg, var(--line-bold) 1px, transparent 1px),
+    linear-gradient(var(--line-fine) 1px, transparent 1px),
+    linear-gradient(90deg, var(--line-fine) 1px, transparent 1px);
+  background-size:
+    100% 100%,
+    88px 88px,
+    88px 88px,
+    22px 22px,
+    22px 22px;
+  background-position: center;
+  box-shadow:
+    inset 0 0 0 1px #d5c6a3,
+    inset 0 0 18px rgba(106, 77, 28, 0.1);
+  border-radius: 10px;
+}
+.s2-map-scroll[tabindex] {
+  overflow: auto;
+  overscroll-behavior: contain;
+  scrollbar-color: #9c855a #f4e9cf;
+  scrollbar-width: thin;
+}
+.s2-road-map {
+  display: block;
+  height: auto;
+  margin-inline: auto;
+  /* Keep the same aspect ratio at every scale. The surrounding parchment
+     fills any space beside the drawing on wide screens. */
+  max-width: calc(var(--s2-height) * 416 / 240 * var(--s2-scale));
+}
+.s2-road-map .s2-compass {
+  color: #94743c;
+  opacity: 0.76;
+  stroke: currentColor;
+}
+.s2-road-map .s2-pin {
+  cursor: pointer;
+  touch-action: manipulation;
+  user-select: none;
+  outline: none;
+}
+.s2-road-map .s2-pin text {
+  font-family: system-ui, sans-serif;
+  font-weight: 750;
+  font-variant-numeric: tabular-nums;
+  pointer-events: none;
+}
+.s2-road-map .s2-rim {
+  fill: transparent;
+  stroke: transparent;
+}
+.s2-road-map .s2-pin[aria-pressed='true'] .s2-rim {
+  stroke: #583911;
+  stroke-width: 1.2;
+  fill: #efb642;
+}
+.s2-road-map .s2-pin:hover .s2-rim {
+  stroke: #7b581c;
+  fill: #feda7d;
+}
+.s2-road-map .s2-pin:focus-visible .s2-rim {
+  stroke: #12282a;
+  stroke-width: 2.2;
+  stroke-dasharray: 4 2;
+  fill: #fbe0a4;
+}
