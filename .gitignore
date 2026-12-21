@@ -1,0 +1,18 @@
+node_modules/
+coverage/
+dist/
+docs/api/
+test-results/
+playwright-report/
+blob-report/
+*.log
+.DS_Store
+.env*
+
+# Keep local saves, backups and distribution archives out of the public tree.
+[Ss][Aa][Vv][Ee]/
+[Ss][0-9][0-9][0-9]*
+[Tt][Rr][Aa][Nn][Ss][0-9][0-9][0-9]*
+[Mm][Aa][Ii][Ll][Ss][0-9][0-9][0-9]*
+*.[Dd][Aa][Tt]
+*.[Zz][Ii][Pp]
