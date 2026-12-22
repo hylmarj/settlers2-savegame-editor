@@ -7,7 +7,9 @@ export default defineConfig({
   fullyParallel: true,
   forbidOnly: !!process.env.CI,
   retries: 0,
-  workers: process.env.CI ? 2 : 4,
+  // The dense map exercises 200 SVG controls per page. Use the same concurrency
+  // locally and on the hosted runner so parallel WebKit instances have headroom.
+  workers: 2,
   use: {
     baseURL: 'http://127.0.0.1:4173/',
     trace: 'retain-on-failure',

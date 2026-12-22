@@ -34,11 +34,17 @@ it.describe('Save selection', () => {
   }, info) => {
     await editor.control('file').setInputFiles(await collidingCopies(info));
     const warning = editor.control('error');
-    await expect(warning).toContainText('TRANS900.DAT');
-    await expect(warning).toContainText(en.ambiguousFiles);
-    await expect(editor.control('slot-TRANS900.DAT')).toHaveCount(0);
-    await editor.control('lang-cs').click();
-    await expect(warning).toContainText(cs.ambiguousFiles);
+    for (const [switchTo, catalog] of [
+      [undefined, en],
+      ['cs', cs],
+      ['en', en],
+    ] as const) {
+      if (switchTo) await editor.control(`lang-${switchTo}`).click();
+      await expect(warning).toContainText('TRANS900.DAT');
+      await expect(warning).toContainText(catalog.ambiguousFiles);
+      await expect(editor.control('slot-TRANS900.DAT')).toHaveCount(0);
+      await expect(editor.control('slot-TRANS901.DAT')).toBeVisible();
+    }
     await editor.control('slot-TRANS901.DAT').click();
     await expect(editor.quantity('boards')).toHaveValue('321');
     await expect(warning).toBeHidden();

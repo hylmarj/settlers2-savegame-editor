@@ -15,7 +15,7 @@ it('skips all 200 map pins and directory rows in one keyboard step', async ({ ed
     ['cs', 'Přejít na úpravu zásob'],
   ] as const) {
     await editor.control(`lang-${locale}`).click();
-    const shortcut = page.getByRole('link', { name, exact: true });
+    const shortcut = page.getByRole('button', { name, exact: true });
     await expect(shortcut).toHaveCSS('pointer-events', 'none');
     await editor.control('zoom-in').press('Tab');
     await expectVisibleFocus(shortcut);

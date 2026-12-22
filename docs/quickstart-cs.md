@@ -1,6 +1,6 @@
 # Editor uložených pozic pro The Settlers II Gold Edition
 
-**Verze 1.1.3 je určená k testování na kopiích uložených pozic.** Ověřili jsme obsah stažených souborů. Načtení, uložení a nové načtení přímo ve hře DOS 1.51 ještě čeká na zkoušku. Dvojklikem otevři hotový soubor HTML. Vpravo nahoře přepni **EN** na **CS**. Soubory zůstávají na zařízení. Po zavření stránky se neuložené změny ztratí. Ukázka používá smyšlená data a stažení má vypnuté.
+**Před úpravou zazálohuj celou složku SAVE.** U předchozí verze se ve hře podařilo načíst změny v hlavní budově i dalších skladech. Samostatnou zkouškou zůstává uložení do dalšího slotu a jeho opětovné načtení. Ve verzi 1.1.4 otevři soubor `Settlers-II-Editor-v1.1.4.html` v prohlížeči. Vpravo nahoře přepni **EN** na **CS**. Soubory zůstávají na zařízení. Po zavření stránky se neuložené změny ztratí. Ukázka používá smyšlená data a stažení má vypnuté.
 
 ## Bezpečný postup
 
@@ -29,7 +29,7 @@ Editor upozorňuje na celkový přírůstek nad 1 000 za hráče i na zvýšení
 ## Práce s více budovami
 
 - Značky na mapě mají v přístupném názvu i zobrazené číslo. U každého pole je pro čtečku k dispozici původní počet. Pokud je nový údaj chybný, předchází původnímu počtu vysvětlení chyby.
-- Po ovládání přiblížení mapy přejdi klávesou Tab na odkaz **Přejít na úpravu zásob**. Enter tě přesune na první vojenskou hodnost ve vybrané budově. Dalším stiskem Tab místo Enter můžeš pokračovat v procházení mapy.
+- Po ovládání přiblížení mapy přejdi klávesou Tab na tlačítko **Přejít na úpravu zásob**. Enter tě přesune na první vojenskou hodnost ve vybrané budově. Dalším stiskem Tab místo Enter můžeš pokračovat v procházení mapy.
 - Tlačítko **Zpět** vrací poslední úpravu i po změně hráče. Klávesová zkratka Ctrl+Z v poli používá vlastní historii prohlížeče. Při změně budovy dostaneš nová pole.
 - **Obnovit původní počty** se týká vybrané budovy. I tuto akci lze vrátit. Hromadné přičtení 10 vojáků ke každé z pěti hodností přidá celkem 50 vojáků. Po úspěšném přičtení uvidíš název budovy, původní součet i výsledek. Pole s částkou se vyprázdní. Když editor přičtení odmítne, zůstane částka v poli k opravě.
 - Mapu můžeš zvětšit až na 400 %. Po přiblížení ji posouvej prstem nebo šipkami, když má mapa fokus. Po otočení displeje zůstane vybraná budova vidět i v seznamu. Pokud si mapu ručně posuneš jinam, editor tě nevrátí zpátky.
@@ -49,4 +49,4 @@ Stručnou historii verzí najdeš v nápovědě editoru a na [samostatné strán
 
 Nainstaluj Node.js 24 a ve VS Code otevři složku s `package.json`. V terminálu spusť `npm run setup`. Příště stačí `npm start`. Pokud PowerShell nepovolí skript npm, použij `npm.cmd run setup`.
 
-Samostatné HTML znovu vytvoříš pomocí `npm run build`. Najdeš ho v `dist/Settlers-II-Gold-editor.html`. Pro úplné ověření nainstaluj Git, jednou spusť `npm run browsers` a potom `npm run check`. Podrobný [průvodce pro vývojáře](architecture.md) vysvětluje strukturu a rozšiřování editoru.
+Samostatné HTML znovu vytvoříš pomocí `npm run build`. Najdeš ho v `dist/Settlers-II-Gold-editor.html`. Pro úplné ověření nainstaluj Git, spusť `npm run browsers` a potom `npm run check`. Při přechodu z verze 1.1.3 nejprve spusť `npm ci` a pak zopakuj oba příkazy. Playwright 1.66.1 používá nové verze prohlížečů. Podrobný [průvodce pro vývojáře](architecture.md) vysvětluje strukturu a rozšiřování editoru.

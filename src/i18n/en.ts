@@ -21,6 +21,8 @@ export const en = {
   history: {
     title: 'Version history',
     current:
+      'The army warning stays clear of the download receipt. Long group names have more room. Tab reaches the inventory shortcut, and switching languages preserves the file selection.',
+    retry:
       'A failed retry now shows only the error. Large army increases appear above the changes list. Map markers and original quantities have clearer screen reader labels.',
     inventory:
       'Read the selected player and building more easily, skip the building list by keyboard and review changes in army size for each player.',

@@ -26,10 +26,13 @@ it.each([
 
 it('focuses the current inventory without replacing the last undo step', async () => {
   await openFixture();
-  const shortcut = screen.getByRole('link', { name: 'Skip to inventory' });
+  const shortcut = screen.getByRole('button', { name: 'Skip to inventory' });
   enter('boards', 300);
   click('row-5');
-  expect(fireEvent.click(shortcut)).toBe(false);
+  expect(shortcut).toMatchObject({ type: 'button' });
+  const url = window.location.href;
+  fireEvent.click(shortcut);
+  expect(window.location.href).toBe(url);
   expect(document.activeElement).toBe(quantity('privates'));
   expect(control('building')).toMatchObject({ value: '5' });
   click('undo');

@@ -86,6 +86,7 @@ export function Header({
             <dl>
               {[
                 [version, t.history.current],
+                ['1.1.3', t.history.retry],
                 ['1.1.2', t.history.inventory],
                 ['1.1.1', t.history.addition],
                 ['1.1.0', t.history.previous],

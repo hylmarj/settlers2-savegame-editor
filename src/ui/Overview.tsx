@@ -140,17 +140,15 @@ export function Overview({ doc }: EditorProps) {
           zoomOut={t.zoomOut}
           zoomReset={t.zoomReset}
         >
-          <a
+          {/* A focus command stays in the button tab order even on WebKit
+              ports where plain Tab skips links. No URL change is involved. */}
+          <button
+            type="button"
             class="skip-stock"
-            href={'#' + ranks[0]}
-            onClick={(event) => {
-              // Move focus without adding a fragment to browser history.
-              event.preventDefault();
-              document.getElementById(ranks[0])!.focus();
-            }}
+            onClick={() => document.getElementById(ranks[0])!.focus()}
           >
             {t.skipToStock}
-          </a>
+          </button>
         </RoadMap>
         <div class="directory" ref={directory}>
           {world.buildings.map((b) => (

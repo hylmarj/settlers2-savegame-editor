@@ -17,6 +17,8 @@ export const cs = {
   history: {
     title: 'Historie verzí',
     current:
+      'Varování o armádě se nepřekrývá s potvrzením stažení. Delší názvy skupin mají více místa. Klávesou Tab přejdeš na tlačítko pro přeskočení mapy. Při změně jazyka zůstává zachovaný výběr souborů.',
+    retry:
       'Při neúspěšném opakování stažení uvidíš jen chybu. Na velký přírůstek armády tě upozorní i záhlaví přehledu. Čtečka má k dispozici čísla na mapě i původní počty.',
     inventory:
       'Názvy hráče a budovy se teď lépe čtou. Klávesnicí můžeš přeskočit seznam budov. V přehledu změn uvidíš i celkovou změnu počtu vojáků za každého hráče.',

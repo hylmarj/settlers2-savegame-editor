@@ -76,15 +76,19 @@ it.describe('Translation and layout', () => {
       await summary.click();
       await expect(history.locator('dt')).toHaveText([
         metadata.version,
+        '1.1.3',
         '1.1.2',
         '1.1.1',
         '1.1.0',
         '1.0.0',
       ]);
       await expect(history.locator('dd').first()).toContainText(
-        locale === 'cs' ? 'Při neúspěšném opakování' : 'A failed retry',
+        locale === 'cs' ? 'Varování o armádě' : 'The army warning',
       );
       await expect(history.locator('dd').nth(1)).toContainText(
+        locale === 'cs' ? 'Při neúspěšném opakování' : 'A failed retry',
+      );
+      await expect(history.locator('dd').nth(2)).toContainText(
         locale === 'cs' ? 'Názvy hráče a budovy se teď lépe čtou.' : 'Read the selected player',
       );
       expect(

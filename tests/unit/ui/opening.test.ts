@@ -156,6 +156,31 @@ describe('Opening a position', () => {
 });
 
 describe('Choosing a save slot', () => {
+  it.each(['lastModified', 'size'] as const)(
+    'keeps ambiguous copies hidden until a fresh selection reports a different %s',
+    async (property) => {
+      const { read } = mount();
+      const name = 'TRANS900.DAT';
+      const first = new File(['A'], name, { lastModified: 1 });
+      const second = new File(['B'], name, { lastModified: 999 });
+      const files = [first, second, new File(['C'], 'TRANS901.DAT')];
+      fireEvent.change(control('file'), { target: { files } });
+      expect((await screen.findByRole('alert')).textContent).toContain(en.ambiguousFiles);
+
+      // Simulate a later metadata read yielding a new value on the same handle.
+      Object.defineProperty(second, property, { value: 2000 });
+      click('lang-cs');
+      expect(screen.getByRole('alert').textContent).toContain(cs.ambiguousFiles);
+      expect(screen.queryByTestId('slot-' + name)).toBeNull();
+      expect(screen.getAllByTestId(/^slot-/)).toHaveLength(1);
+
+      fireEvent.change(control('file'), { target: { files } });
+      expect(await screen.findAllByTestId('slot-' + name)).toHaveLength(2);
+      expect(screen.queryByRole('alert')).toBeNull();
+      expect(read).not.toHaveBeenCalled();
+    },
+  );
+
   it('requires a separate pick when the visible metadata cannot distinguish two files', async () => {
     const { read } = mount();
     const name = 'TRANS901.DAT';

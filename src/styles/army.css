@@ -57,7 +57,13 @@
   padding: 10px 6px;
 }
 
-/* Make room for the longer retry label without shrinking the warning. */
+/* A native button with wrapping flex items can report a single line to
+   the parent grid. Give the longer retry label and its badge distinct rows. */
+.review .retry[aria-describedby='army-growth'] {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: center;
+}
 .review .retry[aria-describedby='army-growth'] svg {
   display: none;
 }

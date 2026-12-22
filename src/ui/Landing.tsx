@@ -1,11 +1,11 @@
-import { useContext } from 'preact/hooks';
+import { useContext, useMemo } from 'preact/hooks';
 import type { ComponentChildren } from 'preact';
 import { Locale } from '../i18n/locale';
 import { icon } from '../icons/icon';
 import { village } from '../icons/village';
 import { slotNumber } from '../files/selection';
 import type { OpenController } from '../app/OpenController';
-import { fileChoices } from './fileChoices';
+import { fileChoices, snapshotFiles } from './fileChoices';
 import { Glyph } from './Glyph';
 
 /**
@@ -16,6 +16,7 @@ import { Glyph } from './Glyph';
 function Selection({ controller }: { controller: OpenController }) {
   const t = useContext(Locale);
   const { state } = controller;
+  const files = useMemo(() => (state.kind === 'choose' ? snapshotFiles(state.files) : []), [state]);
   switch (state.kind) {
     case 'loading':
       return (
@@ -36,7 +37,7 @@ function Selection({ controller }: { controller: OpenController }) {
         </p>
       );
     case 'choose': {
-      const { choices, ambiguous } = fileChoices(state.files, t.locale);
+      const { choices, ambiguous } = fileChoices(files, t.locale);
       const warning = ambiguous.length > 0 && (
         <p data-testid="error" role="alert" class="problem">
           {t.ambiguousFiles} <strong>{ambiguous.join(', ')}</strong>
@@ -51,7 +52,7 @@ function Selection({ controller }: { controller: OpenController }) {
           </div>
           <div>
             {warning}
-            {choices.map(({ file, modified }, i) => {
+            {choices.map(({ file, size, modified }, i) => {
               const slot = slotNumber(file.name);
               return (
                 <button
@@ -69,7 +70,7 @@ function Selection({ controller }: { controller: OpenController }) {
                     )}
                   </span>
                   <small>
-                    {file.size} B · {modified}
+                    {size} B · {modified}
                   </small>
                   <Glyph name="arrow" />
                 </button>

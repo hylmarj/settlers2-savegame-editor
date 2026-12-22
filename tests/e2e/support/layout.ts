@@ -86,8 +86,23 @@ export async function expectUnobscured(field: Locator): Promise<void> {
         const bounds = control.getBoundingClientRect();
         const x = bounds.left + bounds.width / 2;
         const samples = [bounds.top + 1, bounds.top + bounds.height / 2, bounds.bottom - 1];
-        return samples.every((y) => control.contains(document.elementFromPoint(x, y)));
+        return samples.flatMap((y) => {
+          const hit = document.elementFromPoint(x, y);
+          if (control.contains(hit)) return [];
+          return [
+            {
+              field: control.getAttribute('data-testid') ?? control.tagName,
+              x,
+              y,
+              coveredBy:
+                hit?.getAttribute('data-testid') ??
+                hit?.className ??
+                hit?.tagName ??
+                'outside viewport',
+            },
+          ];
+        });
       }),
     )
-    .toBe(true);
+    .toEqual([]);
 }

@@ -1,6 +1,6 @@
 {
   "name": "settlers2-savegame-editor",
-  "version": "1.1.3",
+  "version": "1.1.4",
   "description": "Offline inventory and army editor for The Settlers II Gold Edition, DOS 1.51",
   "private": true,
   "type": "module",
@@ -32,7 +32,7 @@
   "devDependencies": {
     "@bladesk/crap-check": "0.2.0",
     "@jest/globals": "30.5.2",
-    "@playwright/test": "1.56.1",
+    "@playwright/test": "1.66.1",
     "@testing-library/preact": "3.2.6",
     "@types/node": "24.19.5",
     "eslint": "10.17.0",

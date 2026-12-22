@@ -26,7 +26,7 @@ Open the folder containing `package.json` in VS Code. Run **Tasks: Run Task** an
 
 The map and directory each own a scrollable viewport. `observeViewport` follows a visible selection across container resizes. It suspends realignment when the player deliberately scrolls the selection out of view. Browsers without `ResizeObserver` use the window resize event. Unmounting the view removes the subscriptions.
 
-The keyboard shortcut is a focusable link after the zoom controls. `RoadMap` only places the link. `Overview` knows which field to focus in the current inventory. A focus event selects its text and requests the nearest visible position. No document command runs until the text changes. When changing the sticky toolbar or field margins, check both the active element and the pixels visible above it.
+The inventory shortcut is a native button after the zoom controls. Browsers can omit ordinary links from the Tab sequence. `RoadMap` places the button. `Overview` knows which field to focus in the current inventory. A focus event selects its text and requests the nearest visible position. No document command runs until the text changes. When changing the sticky toolbar or field margins, check both the active element and the pixels visible above it.
 
 The directory treats keyboard focus separately from activation. A row receiving visible keyboard focus scrolls just enough to expose its full height, without choosing the building. A pointer press leaves the target in place. The bulk amount requests the nearest visible position on focus, just like the quantity fields. Check nested scrolling and toolbar occlusion by sampling both edges as well as the center.
 
@@ -103,6 +103,12 @@ Keep error codes and item IDs in application state. Resolve their captions from 
 - Run `npm run check` before submitting. GitHub Actions uses the same command. It refreshes coverage before the [change risk check](risk.md) and builds before browser tests.
 
 The source stays modular during development. Vite bundles the production code and styles into a single page. `scripts/standalone.mjs` checks for external scripts and stylesheets, adds the offline content policy and writes `dist/Settlers-II-Gold-editor.html`. Edit the source and rebuild to change that file.
+
+## Selection identity and responsive layouts
+
+The file chooser captures sizes and modification times for each selection. It keeps the original handles for the eventual read. A language change reformats dates using the captured values. Grouping by the displayed time also covers different millisecond values that users cannot distinguish.
+
+The inventory group menu reserves space for the longest label and the native arrow. The review grid reserves the intrinsic height of its controls. The retry button places its badge below the label, and the receipt occupies a separate track. When changing these rules, check 941 CSS pixels at the two-column breakpoint and 1152 by 744 with a receipt, a large army increase and edits to an opponent. Check the actual rectangles as well as which element receives a pointer hit.
 
 ## Tooling decisions
 

@@ -1,4 +1,48 @@
-# Version 1.1.3 verification
+# Version 1.1.4 verification
+
+The 1.1.3 run below covered one Linux font configuration. It did not predict the results on other systems. Four scenarios accounted for the reported Windows and hosted failures.
+
+| Scenario | What changed | Regression coverage |
+| --- | --- | --- |
+| Long group label | Reserve space for the native selector in the two-column layout. | Measure the chosen option in English and Czech at 941 CSS pixels and the surrounding widths. |
+| Army warning | Put the retry label and advisory on separate lines. Keep the receipt on a full-height grid row. | Scroll the review and the document, check the hit targets and ensure the button ends before the receipt starts. |
+| Keyboard skip | Use a button for the focus command. | Use Tab and Enter across a 200-building map. Verify focus, selected building, URL and undo history. |
+| Duplicate copies | Keep the size and modification time for the lifetime of the selection. | Simulate changed metadata, switch languages with real disk fixtures, keep both colliding files hidden and open the distinct slot. |
+
+A local Linux run using DejaVu Sans for the system font reproduced both layout failures on each of Chromium, WebKit and the Android and iOS profiles before the fix. The old selector measured 200 CSS pixels. Its English option needed 203 or 209. The warning failure happened after resizing to 1152 by 744 and requesting a download. The label of the original scenario described its starting width of 1280.
+
+The Windows report showed a missing warning after switching languages and a skipped link. The exact native file behaviour could not be established from the screenshots. Run the tests on Windows and check the hosted job before merging.
+
+A further run on Playwright 1.56.1 exposed an intermittent directory upload timeout on the iPhone profile. The trace showed the correct inventory already open while the test was waiting for the file chooser. In that version, the directory upload could race the registration of the input event listener. Playwright 1.66.1 awaits registration before sending the directory. The test still requires both delivery and the correct slot, with the original time limit.
+
+## Reproducing the checks
+
+Use Node.js 24 and the lockfile. Run `npm ci`, `npm run browsers` and `npm run check`. On Linux CI the workflow installs browser system libraries as well. Playwright uses two workers and zero retries. The warning cases have a separate 60-second allowance for a complete sequence of edits to nine buildings. Individual visibility checks retain the five-second timeout. The CI job limit is 35 minutes including dependency installation.
+
+The browser suite has 86 scenarios across five profiles. The two additional cases check the download receipt independently at 1152 and 941 CSS pixels. The unit suite includes separate regressions for file size and timestamp changes. See the [README](../README.md) for the focused command and trace viewer.
+
+The locally built standalone HTML has SHA-256 digest `a80262bdbd5f3b0830d2c43b678819a2c603f20fb14909fdd326f65c894382d5`. Compare a clean rebuild against the file attached to the release.
+
+An in-game check of 1.1.3 confirmed that edited headquarters and other warehouses could be loaded. A save to another slot and a subsequent reload were not reported. The [manual checklist](#manual-acceptance-still-required) covers those steps.
+
+## Local results for 1.1.4
+
+The clean Linux installation used Node.js 24.24.0, npm 11.21.3, Jest 30.5.2 and Playwright 1.66.1. The full command was `CI=1 npm run check`. The browser versions were Chromium 161.0.8219.4, Firefox 162.0.1 and WebKit 27.2. The Pixel 7 and iPhone 13 profiles use browser emulation.
+
+| Check | Result |
+| --- | --- |
+| Jest | 996 passed across 38 suites |
+| Coverage of application code | 1,370 statements, 581 branches, 320 functions and 1,226 lines, all covered |
+| CRAP | Maximum 10 across 320 functions, threshold 30 |
+| Node test runner | 8 checks of the risk calculation and 20 of the documentation rules passed |
+| TypeDoc | Generated reference for 97 source modules |
+| Playwright | 430 passed across five profiles with zero retries |
+
+Separate comparisons are excluded from the totals. The eight failing layout cases from 1.1.3 passed against the new HTML with their original assertions and time limits. With the new Chromium and the same tests, substituting the original 1.1.3 HTML reproduced both failures. Ten iterations of three file selection scenarios on desktop WebKit and the iPhone profile also passed, including a separate visibility check for the translated warning.
+
+The offline comparison checked two private saves with 2 and 14 active inventories. In each browser it read, edited, exported and reopened 576 fields and compared the full downloaded bytes. The two originals were unchanged. The saves and browser traces are excluded from the repository.
+
+## Historical results for 1.1.3
 
 A fresh installation on Linux used Node 24.24.0, npm 11.21.3, Jest 30.5.2 and Playwright 1.56.1. After extraction into a path containing a space, `npm run setup` installed 447 locked packages and started Vite on loopback. The example had 36 editable fields. The final local `CI=1 npm run check` used two browser workers and zero retries.
 

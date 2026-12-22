@@ -5,6 +5,9 @@ import { it } from './support/scenarios';
 import type { EditorPage } from './support/EditorPage';
 
 it.use({ localFile: true });
+// Each case edits nine buildings on an eight-player, 200-pin map. Bound the
+// complete workflow separately from the standard five-second UI assertions.
+it.setTimeout(60_000);
 
 /**
  * Make the only large increase belong to the last player. No single warehouse
@@ -23,6 +26,20 @@ async function prepareLastPlayerWarning(editor: EditorPage): Promise<void> {
     await editor.control('building').selectOption(id);
     await editor.enter('generals', 600);
   }
+}
+
+/**
+ * Removing the second increase should clear both indicators in one render.
+ * @param editor - The same review, with or without a download receipt.
+ * @returns A promise resolved once the remaining increase is below the limit.
+ */
+async function undoLastIncrease(editor: EditorPage): Promise<void> {
+  const signal = editor.control('army-growth-indicator');
+  await editor.control('undo').click();
+  await expect(editor.control('army-change-7')).toHaveText('+600');
+  await expect(signal).toBeHidden();
+  await expect(editor.control('download-advisory')).toHaveCount(0);
+  await expect(editor.control('save')).toHaveAccessibleDescription('');
 }
 
 for (const [width, height] of [
@@ -70,29 +87,45 @@ for (const [width, height] of [
         lang === 'cs' ? 'Stáhnout' : 'Download',
       );
     }
-    if (width === 1280) {
-      // The English receipt wraps on a small laptop. Even after scrolling
-      // the outer panel to its limit, both ends of the review should fit.
-      await editor.control('lang-en').click();
-      await page.setViewportSize({ width: 1152, height: 744 });
-      const download = await editor.requestDownload();
-      expect(await download.failure()).toBeNull();
-      const receipt = editor.control('confirm-saved');
-      await expect(receipt).toBeVisible();
-      await page.locator('a[href="#review"]').click();
-      await page.locator('#review').evaluate((panel) => {
-        panel.scrollTop = panel.scrollHeight;
-      });
-      await expectUnobscured(signal);
-      await expectUnobscured(receipt);
-      await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
-      await expectUnobscured(editor.control('download-advisory'));
-      await expectUnobscured(editor.control('save'));
-    }
-    await editor.control('undo').click();
-    await expect(editor.control('army-change-7')).toHaveText('+600');
-    await expect(signal).toBeHidden();
-    await expect(editor.control('download-advisory')).toHaveCount(0);
-    await expect(editor.control('save')).toHaveAccessibleDescription('');
+    await undoLastIncrease(editor);
+  });
+}
+
+// Verify the receipt independently of language changes and list navigation.
+// A real download and the resize from desktop to laptop are part of this case.
+for (const width of [1152, 941]) {
+  it(`keeps the army advisory and download receipt separated at ${width} CSS pixels`, async ({
+    editor,
+    page,
+  }) => {
+    await page.setViewportSize({ width: 1280, height: 744 });
+    await prepareLastPlayerWarning(editor);
+    await page.setViewportSize({ width, height: 744 });
+    const download = await editor.requestDownload();
+    expect(await download.failure()).toBeNull();
+    const receipt = editor.control('confirm-saved');
+    const signal = editor.control('army-growth-indicator');
+    const retry = editor.control('save');
+    await expect(receipt).toBeVisible();
+    await page.locator('a[href="#review"]').click();
+    await page.locator('#review').evaluate((panel) => {
+      panel.scrollTop = panel.scrollHeight;
+    });
+    await expectUnobscured(signal);
+    await expectUnobscured(receipt);
+    await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
+    await expectUnobscured(editor.control('download-advisory'));
+    await expectUnobscured(retry);
+    await expectUnobscured(receipt);
+    // Sampling the badge alone can miss an overlap if it paints above the message.
+    const gap = await retry.evaluate((button) => {
+      const message = document.querySelector('[data-testid="prepared"]');
+      if (!message) throw new Error('Missing download receipt');
+      return message.getBoundingClientRect().top - button.getBoundingClientRect().bottom;
+    });
+    expect(gap, 'The retry button must end before the receipt text starts').toBeGreaterThanOrEqual(
+      0,
+    );
+    await undoLastIncrease(editor);
   });
 }
