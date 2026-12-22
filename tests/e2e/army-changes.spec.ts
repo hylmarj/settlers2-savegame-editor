@@ -28,7 +28,7 @@ it('warns about soldiers added across warehouses without counting another player
 
   await editor.control('player').selectOption('1');
   await editor.enter('generals', 30);
-  await editor.control('lang-cs').click();
+  await editor.language('cs');
   await expect(editor.control('army-change-1')).toHaveText('+30');
   await expect(editor.control('army-growth-warning-1')).toBeHidden();
   await expect(growth).toHaveText('+1 200');

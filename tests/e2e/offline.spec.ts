@@ -22,19 +22,22 @@ it.describe('Downloaded HTML', () => {
   for (const [from, to] of [
     ['ru', 'uk'],
     ['uk', 'ru'],
+    ['de', 'pl'],
+    ['pl', 'es'],
+    ['es', 'de'],
   ] as const) {
     it(`preserves two inventories and the receipt when switching from ${from} to ${to} offline`, async ({
       loaded,
     }) => {
       const first = dictionaries[from];
       const second = dictionaries[to];
-      await loaded.control(`lang-${from}`).click();
+      await loaded.language(from);
       await loaded.selectMarker(3);
       await loaded.enter('boards', 1234);
       await loaded.selectMarker(5);
       await loaded.enter('generals', 10000);
       await expect(loaded.control('invalid')).toContainText(first.invalid);
-      await loaded.control(`lang-${to}`).click();
+      await loaded.language(to);
       await expect(loaded.control('invalid')).toContainText(second.invalid);
       await expect(loaded.control('player')).toHaveValue('1');
       await expect(loaded.control('building')).toHaveValue('5');
@@ -47,7 +50,7 @@ it.describe('Downloaded HTML', () => {
       await expect(loaded.control('opponent')).toContainText(second.opposing);
       await loaded.verifyCopy(editedSave([3, 'boards', 1234], [5, 'generals', 17]));
       await expect(loaded.control('prepared')).toHaveText(second.prepared);
-      await loaded.control(`lang-${from}`).click();
+      await loaded.language(from);
       await expect(loaded.control('confirm-saved')).toHaveAccessibleName(first.confirmSaved);
       await loaded.confirmCopy();
       await expect(loaded.control('confirmed')).toHaveText(first.saved);
@@ -59,7 +62,7 @@ it.describe('Downloaded HTML', () => {
       editor,
     }) => {
       await editor.load(name);
-      await editor.control('lang-cs').click();
+      await editor.language('cs');
       await expect(editor.control('filename')).toHaveText(name);
       await expect(editor.control('export-name')).toContainText('TRANS900.DAT');
       await expect(editor.quantity('boards')).toHaveAccessibleName('Prkna');
@@ -92,7 +95,7 @@ it.describe('Downloaded HTML', () => {
     await expect(editor.control('opponent')).toBeVisible();
     await expect(editor.control('save')).toBeEnabled();
 
-    await editor.control('lang-cs').click();
+    await editor.language('cs');
     await editor.expectScope(4, 3, 2);
     await expect(editor.control('filename')).toHaveText(source);
     for (const label of ['Hráč 1', 'Velitelství', 'Sklad 1', 'Hráč 2', 'Přístav 1']) {

@@ -31,7 +31,7 @@ for (const locale of ['en', 'cs'] as const) {
   it(`reports a successful addition even when a second one would overflow in ${locale}`, async ({
     loaded,
   }) => {
-    await loaded.control(`lang-${locale}`).click();
+    await loaded.language(locale);
     await loaded.batch('building', 'add', 15000);
     await loaded.expectScope(3, 1, 1);
     // Verify the exact bytes before asserting the message. An empty error area alone is insufficient.
@@ -51,7 +51,7 @@ for (const locale of ['en', 'cs'] as const) {
   });
 
   it(`announces the invalid state of a collapsed review group in ${locale}`, async ({ loaded }) => {
-    await loaded.control(`lang-${locale}`).click();
+    await loaded.language(locale);
     await loaded.enter('boards', '');
     const toggle = loaded.control('edits-0');
     await toggle.click();
@@ -90,7 +90,7 @@ it('reads four-digit scope counters in both languages', async ({ editor, page })
   // The first 33 consecutive slots span all eight owners and 1,023 goods.
   await prepareLargeReview(editor, 33);
   for (const locale of ['en', 'cs'] as const) {
-    await editor.control(`lang-${locale}`).click();
+    await editor.language(locale);
     await expect(page.locator('html')).toHaveAttribute('lang', locale);
     await editor.expectScope(1023, 33, 8);
   }
@@ -103,7 +103,7 @@ for (const height of [744, 768]) {
   }) => {
     await page.setViewportSize({ width: 1280, height });
     await loaded.control('player').selectOption('1');
-    await loaded.control('lang-cs').click();
+    await loaded.language('cs');
     await loaded.batch('all', 'set', 3333);
     await loaded.control('agree').check();
     await page.locator('a[href="#review"]').click();

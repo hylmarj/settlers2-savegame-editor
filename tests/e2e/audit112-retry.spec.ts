@@ -32,7 +32,7 @@ for (const [locale, message] of [
   }) => {
     const expected = editedSave([0, 'boards', 500]);
     const failure = loaded.control('export-error');
-    await loaded.control(`lang-${locale}`).click();
+    await loaded.language(locale);
     await loaded.enter('boards', 500);
     await loaded.download(expected);
 

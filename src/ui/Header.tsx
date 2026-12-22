@@ -50,21 +50,19 @@ export function Header({
             <Glyph name="book" />
             <span>{t.help}</span>
           </button>
-          <div class="languages">
-            {languages.map((lang) => (
-              <button
-                key={lang}
-                data-testid={'lang-' + lang}
-                lang={lang}
-                title={dictionaries[lang].languageName}
-                aria-label={lang.toUpperCase() + ' · ' + dictionaries[lang].languageName}
-                aria-pressed={lang === language}
-                onClick={() => change(lang)}
-              >
-                {lang.toUpperCase()}
-              </button>
+          <select
+            class="languages"
+            data-testid="language"
+            aria-label={t.language}
+            value={language}
+            onChange={(event) => change(event.currentTarget.value as Language)}
+          >
+            {languages.map((code) => (
+              <option key={code} value={code} lang={code}>
+                {dictionaries[code].languageName}
+              </option>
             ))}
-          </div>
+          </select>
         </div>
         <dialog ref={help} aria-labelledby="help-title">
           <div class="bar">
@@ -87,6 +85,7 @@ export function Header({
             <dl>
               {[
                 [version, t.history.current],
+                ['1.1.6', t.history.languages],
                 ['1.1.5', t.history.drop],
                 ['1.1.4', t.history.layout],
                 ['1.1.3', t.history.retry],

@@ -7,4 +7,7 @@ import './styles/editor.css';
 import './styles/army.css';
 
 // The entry script is deferred until the static shell has been parsed.
-render(<App />, document.getElementById('app')!);
+const root = document.getElementById('app')!;
+// Static hosts also serve a readable first page to visitors without JavaScript.
+root.replaceChildren();
+render(<App />, root);

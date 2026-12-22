@@ -8,16 +8,16 @@ import { dictionaries, languages } from '../../../src/i18n/locale';
 import { createSave, fixtureLayout } from '../../fixtures/createSave';
 import { altered } from '../core/saveAssertions';
 import { drop, folder, pickedFile } from '../files/browserFixtures';
-import { click, control, enter, mount, openFixture, pick, quantity } from './fixture';
+import { choose, click, control, enter, mount, openFixture, pick, quantity } from './fixture';
 
 describe('Opening a position', () => {
   it.each(languages)('opens and closes the translated help dialog in %s', (language) => {
     const catalog = dictionaries[language];
     mount();
     expect(document.documentElement.lang).toBe('en');
-    click(`lang-${language}`);
+    choose('language', language);
     expect(document.documentElement.lang).toBe(language);
-    expect(document.title).toContain(catalog.title);
+    expect(document.title).toBe(catalog.pageTitle);
     const dialog = screen.getByRole<HTMLDialogElement>('dialog', { hidden: true });
     // jsdom provides the element but does not implement native modal behavior.
     dialog.showModal = () => {
@@ -53,7 +53,7 @@ describe('Opening a position', () => {
       pick('file', name);
       expect((await screen.findByTestId('error')).textContent).toContain(en.missing[reason]);
       for (const language of ['cs', 'ru', 'uk'] as const) {
-        click(`lang-${language}`);
+        choose('language', language);
         expect(control('error').textContent).toContain(dictionaries[language].missing[reason]);
       }
       expect(read).not.toHaveBeenCalled();
@@ -68,7 +68,7 @@ describe('Opening a position', () => {
     expect((await screen.findByTestId('error')).textContent).toContain(en.errors.format);
     expect(screen.queryByTestId('editor')).toBeNull();
     expect(screen.queryByTestId('save')).toBeNull();
-    click('lang-cs');
+    choose('language', 'cs');
     expect(control('error').textContent).toContain(cs.errors.format);
     pick('file', 'S902');
     expect((await screen.findByTestId('filename')).textContent).toBe('S902');
@@ -99,7 +99,7 @@ describe('Opening a position', () => {
   it('keeps unsaved changes until the player accepts the translated discard warning', async () => {
     const { confirm, read } = await openFixture();
     enter('boards', 1234);
-    click('lang-cs');
+    choose('language', 'cs');
     pick('file', 'TRANS901.DAT');
     expect(confirm).toHaveBeenCalledWith(cs.discard);
     expect(read).toHaveBeenCalledTimes(1);
@@ -167,7 +167,7 @@ describe('Choosing a save slot', () => {
 
       // Simulate a later metadata read yielding a new value on the same handle.
       Object.defineProperty(second, property, { value: 2000 });
-      click('lang-cs');
+      choose('language', 'cs');
       expect(screen.getByRole('alert').textContent).toContain(cs.ambiguousFiles);
       expect(screen.queryByTestId('slot-' + name)).toBeNull();
       expect(screen.getAllByTestId(/^slot-/)).toHaveLength(1);
@@ -189,7 +189,7 @@ describe('Choosing a save slot', () => {
     expect(screen.queryByTestId('slot-' + name)).toBeNull();
     expect(screen.queryByText(en.selectSlot)).toBeNull();
     expect(read).not.toHaveBeenCalled();
-    click('lang-cs');
+    choose('language', 'cs');
     expect(warning.textContent).toContain(cs.ambiguousFiles);
     pick('file', name);
     expect((await screen.findByTestId('filename')).textContent).toBe(name);
@@ -262,7 +262,7 @@ describe('Choosing a save slot', () => {
     pick('folder', 'SAVE/TRANS999.DAT');
     const candidate = await screen.findByTestId('slot-TRANS999.DAT');
     expect(candidate.textContent).toContain(new Date(1).toLocaleString('en'));
-    click('lang-cs');
+    choose('language', 'cs');
     expect(screen.getByText(cs.selectSlot)).toBeDefined();
     expect(candidate.textContent).toContain(new Date(1).toLocaleString('cs'));
     expect(candidate.textContent).not.toContain(cs.slot);

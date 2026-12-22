@@ -1,4 +1,39 @@
-# Version 1.1.6 verification
+# Version 1.2.0 verification
+
+## Switching languages
+
+At 1348 by 926 CSS pixels, open the example in English, select map marker 5 and choose Ukrainian. In the released 1.1.6 HTML, the fifth row grew from about 81 to 105 pixels. Its lower edge ended 96 pixels below the list in Chromium, Firefox and WebKit. With 1.2.0 the edge remained within the list in all three engines. The regression test also checks the selected row while changing to Russian, German, Polish, Spanish, Czech and English. It measures the words in the Undo caption separately so two whole words on separate lines are valid.
+
+The native picker exposed two additional layout issues. At 941 pixels, a long German or Spanish headquarters label could truncate the coordinates. The layout tests measure the active player and building options alongside the bulk controls. In Firefox, following the Changes shortcut from the bottom of the page could put part of the army warning under the toolbar. Fragment navigation now targets a stationary container. The tests still sample the top, center and bottom of the warning.
+
+The WebKit keyboard scenario now focuses the language picker before changing the option. A programmatic selection alone could leave focus on Apply, so Shift+Tab did not exercise the intended path. The test checks both focus and visibility on the amount input before repairing the invalid inventory.
+
+## Static pages and history
+
+Each of the seven editor addresses and its guide has an independent HTML response. Tests turn JavaScript off, follow the guide link and return to the editor. They verify the localized heading, canonical address, reciprocal language links, structured data, screenshots and sitemap membership. The save editor itself requires JavaScript. After localizing the example images, the publication checks ran again against the final guides in all five profiles.
+
+A separate local browser check served the Pages files at the production URL prefix using intercepted requests. In each desktop engine it exercised all 49 ordered language pairs and checked the selected building, address, guide link and application URL. No requests left the local fixture. A history regression check went to Goods, changed language, used Back, changed language again and used Forward. The address kept the project prefix and the draft retained 246 boards.
+
+## Local checks for 1.2.0
+
+Linux, Node.js 24.19.0 and Playwright 1.66.1. The checks used synthetic data in the public suite. The optional private save checks ran separately.
+
+| Check | Result |
+| --- | --- |
+| Jest | 1,039 tests passed in 39 suites |
+| Application coverage | 100% of the instrumented statements, lines, functions and 606 branches under src |
+| Complexity and coverage | Maximum CRAP score 10 across 332 measured functions, threshold 30 |
+| Tool checks | 8 risk checks and 20 documentation checks passed. TypeDoc generated the API reference from 105 modules |
+| Playwright | 525 passed across Chromium, Firefox, WebKit and the Pixel 7 and iPhone 13 profiles, four workers and zero retries |
+| Separate offline WebKit run | 30 repeated file selection checks passed with one worker |
+| Local saves | Each desktop engine checked 576 fields across 16 inventories, verified all seven sets of labels, compared every exported byte and reopened both copies |
+| Deployment | actionlint passed. 21 local workflow simulations with a stub GitHub CLI covered the release checks, rollback and site generation with and without a verification token |
+
+The original save files were unchanged and are excluded from the repository. A clean build from the source archive reproduced the offline HTML and the contents of the Pages directory. These were local checks. Production deployment, Windows, physical devices, assistive technology and the DOS game need separate verification. See [manual acceptance](#manual-acceptance-still-required).
+
+The standalone HTML for 1.2.0 has SHA-256 digest `66cda7be4025e22437be89eeeb1f2d94ae78b03c83bc168d26a401687c3b576c`.
+
+## Earlier results for 1.1.6
 
 ## Russian and Ukrainian
 
@@ -69,7 +104,7 @@ A further run on Playwright 1.56.1 exposed an intermittent directory upload time
 
 Use Node.js 24 and the lockfile. Run `npm ci`, `npm run browsers` and `npm run check`. On Linux CI the workflow installs browser system libraries as well. The standard suite uses two workers on Linux and one on Windows, with zero retries. Windows stops on the first failure to limit worker restarts. The warning cases have a separate 60-second allowance for a complete sequence of edits to nine buildings. Individual visibility checks retain the five-second timeout. The CI job limit is 35 minutes including dependency installation.
 
-Version 1.1.5 had 88 scenarios per profile. Version 1.1.6 adds two offline language scenarios and one directory layout scenario per profile. The original 1.1.4 run below predates the two checks for timestamps in the same displayed second and across a second boundary. Both checks use explicit browser File timestamps, alongside the selection from disk. The unit suite includes separate regressions for file size and timestamp changes. See the [README](../README.md) for the focused command and trace viewer.
+Version 1.2.0 runs 105 scenarios per profile. Version 1.1.6 had 91, including two offline language scenarios and one directory layout scenario added after version 1.1.5. The original 1.1.4 run below predates the two checks for timestamps in the same displayed second and across a second boundary. Both checks use explicit browser File timestamps, alongside the selection from disk. The unit suite includes separate regressions for file size and timestamp changes. See the [README](../README.md) for the focused command and trace viewer.
 
 The original 1.1.4 standalone HTML has SHA-256 digest `a80262bdbd5f3b0830d2c43b678819a2c603f20fb14909fdd326f65c894382d5`. Compare a clean rebuild against the file attached to the release.
 

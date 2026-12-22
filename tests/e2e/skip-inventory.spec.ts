@@ -14,7 +14,7 @@ it('skips all 200 map pins and directory rows in one keyboard step', async ({ ed
     ['en', 'Skip to inventory'],
     ['cs', 'Přejít na úpravu zásob'],
   ] as const) {
-    await editor.control(`lang-${locale}`).click();
+    await editor.language(locale);
     const shortcut = page.getByRole('button', { name, exact: true });
     await expect(shortcut).toHaveCSS('pointer-events', 'none');
     await editor.control('zoom-in').press('Tab');

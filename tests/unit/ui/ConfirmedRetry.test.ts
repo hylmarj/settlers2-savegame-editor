@@ -4,7 +4,7 @@ import { screen } from '@testing-library/preact';
 import { TransferError } from '../../../src/files/TransferError';
 import { cs } from '../../../src/i18n/cs';
 import { en } from '../../../src/i18n/en';
-import { canLeave, click, control, downloadCopy, enter, openFixture } from './fixture';
+import { canLeave, choose, click, control, downloadCopy, enter, openFixture } from './fixture';
 
 it.each([
   { language: 'en', labels: en },
@@ -13,7 +13,7 @@ it.each([
   'reports only the latest download failure in $language without losing an earlier receipt',
   async ({ language, labels }) => {
     const { download } = await openFixture();
-    click(`lang-${language}`);
+    choose('language', language);
     enter('boards', 500);
     downloadCopy();
     click('confirm-saved');

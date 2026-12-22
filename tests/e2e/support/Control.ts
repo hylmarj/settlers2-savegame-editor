@@ -1,8 +1,6 @@
-import type { Language } from '../../../src/i18n/Language';
-
 /** Language-independent test hooks. A spelling change fails TypeScript before a browser launches. */
 export type Control =
-  | `lang-${Language}`
+  | 'language'
   | 'file'
   | 'demo'
   | 'error'

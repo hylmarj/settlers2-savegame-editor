@@ -1,7 +1,7 @@
 /** @jest-environment jsdom */
 import { expect, it } from '@jest/globals';
 import { within } from '@testing-library/preact';
-import { click, control, enter, openFixture } from './fixture';
+import { choose, click, control, enter, openFixture } from './fixture';
 
 /**
  * Match the complete before and after text for one row of the review.
@@ -21,7 +21,7 @@ it.each([
   'shows both the imported and proposed counts in the $locale review',
   async ({ locale, item, current, invalid }) => {
     await openFixture();
-    click(`lang-${locale}`);
+    choose('language', locale);
     enter('boards', 12345);
     expectBoardsChange(item, current);
     enter('boards', '');

@@ -2,14 +2,16 @@
 
 **Před úpravou zazálohuj celou složku SAVE.** U verze 1.1.3 se ve hře podařilo načíst změny v hlavní budově i dalších skladech. Samostatnou zkouškou zůstává uložení do dalšího slotu a jeho opětovné načtení.
 
-Otevři [editor v prohlížeči](https://hylmarj.github.io/settlers2-savegame-editor/) nebo si z [Releases](https://github.com/hylmarj/settlers2-savegame-editor/releases) stáhni `Settlers-II-Editor-v1.1.6.html` pro práci bez internetu. Editor se spustí v angličtině. Vpravo nahoře vyber **CS** pro češtinu. Kdykoli můžeš přepnout i na **RU** pro ruštinu nebo **UK** pro ukrajinštinu. Výběr budovy, rozepsané hodnoty i historii úprav tím zachováš.
+[Otevřít editor v češtině](https://hylmarj.github.io/settlers2-savegame-editor/cs/) · [Návod se snímky obrazovky](https://hylmarj.github.io/settlers2-savegame-editor/cs/guide/)
 
-Soubory zůstávají na zařízení. Po zavření stránky se neuložené změny ztratí. Ukázka používá smyšlená data a stažení má vypnuté.
+Pro práci bez internetu si z [Releases](https://github.com/hylmarj/settlers2-savegame-editor/releases) v části **Assets** stáhni `Settlers-II-Editor-v1.2.0.html` a otevři ho v prohlížeči. Pokud je rozhraní v jiném jazyce, vyber v rozbalovací nabídce nahoře **Čeština**. Při změně jazyka zůstane vybraná budova vidět v seznamu a zachovají se i rozepsané hodnoty a historie úprav.
+
+Soubory zůstávají na tvém zařízení. Po zavření stránky se neuložené změny ztratí. Přes **Vyzkoušet ukázku** si můžeš editor projít se smyšlenými daty. Stažení je v ukázce vypnuté.
 
 ## Bezpečný postup
 
 1. Ulož hru, ukonči ji a zkopíruj celou složku `SAVE` na bezpečné místo.
-2. Klikni na **Otevřít pozici**. Pro první slot vyber `TRANS900.DAT`, pro druhý `TRANS901.DAT`. Můžeš také otevřít celou složku a vybrat slot ze seznamu.
+2. Klikni na **Otevřít pozici**. Pro první slot vyber `TRANS900.DAT`, pro druhý `TRANS901.DAT`. Můžeš také kliknout na **Otevřít složku**, zvolit `SAVE` a vybrat slot ze seznamu.
 3. Na mapě klikni na číslo budovy nebo ji vyber v seznamu. Zkontroluj hráče a souřadnice. Barvy v editoru nemusí odpovídat barvám ve hře. Hráče 1 editor označuje jako tebe, ostatní jako soupeře. Spojenectví nerozlišuje.
 4. Uprav počty a klidně přepni na další sklad. U zboží lze zadat 0 až 30 000 kusů od druhu a u vojáků 0 až 9 999 od hodnosti. Zadávej celá čísla bez mezer. Limity určuje editor. Hra může při příliš vysokém počtu postav narazit na vlastní omezení.
 5. V přehledu **Změny** rozbal budovy a zkontroluj, komu se co změní. Tlačítko **Přejít na první chybný údaj** tě zavede přímo k poli, i když je skupina změn sbalená. Potvrď zálohu a stáhni kopii. Upravuješ zásoby v budově, nikoli jednotky v terénu. Část vojáků se může po načtení přesunout do zálohy velitelství.
@@ -24,11 +26,16 @@ Každou kopii načti ve hře přes F1. Zkontroluj vybraný sklad, velitelství a
 
 ## Kontrola počtu vojáků
 
-V přehledu **Změny** uvidíš u každého hráče, o kolik se po úpravách zvýší nebo sníží celkový počet vojáků v jeho budovách. Generály, které jsi měl v původní pozici, editor do přírůstku nezapočítá.
+V přehledu **Změny** uvidíš u každého hráče, o kolik se po úpravách zvýší nebo sníží celkový počet vojáků v jeho budovách. Editor porovnává nové počty se stavem při otevření pozice.
 
-Když přidáš do dvou skladů po 600 vojácích, přehled ukáže **+1 200** a upozorní na velkou armádu. Pokud 600 vojáků přesuneš z jednoho skladu do druhého u stejného hráče, součet se nezmění a řádek se nezobrazí. Dokud je některá hodnost vyplněná chybně, u příslušného hráče uvidíš **Opravit**.
+Když přidáš do dvou skladů stejného hráče po 600 vojácích, přehled ukáže **+1 200** a upozorní na velkou armádu. Pokud 600 vojáků přesuneš z jednoho skladu do druhého u stejného hráče, součet se nezmění a řádek se nezobrazí. Dokud je některá hodnost vyplněná chybně, u příslušného hráče uvidíš **Opravit**.
 
-Editor upozorňuje na celkový přírůstek nad 1 000 za hráče i na zvýšení počtu nad 1 000 v jedné budově. Text **Nárůst armády > 1 000** uvidíš v záhlaví přehledu. Stejné upozornění se objeví i na tlačítku pro stažení. Uvidíš ho tak i po posunutí celé stránky dolů. Podrobnosti o jednotlivých hráčích najdeš po posunutí seznamu změn. Upozornění nebrání stažení. Skutečná hranice, při které by se hra mohla chovat nestabilně, není ověřená.
+Editor rozlišuje dvě upozornění.
+
+- **Za hráče** se upozornění zobrazí, když čistý přírůstek ve všech jeho budovách dohromady přesáhne 1 000 vojáků. Při přírůstku přesně 1 000 se nezobrazí. Text **Nárůst armády > 1 000** uvidíš v záhlaví přehledu i na tlačítku pro stažení. Podrobnosti o jednotlivých hráčích najdeš v seznamu změn.
+- **V jedné budově** se upozornění zobrazí, když se počet vojáků oproti původnímu stavu zvýší a nový součet všech hodností v budově přesáhne 1 000. Zvýšení z 990 na 1 010 upozornění vyvolá. Snížení z 1 200 na 1 100 ho nevyvolá.
+
+Upozornění nebrání stažení. Skutečná hranice, při které by se hra mohla chovat nestabilně, není ověřená.
 
 ## Práce s více budovami
 
@@ -53,4 +60,4 @@ Stručnou historii verzí najdeš v nápovědě editoru a na [samostatné strán
 
 Nainstaluj Node.js 24 a ve VS Code otevři složku s `package.json`. V terminálu spusť `npm run setup`. Příště stačí `npm start`. Pokud PowerShell nepovolí skript npm, použij `npm.cmd run setup`.
 
-Samostatné HTML znovu vytvoříš pomocí `npm run build`. Najdeš ho v `dist/Settlers-II-Gold-editor.html`. Pro úplné ověření nainstaluj Git, spusť `npm run browsers` a potom `npm run check`. Při přechodu z verze 1.1.3 nejprve spusť `npm ci` a pak zopakuj oba příkazy. Playwright 1.66.1 používá nové verze prohlížečů. Podrobný [průvodce pro vývojáře](architecture.md) vysvětluje strukturu a rozšiřování editoru.
+Samostatné HTML znovu vytvoříš pomocí `npm run build`. Najdeš ho v `dist/Settlers-II-Gold-editor.html`. Pro úplné ověření nainstaluj Git, spusť `npm ci`, `npm run browsers` a potom `npm run check`. Podrobný [průvodce pro vývojáře](architecture.md) vysvětluje strukturu a rozšiřování editoru.

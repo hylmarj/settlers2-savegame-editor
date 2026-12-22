@@ -3,6 +3,7 @@ import { expect, type Download, type FileChooser, type Locator, type Page } from
 import type { BulkMode } from '../../../src/domain/BulkMode';
 import type { groups } from '../../../src/model/groups';
 import type { ItemId } from '../../../src/model/ItemId';
+import type { Language } from '../../../src/i18n/Language';
 import type { Control } from './Control';
 import { upload } from './inputFiles';
 
@@ -24,6 +25,19 @@ export class EditorPage {
    */
   control(name: Control): Locator {
     return this.page.getByTestId(name);
+  }
+
+  /**
+   * Switch through the native picker and wait for the document language to match.
+   * @param code - Language code selected independently of the visible caption.
+   * @returns A promise resolved once the localized view has committed.
+   */
+  async language(code: Language): Promise<void> {
+    // Selecting an option programmatically can leave focus on the last form button.
+    // Start from the picker as a keyboard user would before dispatching change.
+    await this.control('language').focus();
+    await this.control('language').selectOption(code);
+    await expect(this.page.locator('html')).toHaveAttribute('lang', code);
   }
 
   /**

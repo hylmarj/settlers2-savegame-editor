@@ -36,13 +36,13 @@ it.describe('Storage and army', () => {
     await loaded.enter('privates', 23);
     await expect(total).toContainText(/\b22\s*→\s*1[,\s]?001\b/);
     await expect(warning).toContainText(en.large);
-    await loaded.control('lang-cs').click();
+    await loaded.language('cs');
     await expect(warning).toContainText(cs.large);
     await loaded.control('undo').click();
     await expect(warning).toBeHidden();
     await loaded.enter('generals', '');
     await expect(total).toContainText(cs.fix);
-    await loaded.control('lang-en').click();
+    await loaded.language('en');
     await expect(total).toContainText(en.fix);
     await loaded.control('reset').click();
     await expect(total).toContainText('22');
