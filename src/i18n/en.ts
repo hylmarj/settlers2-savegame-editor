@@ -8,6 +8,19 @@ import type { BulkError } from '../domain/BulkError';
 export const en = {
   locale: 'en',
   languageName: 'English',
+  language: 'Language',
+  guide: 'Guide',
+  project: 'Source code',
+  offline: 'Download offline editor',
+  report: 'Report a bug',
+  pageTitle: 'The Settlers II Gold Edition Savegame Editor | DOS 1.51',
+  description:
+    'Edit goods and soldiers in The Settlers II Gold Edition savegames. Select buildings on the map, review changes and download your edited save. Works online and offline.',
+  guideTitle: 'How do I edit goods and soldiers in The Settlers II Gold Edition?',
+  back: 'Open the editor',
+  screenshot: 'The map, selected headquarters, inventory fields and changes in the editor',
+  downloadTip:
+    'Download the HTML file from Assets and open it directly in your browser, even without an internet connection.',
   source: 'Source file',
   ambiguousFiles:
     'Some files have the same name, size and modification time. Open the copy you want separately.',
@@ -20,7 +33,10 @@ export const en = {
   armyGrowthWarning: 'Increase above {limit}. Large armies may cause problems in the game.',
   history: {
     title: 'Version history',
-    current: 'Russian and Ukrainian are now available. Switch languages without losing your edits.',
+    current:
+      'German, Polish and Spanish are now available. Each language has its own link. Switching languages keeps the selected building in view.',
+    languages:
+      'Russian and Ukrainian are now available. Switch languages without losing your edits.',
     drop: 'You can drop save files as soon as the opening screen appears.',
     layout:
       'The army warning stays clear of the download receipt. Long group names have more room. Tab reaches the inventory shortcut, and switching languages preserves the file selection.',

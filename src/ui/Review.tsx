@@ -41,7 +41,7 @@ export function Review({ doc }: EditorProps) {
     [doc],
   );
   return (
-    <aside class="panel review" id="review">
+    <aside class="panel review">
       <div class="scope" data-testid="review-scope">
         <div class="bar">
           <h2>{t.changes}</h2>

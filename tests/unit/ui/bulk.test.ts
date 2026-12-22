@@ -36,7 +36,7 @@ describe('Bulk changes', () => {
         ['en', en],
         ['cs', cs],
       ] as const) {
-        click(`lang-${language}`);
+        choose('language', language);
         const format = new Intl.NumberFormat(language).format;
         const expected =
           delta === 0
@@ -81,7 +81,7 @@ describe('Bulk changes', () => {
   ] as const)(
     'describes a pending overflow in %s without denying a manual edit',
     (language, text) => {
-      click(`lang-${language}`);
+      choose('language', language);
       previewBatch('building', 'add', 1);
       enter('logs', 30000);
       expect(control('bulk-error').textContent).toBe(text);
@@ -150,7 +150,7 @@ describe('Bulk changes', () => {
       expect(preview.textContent).toContain(effect);
       expect(preview.textContent).toContain(before + ' → ' + after.toLocaleString('en'));
       expect(control('undo')).toMatchObject({ disabled: true });
-      click('lang-cs');
+      choose('language', 'cs');
       expect(preview.textContent).toContain(cs.groups[group] + ' (' + count + ')');
       expect(preview.textContent).toContain(before + ' → ' + after.toLocaleString('cs'));
       expect(preview.textContent).not.toContain(effect);
@@ -164,7 +164,7 @@ describe('Bulk changes', () => {
   ] as const)('describes an increment of one in both languages for %s', (group, english, czech) => {
     previewBatch(group, 'add', 1);
     expect(control('bulk-preview').textContent).toContain(english);
-    click('lang-cs');
+    choose('language', 'cs');
     expect(control('bulk-preview').textContent).toContain(czech);
   });
 
@@ -176,7 +176,7 @@ describe('Bulk changes', () => {
     expect(control('bulk-preview').textContent).toContain(en.batchNote);
     click('marker-5');
     expect(control('bulk-target').textContent).toBe('Player 2 · Opponent · Harbor 1 (62, 42)');
-    click('lang-cs');
+    choose('language', 'cs');
     expect(control('bulk-target').textContent).toContain(cs.opponent);
     expect(control('bulk-target').textContent).toContain(cs.harbor);
   });
@@ -261,7 +261,7 @@ describe('Bulk changes', () => {
       expect(control('bulk-error').textContent).toContain(
         en.bulkErrors[issue].replace('{limit}', '9,999'),
       );
-      click('lang-cs');
+      choose('language', 'cs');
       expect(control('bulk-error').textContent).toContain(
         cs.bulkErrors[issue].replace('{limit}', '9\u00a0999'),
       );

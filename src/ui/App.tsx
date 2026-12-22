@@ -5,6 +5,7 @@ import { dictionaries, Locale } from '../i18n/locale';
 import type { Language } from '../i18n/Language';
 import { useSubscription } from './useSubscription';
 import { useDrop } from './useDrop';
+import { editorBase, initialLanguage, resources, syncPage, watchHistory } from '../i18n/page';
 import { Header } from './Header';
 import { Landing } from './Landing';
 import { Workspace } from './Workspace';
@@ -17,7 +18,8 @@ import { Glyph } from './Glyph';
  * @example render(<App />, document.body);
  */
 export function App() {
-  const [language, setLanguage] = useState<Language>('en');
+  const [base] = useState(editorBase);
+  const [language, setLanguage] = useState<Language>(initialLanguage);
   const t = dictionaries[language];
   const prompt = useRef(t.discard);
   prompt.current = t.discard;
@@ -27,10 +29,10 @@ export function App() {
   const { state } = controller;
   const file = useRef<HTMLInputElement>(null);
   const folder = useRef<HTMLInputElement>(null);
+  useLayoutEffect(() => watchHistory(base, setLanguage), [base]);
   useLayoutEffect(() => {
-    document.documentElement.lang = language;
-    document.title = t.title + ' | The Settlers II';
-  }, [language, t]);
+    syncPage(language, base);
+  }, [language, base]);
   /**
    * Snapshot before clearing the control so choosing the same path retriggers change.
    * @param input - Native picker, optionally in directory mode.
@@ -67,7 +69,8 @@ export function App() {
   return (
     <Locale.Provider value={t}>
       <Header language={language} change={setLanguage} />
-      <main class="wrap">
+      {/* Commit :lang styles before child layout effects measure the selected row. */}
+      <main class="wrap" lang={language}>
         <input
           hidden
           ref={file}
@@ -91,6 +94,13 @@ export function App() {
           <Landing controller={controller} controls={controls} />
         )}
       </main>
+      <nav class="wrap resources" aria-label={t.help}>
+        {resources(language).map(([title, url]) => (
+          <a key={url} href={url} target="_blank" rel="noopener noreferrer">
+            {title}
+          </a>
+        ))}
+      </nav>
       <footer class="wrap">
         <span>
           <Glyph name="lock" />

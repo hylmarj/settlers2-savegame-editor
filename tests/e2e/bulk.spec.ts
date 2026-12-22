@@ -20,7 +20,7 @@ it.describe('Bulk editing', () => {
       await expect(error).toContainText(en.bulkErrors[problem]);
       await expect(loaded.quantity('boards')).toHaveValue('22');
       await loaded.page.setViewportSize({ width: 768, height: 1024 });
-      await loaded.control('lang-cs').click();
+      await loaded.language('cs');
       await expect(error).toContainText(cs.bulkErrors[problem]);
 
       // Revisit the rejected operand with Apply at the top of the usable viewport.
@@ -61,7 +61,7 @@ it.describe('Bulk editing', () => {
         ['en', en, 'Player 1 · You · Warehouse 1 (31, 25)'],
         ['cs', cs, 'Hráč 1 · Ty · Sklad 1 (31, 25)'],
       ] as const) {
-        await loaded.control(`lang-${language}`).click();
+        await loaded.language(language);
         await expect(target).toBeVisible();
         await expect(target).toContainText(description);
         await expect(preview).toBeVisible();

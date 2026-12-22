@@ -4,6 +4,19 @@ import type { Dictionary } from './Dictionary';
 export const cs = {
   locale: 'cs',
   languageName: 'Čeština',
+  language: 'Jazyk',
+  guide: 'Návod',
+  project: 'Zdrojový kód',
+  offline: 'Stáhnout offline editor',
+  report: 'Nahlásit chybu',
+  pageTitle: 'Editor uložených pozic The Settlers II Gold Edition | DOS 1.51',
+  description:
+    'Uprav zásoby a vojáky v uložené pozici The Settlers II Gold Edition. Vyber na mapě sklad nebo přístav a stáhni upravenou kopii. Soubory zůstávají u tebe.',
+  guideTitle: 'Jak upravit zásoby a vojáky v The Settlers II Gold Edition?',
+  back: 'Otevřít editor',
+  screenshot: 'Mapa, vybrané velitelství, zásoby a přehled změn v editoru',
+  downloadTip:
+    'V části Assets stáhni soubor HTML a otevři ho přímo v prohlížeči. Funguje i bez internetu.',
   source: 'Zdrojový soubor',
   ambiguousFiles:
     'Některé soubory mají stejný název, velikost i čas změny. Vybranou kopii otevři samostatně.',
@@ -17,6 +30,8 @@ export const cs = {
   history: {
     title: 'Historie verzí',
     current:
+      'Přibyla němčina, polština a španělština. Každý jazyk má vlastní odkaz. Při změně jazyka zůstane vybraná budova v seznamu vidět.',
+    languages:
       'Nově můžeš přepnout do ruštiny a ukrajinštiny. Rozpracované změny zůstanou zachované.',
     drop: 'Soubory s pozicemi můžeš přetáhnout hned po zobrazení úvodní obrazovky.',
     layout:

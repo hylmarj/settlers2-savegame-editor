@@ -63,7 +63,7 @@ for (const [width, height] of [
       ['en', 'Army growth > 1,000'],
       ['cs', 'Nárůst armády > 1 000'],
     ] as const) {
-      await editor.control(`lang-${lang}`).click();
+      await editor.language(lang);
       await page.locator('a[href="#review"]').click();
       await expect(signal).toHaveText(text);
       await expect(editor.control('save')).toHaveAccessibleDescription(text);
@@ -108,7 +108,7 @@ for (const width of [1152, 941]) {
     const retry = editor.control('save');
     await expect(receipt).toBeVisible();
     await page.locator('a[href="#review"]').click();
-    await page.locator('#review').evaluate((panel) => {
+    await page.locator('#review > aside').evaluate((panel) => {
       panel.scrollTop = panel.scrollHeight;
     });
     await expectUnobscured(signal);

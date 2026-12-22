@@ -5,7 +5,7 @@ on:
   workflow_dispatch:
     inputs:
       tag:
-        description: Published release tag, for example v1.1.4
+        description: Published release tag, for example v1.2.0
         type: string
         required: true
 
@@ -30,7 +30,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          if [[ ! "$TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+          if [[ ! "$TAG" =~ ^v(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)$ ]]; then
             echo "::error::Use a release tag in the form v1.2.3."
             exit 1
           fi
@@ -47,16 +47,49 @@ jobs:
             echo "::error::Attach a nonempty file named $asset to the release for $TAG. Source archives cannot be deployed."
             exit 1
           fi
-          mkdir site
           gh release download "$TAG" --repo "$GITHUB_REPOSITORY" \
-            --pattern "$asset" --output site/index.html
-          if [[ ! -s site/index.html ]]; then
+            --pattern "$asset" --output editor.html
+          if [[ ! -s editor.html ]]; then
             echo "::error::The download of $asset produced no HTML."
             exit 1
           fi
-          sha256sum site/index.html
+          sha256sum editor.html
 
-      - name: Upload the single page
+      - name: Check out the site generator and guides from the release tag
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: refs/tags/${{ inputs.tag }}
+          path: source
+          persist-credentials: false
+
+      - name: Set up Node.js
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+          package-manager-cache: false
+
+      - name: Assemble Pages from the published HTML and matching sources
+        working-directory: source
+        env:
+          RELEASE_TAG: ${{ inputs.tag }}
+          GOOGLE_SITE_VERIFICATION: ${{ vars.GOOGLE_SITE_VERIFICATION }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          # Releases before 1.2.0 shipped only the editor. A rollback must
+          # serve that exact HTML without borrowing guides from a newer tag.
+          if [[ ! -f scripts/site.mjs && "$RELEASE_TAG" =~ ^v(0\.[0-9]+|1\.[01])\. ]]; then
+            mkdir ../site
+            mv ../editor.html ../site/index.html
+          else
+            mkdir -p dist
+            mv ../editor.html dist/Settlers-II-Gold-editor.html
+            node scripts/site.mjs
+            test -s dist/site/index.html
+            mv dist/site ../site
+          fi
+
+      - name: Upload the Pages site
         uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
         with:
           path: site

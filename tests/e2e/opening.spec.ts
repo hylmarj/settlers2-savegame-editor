@@ -90,7 +90,7 @@ it.describe('Save selection', () => {
       await expect(loaded.control('filename')).toContainText('TRANS900.DAT');
       await expect(loaded.quantity('boards')).toHaveValue('501');
 
-      await loaded.control('lang-cs').click();
+      await loaded.language('cs');
       expect(await loaded.answerDiscard(request, 'accept')).toBe(cs.discard);
       if (action === 'closing') {
         await expect(loaded.control('editor')).toBeHidden();

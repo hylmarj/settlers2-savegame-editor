@@ -3,7 +3,7 @@ import { beforeEach, describe, expect, it, jest } from '@jest/globals';
 import { fireEvent, screen, waitFor, within } from '@testing-library/preact';
 import { cs } from '../../../src/i18n/cs';
 import { en } from '../../../src/i18n/en';
-import { batch, click, control, enter, openFixture, quantity } from './fixture';
+import { batch, choose, click, control, enter, openFixture, quantity } from './fixture';
 
 /**
  * Read the three visible counters in the order shown next to the export.
@@ -48,7 +48,7 @@ describe('Grouped review', () => {
     expect(control('opponent').textContent).toContain(en.opposing);
     expect(control('agree')).toMatchObject({ checked: true });
     expect(control('save')).toMatchObject({ disabled: false });
-    click('lang-cs');
+    choose('language', 'cs');
     expect(scope()).toEqual([4, 3, 2]);
     for (const label of [cs.changes, cs.editedBuildings, cs.editedPlayers])
       expect(control('review-scope').textContent).toContain(label);
@@ -74,7 +74,7 @@ describe('Grouped review', () => {
     expect(changes.queryByText(en.items.generals)).toBeNull();
     click('edits-0');
     expect(hq.getAttribute('aria-expanded')).toBe('true');
-    click('lang-cs');
+    choose('language', 'cs');
     expect(hq.getAttribute('aria-label')).toContain(cs.reviewGroup);
     fireEvent.click(changes.getByText(cs.items.generals));
     await waitFor(() => expect(document.activeElement).toBe(quantity('generals')));
@@ -109,7 +109,7 @@ describe('Grouped review', () => {
     await waitFor(() => expect(document.activeElement).toBe(quantity('boards')));
     expect(control('building')).toMatchObject({ value: '3' });
     enter('boards', 17);
-    click('lang-cs');
+    choose('language', 'cs');
     expect(control('first-invalid').textContent).toBe('Přejít na první chybný údaj');
     click('first-invalid');
     await waitFor(() => expect(document.activeElement).toBe(quantity('generals')));

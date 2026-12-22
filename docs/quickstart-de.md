@@ -1,0 +1,64 @@
+# Spielstand-Editor für Die Siedler II Gold Edition
+
+[Anleitung mit Bildern](https://hylmarj.github.io/settlers2-savegame-editor/de/guide/)
+
+**Sichere vor der ersten Änderung den gesamten Ordner `SAVE`.** Der Editor ist für die DOS-Version 1.51 von Die Siedler II Gold Edition (The Settlers II Gold Edition) gedacht.
+
+[Editor auf Deutsch öffnen](https://hylmarj.github.io/settlers2-savegame-editor/de/) oder auf der [Release-Seite](https://github.com/hylmarj/settlers2-savegame-editor/releases) unter **Assets** die Datei `Settlers-II-Editor-v1.2.0.html` herunterladen. Die HTML-Datei kannst du ohne Internetverbindung direkt im Browser öffnen. Wähle im Sprachmenü oben rechts **Deutsch**. Die Auswahl des Gebäudes, deine Eingaben und die bisherigen Änderungen bleiben beim Sprachwechsel erhalten.
+
+Dein Spielstand bleibt auf deinem Gerät. Mit **Beispiel ausprobieren** kannst du dich mit der Karte und den Beständen vertraut machen. Für das Beispiel ist der Download deaktiviert.
+
+## Waren und Soldaten ändern
+
+1. Speichere das Spiel, beende es und kopiere den gesamten Ordner `SAVE` an einen sicheren Ort.
+2. Klicke auf **Spielstand öffnen**. Wähle für den ersten Speicherplatz `TRANS900.DAT`, für den zweiten `TRANS901.DAT`. Über **Ordner öffnen** kannst du auch den gesamten Ordner `SAVE` auswählen und dann den gewünschten Spielstand anklicken.
+3. Wähle das Hauptquartier, ein Lagerhaus oder einen Hafen auf der Karte oder in der Liste. Prüfe Spieler und Koordinaten. Spieler 1 ist als **Du** gekennzeichnet, alle anderen als **Gegner**. Der Editor berücksichtigt keine Bündnisse. Die Farben können von denen im Spiel abweichen.
+4. Gib ganze Zahlen ohne Leerzeichen und Tausenderpunkte ein. Pro Gebäude sind 0 bis 30.000 Stück je Warenart und 0 bis 9.999 Soldaten je Dienstgrad möglich. Das sind die Eingabegrenzen des Editors. Das Spiel kann bei sehr großen Beständen an eigene Grenzen stoßen.
+5. Du kannst mehrere Gebäude nacheinander bearbeiten. Öffne unter **Änderungen** die Einträge der einzelnen Gebäude und prüfe die Zuordnung. **Zur ersten fehlerhaften Eingabe** bringt dich auch bei eingeklappten Gruppen zum betreffenden Feld.
+6. Bestätige, dass du den Ordner gesichert hast, und klicke auf **Herunterladen**. Prüfe den Downloadordner, bevor du auf **Download bestätigen** klickst. Fehlt die Datei, wähle **Erneut herunterladen**. Nach weiteren Änderungen musst du eine neue Kopie herunterladen und bestätigen.
+7. Vergleiche **Ausgangsdatei** und **DOS-Dateiname**. Die Dateien `TRANS901(1).DAT` und `TRANS901.DAT` können unterschiedliche Spielstände enthalten. Verwende für die bearbeitete Kopie genau den angezeigten DOS-Dateinamen. Entferne dabei Zusätze wie `(2)`, die der Browser beim Download angehängt hat.
+8. Ersetze im aktiven Ordner `SAVE` nur die zugehörige TRANS-Datei. Lasse die übrigen Dateien desselben Spielstands zusammen. Lade im Spiel mit F1 denselben Speicherplatz. Falls etwas nicht stimmt, beende das Spiel und stelle den gesamten Ordner aus der Sicherung wieder her.
+
+### Änderungen im Spiel prüfen
+
+Lege aus einer Sicherung zwei getrennte Arbeitskopien an. Füge in der ersten einem Lagerhaus ein Brett hinzu, in der zweiten demselben Lagerhaus einen General. Notiere Spieler, Koordinaten, ursprüngliche Mengen, Speicherplatz und TRANS-Dateinamen. Ersetze in jeder Arbeitskopie nur die jeweilige TRANS-Datei.
+
+Lade die Kopien einzeln mit F1. Prüfe das Lagerhaus, das Hauptquartier und die Bestände der Gegner. Der Editor ändert die Bestände der Gebäude. Soldaten im Feld bleiben unberührt. Das Spiel kann Soldaten nach dem Laden in die Reserve versetzen. Prüfe deshalb auch die Reserve im Hauptquartier und die Besatzungen der Militärgebäude.
+
+Speichere auf einem freien Platz, lade diesen Spielstand erneut und öffne seine TRANS-Datei im Editor. Vergleiche die Gebäude anhand von Spieler und Koordinaten, da sich die Nummern nach dem Speichern ändern können. Trage die Ergebnisse in die [Prüftabelle](verification.md#dos-151-acceptance-record) ein. Stelle bei ungeklärten Abweichungen die gesamte Sicherung wieder her.
+
+## Warnungen zur Truppenstärke
+
+Der Editor prüft zwei unterschiedliche Werte.
+
+- **Einzelnes Gebäude.** Die Warnung erscheint, wenn das Gebäude nach der Änderung mehr Soldaten als ursprünglich hat und die neue Gesamtzahl über 1.000 liegt. Ein Anstieg von 990 auf 1.001 reicht aus. Bei 1.000 erscheint keine Warnung.
+- **Gesamter Spielerbestand.** Die Warnung **Zuwachs > 1.000 Soldaten** erscheint, wenn die Zahl der Soldaten in allen Gebäuden eines Spielers zusammen um mehr als 1.000 steigt. Bei einem Zuwachs von genau 1.000 bleibt sie aus. Die Warnung steht über der Änderungsliste und auf der Schaltfläche zum Herunterladen.
+
+Erhöhst du die Bestände zweier Lagerhäuser desselben Spielers um je 600 Soldaten, ergibt sich **+1.200**. Verschiebst du 600 Soldaten von einem Lagerhaus in ein anderes, bleibt die Gesamtzahl gleich. Dann entfällt die Zeile für diesen Spieler. Bei ungültigen Eingaben steht dort **Fehler**.
+
+Die Warnungen verhindern den Download nicht. Ab welcher Truppenstärke das Spiel instabil wird, ist nicht bekannt.
+
+## Mehrere Gebäude bearbeiten
+
+- Mit **Rückgängig** nimmst du die letzte Änderung zurück, auch wenn du inzwischen ein anderes Gebäude oder einen anderen Spieler ausgewählt hast. Innerhalb eines Eingabefelds verwendet Strg+Z den Verlauf des Browsers.
+- **Bestand zurücksetzen** stellt die ursprünglichen Werte des ausgewählten Gebäudes wieder her. Auch diese Aktion kannst du rückgängig machen.
+- Unter **Gruppe bearbeiten** ersetzt **Setzen** jede Menge der Gruppe durch den angegebenen Wert. **Addieren** erhöht jede Menge um diesen Wert. Addierst du bei **Alle Dienstgrade** jeweils 10, kommen insgesamt 50 Soldaten hinzu. Prüfe vor dem Anwenden das Zielgebäude und die Vorschau. Nach erfolgreicher Addition leert sich das Eingabefeld.
+- Mit der Tabulatortaste erreichst du hinter den Zoomtasten **Zum Bestand springen**. Drücke die Eingabetaste, um direkt zum ersten Dienstgrad des gewählten Gebäudes zu gelangen. Mit Tab kannst du stattdessen die Karte weiter erkunden.
+- Du kannst die Karte auf bis zu 400 % vergrößern. Verschiebe sie mit dem Finger oder bei fokussierter Karte mit den Pfeiltasten. Screenreader lesen die Nummer jeder Markierung sowie bei den Mengen den ursprünglichen Wert und gegebenenfalls den Eingabefehler vor.
+- Lade deine Änderungen vor dem Schließen des Tabs herunter. Der Editor speichert sie nicht automatisch auf der Festplatte.
+
+## Wenn sich ein Spielstand nicht öffnen lässt
+
+- **S900** wird als alternativer Name für den ersten Speicherplatz akzeptiert, wenn die Datei TRANS-Daten enthält. Beim Herunterladen erhält die Kopie den Namen `TRANS900.DAT`.
+- **MAILS900.DAT** enthält Nachrichten. Umbenennen hilft nicht. Öffne die zugehörige `TRANS900.DAT`.
+- **ZIP-Archive** musst du zuerst entpacken. Bei der Ordnerauswahl werden nur Dateien direkt im gewählten Ordner berücksichtigt.
+- **Gleichnamige Kopien** mit gleicher Größe und Änderungszeit können unterschiedliche Inhalte haben. Öffne die gewünschte Kopie einzeln.
+- **Fehlende Gebäude** können auf eine mehrdeutige Zuordnung zwischen Gebäude, Wegfahne und Bestand zurückgehen. Haben mehrere geprüfte Gebäude dieselben Koordinaten, lässt der Editor alle betroffenen Einträge aus. Stimmen die Angaben zur Zahl belegter Gebäudeeinträge nicht überein, lehnt er den Spielstand ab.
+
+Den [Versionsverlauf](changelog.html#de) findest du auch unter **Hilfe** im Editor.
+
+## Mit dem Quellcode arbeiten
+
+Installiere Node.js 24 und öffne in VS Code den Ordner mit `package.json`. Starte im Terminal `npm run setup`. Für weitere Starts genügt `npm start`. Falls PowerShell das npm-Skript blockiert, verwende `npm.cmd run setup`.
+
+Mit `npm run build` erzeugst du die eigenständige Datei `dist/Settlers-II-Gold-editor.html`. Für die vollständige Prüfung benötigst du Git. Führe in einem frischen Projekt zuerst `npm ci`, dann `npm run browsers` und `npm run check` aus. Der [Entwicklerleitfaden](architecture.md) beschreibt den Aufbau des Editors.

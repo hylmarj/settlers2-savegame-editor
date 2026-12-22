@@ -13,7 +13,7 @@ for (const { width, height, edge } of [
     page,
   }) => {
     await page.setViewportSize({ width, height });
-    await loaded.control('lang-cs').click();
+    await loaded.language('cs');
     const harbor = loaded.control('row-5');
     await loaded.control('player').focus();
     // Reproduce the two scroll positions independently of the browser's

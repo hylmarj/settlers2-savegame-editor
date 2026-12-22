@@ -1,7 +1,7 @@
 /** @jest-environment jsdom */
 import { beforeEach, describe, expect, it } from '@jest/globals';
 import { screen, within } from '@testing-library/preact';
-import { click, control, enter, openFixture } from './fixture';
+import { choose, click, control, enter, openFixture } from './fixture';
 
 /**
  * Distribute an increase over two warehouses without reaching the local
@@ -47,7 +47,7 @@ describe('Player army changes in the export review', () => {
     enter('privates', '');
     expect(control('army-change-1').textContent).toBe('Fix');
     expect(control('army-growth-warning-0').textContent).toContain('1,000');
-    click('lang-cs');
+    choose('language', 'cs');
     const review = within(screen.getByRole('region', { name: 'Změna počtu vojáků' }));
     expect(review.getByText('Hráč 1 · Ty')).toBeDefined();
     expect(review.getByText('Hráč 2 · Soupeř')).toBeDefined();
@@ -69,7 +69,7 @@ describe('Player army changes in the export review', () => {
     expect(control('army-growth-warning-0')).toBeDefined();
     expect(control('army-growth-warning-1')).toBeDefined();
     expect(control('army-growth-indicator').textContent).toBe('Army growth > 1,000');
-    click('lang-cs');
+    choose('language', 'cs');
     enter('generals', '');
     expect(screen.queryByTestId('army-growth-warning-1')).toBeNull();
     expect(control('army-growth-indicator').textContent).toBe('Nárůst armády > 1\u00a0000');

@@ -9,6 +9,7 @@ import { en } from '../../../src/i18n/en';
 import { altered, slot } from '../core/saveAssertions';
 import {
   canLeave,
+  choose,
   click,
   control,
   downloadCopy,
@@ -104,7 +105,7 @@ describe('Exporting a verified copy', () => {
       downloadCopy();
       expect(screen.queryByTestId('prepared')).toBeNull();
       expect(screen.getByText(en.errors.download)).toBeDefined();
-      click('lang-cs');
+      choose('language', 'cs');
       expect(screen.getByText(cs.errors.download)).toBeDefined();
       pick('file', 'S901');
       expect(confirm).toHaveBeenCalledWith(cs.discard);
@@ -128,7 +129,7 @@ async function prepareCopy() {
   const io = await openFixture('TRANS901(1).DAT');
   enter('boards', 900);
   downloadCopy();
-  click('lang-cs');
+  choose('language', 'cs');
   return io;
 }
 
@@ -178,7 +179,7 @@ describe('Confirming receipt of a copy', () => {
     enter('boards', 700);
     expect(screen.queryByTestId('confirmed')).toBeNull();
     expect(canLeave()).toBe(false);
-    click('lang-cs');
+    choose('language', 'cs');
     click('undo');
     expect(control('confirmed').textContent).toContain(cs.saved);
     expect(canLeave()).toBe(true);

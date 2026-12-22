@@ -6,6 +6,7 @@ const page = await readFile('dist/index.html', 'utf8');
 if (/<script\b[^>]*\bsrc=|<link\b[^>]*rel="stylesheet"/i.test(page)) {
   throw new Error('Unbundled script or stylesheet in the offline build');
 }
+const license = await readFile('LICENSE', 'utf8');
 const notice = await readFile('node_modules/preact/LICENSE', 'utf8');
 const policy =
   "default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'";
@@ -14,7 +15,9 @@ const offline =
     '<head>',
     '<head><meta http-equiv="Content-Security-Policy" content="' + policy + '">',
   ) +
-  '\n<!-- Preact\n' +
+  '\n<!-- Settlers II Savegame Editor\n' +
+  license +
+  '-->\n<!-- Preact\n' +
   notice +
   '-->\n';
 for (const name of ['index', 'Settlers-II-Gold-editor']) {

@@ -93,12 +93,15 @@ export function enter(key: ItemId, ...values: (string | number)[]): void {
 
 /**
  * Select an option by stored value, independent of the current translation.
- * @param name - Dropdown in the building picker or bulk editor.
+ * @param name - Language, building, player or batch selector.
  * @param value - Raw option value in the form, including zero-based IDs.
  * @returns Nothing. The control retains the requested option on success.
  * @throws Error if the control cannot be found or the option is unavailable.
  */
-export function choose(name: 'building' | 'player' | 'scope' | 'operation', value: string): void {
+export function choose(
+  name: 'language' | 'building' | 'player' | 'scope' | 'operation',
+  value: string,
+): void {
   const field = screen.getByTestId<HTMLSelectElement>(name);
   fireEvent.change(field, { target: { value } });
   if (field.value !== value) throw new Error('Cannot select ' + value + ' in ' + name);

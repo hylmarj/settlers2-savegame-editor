@@ -1,0 +1,64 @@
+# Editor de partidas guardadas de The Settlers II Gold Edition
+
+[Guía con capturas de pantalla](https://hylmarj.github.io/settlers2-savegame-editor/es/guide/)
+
+**Antes de editar una partida, haz una copia de seguridad de toda la carpeta SAVE.** Este editor es para la versión original 1.51 de DOS.
+
+[Abre el editor en español](https://hylmarj.github.io/settlers2-savegame-editor/es/) o descarga `Settlers-II-Editor-v1.2.0.html` desde la sección **Assets** de [Releases](https://github.com/hylmarj/settlers2-savegame-editor/releases) y ábrelo en el navegador. El archivo funciona sin conexión. Si el editor aparece en otro idioma, elige **Español** en el menú superior. Al cambiar de idioma conservas el edificio seleccionado, los valores que estabas escribiendo y el historial de cambios.
+
+Los archivos permanecen en tu dispositivo. Si cierras la pestaña sin descargar una copia, perderás los cambios. **Probar un ejemplo** te permite practicar con datos ficticios. El ejemplo no admite descargas.
+
+## Cómo editar los recursos y los soldados
+
+1. Guarda la partida, sal del juego y copia toda la carpeta `SAVE` en un lugar seguro. Guarda la copia de seguridad aparte.
+2. Pulsa **Abrir partida**. Elige `TRANS900.DAT` para la primera posición de guardado o `TRANS901.DAT` para la segunda. También puedes pulsar **Abrir carpeta** y seleccionar la carpeta `SAVE` para elegir una partida de la lista.
+3. Pulsa el número del edificio en el mapa o elígelo en la lista. Comprueba el jugador y las coordenadas. El editor identifica al jugador 1 como **Tú** y a los demás como **Rival**, independientemente de las alianzas. Los colores pueden diferir de los del juego.
+4. Introduce cantidades enteras sin espacios. Por edificio, el editor admite de 0 a 30 000 unidades de cada recurso y de 0 a 9999 soldados de cada rango. Puedes modificar varios edificios en una misma sesión. Las unidades desplegadas en el mapa quedan intactas. Al cargar la partida, algunos soldados del cuartel general pueden pasar a la reserva.
+5. En **Cambios**, despliega cada edificio y revisa las cantidades y el jugador al que pertenecen. **Ir a la primera cantidad incorrecta** te lleva al campo correspondiente aunque hayas cerrado el grupo de cambios. Marca la casilla de la copia de seguridad y pulsa **Descargar**.
+6. Comprueba que el archivo esté en tu carpeta de descargas. Solo entonces pulsa **Confirmar descarga**. Si falta, pulsa **Volver a descargar**. Si falla el nuevo intento, la confirmación anterior sigue siendo válida para el mismo contenido. Si modificas más cantidades, descarga y confirma una copia nueva.
+7. Comprueba el **Archivo de origen**. Los archivos `TRANS901(1).DAT` y `TRANS901.DAT` pueden contener partidas distintas. En la carpeta `SAVE` del juego, sustituye únicamente el archivo TRANS de la partida elegida. Usa exactamente el **Nombre del archivo para DOS** que indica el editor. Quita el sufijo `(2)` o similar si el navegador lo ha añadido. Conserva los demás archivos de esa misma partida.
+8. En el juego, pulsa F1 y carga la misma posición. Si algo no coincide, sal del juego y restaura la carpeta completa desde la copia de seguridad.
+
+### Cómo comprobar el resultado en el juego
+
+En la versión 1.1.3 se comprobó que el juego cargaba los cambios del cuartel general y otros almacenes. Conviene verificar también qué ocurre al guardar en otra posición y volver a cargar la partida.
+
+Prepara dos copias de trabajo a partir de la misma copia de seguridad. En la primera, añade una tabla a un almacén secundario. En la segunda, añade un general a ese mismo almacén. Anota el jugador, las coordenadas, las cantidades iniciales, la posición de guardado y el nombre del archivo TRANS. En cada copia sustituye solo el TRANS correspondiente.
+
+Carga cada partida con F1 y comprueba el almacén, el cuartel general y los edificios rivales. Busca también al general en la reserva y en las guarniciones. Guarda en una posición libre, vuelve a cargarla y abre el nuevo archivo TRANS en el editor. Compara los edificios por jugador y coordenadas, ya que el número del marcador puede cambiar al guardar. Anota los resultados en la [tabla de comprobación](verification.md#dos-151-acceptance-record). Si no puedes explicar alguna diferencia, restaura la copia de seguridad completa.
+
+## Cuándo aparece el aviso del ejército
+
+El editor comprueba dos cifras distintas.
+
+- **Por edificio.** Aparece un aviso si el nuevo total de soldados supera los 1000 y además es mayor que el original. Pasar de 990 a 1010 activa el aviso. Bajar de 1200 a 1100 no lo activa.
+- **Por jugador.** El aviso aparece si el aumento neto entre todos sus edificios supera los 1000 soldados. Añadir 600 en cada uno de dos almacenes del mismo jugador suma 1200 y activa el aviso. Un aumento de exactamente 1000 no lo activa. Si trasladas 600 soldados de un almacén a otro del mismo jugador, la variación neta es cero y la fila desaparece.
+
+La sección **Cambios** y el botón de descarga muestran el aviso por jugador. Desplázate por la lista de cambios para ver los jugadores afectados. Si una cantidad de soldados es incorrecta, verás **Error** en vez de la variación neta de ese jugador.
+
+El aviso permite descargar la copia. No se conoce el límite exacto que admite el juego. Prueba primero con cambios pequeños.
+
+## Cómo trabajar con varios edificios
+
+- Para saltarte el mapa y la lista, usa Tab después de los controles de zoom. Al llegar a **Saltar al inventario**, pulsa Intro para ir al primer rango militar o Tab para continuar por el mapa. Los lectores de pantalla anuncian el número del marcador y la cantidad inicial de cada campo. Si hay un error, primero oirás la explicación.
+- **Deshacer** revierte la última edición aunque hayas cambiado de jugador o de edificio. Dentro de un campo, Ctrl+Z usa el historial del navegador. Al cambiar de edificio se crean campos nuevos.
+- **Restaurar cantidades iniciales** solo restablece el inventario seleccionado. También puedes deshacer esta acción.
+- En **Edición por grupos**, **Fijar** sustituye las cantidades y **Sumar** las aumenta. Si sumas 10 a cada uno de los cinco rangos, añades 50 soldados. Después de sumar, revisa el edificio y los totales. El campo se vacía si la operación se aplica y conserva la cantidad si hay que corregirla.
+- Puedes ampliar el mapa hasta el 400 % y desplazarlo con el dedo o con las flechas cuando tenga el foco. Si giras la pantalla o cambias de idioma, el edificio seleccionado sigue visible en la lista.
+- Si intentas cerrar o sustituir una partida con cambios sin confirmar, el editor te pedirá que confirmes si quieres descartarlos. Al cerrar la pestaña, el navegador decide si muestra un aviso. El editor no guarda borradores en el disco.
+
+## Si el archivo no se abre
+
+- **S900** sirve para la primera posición si contiene datos TRANS válidos. La copia se descarga como `TRANS900.DAT`.
+- **MAILS900.DAT** contiene mensajes. Para editar el inventario, abre `TRANS900.DAT`. Cambiar el nombre del archivo MAILS no cambia su contenido.
+- **ZIP**. Descomprime el archivo antes de elegir la carpeta. El editor solo examina los archivos del nivel seleccionado, sin mezclar las copias guardadas en subcarpetas.
+- **Copias indistinguibles**. Dos archivos con el mismo nombre, tamaño y fecha de modificación pueden contener partidas diferentes. Abre la copia deseada por separado. Los demás archivos que se puedan distinguir seguirán en la lista.
+- **Edificios ausentes**. El editor omite los registros si no puede verificar el vínculo entre el edificio, la bandera y el inventario. Si varios edificios tienen las mismas coordenadas, los omite todos. Si el número de edificios ocupados no coincide con los datos de la partida, rechaza el archivo.
+
+Consulta el historial en **Ayuda** o en la [página de versiones](changelog.html#es).
+
+## Para desarrolladores
+
+Instala Node.js 24 y abre en VS Code la carpeta que contiene `package.json`. Ejecuta `npm run setup` una vez y usa `npm start` en las siguientes ocasiones. Si PowerShell bloquea el script de npm, usa `npm.cmd run setup`.
+
+Con `npm run build` se genera el archivo autónomo `dist/Settlers-II-Gold-editor.html`. Para ejecutar las comprobaciones, instala Git y ejecuta `npm ci`, `npm run browsers` y `npm run check`. Consulta la [guía de arquitectura](architecture.md) si quieres ampliar el editor.

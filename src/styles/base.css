@@ -268,32 +268,23 @@ header > .wrap {
   margin-top: 3px;
 }
 .languages {
-  display: flex;
-  border-radius: 9px;
-  background: #0b3029;
-  border: 1px solid #ffffff3d;
-  padding: 3px;
+  color: #143c35;
+  background: #fae3b2;
+  padding: 8px 10px;
+  min-height: 42px;
+  font-weight: 650;
+  font-size: 0.92rem;
+  border-color: #efc678;
 }
-.languages button,
+.languages:focus-visible {
+  outline-color: #fed886;
+}
 .help,
 .link {
   background: none;
   border: 0;
   box-shadow: none;
 }
-.languages button {
-  min-height: 34px;
-  padding: 6px 12px;
-  color: #edeee2;
-  font-size: 0.82rem;
-  border-radius: 6px;
-}
-.languages button[aria-pressed='true'],
-.languages button[aria-pressed='true']:hover {
-  background: #f1ce86;
-  color: #153832;
-}
-.languages button[aria-pressed='false']:hover,
 .help:not(:disabled):hover {
   background: #ffffff18;
 }
@@ -331,6 +322,19 @@ dialog li {
   border-radius: 20px;
   text-align: center;
 }
+.resources {
+  display: flex;
+  gap: 8px 20px;
+  justify-content: center;
+  flex-wrap: wrap;
+  padding-top: 24px;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+.resources a {
+  text-underline-offset: 3px;
+  color: #175845;
+}
 footer {
   padding: 19px 0 24px;
   flex-wrap: wrap;
@@ -363,9 +367,10 @@ footer {
   .help span {
     display: none;
   }
-  .languages button {
-    padding: 5px 8px;
-    min-height: 30px;
+  .languages {
+    min-height: 38px;
+    padding: 6px;
+    font-size: 0.85rem;
   }
   header .actions {
     gap: 5px;
@@ -383,13 +388,7 @@ footer {
     flex-direction: column;
   }
 }
-@media (max-width: 400px) {
-  .languages button {
-    padding-inline: 5px;
-    min-width: 30px;
-  }
-}
-@media (max-width: 369px) {
+@media (max-width: 381px) {
   .brand svg {
     display: none;
   }

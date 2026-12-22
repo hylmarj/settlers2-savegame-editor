@@ -21,7 +21,7 @@ async function expectAmbiguousCopies(editor: EditorPage): Promise<void> {
     await it.step(
       switchTo ? 'Switch to ' + switchTo : 'Check initial English selection',
       async () => {
-        if (switchTo) await editor.control(`lang-${switchTo}`).click();
+        if (switchTo) await editor.language(switchTo);
         await expect(warning).toBeVisible();
         await expect(warning).toContainText('TRANS900.DAT');
         await expect(warning).toContainText(catalog.ambiguousFiles);

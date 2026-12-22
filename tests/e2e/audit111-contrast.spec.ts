@@ -57,7 +57,7 @@ for (const [locale, home, opponent, headquarters] of [
   it(`keeps both selected inventory labels readable in ${locale} with native rendering`, async ({
     loaded,
   }) => {
-    await loaded.control(`lang-${locale}`).click();
+    await loaded.language(locale);
     // Check both the initial selection and the opponent that prompted the report.
     // These captions come from the fixture, independent of the application's catalog.
     for (const [owner, label, address] of [

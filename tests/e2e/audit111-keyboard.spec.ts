@@ -12,7 +12,7 @@ for (const { width, height, steps, item } of [
     loaded,
   }) => {
     await page.setViewportSize({ width, height });
-    await loaded.control('lang-cs').click();
+    await loaded.language('cs');
     await loaded.quantity('boats').click();
     // A later keypress can reveal a field that was obscured at an intermediate step.
     const active = page.locator('input[data-testid^="item-"]:focus');

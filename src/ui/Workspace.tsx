@@ -41,7 +41,11 @@ export function Workspace({ doc, controls }: { doc: EditorDocument; controls: Co
           {/* A field must never inherit the browser undo buffer of another inventory. */}
           <Inventory key={'inventory-' + doc.selected.id} doc={doc} />
         </div>
-        <Review doc={doc} />
+        {/* Fragment navigation needs a fixed target in the document flow.
+            A sticky panel may already have slid behind the building toolbar. */}
+        <div id="review">
+          <Review doc={doc} />
+        </div>
       </div>
     </div>
   );

@@ -90,7 +90,7 @@ describe('Inventory navigation', () => {
     click('row-4');
     for (const language of ['cs', 'ru', 'uk', 'en'] as const) {
       const catalog = dictionaries[language];
-      click(`lang-${language}`);
+      choose('language', language);
       for (const [item, , labels] of inventoryContract) {
         expect(quantity(item).getAttribute('aria-label')).toBe(labels[language]);
       }
@@ -154,7 +154,7 @@ describe('Inventory summaries', () => {
       ).toBe(field);
       enter(item, limit + 1);
       for (const language of ['en', 'ru', 'uk', 'cs'] as const) {
-        click(`lang-${language}`);
+        choose('language', language);
         const catalog = dictionaries[language];
         const hint = catalog.whole.replace('{limit}', limit.toLocaleString(language));
         const description = hint + ' ' + catalog.original + ' ' + original;

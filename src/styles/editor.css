@@ -391,6 +391,12 @@
   text-align: right;
   font-size: 0.8rem;
 }
+/* Let the panel stick within the full height of its inventory column.
+   The shortcut targets this stationary wrapper, even at the page footer. */
+#review {
+  align-self: stretch;
+  min-width: 0;
+}
 .review {
   position: sticky;
   top: calc(var(--nav) + 10px);
@@ -439,10 +445,12 @@
   gap: 7px;
 }
 .review .actions button {
-  /* Wrap the reset label inside its button before stacking the two actions. */
+  /* The intrinsic minimum keeps the longest word beside the icon. The
+     actions stack when their combined minimum width exceeds the panel. */
   flex: 1 1 0;
+  min-width: min-content;
   padding-inline: 5px;
-  overflow-wrap: anywhere;
+  overflow-wrap: normal;
 }
 .review .actions button + button {
   flex-grow: 2;
@@ -568,6 +576,11 @@
   .ranks {
     gap: 6px;
   }
+  /* Long headquarters names still need both coordinates beside the shortcuts. */
+  .location {
+    padding-inline: 10px;
+    column-gap: 8px;
+  }
   .location select {
     padding-inline: 5px;
     font-size: 0.925rem;
@@ -587,7 +600,7 @@
     font-size: 0.9rem;
   }
   .shortcuts a {
-    padding-inline: 7px;
+    padding-inline: 5px;
   }
 }
 /* Short laptop screens need room for two lines of warning and a receipt. */
@@ -790,6 +803,9 @@
   }
 }
 @media (max-width: 365px) {
+  .location {
+    padding-inline: 5px;
+  }
   .location select {
     font-size: 0.875rem;
   }

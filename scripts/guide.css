@@ -1,0 +1,81 @@
+.manual {
+  box-sizing: border-box;
+  color: #193e37;
+  font:
+    1.08rem/1.6 system-ui,
+    sans-serif;
+  max-width: 56rem;
+  margin: 0 auto;
+  padding: clamp(16px, 4vw, 48px);
+  overflow-wrap: anywhere;
+  background: #fffdf6;
+  border-top: 6px solid #d59531;
+}
+.manual h1,
+.manual h2 {
+  color: #143b33;
+  font-family: Georgia, serif;
+  line-height: 1.13;
+  text-wrap: balance;
+}
+.manual h1 {
+  font-size: clamp(1.75rem, 4vw, 3rem);
+  margin: 0.35em 0;
+}
+.manual h2 {
+  margin: 1.45em 0 0.45em;
+}
+.manual p {
+  margin: 0.5em 0 1em;
+}
+.manual .edition {
+  color: #815318;
+  font-weight: 700;
+  margin: 1.75em 0 0;
+}
+.manual nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem 1rem;
+  padding: 0.65rem 0;
+  border-block: 1px solid #dbd3bc;
+}
+.manual a {
+  color: #126253;
+  font-weight: 650;
+  text-underline-offset: 0.2em;
+}
+.manual a:focus-visible {
+  outline: 3px solid #a74812;
+  outline-offset: 3px;
+}
+.manual a.open {
+  display: inline-block;
+  background: #174c3e;
+  color: white;
+  padding: 0.6em 1.2em;
+  border-radius: 0.5em;
+  text-decoration: none;
+}
+.manual img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 8px;
+  margin: 1.4rem 0;
+}
+.manual dl {
+  padding: 1em 1.4em;
+  background: #eef3e7;
+  border-left: 4px solid #427660;
+}
+.manual dt {
+  font-weight: bold;
+}
+.manual dd {
+  margin: 0 0 0.5em;
+}
+.manual small {
+  display: block;
+  margin-top: 1.2rem;
+}
