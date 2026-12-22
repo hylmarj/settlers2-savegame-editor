@@ -1,6 +1,6 @@
 import { mkdir, utimes, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
-import type { TestInfo } from '@playwright/test';
+import type { Locator, TestInfo } from '@playwright/test';
 import { createSave, fixtureLayout } from '../../fixtures/createSave';
 import { inventoryContract } from '../../fixtures/inventoryContract';
 import type { ItemId } from '../../../src/model/ItemId';
@@ -40,20 +40,31 @@ export async function saveDirectory(info: TestInfo): Promise<string> {
 }
 
 /**
- * Write two different positions with matching names, sizes and timestamps.
- * A third, distinguishable file checks that the chooser still offers safe slots.
- * @param info - Test-scoped output directory for the three source folders.
- * @returns Absolute paths for one multi-file selection.
+ * Give each save different contents without changing its length. The two
+ * slot 900 files have the same basename. Slot 901 remains a safe choice.
+ * @returns Three independent payloads in the order used by both input paths.
  */
-export async function collidingCopies(info: TestInfo): Promise<string[]> {
-  const modified = new Date('2020-05-01T10:00:00Z');
-  const files = [
+function copyPayloads() {
+  return [
     upload('TRANS900.DAT'),
     upload('TRANS900.DAT', editedSave([0, 'boards', 700])),
     upload('TRANS901.DAT', editedSave([0, 'boards', 321])),
   ];
-  return Promise.all(
-    files.map(async (file, index) => {
+}
+
+/**
+ * Select real files from separate directories. Keep the disk timestamp away
+ * from the second boundary so sub-millisecond conversion differences cannot
+ * affect the date shown in the picker. Record what the engine actually saw
+ * before the application clears the input, without modifying the files.
+ * @param input - The multi-file input on the landing screen.
+ * @param info - Test-scoped folder and attachment sink for synthetic data.
+ * @returns A promise resolved after the native picker has delivered the files.
+ */
+export async function selectDiskCopies(input: Locator, info: TestInfo): Promise<void> {
+  const modified = new Date('2020-05-01T10:00:00.375Z');
+  const paths = await Promise.all(
+    copyPayloads().map(async (file, index) => {
       const folder = info.outputPath('copy-' + index);
       await mkdir(folder, { recursive: true });
       const path = join(folder, file.name);
@@ -62,6 +73,55 @@ export async function collidingCopies(info: TestInfo): Promise<string[]> {
       return path;
     }),
   );
+  const observed = await input.evaluateHandle((el: HTMLInputElement) => {
+    const selection: Pick<File, 'name' | 'size' | 'lastModified'>[] = [];
+    el.addEventListener(
+      'change',
+      () => {
+        for (const { name, size, lastModified } of el.files ?? []) {
+          selection.push({ name, size, lastModified });
+        }
+      },
+      { capture: true, once: true },
+    );
+    return selection;
+  });
+  try {
+    await input.setInputFiles(paths);
+    const details = JSON.stringify(await observed.jsonValue(), null, 2);
+    // Keep an ordinary file for terminal users and a trace attachment for CI.
+    await writeFile(info.outputPath('selected-files.json'), details);
+    await info.attach('selected-files.json', { contentType: 'application/json', body: details });
+  } finally {
+    await observed.dispose();
+  }
+}
+
+/**
+ * Exercise the same picker with exact browser File timestamps, independent of
+ * filesystem precision. The first copy is one millisecond before a new second.
+ * @param input - The multi-file input that normally receives a picker change.
+ * @param offsetMs - Signed milliseconds from the boundary for the second copy.
+ * @returns A promise resolved after dispatching the native input events.
+ */
+export async function selectTimedCopies(input: Locator, offsetMs: number): Promise<void> {
+  const boundary = Date.parse('2020-05-01T10:00:01.000Z');
+  const files = copyPayloads().map(({ name, buffer, mimeType }, index) => ({
+    name,
+    type: mimeType,
+    contents: buffer.toString('base64'),
+    lastModified: boundary + (index === 1 ? offsetMs : -1),
+  }));
+  await input.evaluate((el: HTMLInputElement, payloads) => {
+    const transfer = new DataTransfer();
+    for (const { name, type, contents, lastModified } of payloads) {
+      const bytes = Uint8Array.from(atob(contents), (char) => char.charCodeAt(0));
+      transfer.items.add(new File([bytes], name, { type, lastModified }));
+    }
+    el.files = transfer.files;
+    el.dispatchEvent(new Event('input', { bubbles: true }));
+    el.dispatchEvent(new Event('change', { bubbles: true }));
+  }, files);
 }
 
 /** Deliberately independent of the application codec to detect a shared indexing defect. */

@@ -267,27 +267,34 @@ export class EditorPage {
   }
 
   /**
-   * Inject user-supplied files into a real DataTransfer. No application import
-   * handlers are invoked directly, so the document's drop listener is tested.
-   * @param names - DOS filenames that should be in the same drop event.
-   * @returns A promise resolved after the drop event is dispatched.
+   * Dispatch one cancelable drop through the document listener. Check delivery
+   * separately from the screen that the caller expects the editor to render.
+   * @param files - Synthetic uploads in the order supplied by the user.
+   * @returns A promise resolved once the editor has claimed the original event.
+   * @throws If the browser loses a file or the page ignores the drop.
    */
-  async drop(...names: string[]): Promise<void> {
-    const contents = upload('TRANS900.DAT').buffer.toString('base64');
-    await this.page.evaluate(
-      ({ names, contents }) => {
-        const transfer = new DataTransfer();
+  async drop(...files: ReturnType<typeof upload>[]): Promise<void> {
+    const payloads = files.map(({ name, mimeType, buffer }) => ({
+      name,
+      mimeType,
+      contents: buffer.toString('base64'),
+    }));
+    const result = await this.page.evaluate((uploads) => {
+      const transfer = new DataTransfer();
+      for (const { name, mimeType, contents } of uploads) {
         const bytes = Uint8Array.from(atob(contents), (c) => c.charCodeAt(0));
-        for (const name of names) transfer.items.add(new File([bytes], name));
-        document.dispatchEvent(
-          new DragEvent('drop', {
-            bubbles: true,
-            cancelable: true,
-            dataTransfer: transfer,
-          }),
-        );
-      },
-      { names, contents },
-    );
+        transfer.items.add(new File([bytes], name, { type: mimeType }));
+      }
+      const event = new DragEvent('drop', {
+        bubbles: true,
+        cancelable: true,
+        dataTransfer: transfer,
+      });
+      const names = Array.from(event.dataTransfer?.files ?? [], (file) => file.name);
+      document.dispatchEvent(event);
+      return { names, handled: event.defaultPrevented };
+    }, payloads);
+    expect(result.names, 'Files delivered by the browser').toEqual(files.map((file) => file.name));
+    expect(result.handled, 'The editor must prevent the default action on a file drop').toBe(true);
   }
 }

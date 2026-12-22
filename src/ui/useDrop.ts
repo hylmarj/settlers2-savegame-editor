@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'preact/hooks';
+import { useLayoutEffect, useState } from 'preact/hooks';
 import type { OpenController } from '../app/OpenController';
 
 /**
@@ -9,7 +9,9 @@ import type { OpenController } from '../app/OpenController';
  */
 export function useDrop(controller: OpenController): boolean {
   const [active, setActive] = useState(false);
-  useEffect(() => {
+  // A drop is a one-shot event. Register before the first paint so a file
+  // released over the initial screen cannot slip past the document listeners.
+  useLayoutEffect(() => {
     /**
      * Handle files before the browser can open them as a new document.
      * @param event - Browser drag, which may contain text instead of files.

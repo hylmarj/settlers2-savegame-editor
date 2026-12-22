@@ -34,15 +34,26 @@ jobs:
             echo "::error::Use a release tag in the form v1.2.3."
             exit 1
           fi
-          draft=$(gh release view "$TAG" --repo "$GITHUB_REPOSITORY" --json isDraft --jq '.isDraft')
-          if [[ "$draft" != false ]]; then
-            echo "::error::Publish the release before deploying it."
+          asset="Settlers-II-Editor-$TAG.html"
+          if ! release=$(gh release view "$TAG" --repo "$GITHUB_REPOSITORY" --json isDraft,assets); then
+            echo "::error::Cannot read the release for $TAG. A Git tag alone is insufficient. Check access and publish the release with $asset at $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/releases."
+            exit 1
+          fi
+          if ! jq -e '.isDraft == false' <<< "$release" >/dev/null; then
+            echo "::error::Publish the draft for $TAG before deploying it."
+            exit 1
+          fi
+          if ! jq -e --arg name "$asset" 'any(.assets[]; .name == $name and .size > 0)' <<< "$release" >/dev/null; then
+            echo "::error::Attach a nonempty file named $asset to the release for $TAG. Source archives cannot be deployed."
             exit 1
           fi
           mkdir site
           gh release download "$TAG" --repo "$GITHUB_REPOSITORY" \
-            --pattern "Settlers-II-Editor-$TAG.html" --output site/index.html
-          test -s site/index.html
+            --pattern "$asset" --output site/index.html
+          if [[ ! -s site/index.html ]]; then
+            echo "::error::The download of $asset produced no HTML."
+            exit 1
+          fi
           sha256sum site/index.html
 
       - name: Upload the single page

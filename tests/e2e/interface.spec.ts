@@ -1,6 +1,7 @@
 import metadata from '../../package.json' with { type: 'json' };
 import { expect } from '@playwright/test';
 import { it } from './support/scenarios';
+import { upload } from './support/inputFiles';
 import { inventoryContract } from '../fixtures/inventoryContract';
 import { createDenseSave } from '../fixtures/createDenseSave';
 import { expectOptionToFit, expectPageToFit } from './support/layout';
@@ -44,7 +45,7 @@ it.describe('Translation and layout', () => {
     const root = editor.page.locator('html');
     await expect(root).toHaveAttribute('lang', 'en');
     await expect(editor.control('demo')).toHaveAccessibleName('Try an example');
-    await editor.drop('MAILS900.DAT');
+    await editor.drop(upload('MAILS900.DAT', new Uint8Array(16)));
     const error = editor.control('error');
     await expect(error).toContainText('TRANS900.DAT');
     const original = await error.innerText();
@@ -76,6 +77,7 @@ it.describe('Translation and layout', () => {
       await summary.click();
       await expect(history.locator('dt')).toHaveText([
         metadata.version,
+        '1.1.4',
         '1.1.3',
         '1.1.2',
         '1.1.1',
@@ -83,12 +85,15 @@ it.describe('Translation and layout', () => {
         '1.0.0',
       ]);
       await expect(history.locator('dd').first()).toContainText(
-        locale === 'cs' ? 'Varování o armádě' : 'The army warning',
+        locale === 'cs' ? 'Soubory s pozicemi můžeš přetáhnout' : 'You can drop save files',
       );
       await expect(history.locator('dd').nth(1)).toContainText(
-        locale === 'cs' ? 'Při neúspěšném opakování' : 'A failed retry',
+        locale === 'cs' ? 'Varování o armádě' : 'The army warning',
       );
       await expect(history.locator('dd').nth(2)).toContainText(
+        locale === 'cs' ? 'Při neúspěšném opakování' : 'A failed retry',
+      );
+      await expect(history.locator('dd').nth(3)).toContainText(
         locale === 'cs' ? 'Názvy hráče a budovy se teď lépe čtou.' : 'Read the selected player',
       );
       expect(
