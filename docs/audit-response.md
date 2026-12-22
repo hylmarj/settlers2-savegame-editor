@@ -22,7 +22,7 @@ For D3, callers of the internal summary functions must pass an original building
 
 | Finding | Behavior in 1.1.2 | Regression checks |
 | --- | --- | --- |
-| C1. Unreadable native selectors | Dark text on a light surface keeps the player and building legible even when WebKit supplies its own light background. Both native menus are retained. | [Rendered contrast](../tests/e2e/audit111-contrast.spec.ts) samples screenshot pixels in both languages and checks the actual owner and building. |
+| C1. Unreadable native selectors | Dark text on a light surface keeps the player and building legible even when WebKit supplies its own light background. Both native menus are retained. | [Rendered contrast](../tests/e2e/audit111-contrast.spec.ts) samples screenshot pixels in English and Czech and checks the actual owner and building. |
 | C2. Keyboard focus hidden by the toolbar | On focus, select the input and scroll only as far as necessary. The current text and undo history stay intact. | [Reverse navigation](../tests/e2e/audit111-keyboard.spec.ts) checks focus and the topmost element at the center of the input after each keypress. |
 | Long tab sequence | A link after the zoom controls skips the map and directory and focuses the first rank of the selected inventory. | [Keyboard shortcut](../tests/e2e/skip-inventory.spec.ts) uses 200 buildings and checks both locales. |
 | Growth spread across buildings | The review shows net changes per owner. Positive growth above 1,000 produces a nonblocking advisory. | [Split additions](../tests/e2e/army-changes.spec.ts), [per-player calculations](../tests/unit/domain/armyChange.test.ts), [review and translation](../tests/unit/ui/ArmyChanges.test.ts) |

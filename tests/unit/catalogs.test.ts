@@ -32,11 +32,15 @@ describe('Translation catalogs', () => {
     expect(new Set(Object.keys(catalog.items))).toEqual(new Set(itemIds));
     expect(new Set(Object.keys(catalog.groups))).toEqual(new Set(Object.keys(groups)));
   });
-  it('keeps only the edition name and the word Slot unchanged in Czech', () => {
-    const same = [...messages(dictionaries.cs)].filter(
+  it.each([
+    { locale: 'cs', unchanged: ['edition', 'slot'] },
+    { locale: 'ru', unchanged: ['edition'] },
+    { locale: 'uk', unchanged: ['edition'] },
+  ] as const)('leaves only the expected English labels in $locale', ({ locale, unchanged }) => {
+    const same = [...messages(dictionaries[locale])].filter(
       ([path, text]) => english.get(path) === text,
     );
-    expect(same.map(([path]) => path).sort()).toEqual(['edition', 'slot']);
+    expect(same.map(([path]) => path).sort()).toEqual(unchanged);
   });
   it('assigns every editable good to exactly one visible group and separates the army', () => {
     const displayed = Object.values(sections).flat();
@@ -66,6 +70,8 @@ describe('Quantities and translated templates', () => {
   it.each([
     { locale: 'en', formatted: '30,000', rank: '9,999' },
     { locale: 'cs', formatted: '30\u00a0000', rank: '9\u00a0999' },
+    { locale: 'ru', formatted: '30\u00a0000', rank: '9\u00a0999' },
+    { locale: 'uk', formatted: '30\u00a0000', rank: '9\u00a0999' },
   ] as const)('groups limits and repeated values in $locale', ({ locale, formatted, rank }) => {
     const t = dictionaries[locale];
     expect(numbers(t, '{rank} + {goods} + {rank}', { rank: 9999, goods: 30000 })).toBe(

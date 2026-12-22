@@ -383,7 +383,13 @@ footer {
     flex-direction: column;
   }
 }
-@media (max-width: 355px) {
+@media (max-width: 400px) {
+  .languages button {
+    padding-inline: 5px;
+    min-width: 30px;
+  }
+}
+@media (max-width: 369px) {
   .brand svg {
     display: none;
   }

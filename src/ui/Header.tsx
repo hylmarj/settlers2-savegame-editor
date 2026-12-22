@@ -1,6 +1,6 @@
 import { version } from '../../package.json';
 import { useContext, useRef } from 'preact/hooks';
-import { dictionaries, Locale } from '../i18n/locale';
+import { dictionaries, languages, Locale } from '../i18n/locale';
 import type { Language } from '../i18n/Language';
 import { Glyph } from './Glyph';
 
@@ -51,12 +51,13 @@ export function Header({
             <span>{t.help}</span>
           </button>
           <div class="languages">
-            {(Object.keys(dictionaries) as Language[]).map((lang) => (
+            {languages.map((lang) => (
               <button
                 key={lang}
                 data-testid={'lang-' + lang}
                 lang={lang}
                 title={dictionaries[lang].languageName}
+                aria-label={lang.toUpperCase() + ' · ' + dictionaries[lang].languageName}
                 aria-pressed={lang === language}
                 onClick={() => change(lang)}
               >
@@ -86,6 +87,7 @@ export function Header({
             <dl>
               {[
                 [version, t.history.current],
+                ['1.1.5', t.history.drop],
                 ['1.1.4', t.history.layout],
                 ['1.1.3', t.history.retry],
                 ['1.1.2', t.history.inventory],

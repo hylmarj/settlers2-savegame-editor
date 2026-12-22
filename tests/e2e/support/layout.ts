@@ -11,7 +11,10 @@ export async function expectPageToFit(page: Page): Promise<void> {
   const regions = page.locator(
     [
       'html',
+      'header .bar',
+      '.languages',
       '.panel',
+      '[data-testid="apply"]',
       '.location',
       '.directory',
       '.snapshot > span',

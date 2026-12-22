@@ -16,7 +16,9 @@ export const cs = {
   armyGrowthWarning: 'Přírůstek nad {limit}. Velké armády mohou ve hře způsobit potíže.',
   history: {
     title: 'Historie verzí',
-    current: 'Soubory s pozicemi můžeš přetáhnout hned po zobrazení úvodní obrazovky.',
+    current:
+      'Nově můžeš přepnout do ruštiny a ukrajinštiny. Rozpracované změny zůstanou zachované.',
+    drop: 'Soubory s pozicemi můžeš přetáhnout hned po zobrazení úvodní obrazovky.',
     layout:
       'Varování o armádě se nepřekrývá s potvrzením stažení. Delší názvy skupin mají více místa. Klávesou Tab přejdeš na tlačítko pro přeskočení mapy. Při změně jazyka zůstává zachovaný výběr souborů.',
     retry:

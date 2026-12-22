@@ -4,17 +4,22 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'">
-    <title>The Settlers II Gold Edition | Version history / Historie verzí</title>
+    <title>The Settlers II Gold Edition | Version history / Historie verzí / История версий / Історія версій</title>
     <style>
       * { box-sizing: border-box }
       body { margin: 0; color: #233832; background: #f5f2e7; font: 16px/1.5 system-ui, sans-serif }
       main { max-width: 860px; margin: auto; padding: 24px clamp(12px, 4vw, 36px) }
-      #cs:not(:target), #cs:target ~ #en { display: none }
-      article { background: #fffcf4; border: 1px solid #d6cfba; border-radius: 20px; overflow: hidden }
-      header { background: #153f36; color: #fffaf0; padding: 26px clamp(18px, 4vw, 38px); border-bottom: 4px solid #bc903d }
-      nav { display: flex; align-items: center; justify-content: space-between; gap: 12px }
-      nav b { color: #f3d396; font-size: .79rem; letter-spacing: .09em; text-transform: uppercase }
-      a { color: inherit; text-underline-offset: 4px; padding: 8px; font-size: .93rem }
+      /* Keep English last so any other targeted article can hide the default
+         using only a sibling selector. Fragment links work offline without JS. */
+      article:not(#en):not(:target), article:target ~ #en { display: none }
+      article { background: #fffcf4; border: 1px solid #d6cfba; border-radius: 20px; overflow-wrap: anywhere }
+      header { background: #153f36; color: #fffaf0; padding: 26px clamp(18px, 4vw, 38px); border-bottom: 4px solid #bc903d; border-radius: 19px 19px 0 0 }
+      nav { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 16px }
+      nav a { display: grid; place-items: center; min-height: 44px; padding: 6px 12px; border-radius: 6px; color: inherit; text-underline-offset: 4px; font-size: .95rem }
+      nav a:hover { background: #275b4e }
+      nav [aria-current] { background: #f3d396; color: #153f36; font-weight: bold; text-decoration: none }
+      nav [aria-current]:hover { background: #ffe3b1 }
+      header b { color: #f3d396; font-size: .79rem; letter-spacing: .09em; text-transform: uppercase }
       a:focus-visible { outline: 2px solid #f3d396; outline-offset: 2px }
       h1 { font: bold clamp(1.9rem, 5vw, 2.7rem)/1.12 Georgia, serif; margin: 12px 0 0 }
       section { margin: 0 clamp(18px, 4vw, 38px); padding: 24px 0; display: grid; grid-template-columns: 90px 1fr; gap: 16px }
@@ -26,28 +31,43 @@
       ul { padding-left: 19px }
       li + li { margin-top: 6px }
       li::marker { color: #955b16 }
-      footer { padding: 16px clamp(18px, 4vw, 38px); background: #ebe7d7; color: #36534a; font-size: .92rem }
+      footer { border-radius: 0 0 19px 19px; padding: 16px clamp(18px, 4vw, 38px); background: #ebe7d7; color: #36534a; font-size: .92rem }
       @media (max-width: 560px) {
         main { padding-block: 12px }
+        nav { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)) }
+        nav a { padding-inline: 4px }
         section { grid-template-columns: 1fr; gap: 10px; padding: 20px 0 }
         section > b { justify-self: start }
       }
       @media print {
         body { font-size: 11pt }
         main { padding: 0 }
-        header, nav b, section:first-of-type > b { color: #143f36; background: white }
-        nav a { display: none }
+        header, header b, section:first-of-type > b { color: #143f36; background: white }
+        nav { display: none }
         section { break-inside: avoid }
       }
     </style>
   </head>
   <body>
     <main>
-      <article id="cs" lang="cs">
+      <article id="cs" lang="cs" tabindex="-1">
         <header>
-          <nav><b>The Settlers II Gold Edition · DOS 1.51</b><a href="#en" lang="en">English</a></nav>
+          <b lang="en">The Settlers II Gold Edition · DOS 1.51</b>
+          <nav aria-label="Jazyk">
+            <a href="#en" lang="en" hreflang="en">English</a>
+            <a href="#cs" lang="cs" hreflang="cs" aria-current="true">Čeština</a>
+            <a href="#ru" lang="ru" hreflang="ru">Русский</a>
+            <a href="#uk" lang="uk" hreflang="uk">Українська</a>
+          </nav>
           <h1>Historie verzí</h1>
         </header>
+        <section>
+          <b>1.1.6</b>
+          <div>
+            <h2>Ruština a ukrajinština</h2>
+            <p>Editor se spustí v angličtině. V záhlaví teď můžeš kromě češtiny zvolit i ruštinu nebo ukrajinštinu. Přepnutím jazyka nepřijdeš o otevřenou pozici ani o rozpracované úpravy.</p>
+          </div>
+        </section>
         <section>
           <b>1.1.5</b>
           <div>
@@ -111,11 +131,198 @@
         </section>
         <footer>Před úpravou si zálohuj celou složku SAVE. Při návratu do hry použij přesný název pro DOS z panelu stažení.</footer>
       </article>
-      <article id="en">
+      <article id="ru" lang="ru" tabindex="-1">
         <header>
-          <nav><b>The Settlers II Gold Edition · DOS 1.51</b><a href="#cs" lang="cs">Čeština</a></nav>
+          <b lang="en">The Settlers II Gold Edition · DOS 1.51</b>
+          <nav aria-label="Язык">
+            <a href="#en" lang="en" hreflang="en">English</a>
+            <a href="#cs" lang="cs" hreflang="cs">Čeština</a>
+            <a href="#ru" lang="ru" hreflang="ru" aria-current="true">Русский</a>
+            <a href="#uk" lang="uk" hreflang="uk">Українська</a>
+          </nav>
+          <h1>История версий</h1>
+        </header>
+        <section>
+          <b>1.1.6</b>
+          <div>
+            <h2>Русский и украинский языки</h2>
+            <p>По умолчанию редактор открывается на английском языке. Вверху страницы можно выбрать чешский, русский или украинский язык. При смене языка файл остаётся открытым, а все правки сохраняются.</p>
+          </div>
+        </section>
+        <section>
+          <b>1.1.5</b>
+          <div>
+            <h2>Перетаскивание файлов при запуске</h2>
+            <p>Файлы можно перетаскивать в окно редактора сразу после появления начального экрана. Раньше редактор мог пропустить первое перетаскивание.</p>
+          </div>
+        </section>
+        <section>
+          <b>1.1.4</b>
+          <div>
+            <h2>Управление запасами и подтверждение скачивания</h2>
+            <ul>
+              <li>В списке групп стало больше места для длинных названий. Предупреждение о росте армии и подтверждение скачивания теперь занимают отдельные строки.</li>
+              <li>После кнопок масштаба карты клавиша Tab переводит фокус на кнопку перехода к запасам. Нажмите Enter, чтобы перейти к полю первого воинского звания.</li>
+              <li>При смене языка редактор использует размер и время изменения каждого файла на момент выбора.</li>
+            </ul>
+          </div>
+        </section>
+        <section>
+          <b>1.1.3</b>
+          <div>
+            <h2>Повторное скачивание и рост армии</h2>
+            <ul>
+              <li>Если повторное скачивание не удалось, отображается только сообщение об ошибке. Если данные не изменились, прежнее подтверждение остаётся в силе.</li>
+              <li>Если армия любого игрока выросла более чем на 1 000 солдат, предупреждение появляется над списком изменений и на кнопке скачивания. При расчёте редактор проверяет, что каждый склад относится к открытому сохранению.</li>
+              <li>При перемещении с клавиатуры видны вся строка здания и поле количества для групповой правки. Программы экранного доступа озвучивают номера меток на карте и исходные значения.</li>
+            </ul>
+          </div>
+        </section>
+        <section>
+          <b>1.1.2</b>
+          <div>
+            <h2>Выбор игрока и здания, численность армии</h2>
+            <ul>
+              <li>Игрок и здание показаны тёмным текстом на светлом фоне. При переходе назад с помощью Shift+Tab активное поле остаётся на экране.</li>
+              <li>Ссылка после кнопок масштаба позволяет пропустить все метки карты и список зданий. Нажмите Enter, чтобы перейти к первому полю выбранного склада.</li>
+              <li>В сводке видно изменение численности армии каждого игрока. При росте более чем на 1 000 солдат появится предупреждение, даже если солдаты распределены по нескольким складам.</li>
+            </ul>
+          </div>
+        </section>
+        <section>
+          <b>1.1.1</b>
+          <div>
+            <h2>Результат прибавления и исправление ошибок</h2>
+            <ul>
+              <li>После прибавления видны выбранное здание и итоговые количества до и после правки. Поле количества очищается только после успешного прибавления. Прибавление нуля не создаёт запись в истории отмены.</li>
+              <li>Подтверждение скачивания помещается на небольшом экране ноутбука даже при наличии предупреждения о правках у противника.</li>
+              <li>После поворота экрана выбранное здание остаётся в поле зрения и на увеличенной карте, и в списке, если до этого вы не прокрутили их в другое место.</li>
+              <li>Из сводки можно перейти прямо к первому полю с ошибкой. Программы экранного доступа сообщают об ошибках и в названиях свёрнутых групп.</li>
+              <li>Если у двух копий совпадают имя, размер и отображаемое время изменения, редактор предложит открыть одну из них отдельно.</li>
+            </ul>
+          </div>
+        </section>
+        <section>
+          <b>1.1.0</b>
+          <div>
+            <h2>Масштаб карты, сводка и подтверждение скачивания</h2>
+            <p>Карту можно увеличить до 400 %. Правки сгруппированы по зданиям. При смене склада история ввода в полях браузера начинается заново. После скачивания каждой копии убедитесь, что файл на месте, и подтвердите получение.</p>
+          </div>
+        </section>
+        <section>
+          <b>1.0.0</b>
+          <div>
+            <h2>Первая версия на TypeScript</h2>
+            <p>В штабах, на складах и в портах любого игрока можно менять запасы 31 вида товаров и численность солдат пяти званий. В автономном HTML-файле доступны английский и чешский языки.</p>
+          </div>
+        </section>
+        <footer>Перед правкой сделайте резервную копию всей папки SAVE. При возврате в игру используйте точное имя файла для DOS, указанное на панели скачивания.</footer>
+      </article>
+      <article id="uk" lang="uk" tabindex="-1">
+        <header>
+          <b lang="en">The Settlers II Gold Edition · DOS 1.51</b>
+          <nav aria-label="Мова">
+            <a href="#en" lang="en" hreflang="en">English</a>
+            <a href="#cs" lang="cs" hreflang="cs">Čeština</a>
+            <a href="#ru" lang="ru" hreflang="ru">Русский</a>
+            <a href="#uk" lang="uk" hreflang="uk" aria-current="true">Українська</a>
+          </nav>
+          <h1>Історія версій</h1>
+        </header>
+        <section>
+          <b>1.1.6</b>
+          <div>
+            <h2>Російська й українська мови</h2>
+            <p>За замовчуванням редактор відкривається англійською. Окрім чеської, тепер угорі сторінки можна вибрати українську або російську мову. Коли змінюєш мову, файл залишається відкритим, а всі правки зберігаються.</p>
+          </div>
+        </section>
+        <section>
+          <b>1.1.5</b>
+          <div>
+            <h2>Перетягування файлів під час запуску</h2>
+            <p>Файли можна перетягувати у вікно редактора, щойно з'явиться початковий екран. Раніше редактор міг пропустити перше перетягування.</p>
+          </div>
+        </section>
+        <section>
+          <b>1.1.4</b>
+          <div>
+            <h2>Керування запасами та підтвердження завантаження</h2>
+            <ul>
+              <li>У списку груп тепер більше місця для довгих назв. Попередження про зростання війська та підтвердження завантаження тепер розміщені в окремих рядках.</li>
+              <li>Після кнопок масштабування мапи клавіша Tab переводить фокус на кнопку переходу до запасів. Натисни Enter, щоб перейти до поля першого військового звання.</li>
+              <li>Після зміни мови редактор використовує розмір і час зміни кожного файлу на момент вибору.</li>
+            </ul>
+          </div>
+        </section>
+        <section>
+          <b>1.1.3</b>
+          <div>
+            <h2>Повторне завантаження та зростання війська</h2>
+            <ul>
+              <li>Якщо повторне завантаження не вдалося, редактор показує лише повідомлення про помилку. Якщо дані не змінилися, попереднє підтвердження залишається чинним.</li>
+              <li>Якщо військо будь-якого гравця зросло більш ніж на 1 000 воїнів, попередження з'являється над списком змін і на кнопці завантаження. Під час підрахунку редактор перевіряє, чи кожен склад належить до відкритої збереженої гри.</li>
+              <li>Під час навігації з клавіатури видно весь рядок будівлі й поле кількості для групової зміни. Програми зчитування з екрана озвучують номери позначок на мапі й початкові значення.</li>
+            </ul>
+          </div>
+        </section>
+        <section>
+          <b>1.1.2</b>
+          <div>
+            <h2>Вибір гравця й будівлі, чисельність війська</h2>
+            <ul>
+              <li>Гравця та будівлю позначено темним текстом на світлому тлі. Під час переходу назад за допомогою Shift+Tab активне поле залишається на екрані.</li>
+              <li>Посилання після кнопок масштабування дає змогу пропустити всі позначки на мапі й список будівель. Натисни Enter, щоб перейти до першого поля вибраного складу.</li>
+              <li>В огляді змін видно зміну чисельності війська кожного гравця. Якщо приріст перевищує 1 000 воїнів, з'явиться попередження, навіть коли воїнів розподілено між кількома складами.</li>
+            </ul>
+          </div>
+        </section>
+        <section>
+          <b>1.1.1</b>
+          <div>
+            <h2>Результат додавання та виправлення помилок</h2>
+            <ul>
+              <li>Після додавання видно вибрану будівлю й загальну кількість до та після зміни. Поле кількості очищається лише після успішного додавання. Додавання нуля не створює запису в історії скасування дій.</li>
+              <li>Підтвердження завантаження вміщується на невисокому екрані ноутбука навіть за наявності попередження про зміни в суперника.</li>
+              <li>Після повороту екрана вибрану будівлю видно і на збільшеній мапі, і в списку, якщо їх перед цим не прокручували.</li>
+              <li>З огляду змін можна перейти прямо до першого поля з помилкою. Програми зчитування з екрана повідомляють про помилки й у назвах згорнутих груп.</li>
+              <li>Якщо у двох копій збігаються назва, розмір і відображений час зміни, редактор запропонує відкрити одну з них окремо.</li>
+            </ul>
+          </div>
+        </section>
+        <section>
+          <b>1.1.0</b>
+          <div>
+            <h2>Масштаб мапи, огляд змін і підтвердження завантаження</h2>
+            <p>Мапу можна збільшити до 400 %. Зміни згруповано за будівлями. У разі зміни складу історія введення в полях браузера починається заново. Після завантаження кожної копії переконайся, що файл на місці, і підтвердь отримання.</p>
+          </div>
+        </section>
+        <section>
+          <b>1.0.0</b>
+          <div>
+            <h2>Перша версія на TypeScript</h2>
+            <p>У штабах, на складах і в портах кожного гравця можна змінювати запаси 31 виду товарів і чисельність воїнів п'яти звань. Автономний HTML-файл містить англійську й чеську версії.</p>
+          </div>
+        </section>
+        <footer>Перед редагуванням створи резервну копію всієї папки SAVE. Повертаючись до гри, використай точну назву файлу для DOS, вказану на панелі завантаження.</footer>
+      </article>
+      <article id="en" lang="en" tabindex="-1">
+        <header>
+          <b lang="en">The Settlers II Gold Edition · DOS 1.51</b>
+          <nav aria-label="Language">
+            <a href="#en" lang="en" hreflang="en" aria-current="true">English</a>
+            <a href="#cs" lang="cs" hreflang="cs">Čeština</a>
+            <a href="#ru" lang="ru" hreflang="ru">Русский</a>
+            <a href="#uk" lang="uk" hreflang="uk">Українська</a>
+          </nav>
           <h1>Version history</h1>
         </header>
+        <section>
+          <b>1.1.6</b>
+          <div>
+            <h2>Russian and Ukrainian</h2>
+            <p>The editor starts in English. You can now switch to Russian or Ukrainian as well as Czech. Switching languages keeps your save open and preserves your edits.</p>
+          </div>
+        </section>
         <section>
           <b>1.1.5</b>
           <div>

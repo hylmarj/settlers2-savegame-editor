@@ -105,6 +105,16 @@
     text-align: center;
   }
 }
+/* Keep the longer Cyrillic error captions beside their icons. The available
+   space depends on the map column, so measure each row instead of the window. */
+@container summary (max-width: 470px) {
+  .snapshot > span:lang(ru),
+  .snapshot > span:lang(uk) {
+    grid-column: span 2;
+    flex-direction: row;
+    overflow-wrap: anywhere;
+  }
+}
 .filebar .exit {
   padding: 10px;
   flex: none;
@@ -161,7 +171,8 @@
   position: sticky;
   top: 6px;
   z-index: 3;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr) auto;
+  /* Leave room for the localized owner name beside the building coordinates. */
+  grid-template-columns: minmax(14rem, 1fr) minmax(0, 1.3fr) auto;
   gap: 16px;
   background: #17493f;
   color: var(--paper);
@@ -557,7 +568,17 @@
   .ranks {
     gap: 6px;
   }
+  .location select {
+    padding-inline: 5px;
+    font-size: 0.925rem;
+  }
+  .batch button {
+    padding-inline: 4px;
+    font-size: 0.85rem;
+    overflow-wrap: anywhere;
+  }
   .batch form {
+    grid-template-columns: minmax(14.5rem, 1.4fr) minmax(8.5rem, 1fr) minmax(0, 1fr);
     gap: 7px;
   }
   .batch input,
@@ -672,7 +693,7 @@
     font-size: 0.82rem;
   }
   .batch form {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-columns: minmax(9.5rem, 1fr) minmax(0, 1fr);
   }
   .batch .group,
   .effect,
@@ -769,6 +790,12 @@
   }
 }
 @media (max-width: 365px) {
+  .location select {
+    font-size: 0.875rem;
+  }
+  .batch select {
+    padding-inline: 5px;
+  }
   .shortcuts a {
     font-size: 0.73rem;
     padding-inline: 1px;

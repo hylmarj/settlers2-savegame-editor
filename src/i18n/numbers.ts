@@ -22,7 +22,7 @@ export function count(dictionary: Dictionary, value: number): string {
 
 /**
  * Fill numeric slots in translated copy. A translator may reorder slots.
- * Catalog tests require each name to occur equally often in both languages.
+ * Catalog tests require each name to occur equally often in every language.
  * @param dictionary - Language used for decimal grouping.
  * @param template - Catalog entry containing named numeric placeholders.
  * @param values - Counts indexed by their placeholder names.

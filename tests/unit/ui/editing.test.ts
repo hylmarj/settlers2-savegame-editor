@@ -3,6 +3,7 @@ import { beforeEach, describe, expect, it } from '@jest/globals';
 import { fireEvent, screen, waitFor, within } from '@testing-library/preact';
 import { cs } from '../../../src/i18n/cs';
 import { en } from '../../../src/i18n/en';
+import { dictionaries } from '../../../src/i18n/locale';
 import { inventoryContract } from '../../fixtures/inventoryContract';
 import { choose, click, control, enter, openFixture, quantity } from './fixture';
 
@@ -87,13 +88,11 @@ describe('Inventory navigation', () => {
     enter('boards', 1234);
     enter('generals', '1e3');
     click('row-4');
-    for (const [language, catalog] of [
-      ['cs', cs],
-      ['en', en],
-    ] as const) {
+    for (const language of ['cs', 'ru', 'uk', 'en'] as const) {
+      const catalog = dictionaries[language];
       click(`lang-${language}`);
-      for (const [item, , english, czech] of inventoryContract) {
-        expect(quantity(item).getAttribute('aria-label')).toBe(language === 'cs' ? czech : english);
+      for (const [item, , labels] of inventoryContract) {
+        expect(quantity(item).getAttribute('aria-label')).toBe(labels[language]);
       }
       expect(control('changes').textContent).toContain(catalog.items.boards);
       expect(control('invalid').textContent).toContain(catalog.invalid);
@@ -154,9 +153,9 @@ describe('Inventory summaries', () => {
         screen.getByRole('textbox', { name: en.items[item], description: 'Original ' + original }),
       ).toBe(field);
       enter(item, limit + 1);
-      for (const language of ['en', 'cs'] as const) {
+      for (const language of ['en', 'ru', 'uk', 'cs'] as const) {
         click(`lang-${language}`);
-        const catalog = language === 'en' ? en : cs;
+        const catalog = dictionaries[language];
         const hint = catalog.whole.replace('{limit}', limit.toLocaleString(language));
         const description = hint + ' ' + catalog.original + ' ' + original;
         expect(screen.getByRole('textbox', { name: catalog.items[item], description })).toBe(field);
