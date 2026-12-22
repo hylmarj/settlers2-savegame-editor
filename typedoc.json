@@ -1,0 +1,11 @@
+{
+  "name": "Settlers II Savegame Editor",
+  "out": "docs/api",
+  "readme": "none",
+  "excludePrivate": false,
+  "excludeProtected": false,
+  "disableSources": false,
+  "excludeExternals": true,
+  "sort": ["source-order"],
+  "skipErrorChecking": false
+}

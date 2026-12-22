@@ -1,0 +1,794 @@
+.workspace {
+  padding: 27px 0 0;
+  --space: 20px;
+  --nav: 104px;
+}
+.filebar {
+  margin-bottom: 20px;
+}
+.filebar h1 {
+  overflow-wrap: anywhere;
+  font-size: clamp(1.7rem, 3vw, 2.24rem);
+  margin-top: 5px;
+}
+.overview h2 .glyph {
+  color: var(--gold);
+  width: 1em;
+}
+.overview small b {
+  color: var(--ink);
+  font-weight: 750;
+}
+.atlas {
+  margin-top: 18px;
+  display: grid;
+  grid-template-columns: 1.55fr 1fr;
+  gap: 22px;
+  align-items: center;
+}
+.atlas .s2-viewer {
+  position: relative;
+}
+/* Keep the shortcut in tab order without covering map pins during pointer use. */
+.skip-stock,
+.skip-stock:not(:disabled):hover {
+  position: absolute;
+  grid-area: drawing;
+  z-index: 1;
+  inset: 10px 10px auto;
+  width: fit-content;
+  margin-inline: auto;
+  padding: 9px 14px;
+  border-radius: 8px;
+  color: var(--paper);
+  background: var(--ink);
+  font-weight: 650;
+  text-align: center;
+}
+.skip-stock:not(:focus) {
+  clip-path: inset(50%);
+  pointer-events: none;
+}
+.directory {
+  position: relative;
+  display: grid;
+  align-content: start;
+  max-height: 263px;
+  scrollbar-width: thin;
+  scrollbar-color: #cdbd96 transparent;
+  gap: 5px;
+  overflow: auto;
+  min-width: 0;
+  padding: 4px;
+}
+.directory button,
+.entries button {
+  border: 1px solid transparent;
+  box-shadow: none;
+  background: none;
+  border-radius: 8px;
+  justify-content: flex-start;
+  text-align: left;
+  gap: 12px;
+  padding: 8px 12px;
+}
+.directory button {
+  display: grid;
+  grid-template-columns: 30px minmax(0, 1fr) auto;
+  gap: 6px 12px;
+}
+.snapshot {
+  container: summary / inline-size;
+  grid-column: 2/-1;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 4px;
+  line-height: 1;
+  font-size: 0.81rem;
+  font-weight: 550;
+  font-variant-numeric: tabular-nums;
+  color: #4e594d;
+}
+.snapshot > span {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.snapshot img {
+  height: 20px;
+  width: 20px;
+}
+/* Let the number or the complete error label use the available width. */
+@container summary (max-width: 306px) {
+  .snapshot > span {
+    flex-direction: column;
+    text-align: center;
+  }
+}
+.filebar .exit {
+  padding: 10px;
+  flex: none;
+  order: 3;
+}
+.stock .bar strong {
+  font-size: 0.88rem;
+  color: #734716;
+}
+.stock .notice {
+  color: #775017;
+}
+.directory button[aria-pressed='true'] {
+  border-color: #d6b36c;
+  background: #faf0d4;
+}
+.directory button > small {
+  margin-left: auto;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.directory span small {
+  display: block;
+  font-weight: 450;
+  margin-top: 3px;
+  font-size: 0.79rem;
+}
+.pin,
+.count {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  flex: none;
+  color: white;
+  font-size: 0.89rem;
+  font-weight: 750;
+}
+.caption {
+  display: block;
+  margin-top: 12px;
+}
+.overview .notice {
+  margin-top: 12px;
+}
+.location,
+.batch form {
+  display: grid;
+  gap: 12px;
+  align-items: end;
+}
+.location {
+  position: sticky;
+  top: 6px;
+  z-index: 3;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr) auto;
+  gap: 16px;
+  background: #17493f;
+  color: var(--paper);
+  border: 1px solid #163d34;
+  border-radius: 13px;
+  padding: 11px 20px 15px;
+  box-shadow: 0 6px 12px #17372e16;
+  margin: var(--space) 0;
+}
+.location label,
+.batch label {
+  display: grid;
+  gap: 5px;
+  font-weight: 650;
+  font-size: 0.8rem;
+  min-width: 0;
+}
+.location label {
+  color: #f5d894;
+}
+/* Native menus may paint a light surface even when the select requests a dark one. */
+.location select,
+.location option {
+  color: var(--ink);
+  background: var(--paper);
+}
+.location select {
+  border: 1px solid #ffffff4d;
+  font-weight: 500;
+  width: 100%;
+}
+.location :focus-visible {
+  outline-color: #fed886;
+}
+.shortcuts {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px;
+}
+.shortcuts a {
+  padding: 10px 11px;
+  font-size: 0.88rem;
+  color: #fff4d8;
+  text-decoration: none;
+  border-radius: 5px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.shortcuts a:hover {
+  background: #ffffff20;
+}
+.columns {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(320px, 31%);
+  gap: var(--space);
+  align-items: start;
+}
+.inventory {
+  display: grid;
+  gap: var(--space);
+  min-width: 0;
+}
+.target {
+  font-size: 0.94rem;
+  font-weight: 650;
+  margin-top: 7px;
+  color: var(--accent);
+  overflow-wrap: anywhere;
+}
+.effect {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 3px 12px;
+  font-size: 0.88rem;
+  padding: 10px 12px;
+  background: #f6f1e4;
+  border-radius: 8px;
+  grid-column: 1/3;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+.effect strong {
+  color: var(--ink);
+}
+.batch button {
+  align-self: center;
+}
+.batch form {
+  /* Reserve the native arrow and the longest group name on wide system fonts.
+     The two-column mobile layout gives this selector its own row. */
+  grid-template-columns: minmax(14.5rem, 1.4fr) minmax(0, 1fr) minmax(0, 1fr);
+  margin-top: 12px;
+}
+.batch input,
+.batch select {
+  width: 100%;
+  font-weight: 500;
+}
+.batch button {
+  background: #e8c580;
+  border-color: #c49c50;
+  color: #393318;
+}
+.batch button:hover:not(:disabled) {
+  background: #f4d18c;
+}
+.batch .problem {
+  margin-top: 10px;
+}
+.stock p {
+  font-size: 0.89rem;
+  margin: 6px 0 16px;
+}
+.stock input {
+  text-align: right;
+  font-weight: 600;
+  min-height: 40px;
+  padding: 6px 8px;
+  scroll-margin-block: 40px;
+  font-variant-numeric: tabular-nums;
+}
+.ranks {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 108px), 1fr));
+  gap: 10px;
+}
+.field {
+  display: grid;
+  align-items: center;
+  min-width: 0;
+  font-size: 0.92rem;
+  font-weight: 600;
+  grid-template-columns: 38px minmax(0, 1fr) auto 80px;
+  gap: 8px;
+  padding: 7px 4px;
+  line-height: 1.25;
+  border-radius: 7px;
+}
+.field label {
+  cursor: pointer;
+  overflow-wrap: anywhere;
+}
+.field small {
+  font-weight: 450;
+  margin-right: 3px;
+  font-variant-numeric: tabular-nums;
+}
+.field img {
+  width: 34px;
+  height: 34px;
+  object-fit: contain;
+}
+.field:focus-within {
+  background: #ebf3ee;
+}
+.ranks .field {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background: #f7f2e4;
+  border: 1px solid #ede2c9;
+  padding: 12px 8px 10px;
+  text-align: center;
+  gap: 6px;
+}
+.ranks img {
+  width: 50px;
+  height: 50px;
+}
+.ranks label {
+  font-size: 0.86rem;
+  flex: 1;
+}
+.ranks small:first-of-type:before {
+  content: '× ';
+  font-size: 0.78rem;
+}
+.ranks input {
+  width: 100%;
+  text-align: center;
+}
+.category {
+  margin-top: 20px;
+}
+.category .bar {
+  border-bottom: 1px solid var(--edge);
+  padding-bottom: 10px;
+  margin-bottom: 4px;
+}
+.category h3 {
+  color: #775021;
+  font-size: 1.14rem;
+}
+.goods {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 4%;
+}
+.field.edited input {
+  border-color: #3a856c;
+  background: #e4f4e9;
+  color: #12513e;
+  box-shadow: inset 3px 0 #317b63;
+}
+.field.bad input {
+  border-color: var(--red);
+  background: #fff1e8;
+  color: var(--red);
+  box-shadow: inset 3px 0 var(--red);
+}
+.validation {
+  color: var(--red);
+  grid-column: 1/-1;
+  text-align: right;
+  font-size: 0.8rem;
+}
+.review {
+  position: sticky;
+  top: calc(var(--nav) + 10px);
+  max-height: calc(100dvh - var(--nav) - 24px);
+  overflow: auto;
+  padding: 20px;
+  display: grid;
+  /* A wrapped retry button and the receipt need separate, full-height rows.
+     Only the list shrinks. The panel itself scrolls if its controls need more room. */
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: max-content max-content minmax(5rem, 1fr);
+  grid-auto-rows: max-content;
+  gap: 14px;
+}
+.scope,
+.receipt {
+  display: grid;
+  gap: 6px;
+}
+.scope > div:not(.bar),
+.destination {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 4px;
+  font-size: 0.84rem;
+  color: var(--muted);
+}
+.scope b:not(.count),
+.destination strong {
+  color: var(--ink);
+}
+.destination strong {
+  font-variant-numeric: tabular-nums;
+}
+.receipt p {
+  font-size: 0.91rem;
+  color: var(--ink);
+}
+.review button {
+  font-size: 0.86rem;
+  padding: 8px 10px;
+}
+.review .actions {
+  gap: 7px;
+}
+.review .actions button {
+  /* Wrap the reset label inside its button before stacking the two actions. */
+  flex: 1 1 0;
+  padding-inline: 5px;
+  overflow-wrap: anywhere;
+}
+.review .actions button + button {
+  flex-grow: 2;
+}
+.review .primary {
+  font-size: 0.96rem;
+  min-height: 48px;
+  overflow-wrap: anywhere;
+}
+.review .notice,
+.review .problem {
+  font-size: 0.85rem;
+  padding: 9px 12px;
+}
+.review .problem button {
+  width: 100%;
+  margin-top: 8px;
+  color: var(--red);
+  min-height: 40px;
+  border-color: currentColor;
+  background: var(--paper);
+}
+.count {
+  background: #ecce91;
+  color: #533813;
+  width: auto;
+  min-width: 30px;
+  padding: 0 7px;
+  border-radius: 15px;
+}
+.entries {
+  max-height: clamp(125px, 25vh, 320px);
+  overflow: auto;
+  border-block: 1px solid var(--edge);
+  padding: 6px 0;
+}
+.entries > p {
+  font-size: 0.89rem;
+  margin-block: 8px;
+}
+.entries button {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 5px;
+  padding: 10px 4px;
+}
+.entries .edit-toggle {
+  background: #f4eedc;
+  padding: 8px;
+  font-size: 0.8rem;
+  grid-template-columns: 12px 1fr auto;
+}
+.edit-toggle:before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  transform: rotate(-45deg);
+}
+.edit-toggle[aria-expanded='true']:before {
+  transform: rotate(45deg);
+}
+.edit-group + .edit-group {
+  margin-top: 5px;
+}
+.entries .change {
+  font-weight: 500;
+  min-height: 36px;
+  padding: 7px 8px;
+}
+.entries button b {
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.directory button:focus-visible,
+.entries button:focus-visible {
+  outline-offset: -3px;
+}
+.agree,
+.confirmed {
+  display: flex;
+  gap: 8px;
+  font-size: 0.86rem;
+  cursor: pointer;
+}
+.agree input {
+  width: 19px;
+  height: 19px;
+  flex-shrink: 0;
+  min-height: 0;
+  margin: 2px 2px 0 0;
+  cursor: pointer;
+}
+.confirmed {
+  cursor: auto;
+  justify-content: center;
+  color: #16634e;
+  font-weight: 600;
+}
+@media (min-width: 941px) and (max-width: 1120px) {
+  .workspace {
+    --space: 14px;
+  }
+  .inventory .panel,
+  .review {
+    padding: 15px;
+  }
+  .field {
+    grid-template-columns: 30px minmax(0, 1fr) auto 72px;
+    font-size: 0.85rem;
+    gap: 5px;
+  }
+  .field img {
+    width: 30px;
+    height: 30px;
+  }
+  .ranks img {
+    width: 42px;
+    height: 42px;
+  }
+  .ranks {
+    gap: 6px;
+  }
+  .batch form {
+    gap: 7px;
+  }
+  .batch input,
+  .batch select {
+    padding-inline: 6px;
+    font-size: 0.9rem;
+  }
+  .shortcuts a {
+    padding-inline: 7px;
+  }
+}
+/* Short laptop screens need room for two lines of warning and a receipt. */
+@media (min-width: 941px) and (min-height: 741px) and (max-height: 840px) {
+  .review {
+    gap: 8px;
+    padding: 14px;
+  }
+}
+@media (max-height: 740px) {
+  .review {
+    position: static;
+    max-height: none;
+    overflow: visible;
+  }
+}
+@media (max-width: 940px) {
+  .columns {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .review {
+    position: static;
+    max-height: none;
+    overflow: visible;
+  }
+  .location {
+    grid-template-columns: 1fr 1.15fr;
+    gap: 8px 12px;
+    padding: 10px 16px 3px;
+  }
+  .shortcuts {
+    grid-column: 1/-1;
+    justify-content: space-evenly;
+  }
+  .shortcuts a {
+    padding: 7px;
+  }
+  :root {
+    scroll-padding-top: 146px;
+  }
+  .atlas {
+    gap: 10px;
+  }
+  .directory button {
+    padding: 7px;
+  }
+}
+@media (min-width: 701px) and (max-width: 1060px) {
+  .atlas {
+    grid-template-columns: 1.04fr 1fr;
+  }
+}
+@media (max-width: 1060px) {
+  .snapshot {
+    grid-column: 1/-1;
+  }
+}
+@media (max-width: 700px) {
+  .filebar .exit {
+    padding: 7px;
+  }
+  .filebar button:not(.exit) {
+    min-width: 0;
+    flex: 1;
+  }
+  .workspace {
+    --space: 14px;
+    padding-top: 18px;
+  }
+  .atlas {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .directory {
+    max-height: 244px;
+  }
+  .overview .bar {
+    gap: 5px;
+  }
+  .directory button {
+    gap: 4px 8px;
+  }
+  .directory span small {
+    font-size: 0.75rem;
+  }
+  .filebar {
+    margin-bottom: 14px;
+    gap: 14px;
+  }
+  .location {
+    padding: 7px 10px 3px;
+    top: 0;
+    gap: 4px 8px;
+  }
+  .location label {
+    font-size: 0.73rem;
+  }
+  .location select {
+    padding: 7px 4px;
+    font-size: 0.9rem;
+  }
+  .shortcuts a {
+    padding: 8px;
+    font-size: 0.82rem;
+  }
+  .batch form {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+  .batch .group,
+  .effect,
+  .batch button {
+    grid-column: 1/-1;
+  }
+  .batch label {
+    font-size: 0.76rem;
+  }
+  .ranks .field {
+    padding: 9px 6px;
+  }
+  .ranks img {
+    width: 44px;
+    height: 44px;
+  }
+  .goods {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .inventory .stock {
+    padding: 16px 12px;
+  }
+  .stock input {
+    min-height: 42px;
+  }
+  .review .primary {
+    font-size: 0.98rem;
+  }
+}
+@media (max-width: 500px) {
+  .location {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .location label {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .location select {
+    width: calc(100% - 56px);
+    font-size: 1rem;
+  }
+  .shortcuts a {
+    font-size: 0.79rem;
+  }
+  :root {
+    scroll-padding-top: 158px;
+  }
+}
+@media (max-width: 460px) {
+  .filebar .openers {
+    width: 100%;
+    gap: 6px;
+  }
+  .filebar button {
+    flex: 1 1 124px;
+    padding: 9px 6px;
+    font-size: 0.86rem;
+    gap: 5px;
+  }
+  .field {
+    grid-template-columns: 32px minmax(0, 1fr) auto 74px;
+    gap: 6px;
+    font-size: 0.88rem;
+  }
+  .shortcuts {
+    gap: 0;
+    justify-content: space-between;
+  }
+  .shortcuts a {
+    padding-inline: 4px;
+    font-size: 0.8rem;
+  }
+  .ranks {
+    gap: 6px;
+  }
+  .ranks label {
+    font-size: 0.8rem;
+  }
+}
+@media (max-width: 420px) {
+  .snapshot {
+    font-size: 0.75rem;
+  }
+  .snapshot img {
+    height: 17px;
+    width: 17px;
+  }
+  .snapshot > span {
+    gap: 2px;
+  }
+  .filebar button:not(.exit) svg {
+    display: none;
+  }
+}
+@media (max-width: 365px) {
+  .shortcuts a {
+    font-size: 0.73rem;
+    padding-inline: 1px;
+  }
+
+  .directory button > small {
+    font-size: 0.75rem;
+  }
+  .directory button {
+    gap: 6px;
+    padding: 5px;
+  }
+}
+
+/* Leave room for the active input when the on-screen keyboard reduces height. */
+@media (max-height: 500px) {
+  .location {
+    position: static;
+  }
+  :root {
+    scroll-padding-top: 8px;
+  }
+}

@@ -1,0 +1,255 @@
+.landing {
+  padding: clamp(22px, 4vw, 55px) 0;
+}
+.hero {
+  margin-top: 16px;
+  display: grid;
+  grid-template-columns: 1fr 1.04fr;
+  align-items: center;
+  gap: 12px;
+  padding: clamp(34px, 4.5vw, 64px) clamp(28px, 4.4vw, 64px);
+  position: relative;
+  overflow: hidden;
+  border-color: #d6c499;
+  background:
+    linear-gradient(100deg, #fffcf1 0%, #fffbf0 40%, #fffae700 85%),
+    radial-gradient(ellipse at 76% 57%, #ffe4a8 0%, transparent 48%),
+    linear-gradient(152deg, #f9f8ed, #fbf2da);
+  box-shadow:
+    0 12px 40px #63451c0e,
+    inset 0 0 0 5px #fff9e8,
+    inset 0 0 0 6px #b58b3b40;
+}
+.hero:first-child {
+  margin: 0;
+}
+.hero:before {
+  content: '';
+  position: absolute;
+  inset: 6px;
+  border-radius: 10px;
+  background: repeating-radial-gradient(
+    ellipse at 80% 47%,
+    transparent 0 21px,
+    #99671115 22px,
+    transparent 23px 26px
+  );
+  mask-image: linear-gradient(95deg, transparent 43%, #000 85%);
+  pointer-events: none;
+}
+.hero > * {
+  position: relative;
+}
+.intro h1 {
+  margin-top: 14px;
+}
+.intro p {
+  font-size: 1.05rem;
+  line-height: 1.65;
+  max-width: 46ch;
+  margin-top: 16px;
+  text-wrap: pretty;
+}
+.intro .actions {
+  margin-top: 30px;
+  gap: 12px;
+}
+.intro .openers button {
+  min-height: 51px;
+  font-size: 1rem;
+  padding: 13px 22px;
+}
+.drop-hint {
+  display: block;
+  margin-top: 12px;
+}
+.link {
+  padding: 0;
+  min-height: 36px;
+  margin-top: 12px;
+  color: #186252;
+}
+.link:not(:disabled):hover {
+  background: none;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.village {
+  width: 100%;
+  margin-left: 0;
+  filter: drop-shadow(0 13px 10px #4329121a);
+}
+.guide {
+  margin-top: 40px;
+  padding: 0 10px;
+}
+.guide h2:after {
+  content: '';
+  height: 1px;
+  background: #d9cfb8;
+  flex: 1;
+  margin-left: 10px;
+}
+.guide ol {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: clamp(12px, 2.4vw, 36px);
+  list-style: none;
+  padding: 26px 0 0;
+  counter-reset: guide;
+}
+.guide li {
+  display: flex;
+  gap: 16px;
+  counter-increment: guide;
+}
+.guide li + li {
+  border-left: 1px solid #d9cfb8;
+  padding-left: clamp(12px, 2.4vw, 36px);
+}
+.guide p {
+  font-size: 0.93rem;
+  margin-top: 8px;
+  text-wrap: pretty;
+}
+.guide h3 {
+  margin-top: 4px;
+}
+.art {
+  flex: none;
+  width: 56px;
+  height: 56px;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(#fff9e7, #f3e7c7);
+  border: 1px solid #dac394;
+  border-radius: 14px;
+  box-shadow: inset 0 1px 2px white;
+  position: relative;
+}
+.art:after {
+  content: counter(guide);
+  background: #1b5043;
+  border-radius: 50%;
+  font-weight: 700;
+  font-size: 0.72rem;
+  display: grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  color: white;
+  border: 2px solid #f6f1e4;
+  position: absolute;
+  top: -8px;
+  left: -7px;
+}
+.art img {
+  width: 40px;
+  height: 40px;
+}
+.chooser > div + div {
+  margin-top: 12px;
+  max-height: 32vh;
+  overflow: auto;
+}
+.chooser > div + div button {
+  justify-content: start;
+  width: 100%;
+  text-align: left;
+  margin-bottom: 6px;
+  overflow-wrap: anywhere;
+  flex-wrap: wrap;
+}
+.chooser button > span {
+  margin-right: auto;
+}
+@media (max-width: 980px) {
+  .hero {
+    grid-template-columns: 1.35fr 1fr;
+  }
+  .intro .openers button {
+    padding: 12px;
+    font-size: 0.93rem;
+  }
+  .guide li {
+    flex-direction: column;
+  }
+}
+@media (max-width: 800px) {
+  .hero {
+    grid-template-columns: 1fr;
+    text-align: center;
+    justify-items: center;
+    padding: 24px;
+  }
+  .village {
+    width: min(86%, 360px);
+    margin: 0;
+    grid-row: 1;
+  }
+  .intro .actions,
+  .intro .eyebrow {
+    justify-content: center;
+  }
+  .intro .eyebrow:before {
+    display: none;
+  }
+  .intro p {
+    margin: 12px auto;
+    font-size: 0.97rem;
+  }
+  .intro .link {
+    margin: 12px auto 0;
+  }
+  .intro .actions {
+    margin-top: 22px;
+  }
+  .guide {
+    margin-top: 26px;
+  }
+  .guide ol {
+    grid-template-columns: 1fr;
+    gap: 22px;
+  }
+  .guide li,
+  .guide li + li {
+    flex-direction: row;
+    border-left: none;
+    padding: 0;
+  }
+  .guide h3 {
+    margin: 0;
+  }
+}
+@media (max-width: 470px) {
+  .hero {
+    padding: 20px;
+  }
+  .landing {
+    padding: 15px 0;
+  }
+  .intro .openers {
+    gap: 8px;
+  }
+  .intro .openers button {
+    flex: 1 1 124px;
+    padding: 9px 6px;
+    min-height: 46px;
+    gap: 5px;
+  }
+  .intro .eyebrow {
+    font-size: 0.69rem;
+  }
+  .intro h1 {
+    font-size: 2rem;
+    margin-top: 8px;
+  }
+  .guide .art {
+    width: 45px;
+    height: 45px;
+  }
+  .art img {
+    width: 34px;
+    height: 34px;
+  }
+}

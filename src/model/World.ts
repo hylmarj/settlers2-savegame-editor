@@ -1,0 +1,18 @@
+import type { Building } from './Building';
+import type { Flag } from './Flag';
+import type { Road } from './Road';
+/** Transport network and editable buildings in one save. */
+export interface World {
+  /** Number of grid columns before horizontal wrapping. */
+  readonly width: number;
+  /** Number of grid rows before vertical wrapping. */
+  readonly height: number;
+  /** Displayable transport flags, omitting unused records. */
+  readonly flags: readonly Flag[];
+  /** Drawable paths connecting flags on the map. */
+  readonly roads: readonly Road[];
+  /** Editable buildings identified by their storage records. */
+  readonly buildings: readonly Building[];
+  /** Number of occupied inventory records excluded from editing. */
+  readonly skipped: number;
+}
