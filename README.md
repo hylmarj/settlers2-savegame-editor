@@ -6,11 +6,11 @@ Edit supplies and soldiers in an existing **DOS 1.51** game. Choose an inventory
 
 ![Welcome screen with the original village illustration and save picker](docs/images/welcome.png)
 
-**Use a backup of your SAVE folder.** An in-game check of the previous build confirmed edits at headquarters and additional warehouses. The automated tests compare exported bytes. Saving to a different slot and loading that slot again is a separate [in-game check](docs/verification.md#manual-acceptance-still-required).
+**Use a backup of your SAVE folder.** An in-game check of version 1.1.3 confirmed edits at headquarters and additional warehouses. The automated tests compare exported bytes. Saving to a different slot and loading that slot again is a separate [in-game check](docs/verification.md#manual-acceptance-still-required).
 
 ## Open the offline editor
 
-Under **Releases**, choose the version you want, expand **Assets** and download the HTML file. For version 1.1.4, open **Settlers-II-Editor-v1.1.4.html** in a current desktop browser. This file contains the application, illustrations and both translations. It works without installing Node.js or starting a server. Select **Try an example** for a tour using fictional inventories. The example cannot write a game file.
+Under **Releases**, choose the version you want, expand **Assets** and download the HTML file. For version 1.1.5, open **Settlers-II-Editor-v1.1.5.html** in a current desktop browser. This file contains the application, illustrations and both translations. It works without installing Node.js or starting a server. Select **Try an example** for a tour using fictional inventories. The example cannot write a game file.
 
 The source archives contain the development page, which needs Vite. To build a standalone copy from source, run `npm ci` and `npm run build`, then open `dist/Settlers-II-Gold-editor.html`.
 
@@ -58,7 +58,7 @@ This installs the locked dependencies with `npm ci` and starts Vite on the loopb
 
 ### Run the checks
 
-Install Git for the complete check. Version 1.1.4 updates Playwright to 1.66.1. When updating an existing checkout, run `npm ci` before installing the matching browsers. On a clean Linux CI host, use `npx playwright install --with-deps chromium firefox webkit` for the system dependencies as well.
+Install Git for the complete check. Versions 1.1.4 and 1.1.5 use Playwright 1.66.1. When updating an existing checkout, run `npm ci` before installing the matching browsers. On a clean Linux CI host, use `npx playwright install --with-deps chromium firefox webkit` for the system dependencies as well.
 
 ```sh
 npm run browsers
@@ -72,19 +72,40 @@ npm run check
 | `npm run risk` | Runs fresh coverage and writes scores to `coverage/crap.json` |
 | `npm run test:risk` | Isolated checks for the scoring and failure rules |
 | `npm run test:e2e` | Production build followed by Playwright |
+| `npm run test:webkit` | Run ten rounds of the three save selection checks against an existing standalone build |
 | `npm run test:docs` | Validates the rules for JSDoc summaries and tags |
 | `npm run test:saves -- "/path/to/copies"` | Optional offline comparison against your own known good TRANS files after building |
 | `npm run docs` | JSDoc checks and TypeDoc reference at `docs/api/index.html` |
 | `npm run build` | Type check and self-contained HTML in `dist` |
 | `npm run check` | Formatting, lint, coverage, risk, build, documentation and browser tests |
 
+#### Reproduce the WebKit selection tests
+
+Build once with `npm run build` after installing dependencies or changing the application. Then run `npm run test:webkit` from the project root. In PowerShell, use `npm.cmd run test:webkit`. Wait for any other browser run to finish first.
+
+The focused run uses one worker and one WebKit instance for 30 isolated tests. It opens the local HTML without starting a preview server. Each test still gets a fresh browser context. The first failure stops the run and returns a nonzero exit code. Check `playwright-report/webkit/` for the trace, screenshot and, for the disk case, `selected-files.json`. A process that cannot start may leave only terminal output. Save diagnostics before repeating the same command.
+
+The full suite also runs these three cases over HTTP. On Windows it uses one worker and stops on the first failure to avoid restarting a failing worker repeatedly. Other platforms use two workers. On pull requests and manual runs, the `windows-webkit` job checks the 30 offline cases on Windows, then runs the opening and interface suites over HTTP in desktop WebKit and the iPhone 13 profile.
+
+#### Check a drop at startup
+
+The startup tests deliver file events before the first paint. The browser tests check the transferred names, the cancellation of the default browser action and the result shown by the editor. Stop any running preview server on port 4173 before checking a fresh build.
+
+```sh
+npm test -- --runTestsByPath tests/unit/ui/startup.test.ts
+npm run build
+npx playwright test --project=ios --workers=1 -g "a dropped save|switches the landing screen"
+```
+
+#### Other focused checks
+
 To check the layouts, keyboard shortcut and file choices fixed in 1.1.4, first run `npm run build`. Then run the focused browser tests below. The full `npm run check` still covers all five profiles.
 
 ```sh
-npx playwright test -g "941 CSS pixels|army warning outside|army advisory and download|skips all 200|indistinguishable|finishes the offline folder picker|uses the selected slot"
+npx playwright test -g "941 CSS pixels|army warning outside|army advisory and download|skips all 200|indistinguishable|one millisecond separates|finishes the offline folder picker|uses the selected slot"
 ```
 
-Failed Playwright runs keep screenshots, traces and error descriptions under `test-results/`. Open a trace with `npx playwright show-trace path/to/trace.zip`. GitHub Actions retains these diagnostics for seven days on failed runs. Run only the synthetic fixtures in public CI.
+Failed runs of the full suite keep screenshots, traces and error descriptions under `test-results/`. Open a trace with `npx playwright show-trace path/to/trace.zip`. GitHub Actions retains these diagnostics for seven days on failed runs. Run only the synthetic fixtures in public CI.
 
 Browser tests use synthetic save records with independently specified byte positions. All scenarios run in Chromium, Firefox, WebKit and the Pixel 7 and iPhone 13 profiles. The suite exercises both the local preview and direct offline downloads. Phone profiles simulate browser behavior. Physical device and in-game acceptance are separate checks.
 
@@ -92,4 +113,4 @@ Browser tests use synthetic save records with independently specified byte posit
 
 This is an unofficial fan utility for The Settlers II Gold Edition. Other file formats, remakes and archive extraction are outside its scope. The project includes original illustrations and synthetic test data. No game installation, proprietary graphics, or personal saved game is included. The standalone build includes the Preact license notice.
 
-The [audit follow-up](docs/audit-response.md) maps each issue to its regression checks. See the [version 1.1.4 verification notes](docs/verification.md) for the test results, platform coverage and remaining manual checks.
+The [audit follow-up](docs/audit-response.md) maps each issue to its regression checks. See the [version 1.1.5 verification notes](docs/verification.md) for the test results, platform coverage and remaining manual checks.

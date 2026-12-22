@@ -1,6 +1,6 @@
 {
   "name": "settlers2-savegame-editor",
-  "version": "1.1.4",
+  "version": "1.1.5",
   "description": "Offline inventory and army editor for The Settlers II Gold Edition, DOS 1.51",
   "private": true,
   "type": "module",
@@ -21,6 +21,7 @@
     "coverage": "npm test -- --coverage",
     "browsers": "playwright install chromium firefox webkit",
     "e2e": "playwright test",
+    "test:webkit": "playwright test --config tests/webkit/playwright.config.ts",
     "test:e2e": "npm run build && npm run e2e",
     "docs": "node scripts/docs.mjs",
     "check": "npm run format:check && npm run lint && npm run test:risk && npm run risk && npm run build && npm run test:docs && npm run docs && npm run e2e",

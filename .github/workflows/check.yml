@@ -52,3 +52,53 @@ jobs:
             test-results/**/error-context.md
           retention-days: 7
           if-no-files-found: warn
+
+  # Exercise the Windows file picker and WebKit process model on their native
+  # platform. The Linux job above remains the full five-profile check.
+  windows-webkit:
+    if: github.event_name == 'pull_request' || github.event_name == 'workflow_dispatch'
+    runs-on: windows-2025
+    timeout-minutes: 15
+    steps:
+      - name: Check out source
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Set up Node.js
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+          cache: npm
+
+      - name: Install locked dependencies
+        run: npm.cmd ci
+
+      - name: Install WebKit and system dependencies
+        run: npx.cmd playwright install --with-deps webkit
+
+      - name: Build the standalone editor
+        run: npm.cmd run build
+
+      - name: Run ten rounds of save selection on Windows
+        run: npm.cmd run test:webkit
+
+      - name: Check file selection and immediate drops on desktop and emulated iOS
+        run: npx.cmd playwright test tests/e2e/opening.spec.ts tests/e2e/interface.spec.ts --project=webkit --project=ios
+
+      - name: Save WebKit failure diagnostics
+        if: failure()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: windows-webkit-failures-${{ github.run_attempt }}
+          path: |
+            test-results/**/trace.zip
+            test-results/**/test-failed-*.png
+            test-results/**/error-context.md
+            test-results/**/selected-files.json
+            playwright-report/webkit/**/trace.zip
+            playwright-report/webkit/**/test-failed-*.png
+            playwright-report/webkit/**/error-context.md
+            playwright-report/webkit/**/selected-files.json
+          retention-days: 7
+          if-no-files-found: ignore

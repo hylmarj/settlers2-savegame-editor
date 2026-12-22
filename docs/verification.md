@@ -1,4 +1,30 @@
-# Version 1.1.4 verification
+# Version 1.1.5 verification
+
+## File drops at startup
+
+The opening screen could appear before its document listeners were active. The browser delivers a drop only once. Registering the listeners in a layout effect closes that gap. The picker, inventory format and export logic are unchanged.
+
+- `tests/unit/ui/startup.test.ts` renders the app directly, sends a file event synchronously and checks that unmounting removes the listener. Both the dragover and drop cases failed with the old hook and passed with the fix.
+- `tests/e2e/opening.spec.ts` drops two saves with different soldier counts and a mail file. It checks both choices, excludes the mail file and opens the expected inventory. The shared drop helper also verifies event delivery in the translation test.
+- A separate Linux WebKit comparison using the iPhone 13 profile delivered one drop at DOMContentLoaded in each fresh context. Version 1.1.4 handled 0 of 10 early drops and version 1.1.5 handled 10 of 10. After normal Playwright navigation, both builds handled all 10. The experiment deliberately varied the timing. It does not estimate how often users encountered the problem.
+
+## Local checks for 1.1.5
+
+The Linux checks used Node.js 24.19.0 and Playwright 1.66.1. The iPhone 13 profile uses WebKit emulation. Native Windows and physical devices require separate verification.
+
+| Check | Result |
+| --- | --- |
+| Jest | 998 tests passed in 38 suites, including the two new startup cases |
+| Coverage and risk | All 581 branches covered. Maximum CRAP score 10 across 320 functions |
+| Focused WebKit runs | 30 offline selection checks and 66 HTTP checks of opening and interface behavior passed with one worker |
+| File order | All six permutations of two saves and a companion file offered only the two saves and opened the selected inventory |
+| Offline round trip | Chromium, Firefox and WebKit each verified 576 fields across 16 inventories, compared all exported bytes and reopened both copies |
+
+The two source saves were unchanged and are excluded from the repository. The focused checks overlap with the full browser suite.
+
+The local standalone HTML for 1.1.5 has SHA-256 digest `68e2a83afc56545b4860cae530be1748617fa2bec5daa6e822cf8b3779b15e4e`.
+
+## Earlier fixes in 1.1.4
 
 The 1.1.3 run below covered one Linux font configuration. It did not predict the results on other systems. Four scenarios accounted for the reported Windows and hosted failures.
 
@@ -17,15 +43,15 @@ A further run on Playwright 1.56.1 exposed an intermittent directory upload time
 
 ## Reproducing the checks
 
-Use Node.js 24 and the lockfile. Run `npm ci`, `npm run browsers` and `npm run check`. On Linux CI the workflow installs browser system libraries as well. Playwright uses two workers and zero retries. The warning cases have a separate 60-second allowance for a complete sequence of edits to nine buildings. Individual visibility checks retain the five-second timeout. The CI job limit is 35 minutes including dependency installation.
+Use Node.js 24 and the lockfile. Run `npm ci`, `npm run browsers` and `npm run check`. On Linux CI the workflow installs browser system libraries as well. The standard suite uses two workers on Linux and one on Windows, with zero retries. Windows stops on the first failure to limit worker restarts. The warning cases have a separate 60-second allowance for a complete sequence of edits to nine buildings. Individual visibility checks retain the five-second timeout. The CI job limit is 35 minutes including dependency installation.
 
-The browser suite has 86 scenarios across five profiles. The two additional cases check the download receipt independently at 1152 and 941 CSS pixels. The unit suite includes separate regressions for file size and timestamp changes. See the [README](../README.md) for the focused command and trace viewer.
+The current suite has 88 scenarios across five profiles. The original 1.1.4 run below predates the two checks for timestamps in the same displayed second and across a second boundary. Both checks use explicit browser File timestamps, alongside the selection from disk. The unit suite includes separate regressions for file size and timestamp changes. See the [README](../README.md) for the focused command and trace viewer.
 
-The locally built standalone HTML has SHA-256 digest `a80262bdbd5f3b0830d2c43b678819a2c603f20fb14909fdd326f65c894382d5`. Compare a clean rebuild against the file attached to the release.
+The original 1.1.4 standalone HTML has SHA-256 digest `a80262bdbd5f3b0830d2c43b678819a2c603f20fb14909fdd326f65c894382d5`. Compare a clean rebuild against the file attached to the release.
 
 An in-game check of 1.1.3 confirmed that edited headquarters and other warehouses could be loaded. A save to another slot and a subsequent reload were not reported. The [manual checklist](#manual-acceptance-still-required) covers those steps.
 
-## Local results for 1.1.4
+## Original local results for 1.1.4
 
 The clean Linux installation used Node.js 24.24.0, npm 11.21.3, Jest 30.5.2 and Playwright 1.66.1. The full command was `CI=1 npm run check`. The browser versions were Chromium 161.0.8219.4, Firefox 162.0.1 and WebKit 27.2. The Pixel 7 and iPhone 13 profiles use browser emulation.
 

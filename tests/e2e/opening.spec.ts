@@ -1,14 +1,9 @@
 import { expect } from '@playwright/test';
 import { en } from '../../src/i18n/en';
 import { cs } from '../../src/i18n/cs';
+import { registerCopyScenarios } from './support/copyScenarios';
 import { it } from './support/scenarios';
-import {
-  collidingCopies,
-  conflictingOwnership,
-  editedSave,
-  saveDirectory,
-  upload,
-} from './support/inputFiles';
+import { conflictingOwnership, editedSave, saveDirectory, upload } from './support/inputFiles';
 
 it.describe('Save selection', () => {
   it('recognizes two players and skips a deleted inventory record @smoke', async ({ loaded }) => {
@@ -29,26 +24,7 @@ it.describe('Save selection', () => {
     await editor.selectSecondSlot();
   });
 
-  it('withholds indistinguishable copies while keeping a distinct slot available', async ({
-    editor,
-  }, info) => {
-    await editor.control('file').setInputFiles(await collidingCopies(info));
-    const warning = editor.control('error');
-    for (const [switchTo, catalog] of [
-      [undefined, en],
-      ['cs', cs],
-      ['en', en],
-    ] as const) {
-      if (switchTo) await editor.control(`lang-${switchTo}`).click();
-      await expect(warning).toContainText('TRANS900.DAT');
-      await expect(warning).toContainText(catalog.ambiguousFiles);
-      await expect(editor.control('slot-TRANS900.DAT')).toHaveCount(0);
-      await expect(editor.control('slot-TRANS901.DAT')).toBeVisible();
-    }
-    await editor.control('slot-TRANS901.DAT').click();
-    await expect(editor.quantity('boards')).toHaveValue('321');
-    await expect(warning).toBeHidden();
-  });
+  registerCopyScenarios();
 
   it('skips an unverified headquarters and preserves it when editing a verified harbor', async ({
     editor,
@@ -65,8 +41,15 @@ it.describe('Save selection', () => {
   });
 
   it('lets the user choose a dropped save regardless of input order', async ({ editor }) => {
-    await editor.drop('TRANS901.DAT', 'MAILS900.DAT', 'TRANS900.DAT');
+    // Distinct inventories expose a mismatch between the label and the file opened.
+    await editor.drop(
+      upload('TRANS901.DAT', editedSave([0, 'privates', 41])),
+      upload('MAILS900.DAT', new Uint8Array(16)),
+      upload('TRANS900.DAT'),
+    );
     await expect(editor.control('slot-TRANS901.DAT')).toBeVisible();
+    await expect(editor.control('slot-TRANS900.DAT')).toBeVisible();
+    await expect(editor.control('slot-MAILS900.DAT')).toHaveCount(0);
     await editor.control('slot-TRANS900.DAT').click();
     await expect(editor.control('filename')).toContainText('TRANS900.DAT');
     await expect(editor.quantity('privates')).toHaveValue('22');

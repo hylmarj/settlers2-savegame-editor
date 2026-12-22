@@ -1,6 +1,6 @@
 # Editor uložených pozic pro The Settlers II Gold Edition
 
-**Před úpravou zazálohuj celou složku SAVE.** U předchozí verze se ve hře podařilo načíst změny v hlavní budově i dalších skladech. Samostatnou zkouškou zůstává uložení do dalšího slotu a jeho opětovné načtení. Ve verzi 1.1.4 otevři soubor `Settlers-II-Editor-v1.1.4.html` v prohlížeči. Vpravo nahoře přepni **EN** na **CS**. Soubory zůstávají na zařízení. Po zavření stránky se neuložené změny ztratí. Ukázka používá smyšlená data a stažení má vypnuté.
+**Před úpravou zazálohuj celou složku SAVE.** U verze 1.1.3 se ve hře podařilo načíst změny v hlavní budově i dalších skladech. Samostatnou zkouškou zůstává uložení do dalšího slotu a jeho opětovné načtení. Ve verzi 1.1.5 otevři soubor `Settlers-II-Editor-v1.1.5.html` v prohlížeči. Vpravo nahoře přepni **EN** na **CS**. Soubory zůstávají na zařízení. Po zavření stránky se neuložené změny ztratí. Ukázka používá smyšlená data a stažení má vypnuté.
 
 ## Bezpečný postup
 
