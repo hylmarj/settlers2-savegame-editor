@@ -6,6 +6,10 @@ Edit supplies and soldiers in an existing **DOS 1.51** game. Choose an inventory
 
 ![Welcome screen with the original village illustration and save picker](docs/images/welcome.png)
 
+**[Open the editor in your browser](https://hylmarj.github.io/settlers2-savegame-editor/)**
+
+[Download the latest offline version](https://github.com/hylmarj/settlers2-savegame-editor/releases/latest)
+
 **Use a backup of your SAVE folder.** An in-game check of version 1.1.3 confirmed edits at headquarters and additional warehouses. The automated tests compare exported bytes. Saving to a different slot and loading that slot again is a separate [in-game check](docs/verification.md#manual-acceptance-still-required).
 
 ## Open the offline editor
