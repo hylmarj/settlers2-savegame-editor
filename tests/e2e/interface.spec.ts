@@ -1,5 +1,6 @@
 import metadata from '../../package.json' with { type: 'json' };
 import { expect } from '@playwright/test';
+import { dictionaries, languages } from '../../src/i18n/locale';
 import { it } from './support/scenarios';
 import { upload } from './support/inputFiles';
 import { inventoryContract } from '../fixtures/inventoryContract';
@@ -8,8 +9,8 @@ import { expectOptionToFit, expectPageToFit } from './support/layout';
 import type { EditorPage } from './support/EditorPage';
 
 /**
- * Verify layout after an edit and a locale change. This exercises the longer
- * Czech labels as well as a non-empty change summary in a narrow viewport.
+ * Check the localized group and operation menus before editing. The same
+ * selection must remain readable after every change of language.
  * @param editor - Editor open on the landing screen.
  * @returns A promise resolved after both pages have been checked.
  */
@@ -18,12 +19,15 @@ async function expectResponsiveWorkflow(editor: EditorPage): Promise<void> {
   await expectPageToFit(editor.page);
   await editor.load();
   await editor.planBatch('equipment', 'set', 1000);
-  await expect(editor.control('bulk-preview')).toContainText('Weapons and transport');
-  await expectOptionToFit(editor.control('scope'));
-  await expectPageToFit(editor.page);
-  await editor.control('lang-cs').click();
-  await expect(editor.control('bulk-preview')).toContainText('Výzbroj a doprava');
-  await expectOptionToFit(editor.control('scope'));
+  for (const language of ['en', 'ru', 'uk', 'cs'] as const) {
+    if (language !== 'en') await editor.control(`lang-${language}`).click();
+    await expect(editor.control('bulk-preview')).toContainText(
+      dictionaries[language].groups.equipment,
+    );
+    await expectOptionToFit(editor.control('scope'));
+    await expectOptionToFit(editor.control('operation'));
+    await expectPageToFit(editor.page);
+  }
   const lines = await editor.page.locator('label[for="generals"]').evaluate((label) => {
     const range = document.createRange();
     range.selectNodeContents(label);
@@ -48,15 +52,24 @@ it.describe('Translation and layout', () => {
     await editor.drop(upload('MAILS900.DAT', new Uint8Array(16)));
     const error = editor.control('error');
     await expect(error).toContainText('TRANS900.DAT');
-    const original = await error.innerText();
-    await editor.control('lang-cs').click();
-    await expect(root).toHaveAttribute('lang', 'cs');
-    await expect(editor.control('demo')).toHaveAccessibleName('Vyzkoušet ukázku');
-    await expect(error).not.toHaveText(original);
-    await expect(error).toContainText('TRANS900.DAT');
+    for (const locale of ['cs', 'ru', 'uk', 'en'] as const) {
+      const t = dictionaries[locale];
+      const button = editor.control(`lang-${locale}`);
+      await expect(button).toHaveAccessibleName(locale.toUpperCase() + ' · ' + t.languageName);
+      await button.click();
+      await expect(root).toHaveAttribute('lang', locale);
+      await expect(editor.page).toHaveTitle(t.title + ' | The Settlers II');
+      await expect(editor.control('demo')).toHaveAccessibleName(t.example);
+      await expect(error).toContainText(t.missing.messages);
+      await expect(error).toContainText('TRANS900.DAT');
+      await expect(editor.page.locator('.languages [aria-pressed="true"]')).toHaveText(
+        locale.toUpperCase(),
+      );
+      await expectPageToFit(editor.page);
+    }
   });
 
-  it('shows the current release and the exact DOS naming guidance in both languages', async ({
+  it('shows the current release and the exact DOS naming guidance in every language', async ({
     editor,
     page,
   }) => {
@@ -65,6 +78,8 @@ it.describe('Translation and layout', () => {
     for (const [locale, title, target] of [
       ['en', 'Version history', 'DOS filename'],
       ['cs', 'Historie verzí', 'Název souboru pro DOS'],
+      ['ru', 'История версий', 'Имя файла для DOS'],
+      ['uk', 'Історія версій', 'Назва файлу для DOS'],
     ] as const) {
       await editor.control(`lang-${locale}`).click();
       await editor.control('help').click();
@@ -77,6 +92,7 @@ it.describe('Translation and layout', () => {
       await summary.click();
       await expect(history.locator('dt')).toHaveText([
         metadata.version,
+        '1.1.5',
         '1.1.4',
         '1.1.3',
         '1.1.2',
@@ -84,18 +100,17 @@ it.describe('Translation and layout', () => {
         '1.1.0',
         '1.0.0',
       ]);
-      await expect(history.locator('dd').first()).toContainText(
-        locale === 'cs' ? 'Soubory s pozicemi můžeš přetáhnout' : 'You can drop save files',
-      );
-      await expect(history.locator('dd').nth(1)).toContainText(
-        locale === 'cs' ? 'Varování o armádě' : 'The army warning',
-      );
-      await expect(history.locator('dd').nth(2)).toContainText(
-        locale === 'cs' ? 'Při neúspěšném opakování' : 'A failed retry',
-      );
-      await expect(history.locator('dd').nth(3)).toContainText(
-        locale === 'cs' ? 'Názvy hráče a budovy se teď lépe čtou.' : 'Read the selected player',
-      );
+      const notes = dictionaries[locale].history;
+      await expect(history.locator('dd')).toHaveText([
+        notes.current,
+        notes.drop,
+        notes.layout,
+        notes.retry,
+        notes.inventory,
+        notes.addition,
+        notes.previous,
+        notes.initial,
+      ]);
       expect(
         await help.evaluate((element) => element.scrollWidth - element.clientWidth),
       ).toBeLessThanOrEqual(1);
@@ -126,14 +141,29 @@ it.describe('Translation and layout', () => {
     await expect(loaded.control('first-invalid')).toBeHidden();
   });
 
-  it('updates all 36 accessible field names in each locale', async ({ loaded }) => {
-    for (const [locale, labelIndex] of [
-      ['cs', 3],
-      ['en', 2],
-    ] as const) {
+  it('keeps all four inventory errors readable in Russian and Ukrainian', async ({
+    loaded,
+    page,
+  }) => {
+    for (const item of ['logs', 'boards', 'stones', 'generals'] as const) {
+      await loaded.enter(item, '');
+    }
+    const cells = loaded.control('row-0').locator('.snapshot > span');
+    for (const locale of ['ru', 'uk'] as const) {
       await loaded.control(`lang-${locale}`).click();
-      for (const record of inventoryContract) {
-        await expect(loaded.quantity(record[0])).toHaveAccessibleName(record[labelIndex]);
+      await expect(cells).toHaveText(Array<string>(4).fill(dictionaries[locale].fix));
+      for (const width of [320, 390, 768, 941, 1061, 1440]) {
+        await page.setViewportSize({ width, height: 680 });
+        await expectPageToFit(page);
+      }
+    }
+  });
+
+  it('updates all 36 accessible field names in each locale', async ({ loaded }) => {
+    for (const locale of languages) {
+      await loaded.control(`lang-${locale}`).click();
+      for (const [item, , labels] of inventoryContract) {
+        await expect(loaded.quantity(item)).toHaveAccessibleName(labels[locale]);
       }
     }
   });

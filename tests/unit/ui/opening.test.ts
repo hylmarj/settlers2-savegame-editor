@@ -4,39 +4,35 @@ import { act, fireEvent, screen, waitFor, within } from '@testing-library/preact
 import { TransferError } from '../../../src/files/TransferError';
 import { cs } from '../../../src/i18n/cs';
 import { en } from '../../../src/i18n/en';
+import { dictionaries, languages } from '../../../src/i18n/locale';
 import { createSave, fixtureLayout } from '../../fixtures/createSave';
 import { altered } from '../core/saveAssertions';
 import { drop, folder, pickedFile } from '../files/browserFixtures';
 import { click, control, enter, mount, openFixture, pick, quantity } from './fixture';
 
 describe('Opening a position', () => {
-  it.each([
-    { language: 'en', catalog: en },
-    { language: 'cs', catalog: cs },
-  ] as const)(
-    'opens and closes the translated help dialog in $language',
-    ({ language, catalog }) => {
-      mount();
-      expect(document.documentElement.lang).toBe('en');
-      click(`lang-${language}`);
-      expect(document.documentElement.lang).toBe(language);
-      expect(document.title).toContain(catalog.title);
-      const dialog = screen.getByRole<HTMLDialogElement>('dialog', { hidden: true });
-      // jsdom provides the element but does not implement native modal behavior.
-      dialog.showModal = () => {
-        dialog.open = true;
-      };
-      dialog.close = () => {
-        dialog.open = false;
-      };
-      fireEvent.click(screen.getByRole('button', { name: catalog.help }));
-      expect(dialog.open).toBe(true);
-      expect(within(dialog).getByText(catalog.helpOwner)).toBeDefined();
-      fireEvent.click(within(dialog).getByRole('button', { name: catalog.close }));
-      expect(dialog.open).toBe(false);
-      expect(control('demo').textContent).toContain(catalog.example);
-    },
-  );
+  it.each(languages)('opens and closes the translated help dialog in %s', (language) => {
+    const catalog = dictionaries[language];
+    mount();
+    expect(document.documentElement.lang).toBe('en');
+    click(`lang-${language}`);
+    expect(document.documentElement.lang).toBe(language);
+    expect(document.title).toContain(catalog.title);
+    const dialog = screen.getByRole<HTMLDialogElement>('dialog', { hidden: true });
+    // jsdom provides the element but does not implement native modal behavior.
+    dialog.showModal = () => {
+      dialog.open = true;
+    };
+    dialog.close = () => {
+      dialog.open = false;
+    };
+    fireEvent.click(screen.getByRole('button', { name: catalog.help }));
+    expect(dialog.open).toBe(true);
+    expect(within(dialog).getByText(catalog.helpOwner)).toBeDefined();
+    fireEvent.click(within(dialog).getByRole('button', { name: catalog.close }));
+    expect(dialog.open).toBe(false);
+    expect(control('demo').textContent).toContain(catalog.example);
+  });
 
   it.each(['file', 'folder'] as const)('forwards the open button to the %s input', (kind) => {
     mount();
@@ -56,8 +52,10 @@ describe('Opening a position', () => {
       const { read } = mount();
       pick('file', name);
       expect((await screen.findByTestId('error')).textContent).toContain(en.missing[reason]);
-      click('lang-cs');
-      expect(control('error').textContent).toContain(cs.missing[reason]);
+      for (const language of ['cs', 'ru', 'uk'] as const) {
+        click(`lang-${language}`);
+        expect(control('error').textContent).toContain(dictionaries[language].missing[reason]);
+      }
       expect(read).not.toHaveBeenCalled();
       expect(screen.queryByTestId('editor')).toBeNull();
     },

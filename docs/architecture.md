@@ -71,9 +71,9 @@ const copy = game.export(session.changes());
 
 ### Add a quantity or a rank
 
-Verify the field against the [save format](savegame-format.md) first. Use an independent byte position in the synthetic fixture so a wrong offset in the reader and writer cannot pass a round trip unnoticed. Review the byte displacement and both human labels in `tests/fixtures/inventoryContract.ts` separately. Keep this table independent of the UI catalogs and production offsets. Add a case that proves the exported bytes change only at that position.
+Verify the field against the [save format](savegame-format.md) first. Use an independent byte position in the synthetic fixture so a wrong offset in the reader and writer cannot pass a round trip unnoticed. Review the byte displacement and all four localized labels in `tests/fixtures/inventoryContract.ts` separately. Keep this table independent of the UI catalogs and production offsets. Add a case that proves the exported bytes change only at that position.
 
-Add goods to the matching section in `src/model/sections.ts` and ranks to `src/model/items.ts`. Add the explicit displacement to `src/core/stockOffsets.ts`. Check the editing limit in `src/model/limits.ts`, the bulk groups, both language catalogs and the artwork in `src/icons`. Display order can change independently of the binary layout. If another game version stores a field differently, identify that layout before accepting writes.
+Add goods to the matching section in `src/model/sections.ts` and ranks to `src/model/items.ts`. Add the explicit displacement to `src/core/stockOffsets.ts`. Check the editing limit in `src/model/limits.ts`, the bulk groups, all language catalogs and the artwork in `src/icons`. Display order can change independently of the binary layout. If another game version stores a field differently, identify that layout before accepting writes.
 
 ### Add a bulk operation
 
@@ -87,9 +87,13 @@ Select a matching reader and writer at import time. Give the format its own bina
 
 ### Add a language or message
 
-English in `src/i18n/en.ts` defines the shape of `Dictionary`. Add messages to both catalogs, including error text and accessible labels. For a new locale, follow `cs.ts`, register the dictionary in `locale.ts` and set its native language name. The selector in `src/ui/Header.tsx` reads the registered languages. `Language` derives from the registered dictionaries.
+English in `src/i18n/en.ts` defines the shape of `Dictionary`. Keep error codes and item IDs in application state. Resolve their captions from `Locale` during rendering. Use `numbers()` with named placeholders to let translators change word order and numeric grouping. Editable values retain their original text.
 
-Keep error codes and item IDs in application state. Resolve their captions from `Locale` during rendering. Type checking catches missing keys. Use `numbers()` to substitute quantities and rule limits. Tests compare all placeholder names and occurrence counts in both languages. A browser test should switch languages with a pending edit and inspect the field label, review text and any visible error. This catches stale translations and hardcoded text that a type check cannot detect.
+To add a language, follow `src/i18n/uk.ts`. Supply a native name, a BCP 47 language tag and a complete catalog checked with `satisfies Dictionary`. Register it in `src/i18n/locale.ts` under the same tag. The header, `Language` type and test selectors derive their codes from the registry. The app always starts in English. All catalogs are bundled so switching works offline.
+
+Review each localized item name against the corresponding byte offset in `tests/fixtures/inventoryContract.ts`. Add the expected labels to that independent table. Cover numeric grouping, allowed unchanged labels and the DOS filename guidance in the catalog and interface tests. Check a narrow layout and switch languages with a pending edit, an invalid value and a prepared download. Type checking catches missing keys. The tests also compare placeholder counts, visible messages and accessible labels.
+
+Update the help history in each catalog and the version list in `src/ui/Header.tsx` together. Keep the standalone `docs/changelog.html`, the quick starts and the release notes in sync.
 
 ### Change the map or icons
 

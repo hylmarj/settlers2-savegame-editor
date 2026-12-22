@@ -1,4 +1,5 @@
 import { expect } from '@playwright/test';
+import { dictionaries } from '../../src/i18n/locale';
 import { it } from './support/scenarios';
 import { editedSave, upload } from './support/inputFiles';
 
@@ -17,6 +18,41 @@ it.describe('Downloaded HTML', () => {
       ),
     );
   });
+
+  for (const [from, to] of [
+    ['ru', 'uk'],
+    ['uk', 'ru'],
+  ] as const) {
+    it(`preserves two inventories and the receipt when switching from ${from} to ${to} offline`, async ({
+      loaded,
+    }) => {
+      const first = dictionaries[from];
+      const second = dictionaries[to];
+      await loaded.control(`lang-${from}`).click();
+      await loaded.selectMarker(3);
+      await loaded.enter('boards', 1234);
+      await loaded.selectMarker(5);
+      await loaded.enter('generals', 10000);
+      await expect(loaded.control('invalid')).toContainText(first.invalid);
+      await loaded.control(`lang-${to}`).click();
+      await expect(loaded.control('invalid')).toContainText(second.invalid);
+      await expect(loaded.control('player')).toHaveValue('1');
+      await expect(loaded.control('building')).toHaveValue('5');
+      await expect(loaded.quantity('generals')).toHaveValue('10000');
+      await expect(loaded.control('save')).toBeDisabled();
+      await loaded.control('undo').click();
+      await expect(loaded.quantity('generals')).toHaveValue('4');
+      await loaded.enter('generals', 17);
+      await loaded.expectScope(2, 2, 2);
+      await expect(loaded.control('opponent')).toContainText(second.opposing);
+      await loaded.verifyCopy(editedSave([3, 'boards', 1234], [5, 'generals', 17]));
+      await expect(loaded.control('prepared')).toHaveText(second.prepared);
+      await loaded.control(`lang-${from}`).click();
+      await expect(loaded.control('confirm-saved')).toHaveAccessibleName(first.confirmSaved);
+      await loaded.confirmCopy();
+      await expect(loaded.control('confirmed')).toHaveText(first.saved);
+    });
+  }
 
   for (const name of ['S900', 'TRANS900(1).DAT', 'trans900.dat']) {
     it(`opens ${name} locally and downloads a canonical DOS filename offline @smoke`, async ({

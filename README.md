@@ -1,20 +1,22 @@
 # The Settlers II Gold Edition savegame editor
 
-Edit supplies and soldiers in an existing **DOS 1.51** game. Choose an inventory on the road map, change one or more players and download a verified copy of the matching TRANS file. The editor runs locally with English and Czech controls.
+**[Open the editor in your browser](https://hylmarj.github.io/settlers2-savegame-editor/)** · [Download the latest offline version](https://github.com/hylmarj/settlers2-savegame-editor/releases/latest)
 
-[Český návod](docs/quickstart-cs.md) · [Contributor guide](docs/architecture.md) · [Binary format](docs/savegame-format.md) · [Test and risk checks](docs/risk.md) · [Version history](docs/changelog.html)
+Edit supplies and soldiers in **The Settlers II Gold Edition for DOS 1.51**. Pick a headquarters, warehouse or harbor on the map, review changes across players and download a verified copy of the TRANS file. Your save stays on your device.
+
+**English** · [Česky](docs/quickstart-cs.md) · [По-русски](docs/quickstart-ru.md) · [Українською](docs/quickstart-uk.md)
+
+The editor starts in English. Use **EN**, **CS**, **RU** or **UK** in the top right at any time. Switching languages keeps your selected player, building, unfinished entries and undo history. All four languages work offline.
 
 ![Welcome screen with the original village illustration and save picker](docs/images/welcome.png)
 
-**[Open the editor in your browser](https://hylmarj.github.io/settlers2-savegame-editor/)**
-
-[Download the latest offline version](https://github.com/hylmarj/settlers2-savegame-editor/releases/latest)
-
 **Use a backup of your SAVE folder.** An in-game check of version 1.1.3 confirmed edits at headquarters and additional warehouses. The automated tests compare exported bytes. Saving to a different slot and loading that slot again is a separate [in-game check](docs/verification.md#manual-acceptance-still-required).
 
-## Open the offline editor
+## Open the editor
 
-Under **Releases**, choose the version you want, expand **Assets** and download the HTML file. For version 1.1.5, open **Settlers-II-Editor-v1.1.5.html** in a current desktop browser. This file contains the application, illustrations and both translations. It works without installing Node.js or starting a server. Select **Try an example** for a tour using fictional inventories. The example cannot write a game file.
+Use the [online editor](https://hylmarj.github.io/settlers2-savegame-editor/) or download **Settlers-II-Editor-v1.1.6.html** under **Assets** in [Releases](https://github.com/hylmarj/settlers2-savegame-editor/releases). Open the downloaded file directly in a modern browser. It contains the application, illustrations and all language files. You can disconnect from the internet before opening it.
+
+Select **Try an example** to explore the map and inventories with fictional data. Downloads are disabled in the example.
 
 The source archives contain the development page, which needs Vite. To build a standalone copy from source, run `npm ci` and `npm run build`, then open `dist/Settlers-II-Gold-editor.html`.
 
@@ -52,6 +54,8 @@ The road map helps locate headquarters, warehouses and harbors. Zoom up to 400% 
 
 ## Work in VS Code
 
+[Contributor guide](docs/architecture.md) · [Binary format](docs/savegame-format.md) · [Test and risk checks](docs/risk.md) · [Version history](docs/changelog.html)
+
 Use Node.js 24 with npm. Unpack the source, then open the folder that contains `package.json` in VS Code. In the integrated terminal run the following command once.
 
 ```sh
@@ -62,7 +66,7 @@ This installs the locked dependencies with `npm ci` and starts Vite on the loopb
 
 ### Run the checks
 
-Install Git for the complete check. Versions 1.1.4 and 1.1.5 use Playwright 1.66.1. When updating an existing checkout, run `npm ci` before installing the matching browsers. On a clean Linux CI host, use `npx playwright install --with-deps chromium firefox webkit` for the system dependencies as well.
+Install Git for the complete check. Version 1.1.6 uses Playwright 1.66.1. When updating an existing checkout, run `npm ci` before installing the matching browsers. On a clean Linux CI host, use `npx playwright install --with-deps chromium firefox webkit` for the system dependencies as well.
 
 ```sh
 npm run browsers
@@ -82,6 +86,16 @@ npm run check
 | `npm run docs` | JSDoc checks and TypeDoc reference at `docs/api/index.html` |
 | `npm run build` | Type check and self-contained HTML in `dist` |
 | `npm run check` | Formatting, lint, coverage, risk, build, documentation and browser tests |
+
+#### Check a translation
+
+Run the catalog and component checks, then build before starting the browser scenarios. The offline scenarios switch languages while a save is open and compare the entire downloaded file with the expected bytes.
+
+```sh
+npm test -- --runTestsByPath tests/unit/catalogs.test.ts tests/unit/ui/editing.test.ts tests/unit/core/InventoryContract.test.ts
+npm run build
+npx playwright test tests/e2e/interface.spec.ts tests/e2e/offline.spec.ts
+```
 
 #### Reproduce the WebKit selection tests
 
@@ -117,4 +131,4 @@ Browser tests use synthetic save records with independently specified byte posit
 
 This is an unofficial fan utility for The Settlers II Gold Edition. Other file formats, remakes and archive extraction are outside its scope. The project includes original illustrations and synthetic test data. No game installation, proprietary graphics, or personal saved game is included. The standalone build includes the Preact license notice.
 
-The [audit follow-up](docs/audit-response.md) maps each issue to its regression checks. See the [version 1.1.5 verification notes](docs/verification.md) for the test results, platform coverage and remaining manual checks.
+The [audit follow-up](docs/audit-response.md) maps each issue to its regression checks. See the [version 1.1.6 verification notes](docs/verification.md) for the test results, platform coverage and remaining manual checks.

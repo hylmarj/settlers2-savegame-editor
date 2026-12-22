@@ -1,4 +1,28 @@
-# Version 1.1.5 verification
+# Version 1.1.6 verification
+
+## Russian and Ukrainian
+
+The language tests switch a loaded save between languages with pending edits to a warehouse and a rival harbor. The offline checks exercise both directions between Russian and Ukrainian. They undo an invalid value, compare the edited file with an independent byte sequence and change language again before confirming the download. The browser suite also checks the four sets of 36 accessible field names, help text, version history, import errors and the selected operation at narrow widths.
+
+The first layout could clip the Russian and Ukrainian error labels next to the stock icons. A new scenario clears the log, board, stone and general counts in the same inventory and checks for overflow at six widths from 320 to 1,440 CSS pixels. It failed before the layout fix. Using two columns for these languages in narrow rows made it pass in all five profiles.
+
+## Local checks for 1.1.6
+
+The checks ran on Linux with Node.js 24.19.0 and Playwright 1.66.1. The five browser profiles cover Chromium, Firefox, WebKit and the Pixel 7 and iPhone 13 emulations.
+
+| Check | Result |
+| --- | --- |
+| Jest | 1,008 tests passed in 38 suites |
+| Coverage and risk | All 581 branches covered. Maximum CRAP score 10 across 320 functions |
+| Playwright | 455 passed on five profiles with four workers and zero retries |
+| Separate WebKit selection run | All 30 repeated offline checks passed with one worker |
+| Local saves | Each of three browser engines verified 576 fields across 16 inventories, switched among four languages, checked every exported byte and reopened both copies |
+
+The two source saves were unchanged and are excluded from the repository. Browser emulation does not cover physical devices, Windows or the DOS game. See [manual acceptance](#manual-acceptance-still-required).
+
+The standalone HTML for 1.1.6 has SHA-256 digest `4f4cb36a4477bda60461f085667dfc4f063926771b4e1c0f6bdaed3411209644`.
+
+## Earlier results for 1.1.5
 
 ## File drops at startup
 
@@ -45,7 +69,7 @@ A further run on Playwright 1.56.1 exposed an intermittent directory upload time
 
 Use Node.js 24 and the lockfile. Run `npm ci`, `npm run browsers` and `npm run check`. On Linux CI the workflow installs browser system libraries as well. The standard suite uses two workers on Linux and one on Windows, with zero retries. Windows stops on the first failure to limit worker restarts. The warning cases have a separate 60-second allowance for a complete sequence of edits to nine buildings. Individual visibility checks retain the five-second timeout. The CI job limit is 35 minutes including dependency installation.
 
-The current suite has 88 scenarios across five profiles. The original 1.1.4 run below predates the two checks for timestamps in the same displayed second and across a second boundary. Both checks use explicit browser File timestamps, alongside the selection from disk. The unit suite includes separate regressions for file size and timestamp changes. See the [README](../README.md) for the focused command and trace viewer.
+Version 1.1.5 had 88 scenarios per profile. Version 1.1.6 adds two offline language scenarios and one directory layout scenario per profile. The original 1.1.4 run below predates the two checks for timestamps in the same displayed second and across a second boundary. Both checks use explicit browser File timestamps, alongside the selection from disk. The unit suite includes separate regressions for file size and timestamp changes. See the [README](../README.md) for the focused command and trace viewer.
 
 The original 1.1.4 standalone HTML has SHA-256 digest `a80262bdbd5f3b0830d2c43b678819a2c603f20fb14909fdd326f65c894382d5`. Compare a clean rebuild against the file attached to the release.
 
@@ -189,7 +213,7 @@ The automated checks do not prove that the game accepts every edited population.
 3. In the second copy, add one general at the same warehouse. Verify the download, replace the matching TRANS and load the same slot with F1. Inspect both buildings, the opponent, reserves and any deployments.
 4. For each copy, save in a different slot, reload that slot in the game and reopen its TRANS in the editor. Match the inventories by owner and coordinates. Record the game build, source and destination slots, player, filename, building coordinates, quantities before and after each load and any unexplained differences. Stop the release if any difference is unexplained. Restore the backup after testing.
 5. On a physical Android phone and iPhone, open the local HTML and pick a file. Read both selectors in each language. Check field visibility with the keyboard open, rotation at 400% map zoom, native Undo after switching buildings, download cancellation and the actual file in the file manager. Repeat keyboard Undo with Command+Z on a Mac.
-6. With a screen reader, inspect a numbered marker, a valid quantity and an invalid one. Check the original quantity, the order of the validation hint and the single description on the download button in both languages.
+6. With a screen reader, inspect a numbered marker, a valid quantity and an invalid one. Check the original quantity, the order of the validation hint and the single description on the download button in every language.
 7. Rebuild and compare the final distribution again after any changes. Run the VS Code tasks on Windows and check a hosted GitHub Actions run. Physical devices, assistive technology, macOS, Windows, the game and hosted CI were outside the local test environment.
 
 ### DOS 1.51 acceptance record

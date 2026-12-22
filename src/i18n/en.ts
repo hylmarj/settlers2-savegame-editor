@@ -20,7 +20,8 @@ export const en = {
   armyGrowthWarning: 'Increase above {limit}. Large armies may cause problems in the game.',
   history: {
     title: 'Version history',
-    current: 'You can drop save files as soon as the opening screen appears.',
+    current: 'Russian and Ukrainian are now available. Switch languages without losing your edits.',
+    drop: 'You can drop save files as soon as the opening screen appears.',
     layout:
       'The army warning stays clear of the download receipt. Long group names have more room. Tab reaches the inventory shortcut, and switching languages preserves the file selection.',
     retry:

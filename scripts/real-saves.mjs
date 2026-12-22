@@ -108,6 +108,31 @@ async function inspect(page, bytes, edit) {
 }
 
 /**
+ * Check every translation on the last edited inventory before exporting.
+ * Read all labels in one browser call so large saves need no extra map traversal.
+ * @param {import('@playwright/test').Page} page Editor with pending changes.
+ * @returns {Promise<void>} Resolves when the selection and localized labels match.
+ * @throws If a language switch changes the selected building or mislabels an item.
+ */
+async function checkTranslations(page) {
+  const building = page.getByTestId('building');
+  const selected = await building.inputValue();
+  for (const language of ['en', 'cs', 'ru', 'uk']) {
+    await page.getByTestId('lang-' + language).click();
+    await page.locator('html[lang="' + language + '"]').waitFor();
+    assert.equal(await building.inputValue(), selected);
+    const labels = await page
+      .locator('.field input')
+      .evaluateAll((fields) =>
+        Object.fromEntries(fields.map((field) => [field.id, field.getAttribute('aria-label')])),
+      );
+    for (const [key, , names] of inventoryContract) {
+      assert.equal(labels[key], names[language], language + ' label for ' + key);
+    }
+  }
+}
+
+/**
  * Compare a downloaded buffer, including every byte outside the requested words.
  * @param {import('@playwright/test').Browser} browser Test browser with internet disabled per page.
  * @param {string} name Basename of an input under the specified directory.
@@ -136,8 +161,7 @@ async function exercise(browser, name) {
     await id('file').setInputFiles(path);
     await id('editor').waitFor();
     const expected = await inspect(page, input, true);
-    await id('lang-cs').click();
-    assert.equal(await page.locator('html').getAttribute('lang'), 'cs');
+    await checkTranslations(page);
     // A collapsed group has no item buttons. Expand each inventory explicitly
     // before comparing the number of visible edits to the independent total.
     assert.equal(await page.locator('.edit-group').count(), count);
