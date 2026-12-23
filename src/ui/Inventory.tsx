@@ -1,3 +1,4 @@
+import { inventoryLabels, inventoryGroups, minimumReason } from './inventoryLabels';
 import { useContext } from 'preact/hooks';
 import { Locale } from '../i18n/locale';
 import { icon } from '../icons/icon';
@@ -5,7 +6,7 @@ import { summarizeStock } from '../domain/summarizeStock';
 import { count, numbers } from '../i18n/numbers';
 import { limitFor, RANK_LIMIT, GOODS_LIMIT } from '../model/limits';
 import { ranks } from '../model/items';
-import type { ItemId } from '../model/ItemId';
+import type { StockKey } from '../model/StockKey';
 import { sections } from '../model/sections';
 import type { EditorProps } from './EditorProps';
 
@@ -17,10 +18,13 @@ import type { EditorProps } from './EditorProps';
  * @param props - Document and stable item key.
  * @returns One labeled field with translated validation and original value.
  */
-function Field({ doc, item }: EditorProps & { item: ItemId }) {
+function Field({ doc, item }: EditorProps & { item: StockKey }) {
   const t = useContext(Locale);
+  const labels = inventoryLabels(t, doc.edition);
   const { selected, session } = doc;
-  const original = selected.stock[item];
+  const original = selected.stock[item]!;
+  const floor = selected.minimum?.[item] ?? 0;
+  const free = selected.available?.[item];
   const text = session.text(selected.id, item);
   const limit = limitFor(item);
   const value = session.value(selected.id, item);
@@ -30,18 +34,28 @@ function Field({ doc, item }: EditorProps & { item: ItemId }) {
   return (
     <div class={'field' + (invalid ? ' bad' : value !== original ? ' edited' : '')}>
       <img src={icon(item)} alt="" />
-      <label for={item}>{t.items[item]}</label>
+      <label for={item}>{labels[item]}</label>
       <small title={t.original}>
         {/* Keep the decorative rank prefix outside the accessible description. */}
         <span id={originalId}>
           <span class="sr">{t.original} </span>
           {count(t, original)}
+          {free !== undefined && free !== original && (
+            <span class="availability">
+              {labels.available} {count(t, free + (value ?? original) - original)}
+            </span>
+          )}
+          {floor > 0 && (
+            <span class="availability">
+              {labels.minimum} {count(t, floor)}
+            </span>
+          )}
         </span>
       </small>
       <input
         id={item}
         data-testid={'item-' + item}
-        aria-label={t.items[item]}
+        aria-label={labels[item]}
         aria-invalid={invalid}
         aria-describedby={invalid ? hintId + ' ' + originalId : originalId}
         value={text}
@@ -59,7 +73,10 @@ function Field({ doc, item }: EditorProps & { item: ItemId }) {
       />
       {invalid && (
         <small class="validation" id={hintId}>
-          {numbers(t, t.whole, { limit })}
+          {floor > limit
+            ? numbers(t, t.keepOriginal, { original })
+            : numbers(t, t.whole, { minimum: floor, limit })}
+          {floor > 0 && ' ' + minimumReason(t, item)}
         </small>
       )}
     </div>
@@ -69,10 +86,13 @@ function Field({ doc, item }: EditorProps & { item: ItemId }) {
 /**
  * Use the same keys for visible inventory groups and bulk operations.
  * @param props - Active document with its selected building and draft values.
- * @returns All soldier ranks followed by the five goods groups.
+ * @returns Ranks and goods followed by any enabled add-ons and civilian professions.
  */
 export function Inventory(props: EditorProps) {
   const t = useContext(Locale);
+  const groups = inventoryGroups(props.doc.selected.stock);
+  const labels = inventoryLabels(t, props.doc.edition);
+  const rttr = props.doc.edition === 'rttr';
   const { army, initialArmy, large } = summarizeStock(props.doc.session, props.doc.selected);
   return (
     <>
@@ -84,7 +104,7 @@ export function Inventory(props: EditorProps) {
             {army !== initialArmy && <> → {army === null ? t.fix : count(t, army)}</>}
           </strong>
         </div>
-        <p>{numbers(t, t.armyHint, { limit: RANK_LIMIT })}</p>
+        <p>{numbers(t, rttr ? t.rttrHint : t.armyHint, { limit: RANK_LIMIT })}</p>
         {large && (
           <p data-testid="large" class="notice">
             {t.large}
@@ -98,7 +118,7 @@ export function Inventory(props: EditorProps) {
       </section>
       <section class="panel stock" id="goods">
         <h2>{t.goods}</h2>
-        <p>{numbers(t, t.stockHint, { limit: GOODS_LIMIT })}</p>
+        <p>{numbers(t, rttr ? t.rttrHint : t.stockHint, { limit: GOODS_LIMIT })}</p>
         {(Object.keys(sections) as (keyof typeof sections)[]).map((group) => (
           <section class="category" key={group}>
             <div class="bar">
@@ -115,6 +135,19 @@ export function Inventory(props: EditorProps) {
           </section>
         ))}
       </section>
+      {(['extras', 'workers'] as const).map(
+        (group) =>
+          groups[group].length > 0 && (
+            <section key={group} class="panel stock" id={group}>
+              <h2>{labels[group]}</h2>
+              <div class="goods">
+                {groups[group].map((item) => (
+                  <Field key={item} item={item} {...props} />
+                ))}
+              </div>
+            </section>
+          ),
+      )}
     </>
   );
 }

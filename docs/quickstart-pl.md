@@ -1,14 +1,36 @@
-# The Settlers II Gold Edition. Jak edytować zapis gry
+# Edytor zapisów gry The Settlers II Gold Edition i Return to the Roots
 
 [Instrukcja ze zrzutami ekranu](https://hylmarj.github.io/settlers2-savegame-editor/pl/guide/)
 
-**Zanim cokolwiek zmienisz, zrób kopię całego folderu `SAVE`.** Edytor obsługuje oryginalną wersję 1.51 dla DOS.
+**Zanim cokolwiek zmienisz, zrób kopię całego folderu `SAVE`.**
 
-[Otwórz edytor po polsku](https://hylmarj.github.io/settlers2-savegame-editor/pl/). Aby korzystać z niego bez internetu, pobierz plik `Settlers-II-Editor-v1.2.0.html` z sekcji **Assets** na [stronie wydań](https://github.com/hylmarj/settlers2-savegame-editor/releases) i otwórz go w przeglądarce. Jeśli widzisz angielski interfejs, z listy języków w prawym górnym rogu wybierz **Polski**. Po zmianie języka zachowasz wybrany budynek, wpisane wartości i historię zmian.
+[Otwórz edytor po polsku](https://hylmarj.github.io/settlers2-savegame-editor/pl/). Aby korzystać z niego bez internetu, pobierz plik `Settlers-II-Editor-v2.0.0.html` z sekcji **Assets** na [stronie wydań](https://github.com/hylmarj/settlers2-savegame-editor/releases) i otwórz go w przeglądarce. Jeśli widzisz angielski interfejs, z listy języków w prawym górnym rogu wybierz **Polski**. Po zmianie języka zachowasz wybrany budynek, wpisane wartości i historię zmian.
 
 Pliki zostają na Twoim urządzeniu. Edytor nie zapisuje zmian na dysku automatycznie. Jeśli chcesz najpierw obejrzeć mapę i zapasy, wybierz **Otwórz przykład**. Przykład zawiera fikcyjne dane i nie pozwala pobrać pliku.
 
-## Jak zmienić zapasy i liczbę żołnierzy
+![Jak zacząć](images/welcome-pl.jpg)
+
+## Return to the Roots (.sav)
+
+Edytor obsługuje pliki .sav z RttR w wersji wewnętrznej 9, 14 lub 15. W portach, magazynach i sztabach możesz też zmieniać liczbę pracowników według zawodu. Dodatkowe towary i zawody zależą od włączonych dodatków.
+
+1. Zapisz grę, zamknij ją i zrób kopię zapasową poza folderem `SAVE`. Przeciągnij plik `.sav` do edytora lub kliknij **Otwórz zapis**. Edytor rozpozna grę. Sprawdź jej nazwę, gracza i współrzędne budynku.
+2. Zmień liczbę desek w porcie. Jeżeli z 20 desek dostępnych jest 18, po wpisaniu 25 dostępne będą 23. Dwie deski pozostaną zarezerwowane. Zapas gracza wzrośnie o pięć. Trwające wyprawy i jednostki poza magazynem pozostaną bez zmian.
+3. Sprawdź zmiany, potwierdź wykonanie kopii zapasowej i pobierz plik. Sprawdź, czy plik się pobrał. Zachowaj nowy plik `.sav` pod inną nazwą obok oryginału i otwórz go w odpowiedniej wersji RttR. Sprawdź zapasy budynku i gracza. Zapisz grę i wczytaj ją ponownie. W razie problemów wróć do kopii zapasowej. Zmiana rozszerzenia nie zamienia formatu DAT w SAV ani odwrotnie.
+
+![Port w RttR po zmianie liczby desek. Razem 25, dostępne 23, minimum 2.](images/rttr-pl.jpg)
+
+Na pasku wyboru budynku kliknij **Zawody cywilne**, aby przejść do listy profesji. **Mięso** pochodzi z rzeźni, a **Szynka** z hodowli świń.
+
+Minimum chroni zarezerwowane zapasy oraz żołnierzy, którzy już noszą zbroję. Obowiązuje przy zmianach pojedynczych i zbiorczych.
+
+Port pojawi się na liście po zakończeniu budowy. Punkt portowy wskazuje miejsce, w którym można zbudować port. W stoczni buduje się statki.
+
+Dla pliku `Island.sav` edytor proponuje nazwę `Island-edited.sav`. Zachowaj oba pliki i wczytaj zmienioną kopię w tej samej wersji RttR.
+
+Po wznowieniu gry RttR 0.9.5 stopniowo zwiększa lub zmniejsza liczbę pomocników w każdym magazynie do 100.
+
+## Gold Edition dla DOS 1.51 (.DAT)
 
 1. Zapisz grę, zamknij ją i skopiuj cały folder `SAVE` w bezpieczne miejsce.
 2. Kliknij **Otwórz zapis**. Pierwszemu miejscu na liście zapisów odpowiada plik `TRANS900.DAT`, drugiemu `TRANS901.DAT`. Możesz też wybrać **Otwórz folder**, wskazać `SAVE` i wybrać zapis z listy.
@@ -24,6 +46,8 @@ Pliki zostają na Twoim urządzeniu. Edytor nie zapisuje zmian na dysku automaty
 Utwórz dwie kopie robocze tego samego zapisu. W pierwszej dodaj jedną deskę do dodatkowego magazynu, w drugiej dodaj do tego samego magazynu jednego generała. Zanotuj gracza, współrzędne, początkowe liczby, numer zapisu i nazwę pliku TRANS. W każdej kopii roboczej zastąp tylko właściwy plik TRANS.
 
 Wczytaj każdą kopię osobno klawiszem F1. Sprawdź magazyn, sztab i zapasy przeciwnika. Poszukaj generała także w rezerwie i garnizonach. Zapisz grę na wolnym miejscu, wczytaj ją ponownie i otwórz nowy plik TRANS w edytorze. Rozpoznawaj magazyny po graczu i współrzędnych, bo numery na mapie mogą się zmienić. Zanotuj wyniki w [tabeli kontrolnej](verification.md#dos-151-acceptance-record). Jeśli nie potrafisz wyjaśnić rozbieżności, przywróć kopię zapasową.
+
+![Mapa dróg i budynków, pola do edycji zapasów i żołnierzy oraz lista zmian.](images/editor-pl.jpg)
 
 ## Kiedy pojawia się ostrzeżenie o wielkości armii
 

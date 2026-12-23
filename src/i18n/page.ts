@@ -1,6 +1,6 @@
 import { dictionaries, languages } from './locale';
 import type { Language } from './Language';
-import { directory, download, repository, website } from './publication';
+import { directory, download, illustration, repository, website } from './publication';
 
 /**
  * Read the build-time language on a static page. Local copies and the development
@@ -71,6 +71,7 @@ export function syncPage(language: Language, base: string | null): void {
     schema.textContent = JSON.stringify({
       ...data,
       name: t.pageTitle,
+      screenshot: website + 'images/' + illustration(language, 'editor'),
       url: canonical,
       description: t.description,
       inLanguage: language,

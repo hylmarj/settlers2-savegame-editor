@@ -1,6 +1,7 @@
 import type { Building } from '../model/Building';
 import type { Inventory } from '../model/Inventory';
-import type { ItemId } from '../model/ItemId';
+import type { StockKey } from '../model/StockKey';
+import { extras, workers } from '../model/extra';
 import { itemIds } from '../model/items';
 import { limitFor } from '../model/limits';
 import type { Entry } from './Entry';
@@ -16,18 +17,28 @@ import { parseQuantity } from './parseQuantity';
 export class InventoryDraft {
   /** Changes in catalog order. Leading zeroes alone do not count as a change. */
   readonly entries: readonly Entry[];
+  /**
+   * Resolve the lower bound used by both individual edits and bulk operations.
+   * @param item - An entry in this building's stock.
+   * @returns The count protected by reservations or armor, or zero when unrestricted.
+   */
+  minimumFor(item: StockKey): number {
+    return this.minimum[item] ?? 0;
+  }
 
   /**
    * Construct one revision from a snapshot and private text overrides.
    *
    * @param id - Stable index into the storage table.
    * @param stock - Frozen copy of the imported quantities, shared across revisions.
+   * @param minimum - Per-field floors imposed by reservations and armor.
    * @param edits - Private overrides for fields touched by the user.
    */
   private constructor(
     readonly id: number,
     readonly stock: Inventory,
-    private readonly edits: ReadonlyMap<ItemId, string> = new Map(),
+    private readonly minimum: Partial<Inventory>,
+    private readonly edits: ReadonlyMap<StockKey, string> = new Map(),
   ) {
     this.entries = this.review();
   }
@@ -39,7 +50,11 @@ export class InventoryDraft {
    * @returns An unmodified draft with its original quantities.
    */
   static from(building: Building): InventoryDraft {
-    return new InventoryDraft(building.id, Object.freeze({ ...building.stock }));
+    return new InventoryDraft(
+      building.id,
+      Object.freeze({ ...building.stock }),
+      building.minimum ?? {},
+    );
   }
 
   /**
@@ -48,7 +63,7 @@ export class InventoryDraft {
    * @param item - Inventory entry to display.
    * @returns The latest input or the original quantity in decimal notation.
    */
-  text(item: ItemId): string {
+  text(item: StockKey): string {
     return this.edits.get(item) ?? String(this.stock[item]);
   }
 
@@ -58,8 +73,13 @@ export class InventoryDraft {
    * @param item - Inventory entry to inspect.
    * @returns Its current quantity, or null while invalid.
    */
-  value(item: ItemId): number | null {
-    return parseQuantity(this.text(item), limitFor(item), this.stock[item]);
+  value(item: StockKey): number | null {
+    const text = this.text(item),
+      original = this.stock[item];
+    if (original === undefined) return null;
+    if (text === String(original)) return original;
+    const value = parseQuantity(text, limitFor(item), original);
+    return value !== null && value >= this.minimumFor(item) ? value : null;
   }
 
   /**
@@ -71,17 +91,19 @@ export class InventoryDraft {
    * @example
    * const next = draft.withValues(new Map([['boards', '120']]));
    * // next.text('boards') is '120'. The original draft keeps its old value.
+   * @throws RangeError when the save has no such field.
    */
-  withValues(patch: ReadonlyMap<ItemId, string>): InventoryDraft {
+  withValues(patch: ReadonlyMap<StockKey, string>): InventoryDraft {
     const next = new Map(this.edits);
     let modified = false;
     for (const [item, text] of patch) {
+      if (this.stock[item] === undefined) throw new RangeError('Unknown stock key');
       if (text === this.text(item)) continue;
       modified = true;
       if (text === String(this.stock[item])) next.delete(item);
       else next.set(item, text);
     }
-    return modified ? new InventoryDraft(this.id, this.stock, next) : this;
+    return modified ? new InventoryDraft(this.id, this.stock, this.minimum, next) : this;
   }
 
   /**
@@ -90,7 +112,7 @@ export class InventoryDraft {
    * @returns A pristine revision, or the same revision if already pristine.
    */
   reset(): InventoryDraft {
-    return this.edits.size === 0 ? this : new InventoryDraft(this.id, this.stock);
+    return this.edits.size === 0 ? this : new InventoryDraft(this.id, this.stock, this.minimum);
   }
 
   /**
@@ -101,9 +123,9 @@ export class InventoryDraft {
    */
   private review(): readonly Entry[] {
     const result: Entry[] = [];
-    for (const item of itemIds) {
+    for (const item of [...itemIds, ...extras, ...workers]) {
       if (!this.edits.has(item)) continue;
-      const before = this.stock[item];
+      const before = this.stock[item]!;
       const value = this.value(item);
       if (value !== before) result.push(Object.freeze({ id: this.id, item, before, value }));
     }

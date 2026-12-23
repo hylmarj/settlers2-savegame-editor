@@ -3,7 +3,7 @@ import { act, fireEvent, render, screen } from '@testing-library/preact';
 import type { BulkMode } from '../../../src/domain/BulkMode';
 import * as transfer from '../../../src/files/transfer';
 import type { Dictionary } from '../../../src/i18n/Dictionary';
-import type { ItemId } from '../../../src/model/ItemId';
+import type { StockKey } from '../../../src/model/StockKey';
 import { App } from '../../../src/ui/App';
 import type { Control } from '../../e2e/support/Control';
 import { createSave } from '../../fixtures/createSave';
@@ -72,7 +72,7 @@ export async function openFixture(name = 'TRANS900.DAT') {
  * @param key - Stable resource or military rank key.
  * @returns The live input element for checking text, selection or validation.
  */
-export function quantity(key: ItemId): HTMLInputElement {
+export function quantity(key: StockKey): HTMLInputElement {
   return screen.getByTestId<HTMLInputElement>('item-' + key);
 }
 
@@ -83,7 +83,7 @@ export function quantity(key: ItemId): HTMLInputElement {
  * @returns Nothing. Blur closes the undo group for the next interaction.
  * @example enter('boards', '1', '12', '123');
  */
-export function enter(key: ItemId, ...values: (string | number)[]): void {
+export function enter(key: StockKey, ...values: (string | number)[]): void {
   const field = quantity(key);
   // Moving focus emits focusin and focusout as well as focus and blur.
   act(() => field.focus());
@@ -109,14 +109,14 @@ export function choose(
 
 /**
  * Fill the bulk form without submitting, leaving its preview available.
- * @param group - Goods category, all goods or all five ranks.
+ * @param group - Available inventory group, including RttR professions and add-ons.
  * @param mode - Increment existing quantities or replace them.
  * @param amount - Operand supplied as typed, including partial numbers.
  * @returns Nothing. The selected building's quantities stay unchanged.
  * @example previewBatch('army', 'add', 150);
  */
 export function previewBatch(
-  group: keyof Dictionary['groups'],
+  group: keyof Dictionary['groups'] | 'workers' | 'extras',
   mode: BulkMode,
   amount: string | number,
 ): void {
@@ -127,14 +127,14 @@ export function previewBatch(
 
 /**
  * Apply one batch through the form, whether it succeeds or fails validation.
- * @param group - Goods category, all goods or all five ranks.
+ * @param group - Available inventory group, including RttR professions and add-ons.
  * @param mode - Increment existing quantities or replace them.
  * @param amount - Operand supplied as typed, including partial numbers.
  * @returns Nothing. Inspect the inputs or translated error after applying.
  * @example batch('army', 'add', 150);
  */
 export function batch(
-  group: keyof Dictionary['groups'],
+  group: keyof Dictionary['groups'] | 'workers' | 'extras',
   mode: BulkMode,
   amount: string | number,
 ): void {

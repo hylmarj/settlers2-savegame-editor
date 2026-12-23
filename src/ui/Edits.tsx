@@ -1,3 +1,4 @@
+import { inventoryLabels } from './inventoryLabels';
 import { memo } from 'preact/compat';
 import { useContext, useState } from 'preact/hooks';
 import { Locale } from '../i18n/locale';
@@ -11,11 +12,12 @@ import { itemIds } from '../model/items';
  * Render one inventory's edits on demand. A manual toggle takes precedence
  * over the initial expansion policy. The heading always identifies invalid
  * groups, including those collapsed by the user.
- * @param props - Building label, immutable entries and selection command.
+ * @param props - Detected edition, building label, immutable entries and selection command.
  * @returns Group summary and, when expanded, its individual change buttons.
  */
-function EditGroup({ label, entries, select, expandedByDefault, id }: EditGroupProps) {
+function EditGroup({ label, entries, select, expandedByDefault, id, edition }: EditGroupProps) {
   const t = useContext(Locale);
+  const labels = inventoryLabels(t, edition);
   const [manual, setManual] = useState<boolean>();
   const invalid = entries.some((e) => e.value === null);
   const status = invalid ? t.fix : count(t, entries.length);
@@ -35,7 +37,7 @@ function EditGroup({ label, entries, select, expandedByDefault, id }: EditGroupP
       {expanded &&
         entries.map((entry) => (
           <button key={entry.item} class="change" onClick={() => select(entry)}>
-            <span>{t.items[entry.item]}</span>
+            <span>{labels[entry.item]}</span>
             <b>
               {count(t, entry.before)} → {entry.value === null ? t.fix : count(t, entry.value)}
             </b>
@@ -67,6 +69,7 @@ export function Edits({
         <Group
           key={id}
           id={id}
+          edition={doc.edition}
           select={select}
           label={doc.index.description(id, t)}
           entries={doc.session.entriesFor(id)}

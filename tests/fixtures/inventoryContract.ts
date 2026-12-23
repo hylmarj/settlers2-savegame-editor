@@ -14,6 +14,7 @@ export const inventoryContract = [
       de: 'Baumstämme',
       pl: 'Kłody',
       es: 'Troncos',
+      fr: 'Rondins',
     },
   ],
   [
@@ -27,6 +28,7 @@ export const inventoryContract = [
       de: 'Bretter',
       pl: 'Deski',
       es: 'Tablas',
+      fr: 'Planches',
     },
   ],
   [
@@ -40,6 +42,7 @@ export const inventoryContract = [
       de: 'Steine',
       pl: 'Kamienie',
       es: 'Piedras',
+      fr: 'Pierres',
     },
   ],
   [
@@ -53,6 +56,7 @@ export const inventoryContract = [
       de: 'Schweine',
       pl: 'Świnie',
       es: 'Cerdos',
+      fr: 'Porcs',
     },
   ],
   [
@@ -66,17 +70,36 @@ export const inventoryContract = [
       de: 'Getreide',
       pl: 'Zboże',
       es: 'Grano',
+      fr: 'Blé',
     },
   ],
   [
     'flour',
     10,
-    { en: 'Flour', cs: 'Mouka', ru: 'Мука', uk: 'Борошно', de: 'Mehl', pl: 'Mąka', es: 'Harina' },
+    {
+      en: 'Flour',
+      cs: 'Mouka',
+      ru: 'Мука',
+      uk: 'Борошно',
+      de: 'Mehl',
+      pl: 'Mąka',
+      es: 'Harina',
+      fr: 'Farine',
+    },
   ],
   [
     'fish',
     12,
-    { en: 'Fish', cs: 'Ryby', ru: 'Рыба', uk: 'Риба', de: 'Fisch', pl: 'Ryby', es: 'Pescado' },
+    {
+      en: 'Fish',
+      cs: 'Ryby',
+      ru: 'Рыба',
+      uk: 'Риба',
+      de: 'Fisch',
+      pl: 'Ryby',
+      es: 'Pescado',
+      fr: 'Poissons',
+    },
   ],
   [
     'ham',
@@ -89,27 +112,64 @@ export const inventoryContract = [
       de: 'Schinken',
       pl: 'Szynka',
       es: 'Jamón',
+      fr: 'Jambons',
     },
   ],
   [
     'bread',
     16,
-    { en: 'Bread', cs: 'Chléb', ru: 'Хлеб', uk: 'Хліб', de: 'Brot', pl: 'Chleb', es: 'Pan' },
+    {
+      en: 'Bread',
+      cs: 'Chléb',
+      ru: 'Хлеб',
+      uk: 'Хліб',
+      de: 'Brot',
+      pl: 'Chleb',
+      es: 'Pan',
+      fr: 'Pain',
+    },
   ],
   [
     'water',
     18,
-    { en: 'Water', cs: 'Voda', ru: 'Вода', uk: 'Вода', de: 'Wasser', pl: 'Woda', es: 'Agua' },
+    {
+      en: 'Water',
+      cs: 'Voda',
+      ru: 'Вода',
+      uk: 'Вода',
+      de: 'Wasser',
+      pl: 'Woda',
+      es: 'Agua',
+      fr: 'Eau',
+    },
   ],
   [
     'beer',
     20,
-    { en: 'Beer', cs: 'Pivo', ru: 'Пиво', uk: 'Пиво', de: 'Bier', pl: 'Piwo', es: 'Cerveza' },
+    {
+      en: 'Beer',
+      cs: 'Pivo',
+      ru: 'Пиво',
+      uk: 'Пиво',
+      de: 'Bier',
+      pl: 'Piwo',
+      es: 'Cerveza',
+      fr: 'Bière',
+    },
   ],
   [
     'coal',
     22,
-    { en: 'Coal', cs: 'Uhlí', ru: 'Уголь', uk: 'Вугілля', de: 'Kohle', pl: 'Węgiel', es: 'Carbón' },
+    {
+      en: 'Coal',
+      cs: 'Uhlí',
+      ru: 'Уголь',
+      uk: 'Вугілля',
+      de: 'Kohle',
+      pl: 'Węgiel',
+      es: 'Carbón',
+      fr: 'Charbon',
+    },
   ],
   [
     'ironOre',
@@ -122,6 +182,7 @@ export const inventoryContract = [
       de: 'Eisenerz',
       pl: 'Ruda żelaza',
       es: 'Mineral de hierro',
+      fr: 'Minerai de fer',
     },
   ],
   [
@@ -135,6 +196,7 @@ export const inventoryContract = [
       de: 'Golderz',
       pl: 'Ruda złota',
       es: 'Mineral de oro',
+      fr: "Minerai d'or",
     },
   ],
   [
@@ -148,6 +210,7 @@ export const inventoryContract = [
       de: 'Eisen',
       pl: 'Żelazo',
       es: 'Hierro',
+      fr: 'Fer',
     },
   ],
   [
@@ -161,6 +224,7 @@ export const inventoryContract = [
       de: 'Münzen',
       pl: 'Monety',
       es: 'Monedas',
+      fr: 'Pièces',
     },
   ],
   [
@@ -174,6 +238,7 @@ export const inventoryContract = [
       de: 'Zangen',
       pl: 'Obcęgi',
       es: 'Tenazas',
+      fr: 'Pinces',
     },
   ],
   [
@@ -187,12 +252,22 @@ export const inventoryContract = [
       de: 'Äxte',
       pl: 'Siekiery',
       es: 'Hachas',
+      fr: 'Haches',
     },
   ],
   [
     'saws',
     36,
-    { en: 'Saws', cs: 'Pily', ru: 'Пилы', uk: 'Пилки', de: 'Sägen', pl: 'Piły', es: 'Sierras' },
+    {
+      en: 'Saws',
+      cs: 'Pily',
+      ru: 'Пилы',
+      uk: 'Пилки',
+      de: 'Sägen',
+      pl: 'Piły',
+      es: 'Sierras',
+      fr: 'Scies',
+    },
   ],
   [
     'pickaxes',
@@ -205,6 +280,7 @@ export const inventoryContract = [
       de: 'Spitzhacken',
       pl: 'Kilofy',
       es: 'Picos',
+      fr: 'Pioches',
     },
   ],
   [
@@ -218,6 +294,7 @@ export const inventoryContract = [
       de: 'Hämmer',
       pl: 'Młotki',
       es: 'Martillos',
+      fr: 'Marteaux',
     },
   ],
   [
@@ -231,6 +308,7 @@ export const inventoryContract = [
       de: 'Schaufeln',
       pl: 'Łopaty',
       es: 'Palas',
+      fr: 'Pelles',
     },
   ],
   [
@@ -244,6 +322,7 @@ export const inventoryContract = [
       de: 'Schmelztiegel',
       pl: 'Tygle',
       es: 'Crisoles',
+      fr: 'Creusets',
     },
   ],
   [
@@ -257,12 +336,22 @@ export const inventoryContract = [
       de: 'Angeln',
       pl: 'Wędki',
       es: 'Cañas de pescar',
+      fr: 'Cannes à pêche',
     },
   ],
   [
     'scythes',
     48,
-    { en: 'Scythes', cs: 'Kosy', ru: 'Косы', uk: 'Коси', de: 'Sensen', pl: 'Kosy', es: 'Guadañas' },
+    {
+      en: 'Scythes',
+      cs: 'Kosy',
+      ru: 'Косы',
+      uk: 'Коси',
+      de: 'Sensen',
+      pl: 'Kosy',
+      es: 'Guadañas',
+      fr: 'Faux',
+    },
   ],
   [
     'cleavers',
@@ -275,6 +364,7 @@ export const inventoryContract = [
       de: 'Hackbeile',
       pl: 'Tasaki',
       es: 'Cuchillas',
+      fr: 'Couperets',
     },
   ],
   [
@@ -288,12 +378,22 @@ export const inventoryContract = [
       de: 'Nudelhölzer',
       pl: 'Wałki do ciasta',
       es: 'Rodillos',
+      fr: 'Rouleaux à pâtisserie',
     },
   ],
   [
     'bows',
     54,
-    { en: 'Bows', cs: 'Luky', ru: 'Луки', uk: 'Луки', de: 'Bögen', pl: 'Łuki', es: 'Arcos' },
+    {
+      en: 'Bows',
+      cs: 'Luky',
+      ru: 'Луки',
+      uk: 'Луки',
+      de: 'Bögen',
+      pl: 'Łuki',
+      es: 'Arcos',
+      fr: 'Arcs',
+    },
   ],
   [
     'swords',
@@ -306,6 +406,7 @@ export const inventoryContract = [
       de: 'Schwerter',
       pl: 'Miecze',
       es: 'Espadas',
+      fr: 'Épées',
     },
   ],
   [
@@ -319,12 +420,22 @@ export const inventoryContract = [
       de: 'Schilde',
       pl: 'Tarcze',
       es: 'Escudos',
+      fr: 'Boucliers',
     },
   ],
   [
     'boats',
     60,
-    { en: 'Boats', cs: 'Čluny', ru: 'Лодки', uk: 'Човни', de: 'Boote', pl: 'Łodzie', es: 'Barcas' },
+    {
+      en: 'Boats',
+      cs: 'Čluny',
+      ru: 'Лодки',
+      uk: 'Човни',
+      de: 'Boote',
+      pl: 'Łodzie',
+      es: 'Barcas',
+      fr: 'Barques',
+    },
   ],
   [
     'privates',
@@ -337,6 +448,7 @@ export const inventoryContract = [
       de: 'Gefreite',
       pl: 'Szeregowi',
       es: 'Soldados rasos',
+      fr: 'Simples soldats',
     },
   ],
   [
@@ -350,6 +462,7 @@ export const inventoryContract = [
       de: 'Obergefreite',
       pl: 'Starsi szeregowi',
       es: 'Soldados de primera',
+      fr: 'Soldats de première classe',
     },
   ],
   [
@@ -363,6 +476,7 @@ export const inventoryContract = [
       de: 'Unteroffiziere',
       pl: 'Sierżanci',
       es: 'Sargentos',
+      fr: 'Sergents',
     },
   ],
   [
@@ -376,6 +490,7 @@ export const inventoryContract = [
       de: 'Offiziere',
       pl: 'Oficerowie',
       es: 'Oficiales',
+      fr: 'Officiers',
     },
   ],
   [
@@ -389,6 +504,7 @@ export const inventoryContract = [
       de: 'Generäle',
       pl: 'Generałowie',
       es: 'Generales',
+      fr: 'Généraux',
     },
   ],
 ] as const;

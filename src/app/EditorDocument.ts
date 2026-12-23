@@ -1,22 +1,22 @@
 import { SaveError } from '../core/SaveError';
 import type { SaveErrorCode } from '../core/SaveErrorCode';
-import type { SaveGame } from '../core/SaveGame';
+import type { EditableSave } from '../core/EditableSave';
 import type { BulkError } from '../domain/BulkError';
 import type { BulkMode } from '../domain/BulkMode';
 import { EditSession } from '../domain/EditSession';
 import type { SessionView } from '../domain/SessionView';
-import { canonicalName } from '../files/selection';
+import { canonicalName, editedSavName } from '../files/selection';
 import { download } from '../files/transfer';
 import { TransferError } from '../files/TransferError';
 import type { TransferErrorCode } from '../files/TransferErrorCode';
 import type { Building } from '../model/Building';
-import type { ItemId } from '../model/ItemId';
+import type { StockKey } from '../model/StockKey';
 import type { World } from '../model/World';
 import { BuildingIndex } from './BuildingIndex';
 import { ChangeSignal } from './ChangeSignal';
 
 /**
- * Keep navigation, edits and export decisions together for one opened slot.
+ * Keep navigation, edits and export decisions together for one opened save.
  * Each command updates all affected state before notifying subscribers.
  * The browser may reject a download silently. Only the user can confirm
  * that they received the copy containing a particular set of quantities.
@@ -30,6 +30,12 @@ import { ChangeSignal } from './ChangeSignal';
  * stop();
  */
 export class EditorDocument {
+  /** Expose the detected edition independently of the input name.
+   * @returns The demo uses the Gold layout.
+   */
+  get edition() {
+    return this.game?.edition ?? 'gold';
+  }
   /** Stable addresses and localized map labels for this document. */
   readonly index: BuildingIndex;
 
@@ -55,7 +61,7 @@ export class EditorDocument {
    * The factories establish which source is allowed to supply the map.
    * @param world - The game's decoded world or a synthetic example.
    * @param sourceName - Exact input basename, empty for an example.
-   * @param exportName - Canonical DOS target, empty for an example.
+   * @param exportName - DOS slot name or suggested RttR copy name, empty for an example.
    * @param game - Owner of the immutable source bytes, absent in demo mode.
    * @throws RangeError for an empty world or duplicate storage identifiers.
    */
@@ -63,7 +69,7 @@ export class EditorDocument {
     world: World,
     readonly sourceName: string,
     readonly exportName: string,
-    private readonly game?: SaveGame,
+    private readonly game?: EditableSave,
   ) {
     this.index = new BuildingIndex(world);
     const first = this.index.world.buildings[0];
@@ -78,11 +84,12 @@ export class EditorDocument {
    * @param game - Verified save from the binary decoder.
    * @param sourceName - Original basename supplied by the file picker.
    * @returns An independent document with no backup acknowledgement.
-   * @throws RangeError if the name does not identify a supported slot.
+   * @throws RangeError if the name is invalid for the detected format.
    * @example EditorDocument.fromGame(game, 'S900').exportName // 'TRANS900.DAT'
    */
-  static fromGame(game: SaveGame, sourceName: string): EditorDocument {
-    const exportName = canonicalName(sourceName);
+  static fromGame(game: EditableSave, sourceName: string): EditorDocument {
+    const exportName =
+      game.edition === 'rttr' ? editedSavName(sourceName) : canonicalName(sourceName);
     if (!exportName) throw new RangeError('Unknown inventory filename');
     return new EditorDocument(game.world, sourceName, exportName, game);
   }
@@ -137,7 +144,7 @@ export class EditorDocument {
    * @param text - Complete input text, including incomplete numeric input.
    * @returns Nothing. Validation is available immediately through session.
    */
-  edit(item: ItemId, text: string): void {
+  edit(item: StockKey, text: string): void {
     this.edits.edit(this.current.id, item, text);
     this.inventoryChanged();
   }
@@ -204,7 +211,7 @@ export class EditorDocument {
    * @returns Null on success or a code describing why the draft was unchanged.
    * @example const error = doc.apply(['logs', 'boards'], 'add', '10');
    */
-  apply(items: readonly ItemId[], mode: BulkMode, amount: string): BulkError | null {
+  apply(items: readonly StockKey[], mode: BulkMode, amount: string): BulkError | null {
     const error = this.edits.apply(this.current.id, items, mode, amount);
     if (error === null) this.inventoryChanged();
     else this.signal.emit();
@@ -315,7 +322,7 @@ export class EditorDocument {
    * Apply the export rules to the complete document, including hidden players.
    * @returns The source game when eligible, otherwise undefined.
    */
-  private get exportTarget(): SaveGame | undefined {
+  private get exportTarget(): EditableSave | undefined {
     if (!this.backup || !this.edits.dirty || this.edits.entries.some((e) => e.value === null)) {
       return undefined;
     }

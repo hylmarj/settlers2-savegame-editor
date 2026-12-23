@@ -15,4 +15,6 @@ export interface World {
   readonly buildings: readonly Building[];
   /** Number of occupied inventory records excluded from editing. */
   readonly skipped: number;
+  /** Lobby labels in slot order when the game stores names. */
+  readonly names?: readonly string[];
 }

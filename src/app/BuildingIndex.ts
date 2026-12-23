@@ -120,7 +120,8 @@ export class BuildingIndex {
    * @returns A one-based player number and the localized role.
    */
   ownerLabel(owner: number, t: Dictionary): string {
-    return t.player + ' ' + (owner + 1) + ' · ' + (owner === 0 ? t.you : t.opponent);
+    const name = this.world.names?.[owner];
+    return t.player + ' ' + (owner + 1) + ' · ' + (name || (owner === 0 ? t.you : t.opponent));
   }
 
   /**

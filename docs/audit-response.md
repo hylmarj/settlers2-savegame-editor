@@ -2,6 +2,18 @@
 
 The original regression package found defects in a build with complete measured line coverage. This page ties the fixes to user-visible results. The [verification notes](verification.md) describe the checks that still require a game installation or physical device.
 
+## Review of the 2.0.0 release candidate
+
+| Finding | Change | Regression checks |
+| --- | --- | --- |
+| The English label Ham could refer to the wrong product across editions | Resolve names per edition. RttR keeps Meat at row 32 and Ham at row 33. | [Fields, accessible names, review and exported bytes after switching games](../tests/unit/ui/stockMessages.test.ts) |
+| The range started at zero even when some stock was reserved | Show the actual minimum. Identify the item that blocks a bulk replacement and account for armor when explaining rank limits. | [Boundary values and undo](../tests/unit/ui/stockMessages.test.ts) |
+| Bulk previews described workers as goods | Use profession counts for both set and add. Link directly to civilian workers from the RttR toolbar. | [Translated previews](../tests/unit/ui/stockMessages.test.ts) |
+| A menu reorder could move a serialized field | Assign explicit goods and job indices and keep separate membership lists for wine and leather. | [Independent row values, add-on combinations, harbor queues and armored ranks](../tests/unit/rttrWireOrder.test.ts) |
+| A wrong-language screenshot could pass a width check | Show welcome, Gold and RttR screenshots in every web and Markdown guide, including French. Check filenames and content against the capture manifest. | [Markdown links and local image bytes](../tests/unit/guide.test.ts), [rendered guides and served image bytes](../tests/e2e/publication.spec.ts) |
+
+The reported layout failures occurred at 320 and 941 CSS pixels across all five Playwright profiles. The [layout scenarios](../tests/e2e/interface.spec.ts) run on both screens. See the [focused commands](../README.md#other-focused-checks) and [verification notes](verification.md) for the scope of local testing.
+
 ## Audit of 1.1.2
 
 | Finding | Behavior in 1.1.3 | Regression checks |

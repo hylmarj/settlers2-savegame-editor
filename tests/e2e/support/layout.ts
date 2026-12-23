@@ -38,30 +38,55 @@ export async function expectPageToFit(page: Page): Promise<void> {
 }
 
 /**
- * Measure the chosen option with the browser's own font, inset and arrow.
- * A native select can truncate text even when its scrollWidth looks correct.
- * A detached clone has no layout, so insert a hidden, unconstrained copy for
- * the measurement and remove it before the next browser event.
- * @param scope - Group selector containing the current localized option.
- * @returns A promise resolved if its selected label fits without truncation.
+ * Measure the selected labels in one browser call per locale. Every requested
+ * menu must exist exactly once. Native selects can clip their text even with
+ * no scroll overflow, so measure an unconstrained copy with the same arrow,
+ * font and padding beside each original. Remove the copies before returning.
+ * @param page - Active editor after a language or viewport change.
+ * @param ids - Test IDs of the native selects required by this scenario.
+ * @returns A promise resolved if every selected label fits within one CSS pixel.
+ * @example await expectOptionsToFit(page, 'player', 'building');
  */
-export async function expectOptionToFit(scope: Locator): Promise<void> {
-  const measurement = await scope.evaluate((element: HTMLSelectElement) => {
-    const probe = element.cloneNode(false) as HTMLSelectElement;
-    const selected = element.selectedOptions[0]!;
-    probe.append(selected.cloneNode(true));
-    Object.assign(probe.style, {
-      position: 'fixed',
-      visibility: 'hidden',
-      width: 'max-content',
-      maxWidth: 'none',
+export async function expectOptionsToFit(page: Page, ...ids: string[]): Promise<void> {
+  const measurements = await page.evaluate((names) => {
+    const menus = names.map((name) => {
+      const matches = document.querySelectorAll(`select[data-testid="${name}"]`);
+      const select = matches[0];
+      if (matches.length !== 1 || !(select instanceof HTMLSelectElement)) {
+        throw new Error(`Expected one ${name} menu, found ${matches.length}`);
+      }
+      const selected = select.selectedOptions[0];
+      if (!selected) throw new Error(`No selection in ${name}`);
+      const probe = select.cloneNode(false) as HTMLSelectElement;
+      probe.append(selected.cloneNode(true));
+      Object.assign(probe.style, {
+        position: 'fixed',
+        visibility: 'hidden',
+        width: 'max-content',
+        maxWidth: 'none',
+      });
+      return {
+        name,
+        select,
+        probe,
+        label: selected.text,
+        width: select.getBoundingClientRect().width,
+      };
     });
-    element.after(probe);
-    const needed = probe.getBoundingClientRect().width;
-    probe.remove();
-    return { label: selected.text, needed, width: element.getBoundingClientRect().width };
-  });
-  expect(measurement.needed, measurement.label).toBeLessThanOrEqual(measurement.width + 1);
+    try {
+      for (const { select, probe } of menus) select.after(probe);
+      return menus.map(({ name, probe, label, width }) => ({
+        label: `${document.documentElement.lang} · ${innerWidth}px · ${name} · ${label}`,
+        needed: probe.getBoundingClientRect().width,
+        width,
+      }));
+    } finally {
+      for (const { probe } of menus) probe.remove();
+    }
+  }, ids);
+  for (const { label, width, needed } of measurements) {
+    expect(needed, label).toBeLessThanOrEqual(width + 1);
+  }
 }
 
 /**

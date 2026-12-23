@@ -65,6 +65,8 @@ describe('Localized page state', () => {
         inLanguage: language,
         url: website + path,
         name: t.pageTitle,
+        screenshot:
+          website + 'images/' + (language === 'en' ? 'editor.png' : `editor-${language}.jpg`),
         description: t.description,
       });
     }

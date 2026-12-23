@@ -5,14 +5,14 @@ export const es = {
   locale: 'es',
   languageName: 'Español',
   language: 'Idioma',
-  guide: 'Guía',
+  guide: 'Guía ilustrada',
   project: 'Código fuente',
   offline: 'Descargar para usar sin conexión',
   report: 'Informar de un error',
-  pageTitle: 'Editor de partidas guardadas de The Settlers II Gold Edition | DOS 1.51',
+  pageTitle: 'Editor de partidas de The Settlers II | Gold Edition y RttR',
   description:
-    'Edita recursos y soldados en The Settlers II Gold Edition para DOS. Elige un almacén en el mapa y descarga la copia sin subir tu partida a ningún servidor.',
-  guideTitle: '¿Cómo se editan los recursos y los soldados en The Settlers II Gold Edition?',
+    'Edita recursos y soldados de The Settlers II Gold Edition y Return to the Roots. Abre un archivo DAT o SAV, revisa los cambios y descarga la copia.',
+  guideTitle: '¿Cómo se edita una partida de The Settlers II Gold Edition o Return to the Roots?',
   back: 'Abrir el editor',
   screenshot:
     'Mapa de edificios con el inventario del cuartel general, las cantidades editables y el resumen de cambios.',
@@ -32,6 +32,8 @@ export const es = {
   history: {
     title: 'Historial de versiones',
     current:
+      'El editor reconoce las partidas de Return to the Roots. En ellas puedes modificar los recursos, los soldados y el número de trabajadores de cada oficio. Ya puedes usar el editor en francés.',
+    links:
       'Ya puedes usar el editor en alemán, polaco y español. Cada idioma tiene su propio enlace. Al cambiar de idioma, el edificio seleccionado sigue visible en la lista.',
     languages:
       'El editor ya está disponible en ruso y ucraniano. Puedes cambiar de idioma sin perder los cambios.',
@@ -56,50 +58,55 @@ export const es = {
   zoomOut: 'Alejar',
   zoomReset: 'Ver todo el mapa',
   addArmy: 'Suma {amount} a cada uno de los {count} rangos. El total aumenta en {delta}.',
+  addWorkers:
+    'Añade {amount} trabajadores a cada uno de los {count} oficios. El total aumenta en {delta}.',
   addGoods: 'Suma {amount} a cada uno de los {count} recursos. El total aumenta en {delta}.',
   setArmy: 'Fija en {amount} la cantidad de soldados de cada uno de los {count} rangos.',
+  setWorkers: 'Fija en {amount} el número de trabajadores de cada uno de los {count} oficios.',
   setGoods: 'Fija en {amount} la cantidad de cada uno de los {count} recursos.',
   unknownTotal: 'Incompleto',
   editedBuildings: 'Edificios modificados',
   editedPlayers: 'Jugadores afectados',
   reviewGroup: 'Mostrar u ocultar los cambios de',
   title: 'Editor de partidas',
-  edition: 'Gold Edition',
+  edition: 'Gold · RttR',
   help: 'Ayuda',
   close: 'Cerrar',
   tagline:
-    'Edita los recursos y soldados de cualquier cuartel general, almacén o puerto. Elige un jugador y un edificio en el mapa.',
+    'Elige un cuartel general, un almacén o un puerto en el mapa. Edita los recursos y los soldados, y en RttR también el número de trabajadores de cada oficio.',
   local: 'Tus archivos se quedan en tu dispositivo',
   unofficial: 'Proyecto no oficial de aficionados',
   open: 'Abrir partida',
   folder: 'Abrir carpeta',
   example: 'Probar un ejemplo',
-  drag: 'También puedes soltar aquí la carpeta SAVE o un archivo TRANS.',
+  drag: 'También puedes soltar aquí la carpeta SAVE, un archivo TRANS o un archivo .sav.',
   start: 'Primeros pasos',
   backup: 'Haz una copia de SAVE',
   backupText:
     'Guarda la partida, sal del juego y copia la carpeta SAVE completa en un lugar seguro.',
   choose: 'Elige un edificio',
   chooseText:
-    'Abre TRANS900.DAT para la primera posición o TRANS901.DAT para la segunda. Elige un edificio por su número en el mapa.',
-  play: 'Carga la partida con F1',
+    'Abre TRANS900.DAT para la primera ranura de Gold o un archivo .sav de RttR. El editor reconoce el juego. Elige un número en el mapa.',
+  play: 'Carga la copia',
   playText:
-    'Revisa los cambios y descarga la copia. Sustituye el archivo TRANS correspondiente en la carpeta SAVE del juego. Pulsa F1 en el juego y carga la misma posición.',
-  format: 'Versión original 1.51 para DOS',
+    'Revisa los cambios y descarga la copia. En Gold, sustituye el archivo TRANS correspondiente en SAVE y carga la partida con F1. En RttR, coloca el nuevo archivo .sav en SAVE y cárgalo en el juego.',
+  format: 'Gold Edition para DOS 1.51 y Return to the Roots',
   control: 'Controles',
   dragActive: 'Suelta para abrir',
   loading: 'Comprobando la partida...',
   selectSlot: 'Elige una partida guardada',
   cancel: 'Cancelar',
   slot: 'Posición',
+  helpRttr:
+    'El editor admite archivos .sav de RttR con versión interna 9, 14 o 15. En los puertos, almacenes y cuarteles generales también puedes cambiar el número de trabajadores de cada oficio. Los recursos y oficios adicionales dependen de los complementos activos.',
   helpOwner:
-    'El editor te identifica como el jugador 1 y marca a los demás como rivales. Los colores distinguen a los jugadores en el editor. El editor no lee nombres ni alianzas.',
+    'En Gold, el editor te identifica como el jugador 1 y marca a los demás como rivales. Comprueba el jugador y las coordenadas antes de editar. Los colores distinguen a los jugadores independientemente de las alianzas.',
   helpChanges:
     'Deshacer revierte el último cambio, aunque hayas cambiado de jugador o de edificio. Restaurar cantidades iniciales solo afecta al inventario seleccionado.',
   helpCounts:
-    'En el libro del cuartel general, la segunda página muestra la población y la tercera, las reservas. Al cargar la partida, el juego puede enviar soldados a la reserva.',
+    'En Gold, la segunda página del libro del cuartel general muestra la población y la tercera, las reservas. En RttR puede haber existencias ya reservadas. El editor conserva esas reservas.',
   helpExport:
-    'El editor verifica la copia byte a byte. Revisa la carpeta de descargas antes de confirmar. Usa el nombre exacto que figura en Nombre del archivo para DOS, aunque el navegador haya añadido (1) o (2). Puedes volver a descargar la copia.',
+    'Revisa la carpeta de descargas antes de confirmar. En Gold, usa el nombre exacto que figura en Nombre del archivo para DOS, aunque el navegador haya añadido (1) o (2). En RttR, conserva el nuevo archivo .sav junto al original.',
   overview: 'Mapa y edificios',
   map: 'Mapa de caminos',
   buildings: 'Edificios',
@@ -146,7 +153,7 @@ export const es = {
     army: 'Todos los rangos',
   },
   bulkErrors: {
-    amount: 'Introduce un número entero de 0 a {limit} para este grupo.',
+    amount: 'Introduce un número entero de {minimum} a {limit} para este grupo.',
     invalid: 'Corrige los errores antes de sumar.',
     overflow: 'La suma superaría el límite de al menos un campo.',
   },
@@ -201,15 +208,23 @@ export const es = {
   opposing: 'Esta copia incluye cambios en los inventarios de otro jugador.',
   invalid: 'Corrige las cantidades resaltadas antes de descargar.',
   fix: 'Error',
-  whole: 'Introduce un número entero de 0 a {limit}.',
+  rttrHint:
+    'Introduce números enteros hasta {limit}. Respeta el mínimo indicado para cada entrada protegida.',
+  bulkMinimum: 'La cantidad mínima es {minimum}. No se puede aplicar el cambio en grupo.',
+  reserved: 'El mínimo corresponde a la cantidad reservada.',
+  protectedRank: 'El mínimo protege a los soldados reservados o con armadura.',
+  keepOriginal:
+    'Conserva la cantidad original de {original}. El mínimo supera el límite de edición.',
+  whole: 'Introduce un número entero de {minimum} a {limit}.',
   errors: {
-    format: 'Este archivo TRANS no es compatible con la versión 1.51 para DOS.',
+    format:
+      'Formato desconocido. Abre un archivo TRANS para DOS 1.51 o un archivo .sav compatible de RttR.',
     truncated: 'La partida está incompleta. Elige una copia intacta.',
     inconsistent: 'Las tablas de la partida no coinciden. Elige una copia intacta.',
     empty: 'No se ha podido verificar ningún edificio activo con inventario.',
     invalidChange: 'Revisa las cantidades modificadas.',
     verification: 'La copia no ha superado la verificación. No se ha descargado nada.',
-    size: 'El tamaño del archivo no es el esperado. Elige el archivo TRANS completo.',
+    size: 'El tamaño del archivo no es el esperado. Elige una partida completa.',
     read: 'No se ha podido leer el archivo. Prueba con una copia local.',
     folders: 'Suelta una sola carpeta SAVE cada vez.',
     download: 'El navegador no ha podido descargar el archivo. Inténtalo de nuevo.',
@@ -218,6 +233,7 @@ export const es = {
     messages: 'MAILS contiene mensajes. Abre el archivo de inventario correspondiente.',
     related: 'Este archivo es auxiliar. Abre el archivo de inventario correspondiente.',
     zip: 'Descomprime primero el archivo ZIP y abre la carpeta SAVE.',
-    unknown: 'Elige un archivo TRANS como TRANS900.DAT o la carpeta SAVE completa.',
+    unknown:
+      'Elige un archivo TRANS como TRANS900.DAT, un archivo .sav de RttR o la carpeta SAVE completa.',
   },
 } satisfies Dictionary;

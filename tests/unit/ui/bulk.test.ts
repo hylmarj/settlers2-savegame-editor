@@ -259,11 +259,11 @@ describe('Bulk changes', () => {
       enter('generals', generals);
       batch('army', 'add', operand);
       expect(control('bulk-error').textContent).toContain(
-        en.bulkErrors[issue].replace('{limit}', '9,999'),
+        en.bulkErrors[issue].replace('{minimum}', '0').replace('{limit}', '9,999'),
       );
       choose('language', 'cs');
       expect(control('bulk-error').textContent).toContain(
-        cs.bulkErrors[issue].replace('{limit}', '9\u00a0999'),
+        cs.bulkErrors[issue].replace('{minimum}', '0').replace('{limit}', '9\u00a0999'),
       );
       expect(quantity('generals').value).toBe(generals);
       expect(quantity('privates').value).toBe('22');

@@ -1,4 +1,84 @@
-# Version 1.2.0 verification
+# Version 2.0.0 verification
+
+## What the public tests cover
+
+The public test suite uses constructed game records. The independent wire-order tests cover 18 combinations of snapshot version, compression and enabled add-ons, six nonempty harbor queues and five armored ranks. Switching from Gold to RttR and back checks both food products against their expected byte positions in each game. The localized minimum and profession checks cover every language. Run `npm ci`, `npm run browsers` and `npm run check` with Node.js 24. For only the new import and export cases, run `npm run build` and `npx playwright test tests/e2e/rttr.spec.ts --workers=1`. Playwright opens the downloaded HTML, changes the player, edits a harbor, changes language, verifies the downloaded bytes, opens the result again and switches back to a DOS save. It also checks mixed folder candidates and unknown versions.
+
+A known-good export is computed from hand-specified row positions and signed stock changes, independently of the parser's key table. The suite compares the whole file, not just decoded fields. Tests cover two exports from the original, reordered transactions, changes with zero net effect, overflow, armor and shipment floors, disabled production chains, clipped roads, a shipyard, a temple, malformed references, changed check words, corrupt compression and extra trailing bytes. The browser suite uses the same public controls as the Gold editor. The DOS test suite still uses its own byte layout.
+
+Local run on Linux, Node.js 24.24.0 and Playwright 1.66.1.
+
+| Check | Result |
+| --- | --- |
+| Jest | 1,466 tests in 48 suites passed |
+| Instrumented application code | 2,255 statements, 949 branches, 446 functions and 2,008 lines covered out of the same totals |
+| CRAP | 443 measured functions, highest score 15 for grid traversal, threshold 30 |
+
+Coverage measures the TypeScript application under `src`. It cannot establish compatibility with every game build. The native engine checks below used separate private data and do not run in CI.
+
+## Native SAV checks
+
+A headless harness used the C++ reader, game state, simulation and writer from stable 0.9.5 (`397f2b23`) for snapshot 9 and from revision `ae98f3f4` for snapshots 14 and 15. It loaded each source and each editor export and checked every stored pair of visual and real counts and every player total. The harness then saved and reloaded the export, ran 1,000 game frames without AI commands, saved again and compared the reloaded state to the simulated state. No original save, private map, game code or player name is included in this repository.
+
+| Snapshot | Case | Independent check |
+| --- | --- | --- |
+| 15 | 128 by 128 private match, two HQ and three warehouses | Edited a different field in each building. The 921,071-byte snapshot differed only at 15 expected 32-bit counters. A stack of 27 logs with 26 free became 127 with 126 free. The owner total went from 58 to 158. |
+| 15 | Two generated maps with two HQ, two warehouses and three harbors each | Edited all three ports and one warehouse per map. One map had an active expedition and empty lobby slots between players. The expedition and slot indices were preserved. |
+| 9 | Stable 0.9.5, two generated matches with and without gaps in the lobby | Set boards to 91 at one harbor, builders to 15 at a second harbor and 12 in a store, and generals to 8 at the opponent's harbor. The 251,943-byte and 243,727-byte uncompressed snapshots both matched the independently expected changes. |
+| 14 | Eight headquarters in an engine regression map | Changed builders to 100 through 107 by player. The native reader confirmed every value and total. |
+
+The PR correction produced the same six exports byte for byte as the earlier release candidate. All six passed the native load, save, simulation and reload checks again. The packed and equivalent raw snapshots in all six cases produced the same inventories. The native checks do not include rendering the game, testing online play or validating AI behavior. A newer Nightly may introduce a different binary layout. The editor rejects unsupported snapshots before exposing any fields.
+
+The newer engine also loaded the two edited version 9 saves, wrote version 15 files and reloaded the simulated state. The editor itself always writes the input version.
+
+## Browser checks and scope
+
+The failed Linux run of [PR 6](https://github.com/hylmarj/settlers2-savegame-editor/actions/runs/51369617669/job/158710808415) had ten instances of one layout error. At 941 CSS pixels the French headquarters option needed 248 pixels in WebKit. Only 206 were available. A narrow system font could conceal that defect locally.
+
+On the revised editor, the two affected widths passed in all five Playwright profiles in one Linux run. The focused run used one worker with the default 30-second test timeout, tracing on failure, zero retries and the original one-pixel tolerance. The four selected labels are now measured together after each language switch. Each requested menu must be present exactly once.
+
+```sh
+npm run build
+npx playwright test tests/e2e/interface.spec.ts --workers=1 -g "keeps both screens usable at (320|941) CSS pixels"
+npx playwright test tests/e2e/interface.spec.ts tests/e2e/rttr.spec.ts --workers=1 -g "wide glyphs|reaches civilian"
+```
+
+The additional scenarios exercise wider text at 320, 701 and 941 pixels, a link to civilian workers on a narrow phone, worker previews in French and Czech, product names and the minimum accepted quantity. Device profiles emulate browser settings. Physical phones and their native file pickers still need manual testing.
+
+All six RttR scenarios passed in Chromium. A clean build with the additional 701-pixel adjustment passed all 20 targeted cases together on the five profiles with one worker, tracing disabled for this run, no retries and the standard timeout. This included the original ten cases and the new font and worker checks. During development some browser runs on this shared host exceeded 30 seconds. The repository retains the original timeout and trace settings.
+
+A separate comparison used DejaVu Sans on the original PR and the corrected build. The WebKit measurements below are rounded to the nearest CSS pixel. With more space the 941-pixel toolbar can use the normal font size. Native controls include the arrow and padding in their required width.
+
+| Viewport | Original menu | Original label | Revised menu | Revised label |
+| --- | ---: | ---: | ---: | ---: |
+| 320 | 223 | 234 | 289 | 234 |
+| 941 | 206 | 248 | 447 | 275 |
+
+The revised build passed the independent overflow and menu checks in all eight languages at 320, 701, 941 and 1121 CSS pixels in Chromium, Firefox and WebKit. At 701 pixels the French bulk menu required 244 pixels in WebKit and had 256 available.
+
+The downloaded HTML opened the private 128 by 128 match at a 375-pixel viewport, checked both Czech food names and the initial quantities 6 and 0, edited all five buildings and switched from Czech to French. Chromium, Firefox and WebKit each suggested a separate `-edited.sav` name, downloaded exactly the bytes checked with the native engine, reopened the result and opened the two Gold inventories with 2 and 14 buildings. No HTTP or HTTPS requests were observed.
+
+An earlier Gold regression pass on this release line edited and reopened 72 fields in one DOS save and 504 in another. All three desktop engines checked each label against the eight-language test contract and compared the downloaded bytes with independently patched copies. Those results are separate from the focused checks of the PR correction.
+
+These focused checks do not certify the full suite of 575 Playwright cases on the final commit. Run `npm run check` before merging and require both GitHub Actions jobs to pass. The standalone HTML for this revision has SHA-256 digest `6cb50128cfbdc44f41ecd9be9ade8e3a6136b9cc8bca38e559dc831def4665e3`.
+
+## Localized guides
+
+The eight Markdown guides and their eight Pages counterparts each use a localized welcome screen, Gold inventory and RttR harbor. The browser test checks resolved URLs, localized alternatives, intrinsic width and the SHA-256 of every served image against the capture manifest. Jest checks the Markdown links and local image bytes. The capture script verifies the active language, translated controls and the harbor's board counts.
+
+All 11 Chromium publication tests passed, including the eight guides with JavaScript disabled. Both substitutions described below failed as expected on an isolated copy. The URL assertion caught the German link. The image digest caught the changed bytes under the correct French filename.
+
+To test the checks themselves, use a disposable copy of the build. Change `images/editor-cs.jpg` to `images/editor-de.jpg` in `dist/site/cs/guide/index.html`. Separately, copy the bytes of `dist/site/images/rttr-de.jpg` over `dist/site/images/rttr-fr.jpg` without changing its name. Run the following before and after restoring the build.
+
+```sh
+npx playwright test tests/e2e/publication.spec.ts --project=chromium -g "guide in (cs|fr)"
+```
+
+The first run should fail on the Czech link and the French file digest. Rebuild with `npm run build` to restore both. Only refresh the capture manifest when intentionally updating the guides, using `node scripts/screenshots.mjs` followed by `node scripts/site.mjs`. Review the new images before committing.
+
+---
+
+## Archived verification for version 1.2.0
 
 ## Switching languages
 

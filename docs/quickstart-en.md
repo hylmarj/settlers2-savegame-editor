@@ -1,0 +1,53 @@
+# The Settlers II savegame editor for Gold Edition and Return to the Roots
+
+[Open the editor in English](https://hylmarj.github.io/settlers2-savegame-editor/) · [Illustrated guide](https://hylmarj.github.io/settlers2-savegame-editor/guide/)
+
+**Back up the entire SAVE folder before editing.** Save your game, quit and make the backup outside the game folder. The editor works on a copy in your browser. The original stays on disk until you replace it yourself.
+
+To work offline, download `Settlers-II-Editor-v2.0.0.html` under **Assets** in [Releases](https://github.com/hylmarj/settlers2-savegame-editor/releases) and open it directly in a browser. English is the default. Changing the language keeps your draft and your selected building. **Try an example** opens sample data with downloads disabled.
+
+![Getting started](images/welcome.png)
+
+## Return to the Roots (.sav)
+
+1. Use **Open save** or drop your `.sav` file on the page. The editor identifies the game automatically. It supports RttR snapshot versions 9, 14, and 15. A newer nightly can change the internal format. Renaming a file does not convert it.
+2. Check the game, player and building coordinates. Pick a headquarters, warehouse or harbor. You can edit goods, soldiers and civilian workers. Extra goods and professions depend on the active add-ons.
+3. Try increasing the number of boards in a harbor. If 18 out of 20 boards are available and you enter 25, the new available count is 23. Two boards remain reserved and the player total increases by five. Expedition cargo and units already in the field stay untouched.
+4. Review the changes, confirm your backup and download the copy. Check that the download finished. Keep the new `.sav` under a different name alongside the original. Load it in the matching RttR version. Verify the building and player totals, save again and reload. Revert to your backup if the result differs from what you intended.
+
+![RttR harbor after editing the boards. Total 25, available 23, minimum 2.](images/rttr.png)
+
+Use **Civilian workers** in the building toolbar to jump to professions. The butcher produces **Meat** and the pig farm produces **Ham**.
+
+The minimum protects reserved stock and, for soldiers, those already wearing armor. It applies to individual edits and bulk changes.
+
+A harbor appears in the list once construction is complete. A harbor site marks where you can build one. A shipyard builds ships.
+
+For `Island.sav` the editor suggests `Island-edited.sav`. Keep both files and load the edited copy in the same version of RttR.
+
+After you resume play, RttR 0.9.5 gradually adjusts the number of helpers in each warehouse toward 100.
+
+## Gold Edition for DOS 1.51 (.DAT)
+
+1. Open `TRANS900.DAT` for slot 1 or `TRANS901.DAT` for slot 2. You can also select the `SAVE` folder and choose a slot. The file `MAILS900.DAT` contains messages. If you have a ZIP archive, extract it first.
+2. Select a numbered building on the map or in the list. Gold labels player 1 as **You** by convention. The other players are marked as opponents. Check the player and coordinates before editing. The colors distinguish players regardless of alliances.
+3. Enter whole numbers without grouping spaces. Set up to 30,000 per good or 9,999 per military rank in each building. Use modest increases. The game may move some soldiers into its headquarters reserve after loading.
+4. Expand the buildings in **Changes**, verify the quantities and confirm your backup. Download the file. Check your downloads folder before selecting **Confirm download**. Use **Download again** if the file is missing.
+5. The source name can differ from **DOS filename**. A file named `TRANS901(1).DAT` can contain a different save from `TRANS901.DAT`. Replace only the matching TRANS file in the working folder. Use the exact DOS name shown by the editor and keep all the companion files from the same save.
+6. Press F1 and load that slot. Check the selected building, the reserve and any other players you changed. Save to a free slot, reload and compare by player and coordinates. Map numbers can change after saving. Restore the entire backup if anything looks wrong.
+
+![The map, selected headquarters, inventory fields and changes in the editor](images/editor.png)
+
+## Working with several buildings
+
+- Zoom to 400% and pan by touch or with the arrow keys while the map has focus. After the zoom controls, use **Skip to inventory** to go straight to the first military rank.
+- **Set** replaces each value in the chosen group. **Add** increases each by the specified amount. Adding 10 to each of five ranks adds 50 soldiers in total. Check the building and the preview before applying the change.
+- **Undo** follows the latest action across buildings and players. **Restore original quantities** only resets the selected building. Use **Go to first invalid quantity** even if the group containing the error is collapsed.
+- If the soldier count increases and ends above 1,000 in one building, a warning appears. The review also warns when a single player gains more than 1,000 soldiers across all buildings. Two increases of 600 produce a warning. A transfer of 600 between two buildings of the same player leaves the net count unchanged. These are precautions, not tested game limits. Downloads remain available.
+- If you change another quantity after confirming a download, download and confirm the revised copy. Closing the page loses unsaved changes.
+
+## If a file will not open
+
+Open one file directly if the browser cannot select folders or if two copies have identical names, sizes and modification times. For Gold, the alternate name `S900` works only if the file really contains TRANS data. Gold records with ambiguous building coordinates can be omitted. For RttR, use a supported, complete save. Keep the original file until the new copy loads correctly.
+
+[Version history](changelog.html#en) · [Developer guide](architecture.md)

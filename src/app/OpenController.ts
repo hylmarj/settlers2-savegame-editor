@@ -1,5 +1,5 @@
 import { SaveError } from '../core/SaveError';
-import { SaveGame } from '../core/SaveGame';
+import { openSave } from '../core/openSave';
 import type { FileDrop } from '../files/FileDrop';
 import { selectFiles } from '../files/selection';
 import { droppedFiles, readSave } from '../files/transfer';
@@ -124,7 +124,7 @@ export class OpenController {
       if (selection.kind === 'single') {
         const bytes = await readSave(selection.file);
         if (this.current !== loading) return;
-        const game = SaveGame.open(bytes);
+        const game = openSave(bytes);
         next = { kind: 'document', doc: EditorDocument.fromGame(game, selection.file.name) };
       } else {
         next = selection;

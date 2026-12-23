@@ -25,6 +25,7 @@ it.describe('Downloaded HTML', () => {
     ['de', 'pl'],
     ['pl', 'es'],
     ['es', 'de'],
+    ['fr', 'cs'],
   ] as const) {
     it(`preserves two inventories and the receipt when switching from ${from} to ${to} offline`, async ({
       loaded,

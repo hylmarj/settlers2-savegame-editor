@@ -28,7 +28,7 @@ export function count(dictionary: Dictionary, value: number): string {
  * @param values - Counts indexed by their placeholder names.
  * @returns Plain text with localized numbers.
  * @throws RangeError when a required count is missing.
- * @example numbers(en, en.whole, {limit: 9999})
+ * @example numbers(en, en.whole, {minimum: 0, limit: 9999})
  */
 export function numbers(
   dictionary: Dictionary,

@@ -1,17 +1,17 @@
-import type { ItemId } from './ItemId';
+import type { StockKey } from './StockKey';
 import { ranks } from './items';
 
 import { GOODS_LIMIT, RANK_LIMIT } from './quantityLimits';
 export { GOODS_LIMIT, RANK_LIMIT };
 
-const military = new Set<ItemId>(ranks);
+const military = new Set<StockKey>(ranks);
 /**
  * Return the editing ceiling. Existing larger values may be preserved verbatim.
  * @param item - Inventory entry to constrain.
  * @returns Maximum user-supplied quantity for this type.
  * @example limitFor('generals') // 9999
  */
-export function limitFor(item: ItemId): number {
+export function limitFor(item: StockKey): number {
   return military.has(item) ? RANK_LIMIT : GOODS_LIMIT;
 }
 
@@ -22,6 +22,6 @@ export function limitFor(item: ItemId): number {
  * @returns The lowest per-field maximum among the selected items.
  * @example groupLimit(['logs', 'officers']) // 9999
  */
-export function groupLimit(items: Iterable<ItemId>): number {
+export function groupLimit(items: Iterable<StockKey>): number {
   return Math.min(...Array.from(items, limitFor));
 }

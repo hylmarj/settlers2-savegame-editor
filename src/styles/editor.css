@@ -1,7 +1,7 @@
 .workspace {
   padding: 27px 0 0;
   --space: 20px;
-  --nav: 104px;
+  --nav: 146px;
 }
 .filebar {
   margin-bottom: 20px;
@@ -171,14 +171,15 @@
   position: sticky;
   top: 6px;
   z-index: 3;
-  /* Leave room for the localized owner name beside the building coordinates. */
-  grid-template-columns: minmax(14rem, 1fr) minmax(0, 1.3fr) auto;
-  gap: 16px;
+  /* Give the localized owner and building their own row. A native select
+     can silently clip its selected label even when the page itself fits. */
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
+  gap: 8px 12px;
   background: #17493f;
   color: var(--paper);
   border: 1px solid #163d34;
   border-radius: 13px;
-  padding: 11px 20px 15px;
+  padding: 10px 16px 3px;
   box-shadow: 0 6px 12px #17372e16;
   margin: var(--space) 0;
 }
@@ -191,6 +192,7 @@
   min-width: 0;
 }
 .location label {
+  grid-template-columns: minmax(0, 1fr);
   color: #f5d894;
 }
 /* Native menus may paint a light surface even when the select requests a dark one. */
@@ -209,12 +211,14 @@
 }
 .shortcuts {
   display: flex;
+  flex-wrap: wrap;
+  grid-column: 1/-1;
   align-items: center;
-  justify-content: space-between;
+  justify-content: space-evenly;
   gap: 4px;
 }
 .shortcuts a {
-  padding: 10px 11px;
+  padding: 7px;
   font-size: 0.88rem;
   color: #fff4d8;
   text-decoration: none;
@@ -265,7 +269,7 @@
 .batch form {
   /* Reserve the native arrow and the longest group name on wide system fonts.
      The two-column mobile layout gives this selector its own row. */
-  grid-template-columns: minmax(14.5rem, 1.4fr) minmax(0, 1fr) minmax(0, 1fr);
+  grid-template-columns: minmax(16rem, 1.4fr) minmax(0, 1fr) minmax(0, 1fr);
   margin-top: 12px;
 }
 .batch input,
@@ -576,15 +580,6 @@
   .ranks {
     gap: 6px;
   }
-  /* Long headquarters names still need both coordinates beside the shortcuts. */
-  .location {
-    padding-inline: 10px;
-    column-gap: 8px;
-  }
-  .location select {
-    padding-inline: 5px;
-    font-size: 0.925rem;
-  }
   .batch button {
     padding-inline: 4px;
     font-size: 0.85rem;
@@ -617,6 +612,24 @@
     overflow: visible;
   }
 }
+/* Only the four Gold shortcuts fit alongside both selectors on a wide
+   desktop. RttR keeps the second row for the link to civilian workers. */
+@media (min-width: 1121px) {
+  .workspace:has(.location[data-edition='gold']) {
+    --nav: 104px;
+  }
+  :root:has(.location[data-edition='gold']) {
+    scroll-padding-top: 108px;
+  }
+  .location[data-edition='gold'] {
+    grid-template-columns: minmax(14rem, 1fr) minmax(18rem, 1.3fr) minmax(0, max-content);
+    gap: 16px;
+    padding: 11px 20px 15px;
+  }
+  .location[data-edition='gold'] .shortcuts {
+    grid-column: auto;
+  }
+}
 @media (max-width: 940px) {
   .columns {
     grid-template-columns: minmax(0, 1fr);
@@ -625,21 +638,6 @@
     position: static;
     max-height: none;
     overflow: visible;
-  }
-  .location {
-    grid-template-columns: 1fr 1.15fr;
-    gap: 8px 12px;
-    padding: 10px 16px 3px;
-  }
-  .shortcuts {
-    grid-column: 1/-1;
-    justify-content: space-evenly;
-  }
-  .shortcuts a {
-    padding: 7px;
-  }
-  :root {
-    scroll-padding-top: 146px;
   }
   .atlas {
     gap: 10px;
@@ -656,6 +654,26 @@
 @media (max-width: 1060px) {
   .snapshot {
     grid-column: 1/-1;
+  }
+}
+/* Keep the compact selectors until even a wide monospace HQ label
+   fits beside the player without truncating the coordinates. */
+@media (max-width: 760px) {
+  .location {
+    padding: 7px 10px 3px;
+    top: 0;
+    gap: 4px 8px;
+  }
+  .location label {
+    font-size: 0.73rem;
+  }
+  .location select {
+    padding: 7px 4px;
+    font-size: 0.9rem;
+  }
+  .shortcuts a {
+    padding: 8px;
+    font-size: 0.82rem;
   }
 }
 @media (max-width: 700px) {
@@ -689,22 +707,6 @@
     margin-bottom: 14px;
     gap: 14px;
   }
-  .location {
-    padding: 7px 10px 3px;
-    top: 0;
-    gap: 4px 8px;
-  }
-  .location label {
-    font-size: 0.73rem;
-  }
-  .location select {
-    padding: 7px 4px;
-    font-size: 0.9rem;
-  }
-  .shortcuts a {
-    padding: 8px;
-    font-size: 0.82rem;
-  }
   .batch form {
     grid-template-columns: minmax(9.5rem, 1fr) minmax(0, 1fr);
   }
@@ -736,7 +738,7 @@
     font-size: 0.98rem;
   }
 }
-@media (max-width: 500px) {
+@media (max-width: 600px) {
   .location {
     grid-template-columns: minmax(0, 1fr);
   }
@@ -753,7 +755,7 @@
     font-size: 0.79rem;
   }
   :root {
-    scroll-padding-top: 158px;
+    scroll-padding-top: 198px;
   }
 }
 @media (max-width: 460px) {
@@ -788,6 +790,19 @@
   }
 }
 @media (max-width: 420px) {
+  /* Do not subtract the label width from a native menu at phone widths.
+     In French the HQ name and both coordinates need the entire line. */
+  .location label {
+    display: grid;
+    gap: 1px;
+  }
+  .location select {
+    width: 100%;
+    font-size: 0.9rem;
+  }
+  :root {
+    scroll-padding-top: 220px;
+  }
   .snapshot {
     font-size: 0.75rem;
   }
@@ -831,7 +846,27 @@
   .location {
     position: static;
   }
-  :root {
+  :root,
+  :root:has(.location[data-edition='gold']) {
     scroll-padding-top: 8px;
   }
+}
+
+.availability {
+  display: block;
+  color: #325b52;
+  font-size: 0.76rem;
+  overflow-wrap: anywhere;
+}
+.goods .field:has(.availability) small {
+  grid-column: 2/-1;
+  grid-row: 2;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.4rem;
+}
+.goods .field:has(.availability) input {
+  grid-column: 4;
+  grid-row: 1;
 }

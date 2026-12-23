@@ -5,10 +5,10 @@ import type { ExportPanelProps } from './ExportPanelProps';
 import { Glyph } from './Glyph';
 
 /**
- * Ask about the existing backup and show the exact name DOS expects.
+ * Ask about the existing backup and show the proposed download name for the detected game.
  * The example has no backing file, so it only explains why saving is disabled.
  *
- * @param props - Document supplying the backup choice and DOS filename.
+ * @param props - Document supplying the backup choice and destination filename.
  * @returns A demo explanation or the backup checkbox and destination.
  */
 function BackupNotice({ doc }: EditorProps) {
@@ -28,7 +28,7 @@ function BackupNotice({ doc }: EditorProps) {
         {t.agree}
       </label>
       <div class="destination">
-        <span>{t.destination}</span>
+        <span>{doc.edition === 'rttr' ? 'RttR · SAV' : t.destination}</span>
         <strong data-testid="export-name">{doc.exportName}</strong>
       </div>
     </>

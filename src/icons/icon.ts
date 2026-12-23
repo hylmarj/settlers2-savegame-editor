@@ -1,4 +1,5 @@
-import type { ItemId } from '../model/ItemId';
+import type { StockKey } from '../model/StockKey';
+import { extraArtwork } from './extra';
 import { equipment } from './equipment';
 import { food } from './food';
 import { materials } from './materials';
@@ -7,7 +8,8 @@ import { tools } from './tools';
 import { svgImage } from './vector';
 
 /** A new inventory key without matching artwork must fail the build. */
-const artwork: Readonly<Record<ItemId, string>> = {
+const artwork: Readonly<Record<StockKey, string>> = {
+  ...extraArtwork,
   ...materials,
   ...food,
   ...tools,
@@ -15,7 +17,7 @@ const artwork: Readonly<Record<ItemId, string>> = {
   ...military,
 };
 
-const cache = new Map<ItemId, string>();
+const cache = new Map<StockKey, string>();
 
 /**
  * Return original, text-free art for an inventory entry. Cache by item rather
@@ -27,7 +29,7 @@ const cache = new Map<ItemId, string>();
  * @example
  * image.src = icon('boards');
  */
-export function icon(item: ItemId): string {
+export function icon(item: StockKey): string {
   const existing = cache.get(item);
   if (existing !== undefined) return existing;
   const image = svgImage('0 0 24 24', artwork[item]);

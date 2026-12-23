@@ -1,9 +1,9 @@
 import type { Building } from '../model/Building';
 import type { Change } from '../model/Change';
 import type { Inventory } from '../model/Inventory';
-import type { ItemId } from '../model/ItemId';
+import type { StockKey } from '../model/StockKey';
 import type { BatchPreview } from './BatchPreview';
-import type { BulkError } from './BulkError';
+import { isBulkError, type BulkError } from './BulkError';
 import type { BulkMode } from './BulkMode';
 import type { Entry } from './Entry';
 import { InventoryDraft } from './InventoryDraft';
@@ -83,7 +83,7 @@ export class EditSession {
    * @returns The exact current text.
    * @throws RangeError if the storage record is unknown.
    */
-  text(id: number, item: ItemId): string {
+  text(id: number, item: StockKey): string {
     return this.draft(id).text(item);
   }
 
@@ -96,7 +96,7 @@ export class EditSession {
    * @returns The usable quantity or null if the current text is invalid.
    * @throws RangeError if the storage record is unknown.
    */
-  value(id: number, item: ItemId): number | null {
+  value(id: number, item: StockKey): number | null {
     return this.draft(id).value(item);
   }
 
@@ -110,7 +110,7 @@ export class EditSession {
    * @returns Nothing. The new state is immediately available for review.
    * @throws RangeError if the storage record is unknown.
    */
-  edit(id: number, item: ItemId, text: string): void {
+  edit(id: number, item: StockKey, text: string): void {
     const current = this.draft(id);
     if (this.typing?.item !== item || this.typing.before.id !== id) this.commit();
     const before = this.typing?.before ?? current;
@@ -138,20 +138,20 @@ export class EditSession {
    * @param items - Inventory entries to select. Duplicate keys count once.
    * @param mode - Replace existing values or add to them.
    * @param amount - Untrimmed operand from the bulk editor.
-   * @returns Current and proposed totals or the same error code as apply.
+   * @returns Current and proposed totals or the same rejection as apply.
    * @throws RangeError if the storage record is unknown.
    * @example
    * const result = session.preview(3, ['logs', 'boards'], 'set', '50');
-   * if (typeof result !== 'string') console.log(result.after); // 100
+   * if (!isBulkError(result)) console.log(result.after); // 100
    */
   preview(
     id: number,
-    items: readonly ItemId[],
+    items: readonly StockKey[],
     mode: BulkMode,
     amount: string,
   ): BatchPreview | BulkError {
     const batch = prepareBatch(this.draft(id), items, mode, amount);
-    return typeof batch === 'string' ? batch : batch.preview;
+    return isBulkError(batch) ? batch : batch.preview;
   }
 
   /**
@@ -162,15 +162,15 @@ export class EditSession {
    * @param items - Inventory entries to modify.
    * @param mode - Replace existing values or add to them.
    * @param amount - Untrimmed operand from the bulk editor.
-   * @returns Null on success or the code of the first validation failure.
+   * @returns Null on success or the first validation failure.
    * @throws RangeError if the storage record is unknown.
    * @example
    * session.apply(3, ['logs', 'boards'], 'add', '50');
    */
-  apply(id: number, items: readonly ItemId[], mode: BulkMode, amount: string): BulkError | null {
+  apply(id: number, items: readonly StockKey[], mode: BulkMode, amount: string): BulkError | null {
     const current = this.draft(id);
     const batch = prepareBatch(current, items, mode, amount);
-    if (typeof batch === 'string') return batch;
+    if (isBulkError(batch)) return batch;
     this.record(current, current.withValues(batch.patch));
     return null;
   }

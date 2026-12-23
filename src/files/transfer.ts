@@ -1,5 +1,5 @@
 import type { FileDrop } from './FileDrop';
-import { canonicalName, relevantName } from './selection';
+import { canonicalName, relevantName, savName } from './selection';
 import { TransferError } from './TransferError';
 
 // Preserve the 1.0 preflight cutoff (22 + 50 * 141 bytes) to reject tiny
@@ -19,7 +19,8 @@ const releaseDelayMs = 60_000;
  * @example const bytes = await readSave(file);
  */
 export async function readSave(file: File): Promise<Uint8Array> {
-  if (file.size < minimumSize || file.size > maximumSize) throw new TransferError('size');
+  if (file.size < (savName(file.name) === file.name ? 32 : minimumSize) || file.size > maximumSize)
+    throw new TransferError('size');
   try {
     return new Uint8Array(await file.arrayBuffer());
   } catch (cause) {
@@ -94,7 +95,7 @@ export async function droppedFiles(data: DataTransfer): Promise<FileDrop> {
  * Dispatch a local download from an attached anchor. Remove the temporary
  * element even if the browser blocks the synthetic click.
  * @param url - Local object URL for the exported inventory.
- * @param name - Canonical DOS filename for the selected slot.
+ * @param name - Canonical DOS filename or validated RttR copy name.
  * @returns Nothing. A click cannot tell us whether the user kept the file.
  * @throws A browser exception if the link cannot be created or clicked.
  */
@@ -113,15 +114,15 @@ function clickDownload(url: string, name: string): void {
 /**
  * Request a local download of exactly the supplied byte range. The Blob
  * owns a copy, so subsequent edits cannot alter the requested file.
- * @param bytes - Validated inventory bytes for one slot.
- * @param name - Original or canonical inventory basename.
+ * @param bytes - Verified bytes for a Gold inventory or a complete RttR save.
+ * @param name - Selected download basename, with no directory components.
  * @returns Nothing. The browser can still cancel a dispatched download
  * without reporting an error. Ask the user to verify receipt separately.
  * @throws TransferError for invalid names or failed download setup.
  * @example download(bytes, 'TRANS900.DAT');
  */
 export function download(bytes: Uint8Array, name: string): void {
-  const canonical = canonicalName(name);
+  const canonical = canonicalName(name) ?? savName(name);
   if (!canonical) throw new TransferError('download');
   let url: string | undefined;
   try {

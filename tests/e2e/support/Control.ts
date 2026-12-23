@@ -7,6 +7,7 @@ export type Control =
   | 'editor'
   | 'exit'
   | 'filename'
+  | 'edition'
   | 'export-name'
   | 'export-error'
   | 'army-growth-indicator'

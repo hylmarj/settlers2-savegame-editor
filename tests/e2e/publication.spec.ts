@@ -1,5 +1,8 @@
+import { createHash } from 'node:crypto';
+import captures from '../../docs/images/captures.json' with { type: 'json' };
 import { expect, type Page } from '@playwright/test';
 import metadata from '../../package.json' with { type: 'json' };
+import { guideText } from '../../src/i18n/guide';
 import type { Language } from '../../src/i18n/Language';
 import { languages, dictionaries } from '../../src/i18n/locale';
 import { it } from './support/scenarios';
@@ -14,6 +17,45 @@ const origin = 'https://hylmarj.github.io/settlers2-savegame-editor/';
  */
 function route(code: Language | 'x-default'): string {
   return code === 'en' || code === 'x-default' ? '' : code + '/';
+}
+
+/**
+ * Check both the language of the resolved URL and the contents returned by the
+ * server. The digest manifest is recorded at capture time after verifying visible
+ * controls. A different locale has the same width and could share the same alt text.
+ * @param page - Loaded guide in the local Pages preview.
+ * @param code - Expected language, independently selected by the test.
+ * @returns A promise resolved after all three illustrations have been verified.
+ */
+async function expectIllustrations(page: Page, code: Language): Promise<void> {
+  const images = await page.locator('article img').evaluateAll((nodes) =>
+    nodes.map((node) => {
+      const { currentSrc, naturalWidth, alt } = node as HTMLImageElement;
+      return { currentSrc, naturalWidth, alt };
+    }),
+  );
+  const directory = new URL(code === 'en' ? '../images/' : '../../images/', page.url());
+  const suffix = code === 'en' ? '.png' : `-${code}.jpg`;
+  const screens = ['welcome', 'editor', 'rttr'] as const;
+  const t = dictionaries[code];
+  const alternatives = { welcome: t.start, editor: t.screenshot, rttr: guideText[code].screenshot };
+  expect(images).toEqual(
+    screens.map((screen) => ({
+      currentSrc: new URL(screen + suffix, directory).href,
+      naturalWidth: 1280,
+      alt: alternatives[screen],
+    })),
+  );
+  for (const [index, screen] of screens.entries()) {
+    const url = images[index]!.currentSrc;
+    const response = await page.request.get(url);
+    expect(response.ok(), url).toBe(true);
+    const digest = createHash('sha256')
+      .update(await response.body())
+      .digest('hex');
+    expect(captures[code], url).toHaveProperty(screen, digest);
+    await response.dispose();
+  }
 }
 
 /**
@@ -32,6 +74,7 @@ async function expectStaticPage(page: Page, code: Language, guide: boolean): Pro
   await expect(page).toHaveTitle(title);
   await expect(page.locator('h1')).toHaveText(title);
   await expect(page.locator('article')).toContainText('TRANS900.DAT');
+  await expect(page.locator('article')).toContainText('.sav');
   await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', url);
   await expect(page.locator('meta[property="og:url"]')).toHaveAttribute('content', url);
   await expect(page.locator('meta[property="og:image"]')).toHaveAttribute(
@@ -61,12 +104,21 @@ async function expectStaticPage(page: Page, code: Language, guide: boolean): Pro
     '@type': guide ? 'WebPage' : 'SoftwareApplication',
   });
   if (guide) {
-    expect(
-      await page
-        .locator('article img')
-        .evaluateAll((nodes) => nodes.map((node) => (node as HTMLImageElement).naturalWidth)),
-    ).toEqual([1280, 1280]);
+    await expect(page.locator('article')).toContainText(t.helpRttr);
+    const details = guideText[code];
+    for (const paragraph of [
+      details.example,
+      details.minimum,
+      details.harbor,
+      details.helpers,
+      details.copy,
+    ]) {
+      await expect(page.locator('article')).toContainText(paragraph);
+    }
+    await expectIllustrations(page, code);
   } else {
+    const image = code === 'en' ? 'editor.png' : `editor-${code}.jpg`;
+    expect(schema.screenshot).toBe(origin + 'images/' + image);
     expect(schema).toMatchObject({ softwareVersion: metadata.version, offers: { price: 0 } });
     expect(schema.downloadUrl).toContain(
       `/v${metadata.version}/Settlers-II-Editor-v${metadata.version}.html`,
@@ -109,7 +161,7 @@ it('opens a localized address and switches it without losing a draft', async ({ 
   await expect(editor.control('language')).toHaveValue('de');
   await editor.control('demo').click();
   await editor.enter('boards', 271);
-  for (const code of ['pl', 'es', 'uk', 'en'] as const) {
+  for (const code of ['pl', 'es', 'fr', 'uk', 'en'] as const) {
     await editor.language(code);
     await expect(editor.quantity('boards')).toHaveValue('271');
     await expect(page).toHaveURL('./' + route(code) + '?from=test#start');

@@ -1,5 +1,7 @@
 import { copyFile, mkdir, readFile, writeFile } from 'node:fs/promises';
-import { website, repository, directory, download } from '../src/i18n/publication.ts';
+import { languages as codes } from '../src/i18n/Language.ts';
+import { website, repository, directory, download, illustration } from '../src/i18n/publication.ts';
+import { guideText } from '../src/i18n/guide.ts';
 import { GOODS_LIMIT, RANK_LIMIT } from '../src/model/quantityLimits.ts';
 import metadata from '../package.json' with { type: 'json' };
 
@@ -14,7 +16,6 @@ if (token && !/^[a-zA-Z0-9_-]+$/.test(token)) {
   throw new Error('GOOGLE_SITE_VERIFICATION must contain only the HTML verification token');
 }
 const offline = await readFile('dist/Settlers-II-Gold-editor.html', 'utf8');
-const codes = ['en', 'cs', 'ru', 'uk', 'de', 'pl', 'es'];
 const texts = await Promise.all(
   codes.map(async (code) => (await import(`../src/i18n/${code}.ts`))[code]),
 );
@@ -22,18 +23,12 @@ const style = await readFile('scripts/guide.css', 'utf8');
 const target = 'dist/site/';
 const images = [
   'preview.png',
-  ...codes.flatMap((code) => [illustration(code, 'editor'), illustration(code, 'welcome')]),
+  ...codes.flatMap((code) => [
+    illustration(code, 'welcome'),
+    illustration(code, 'editor'),
+    illustration(code, 'rttr'),
+  ]),
 ];
-
-/**
- * Match the screenshot names written by the optional browser capture script.
- * @param {string} language Language of the visible controls.
- * @param {'welcome'|'editor'} screen Screen shown in the guide.
- * @returns {string} File name relative to the shared images directory.
- */
-function illustration(language, screen) {
-  return language === 'en' ? screen + '.png' : screen + '-' + language + '.jpg';
-}
 
 /**
  * Escape catalog content for text nodes and double-quoted attributes.
@@ -98,7 +93,7 @@ function head(t, route, alternate) {
           operatingSystem: 'Cross-platform',
           softwareVersion: metadata.version,
           offers: { '@type': 'Offer', price: 0, priceCurrency: 'EUR' },
-          screenshot: website + 'images/editor.png',
+          screenshot: website + 'images/' + illustration(t.locale, 'editor'),
           license: repository + '/blob/' + tag + '/LICENSE',
           downloadUrl: `${repository}/releases/download/${tag}/Settlers-II-Editor-${tag}.html`,
         }),
@@ -129,6 +124,7 @@ ${alternate}
  * @returns {string} Semantic content shared between the guide and the initial HTML.
  */
 function article(t, root, guide, links) {
+  const details = guideText[t.locale];
   const number = new Intl.NumberFormat(t.locale);
   const title = guide ? t.guideTitle : t.pageTitle;
   const action = guide ? '../' : './guide/';
@@ -146,15 +142,25 @@ function article(t, root, guide, links) {
   <h2>2. ${escape(t.choose)}</h2><p>${escape(t.chooseText)}</p>
   ${
     guide
-      ? `<p>${escape(t.helpOwner)}</p>
+      ? `<h3>Gold Edition</h3><p>${escape(t.helpOwner)}</p>
     <img src="${root}images/${illustration(t.locale, 'editor')}" alt="${escape(t.screenshot)}">
     <dl><dt>${escape(t.goods)}</dt><dd>${escape(goods)}</dd>
     <dt>${escape(t.soldiers)}</dt><dd>${escape(army)}</dd></dl>
-    <p>${escape(t.helpChanges)}</p>`
+    <p>${escape(t.helpChanges)}</p>
+    <h3>Return to the Roots</h3>
+    <p>${escape(t.helpRttr)}</p><p>${escape(details.harbor)}</p>
+    <p>${escape(details.example)}</p>
+    <img src="${root}images/${illustration(t.locale, 'rttr')}" alt="${escape(details.screenshot)}">
+    <p>${escape(details.minimum)}</p>`
       : ''
   }
   <h2>3. ${escape(t.play)}</h2><p>${escape(t.playText)}</p>
-  ${guide ? `<p>${escape(t.helpExport)}</p><p>${escape(t.helpCounts)}</p>` : ''}
+  ${
+    guide
+      ? `<p>${escape(t.helpExport)}</p><p>${escape(details.copy)}</p>
+  <p>${escape(details.helpers)}</p><p>${escape(t.helpCounts)}</p>`
+      : ''
+  }
   <h2>${escape(t.offline)}</h2><p>${escape(t.downloadTip)}</p>
   <nav><a href="${action}">${escape(label)}</a><a href="${download}">${escape(t.offline)}</a>
   <a href="${repository}">${escape(t.project)}</a><a href="${repository}/issues/new">${escape(t.report)}</a></nav>
