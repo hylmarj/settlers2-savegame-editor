@@ -131,6 +131,19 @@ export class EditSession {
   }
 
   /**
+   * Report the lower bound even when the operand is too large or malformed
+   * and the preview cannot supply a numeric result.
+   * @param id - Storage record number from the current save.
+   * @param items - Inventory entries selected for the batch.
+   * @param mode - Replace existing values or add to them.
+   * @returns The strictest selected minimum, or zero for an increment.
+   * @throws RangeError if the storage record is unknown.
+   */
+  minimumAmount(id: number, items: readonly StockKey[], mode: BulkMode): number {
+    return this.draft(id).batchMinimum(items, mode)?.minimum ?? 0;
+  }
+
+  /**
    * Preview all selected fields, including unchanged quantities. This reads
    * pending keystrokes without committing them or creating an undo step.
    *
@@ -162,7 +175,7 @@ export class EditSession {
    * @param items - Inventory entries to modify.
    * @param mode - Replace existing values or add to them.
    * @param amount - Untrimmed operand from the bulk editor.
-   * @returns Null on success or the first validation failure.
+   * @returns Null on success or the same rejection as the preview.
    * @throws RangeError if the storage record is unknown.
    * @example
    * session.apply(3, ['logs', 'boards'], 'add', '50');

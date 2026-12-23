@@ -4,6 +4,7 @@ import type { StockKey } from '../model/StockKey';
 import { extras, workers } from '../model/extra';
 import { itemIds } from '../model/items';
 import { limitFor } from '../model/limits';
+import type { BulkMode } from './BulkMode';
 import type { Entry } from './Entry';
 import { parseQuantity } from './parseQuantity';
 
@@ -24,6 +25,33 @@ export class InventoryDraft {
    */
   minimumFor(item: StockKey): number {
     return this.minimum[item] ?? 0;
+  }
+
+  /**
+   * Find the reservation or armored rank that sets the lower bound for a
+   * shared quantity. Break ties by stock key so reordering or translating
+   * the inventory cannot change which item the preview names.
+   *
+   * @param items - Fields selected for this building only.
+   * @param mode - A replacement must cover every floor. An increment starts at zero.
+   * @returns The highest positive floor and its item, or undefined if zero is allowed.
+   * @example draft.batchMinimum(['logs', 'boards'], 'set') // { item: 'boards', minimum: 2 }
+   */
+  batchMinimum(items: Iterable<StockKey>, mode: BulkMode) {
+    if (mode === 'add') return undefined;
+    let highest: { item: StockKey; minimum: number } | undefined;
+    for (const item of items) {
+      const minimum = this.minimumFor(item);
+      if (minimum === 0) continue;
+      if (
+        !highest ||
+        minimum > highest.minimum ||
+        (minimum === highest.minimum && item < highest.item)
+      ) {
+        highest = { item, minimum };
+      }
+    }
+    return highest;
   }
 
   /**

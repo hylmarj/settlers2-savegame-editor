@@ -30,6 +30,8 @@ export const pl = {
   history: {
     title: 'Historia wersji',
     current:
+      'W RttR podsumowanie uwzględnia typ gracza. Przy zmianach zbiorczych zobaczysz najwyższe wymagane minimum w grupie. Poprawiliśmy dwie czeskie nazwy stopni.',
+    dualFormat:
       'Edytor rozpoznaje zapisy gry Return to the Roots. Możesz w nich zmieniać zapasy oraz liczbę żołnierzy i pracowników poszczególnych zawodów. Dodano język francuski.',
     links:
       'Dodano język niemiecki, polski i hiszpański oraz osobne linki do każdej wersji językowej. Po zmianie języka wybrany budynek pozostaje widoczny na liście.',
@@ -202,6 +204,8 @@ export const pl = {
     'Nie masz jeszcze potwierdzonej kopii ostatnich zmian. Odrzucić zmiany? Wybierz Anuluj, aby wrócić i pobrać kopię lub potwierdzić pobranie.',
   blank:
     'Zmień dowolną liczbę, aby zobaczyć ją tutaj. Zmiany w różnych budynkach trafią do jednego pliku.',
+  computerEdits: 'Ta kopia zawiera zmiany u graczy sterowanych przez komputer ({players}).',
+  reviewPlayers: 'Przed zapisaniem sprawdź, których graczy dotyczą zmiany ({players}).',
   opposing: 'Kopia zawiera też zmiany u innego gracza.',
   invalid: 'Przed pobraniem popraw zaznaczone wartości.',
   fix: 'Popraw',

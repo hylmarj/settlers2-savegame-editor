@@ -31,6 +31,8 @@ export const fr = {
   history: {
     title: 'Historique des versions',
     current:
+      'Dans RttR, le récapitulatif tient compte du type de joueur. Les modifications groupées indiquent le minimum le plus élevé du groupe. Deux grades ont été corrigés en tchèque.',
+    dualFormat:
       "L'éditeur reconnaît les sauvegardes de Return to the Roots et permet d'y modifier les stocks, les soldats et les métiers civils. Le français est disponible.",
     links:
       "Ajout de l'allemand, du polonais et de l'espagnol. Chaque langue a sa propre adresse. Le bâtiment sélectionné reste visible lors du changement de langue.",
@@ -206,6 +208,9 @@ export const fr = {
     'Certaines modifications restent sans copie confirmée. Voulez-vous les abandonner ? Annulez pour revenir au téléchargement ou le confirmer.',
   blank:
     'Modifiez une quantité pour la voir ici. Les changements apportés à plusieurs bâtiments sont enregistrés dans un seul fichier.',
+  computerEdits:
+    'Cette copie contient des modifications pour des joueurs contrôlés par ordinateur ({players}).',
+  reviewPlayers: 'Avant de sauvegarder, vérifiez quels joueurs sont concernés ({players}).',
   opposing: 'Cette copie contient des modifications pour un autre joueur.',
   invalid: 'Corrigez les quantités signalées avant de télécharger la copie.',
   fix: 'Corriger',

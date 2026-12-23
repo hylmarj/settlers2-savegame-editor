@@ -34,6 +34,8 @@ export const en = {
   history: {
     title: 'Version history',
     current:
+      'RttR now checks player types when you review changes. Bulk edits show the highest minimum in the group. Two Czech rank names now match the game.',
+    dualFormat:
       'The editor now recognizes Return to the Roots saves and lets you edit goods, soldiers and civilian workers. French is available throughout the editor.',
     links:
       'German, Polish and Spanish are now available. Each language has its own link. Switching languages keeps the selected building in view.',
@@ -203,6 +205,8 @@ export const en = {
   discard:
     'You have edits without a confirmed copy. Discard these edits? Cancel to return and download or confirm your copy.',
   blank: 'Change a quantity to see it here. Edits to different buildings are saved in one file.',
+  computerEdits: 'This copy includes changes for computer-controlled players ({players}).',
+  reviewPlayers: 'Before saving, check whose inventories you changed ({players}).',
   opposing: 'This copy includes edits for another player.',
   invalid: 'Fix the highlighted quantities before downloading.',
   fix: 'Fix',

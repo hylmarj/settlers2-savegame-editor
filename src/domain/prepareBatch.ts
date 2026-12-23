@@ -47,6 +47,11 @@ export function prepareBatch(
   if (selected.size === 0) return 'invalid';
   const operand = parseQuantity(amount, groupLimit(selected));
   if (operand === null) return 'amount';
+  if (items.some((item) => draft.stock[item] === undefined)) return 'invalid';
+
+  // A single replacement must satisfy every selected reservation at once.
+  const floor = draft.batchMinimum(selected, mode);
+  if (floor && operand < floor.minimum) return { kind: 'minimum', ...floor };
 
   // Adding zero still checks every field. Keep spellings such as 0022 so a
   // numerically unchanged addition cannot consume an undo step.
@@ -58,9 +63,6 @@ export function prepareBatch(
     const current = draft.value(item);
     const result = mode === 'set' ? operand : increment(current, item, operand);
     if (typeof result === 'string') return result;
-    if (draft.stock[item] === undefined) return 'invalid';
-    const minimum = draft.minimumFor(item);
-    if (result < minimum) return { kind: 'minimum', item, minimum };
     before = before === null || current === null ? null : before + current;
     after += result;
     patch.set(item, preserveText ? draft.text(item) : String(result));

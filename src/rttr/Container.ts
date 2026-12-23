@@ -11,6 +11,9 @@ export function isRttr(bytes: Uint8Array) {
   return signature.every((byte, i) => bytes[i] === byte);
 }
 
+// PlayerState is serialized as Free, Occupied, Locked or AI. Only AI has extra settings.
+const controllerByState = [null, 'human', null, 'computer'] as const;
+
 /** Read the lobby slots, keeping empty seats so that owner indices never shift.
  * @param data - Exact player block from the outer file.
  * @param portraits - Containers 4.1 and later store a portrait index.
@@ -23,14 +26,15 @@ function players(data: Uint8Array, portraits: boolean) {
   const slots = [];
   for (let i = 0; i < size; i++) {
     const state = r.byte();
-    requireData(state <= 3);
-    if (state === 3) r.skip(2);
+    const controller = controllerByState[state];
+    requireData(controller !== undefined);
+    if (controller === 'computer') r.skip(2);
     let name = '';
-    if (state === 1 || state === 3) {
+    if (controller) {
       name = new TextDecoder().decode(r.take(r.int())).slice(0, 128);
       r.skip(portraits ? 10 : 6);
     }
-    slots.push({ state, name });
+    slots.push({ state, name, controller });
   }
   r.finish();
   return slots;

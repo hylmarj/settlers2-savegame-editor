@@ -2,6 +2,15 @@
 
 The original regression package found defects in a build with complete measured line coverage. This page ties the fixes to user-visible results. The [verification notes](verification.md) describe the checks that still require a game installation or physical device.
 
+## Version 2.0.1
+
+| Finding in 2.0.0 | Change | Regression checks |
+| --- | --- | --- |
+| A computer in the first slot was treated as the human | Read lobby roles, keep empty slots and name edited owners without assuming teams. Gold retains its existing convention. | [Lobby cases](../tests/unit/ui/ownerNotice.test.ts) and [browser checks](../tests/e2e/rttr.spec.ts) |
+| The Czech names of two ranks followed Gold in both games | Override the RttR labels for rows 22 and 24 without moving either row. | [Switch editions and verify the exported bytes](../tests/unit/ui/stockMessages.test.ts) |
+| A replacement reported the first blocked item | Find the largest floor among selected items before applying any changes. | [Batch validation](../tests/unit/domain/bulk.test.ts) and [browser checks](../tests/e2e/rttr.spec.ts) |
+| Pages could publish while the main check was running | Require the latest push run for the release commit on main to have succeeded. | [Tag resolution and workflow results](../scripts/pages-guard.test.mjs) |
+
 ## Review of the 2.0.0 release candidate
 
 | Finding | Change | Regression checks |

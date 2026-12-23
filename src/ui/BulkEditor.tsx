@@ -74,8 +74,7 @@ function rejectionText(
   }
   if (error !== 'amount') return t.bulkErrors[error];
   const limit = groupLimit(items);
-  const floors = doc.selected.minimum;
-  const minimum = mode === 'set' ? Math.max(...items.map((item) => floors?.[item] ?? 0)) : 0;
+  const minimum = doc.session.minimumAmount(doc.selected.id, items, mode);
   return minimum > limit
     ? numbers(t, t.bulkMinimum, { minimum })
     : numbers(t, t.bulkErrors.amount, { minimum, limit });

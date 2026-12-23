@@ -5,7 +5,7 @@ on:
   workflow_dispatch:
     inputs:
       tag:
-        description: Published release tag, for example v2.0.0
+        description: Published release tag, for example v2.0.1
         type: string
         required: true
 
@@ -22,7 +22,32 @@ jobs:
     timeout-minutes: 5
     permissions:
       contents: read
+      actions: read
     steps:
+      # Always enforce the policy from the main commit that started this run,
+      # including when the selected release predates the policy.
+      - name: Check out the Pages guard
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.sha }}
+          path: policy
+          sparse-checkout: scripts/pages-guard.mjs
+          sparse-checkout-cone-mode: false
+          persist-credentials: false
+
+      - name: Set up Node.js
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+          package-manager-cache: false
+
+      - name: Require a successful Check editor push on main for the tagged commit
+        id: verified
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ inputs.tag }}
+        run: node policy/scripts/pages-guard.mjs
+
       - name: Fetch the standalone HTML from the selected release
         env:
           GH_TOKEN: ${{ github.token }}
@@ -30,10 +55,6 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          if [[ ! "$TAG" =~ ^v(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)$ ]]; then
-            echo "::error::Use a release tag in the form v1.2.3."
-            exit 1
-          fi
           asset="Settlers-II-Editor-$TAG.html"
           if ! release=$(gh release view "$TAG" --repo "$GITHUB_REPOSITORY" --json isDraft,assets); then
             echo "::error::Cannot read the release for $TAG. A Git tag alone is insufficient. Check access and publish the release with $asset at $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/releases."
@@ -55,18 +76,12 @@ jobs:
           fi
           sha256sum editor.html
 
-      - name: Check out the site generator and guides from the release tag
+      - name: Check out the site generator and guides from the verified commit
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          ref: refs/tags/${{ inputs.tag }}
+          ref: ${{ steps.verified.outputs.commit }}
           path: source
           persist-credentials: false
-
-      - name: Set up Node.js
-        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
-        with:
-          node-version: 24
-          package-manager-cache: false
 
       - name: Assemble Pages from the published HTML and matching sources
         working-directory: source

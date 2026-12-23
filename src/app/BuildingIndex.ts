@@ -113,15 +113,17 @@ export class BuildingIndex {
   }
 
   /**
-   * Label a player according to the single-player convention. The save
-   * reader does not infer alliances or personal names from road ownership.
+   * Show the original slot number even when a lobby name is blank or shared.
+   * Only Gold uses a fixed slot convention for the local player.
    * @param owner - Zero-based player id.
    * @param t - Active translation catalog.
-   * @returns A one-based player number and the localized role.
+   * @returns A numbered label with the lobby name when known or the Gold role.
    */
   ownerLabel(owner: number, t: Dictionary): string {
-    const name = this.world.names?.[owner];
-    return t.player + ' ' + (owner + 1) + ' · ' + (name || (owner === 0 ? t.you : t.opponent));
+    const label = t.player + ' ' + (owner + 1);
+    if (!this.world.names) return label + ' · ' + (owner === 0 ? t.you : t.opponent);
+    const name = this.world.names[owner]?.trim();
+    return name ? label + ' · ' + name : label;
   }
 
   /**

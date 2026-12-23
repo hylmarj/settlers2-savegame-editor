@@ -1,8 +1,57 @@
 import { describe, expect, it } from '@jest/globals';
+import { EditSession } from '../../../src/domain/EditSession';
 import type { SessionView } from '../../../src/domain/SessionView';
 import { groups } from '../../../src/model/groups';
 import { goods, itemIds, ranks } from '../../../src/model/items';
-import { sessionFor, snapshot } from './fixtures';
+import { building, sessionFor, snapshot } from './fixtures';
+
+/**
+ * Give one HQ overlapping reservations and two ranks with armored soldiers.
+ * @returns A session with a second, unrestricted building to check isolation.
+ */
+function reservedSession(): EditSession {
+  const hq = building(0, { logs: 8, generals: 10 });
+  const minimum = { logs: 1, boards: 2, stones: 2, privates: 3, generals: 5 };
+  return new EditSession([{ ...hq, minimum }, building(7)]);
+}
+
+describe('Bulk reservations', () => {
+  it.each([
+    { items: ['logs', 'boards'], item: 'boards', minimum: 2 },
+    { items: ['boards', 'logs', 'boards'], item: 'boards', minimum: 2 },
+    { items: ['stones', 'boards'], item: 'boards', minimum: 2 },
+    { items: ['boards', 'stones'], item: 'boards', minimum: 2 },
+    { items: ['privates', 'generals'], item: 'generals', minimum: 5 },
+  ] as const)(
+    'reports the strictest floor for $items and accepts it in one undo step',
+    ({ items, item, minimum }) => {
+      const session = reservedSession();
+      const before = snapshot(session);
+      expect(session.minimumAmount(0, items, 'set')).toBe(minimum);
+      expect(session.minimumAmount(7, items, 'set')).toBe(0);
+      const rejection = { kind: 'minimum', item, minimum };
+      for (const amount of ['0', String(minimum - 1)]) {
+        expect(session.preview(0, items, 'set', amount)).toEqual(rejection);
+        expect(session.apply(0, items, 'set', amount)).toEqual(rejection);
+        expect(snapshot(session)).toEqual(before);
+      }
+
+      expect(session.apply(0, items, 'set', String(minimum))).toBeNull();
+      for (const key of items) expect(session.value(0, key)).toBe(minimum);
+      expect(session.undo()).toBe(0);
+      expect(snapshot(session)).toEqual(before);
+    },
+  );
+
+  it('allows an increment below every selected replacement minimum', () => {
+    const session = reservedSession();
+    const items = ['boards', 'generals'] as const;
+    expect(session.minimumAmount(0, items, 'add')).toBe(0);
+    expect(session.apply(0, items, 'add', '1')).toBeNull();
+    expect(session.value(0, 'boards')).toBe(23);
+    expect(session.value(0, 'generals')).toBe(11);
+  });
+});
 
 describe('EditSession.apply', () => {
   it.each([

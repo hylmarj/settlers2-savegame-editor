@@ -214,6 +214,16 @@ export class EditorPage {
   }
 
   /**
+   * Submit another value without reselecting a group or discarding form feedback.
+   * @param count - New quantity for the current scope and operation.
+   * @returns A promise resolved after the form receives the submission.
+   */
+  async submitBatchAmount(count: number): Promise<void> {
+    await this.control('amount').fill(String(count));
+    await this.control('apply').click();
+  }
+
+  /**
    * Apply one batch through the same controls used by the player.
    * @param scope - Target item group in the current building.
    * @param mode - Overwrite stock or add a delta.

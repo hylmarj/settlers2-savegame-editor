@@ -1,3 +1,4 @@
+import type { ranks } from '../model/items';
 import type { ExtraKey } from '../model/StockKey';
 import type { Language } from './Language';
 
@@ -360,14 +361,19 @@ export const rttr = {
  * internal keys by production stage. The names come from GoodConsts.cpp and
  * the client catalogs for 0.9.5 and ae98f3f4. French uses Jambon twice, so
  * identify the producer. Russian players may see either name for row 33.
+ * Czech inventory labels use the plural forms of the ranks in rttr-cs.po
+ * (e6903e5f). The Gold labels and the binary rank order stay independent.
  */
-export const rttrProducts = {
+export const rttrItemOverrides = {
   en: { ham: 'Meat', pigs: 'Ham' },
-  cs: { ham: 'Maso', pigs: 'Vepř' },
+  cs: { ham: 'Maso', pigs: 'Vepř', corporals: 'Desátníci', officers: 'Plukovníci' },
   de: { ham: 'Schinken', pigs: 'Fleisch' },
   es: { ham: 'Carne', pigs: 'Jamón' },
   fr: { ham: 'Jambon (boucherie)', pigs: 'Jambon (élevage)' },
   pl: { ham: 'Mięso', pigs: 'Szynka' },
   ru: { ham: 'Мясо', pigs: 'Окорок (ветчина)' },
   uk: { ham: "М'ясо", pigs: 'Окіст' },
-} as const satisfies Record<Language, Record<'ham' | 'pigs', string>>;
+} as const satisfies Record<
+  Language,
+  Record<'ham' | 'pigs', string> & Partial<Record<(typeof ranks)[number], string>>
+>;

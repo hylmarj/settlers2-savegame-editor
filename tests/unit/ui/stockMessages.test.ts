@@ -50,12 +50,16 @@ const wording = {
 
 /**
  * Check the field, its accessible name and its own review row together.
- * @param key - Stable key used for the same production stage in both editions.
+ * @param key - Stable key for the same production stage or rank in both editions.
  * @param label - Name shown by the selected edition and language.
  * @param amount - Unique quantity linking this label to the intended change.
  * @returns Nothing. A different or exchanged name fails the assertion.
  */
-function checkProduct(key: 'ham' | 'pigs', label: string, amount: number): void {
+function checkEntry(
+  key: 'ham' | 'pigs' | 'corporals' | 'officers',
+  label: string,
+  amount: number,
+): void {
   const field = quantity(key);
   expect(field.labels?.[0]?.textContent).toBe(label);
   expect(field.getAttribute('aria-label')).toBe(label);
@@ -66,19 +70,23 @@ function checkProduct(key: 'ham' | 'pigs', label: string, amount: number): void 
   ).toBe('0 → ' + amount);
 }
 
-it('keeps production labels tied to their bytes when switching from Gold to RttR and back', async () => {
+it('keeps product and rank labels tied to their bytes when switching from Gold to RttR and back', async () => {
   const { read, download, confirm } = mount();
   confirm.mockReturnValue(true);
   const gold = Buffer.from(createSave());
-  // The DOS inventory uses little-endian 16-bit fields at offsets 14 and 6.
+  // The DOS inventory uses little-endian 16-bit fields for goods and soldiers.
   gold.writeUInt16LE(37, fixtureLayout.inventories + 14);
   gold.writeUInt16LE(48, fixtureLayout.inventories + 6);
+  gold.writeUInt16LE(7, fixtureLayout.inventories + 108);
+  gold.writeUInt16LE(9, fixtureLayout.inventories + 112);
   const island = rttrFixture({ packed: false });
   const expected = Buffer.from(island.raw);
   // RttR stores separate visible, available and global quantities for each row.
   for (const [row, amount] of [
     [32, 37],
     [33, 48],
+    [island.goods + 22, 7],
+    [island.goods + 24, 9],
   ] as const) {
     const start = island.locations[1]! + 9 * row;
     expected.writeUInt32BE(amount, start);
@@ -91,12 +99,17 @@ it('keeps production labels tied to their bytes when switching from Gold to RttR
     await screen.findByTestId('editor');
     enter('ham', 37);
     enter('pigs', 48);
+    enter('corporals', 7);
+    enter('officers', 9);
     for (const language of languages) {
       choose('language', language);
       const [meat, ham] = wording[language];
       const names = dictionaries[language].items;
-      checkProduct('ham', rttr ? meat : names.ham, 37);
-      checkProduct('pigs', rttr ? ham : names.pigs, 48);
+      checkEntry('ham', rttr ? meat : names.ham, 37);
+      checkEntry('pigs', rttr ? ham : names.pigs, 48);
+      const czechRanks = rttr && language === 'cs';
+      checkEntry('corporals', czechRanks ? 'Desátníci' : names.corporals, 7);
+      checkEntry('officers', czechRanks ? 'Plukovníci' : names.officers, 9);
     }
     downloadCopy();
     const [file] = download.mock.calls.at(-1)!;

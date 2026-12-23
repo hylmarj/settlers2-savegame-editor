@@ -4,7 +4,7 @@
 
 **Sichere vor der ersten Änderung den gesamten Ordner `SAVE`.**
 
-[Editor auf Deutsch öffnen](https://hylmarj.github.io/settlers2-savegame-editor/de/) oder auf der [Release-Seite](https://github.com/hylmarj/settlers2-savegame-editor/releases) unter **Assets** die Datei `Settlers-II-Editor-v2.0.0.html` herunterladen. Die HTML-Datei kannst du ohne Internetverbindung direkt im Browser öffnen. Wähle im Sprachmenü oben rechts **Deutsch**. Die Auswahl des Gebäudes, deine Eingaben und die bisherigen Änderungen bleiben beim Sprachwechsel erhalten.
+[Editor auf Deutsch öffnen](https://hylmarj.github.io/settlers2-savegame-editor/de/) oder auf der [Release-Seite](https://github.com/hylmarj/settlers2-savegame-editor/releases) unter **Assets** die Datei `Settlers-II-Editor-v2.0.1.html` herunterladen. Die HTML-Datei kannst du ohne Internetverbindung direkt im Browser öffnen. Wähle im Sprachmenü oben rechts **Deutsch**. Die Auswahl des Gebäudes, deine Eingaben und die bisherigen Änderungen bleiben beim Sprachwechsel erhalten.
 
 Dein Spielstand bleibt auf deinem Gerät. Mit **Beispiel ausprobieren** kannst du dich mit der Karte und den Beständen vertraut machen. Für das Beispiel ist der Download deaktiviert.
 
@@ -22,7 +22,9 @@ Der Editor liest .sav-Dateien aus RttR mit der internen Version 9, 14 oder 15. I
 
 Über **Zivile Berufe** in der Gebäudeleiste gelangst du direkt zu den Berufen. **Schinken** stammt aus der Fleischerei, **Fleisch** aus der Schweinezucht.
 
-Das Minimum schützt reservierte Bestände und Soldaten, die bereits eine Rüstung tragen. Es gilt für einzelne Änderungen und für Gruppenänderungen.
+Das Minimum schützt reservierte Bestände und Soldaten, die bereits eine Rüstung tragen. Es gilt für einzelne Änderungen und für Gruppenänderungen. Sind ein Baumstamm und zwei Bretter reserviert, kannst du für die gesamte Gruppe mindestens 2 einstellen.
+
+Im Einzelspiel weist die Übersicht auf Änderungen bei Computerspielern hin, auch wenn du nicht an erster Stelle stehst. Spielen mehrere Menschen mit, siehst du die Namen aller Spieler, deren Bestände du geändert hast.
 
 Ein Hafen erscheint in der Liste, sobald er fertig gebaut ist. Ein Hafenplatz zeigt, wo du einen Hafen bauen kannst. In der Werft entstehen Schiffe.
 

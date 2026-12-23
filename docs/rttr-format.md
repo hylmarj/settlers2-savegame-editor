@@ -22,7 +22,13 @@ The TypeScript implementation follows the file layout. It does not distribute a 
 4. Only a completed HQ, warehouse or harbor with matching class, coordinates, owner and register entry can become editable. The harbor subset must also match the separate harbor register. Ship queues, expedition costs and reserve counters are traversed without creating extra stock. The reader consumes the Lua section as data and never executes it.
 5. The player records follow the map, events and optional economy handler. Distribution, build order and job queues can shift each global inventory. `snapshot.ts` walks these records and consumes the statistical and pact tails. A failed structural check refuses the document. The reader does not simulate or validate every gameplay rule.
 
+### Controller per slot
+
+The lobby and snapshot use the same `PlayerState` byte. Free (0) and locked (2) slots keep their positions. Occupied (1) means human and AI (3) means computer. Only the AI entry has two extra settings bytes before its name. The reader rejects unknown states and a different state in the matching snapshot slot. The controller array uses the original zero-based owner index even if some lobby slots are empty or a player has no buildings. The review reads these roles without writing them back or inferring alliances.
+
 ## Inventory order
+
+The Czech inventory uses plural forms of the [game's rank names](https://github.com/Return-To-The-Roots/languages/blob/e6903e5f1046f7ad16a62247df98a5421d1b77c8/rttr-cs.po). Job rows 22 and 24 retain their keys `corporals` and `officers` and display as **Desátníci** and **Plukovníci**. Translation does not affect the save layout.
 
 [The layout](../src/rttr/layout.ts) indexes the engine's goods and jobs separately, starting each at zero. Jobs begin after all 35 goods rows in snapshot 9 or 40 in snapshots 14 and 15. Wine and leather have independent switches. Their disabled rows remain in the file. Changing the menu order leaves the serialized order intact.
 
@@ -42,7 +48,7 @@ A normal row stores two unsigned 32-bit quantities and one policy byte. The disp
 | Imported | 20 | 18 | 73 |
 | Set to 25 | 25 | 23 | 78 |
 
-The minimum in this example is two. A value of two leaves zero available. The same lower bound applies to an individual field and to a bulk replacement. A rejected batch leaves the whole draft and undo history intact.
+The minimum in this example is two. A group replacement takes the largest such minimum across its selected rows, including armor constraints for soldiers. A value of two leaves zero available. The same lower bound applies to an individual field and to a bulk replacement. A rejected batch leaves the whole draft and undo history intact.
 
 For ordinary rows the minimum is `max(0, displayed - free)`. In snapshots 14 and 15 each soldier rank has two armored subsets. Its minimum is `max(armoredDisplayed, displayed - free + armoredFree)`. The first term protects the armored soldiers in the displayed count. The second keeps the free count large enough for the available armored soldiers. Export also checks the player-wide armored subset after combining changes across buildings. Newly added soldiers are ordinary soldiers. The editor leaves the armor counts unchanged. Grapes, wine, hides, leather, armor and their professions appear only when their production chain is active. The four water and shield aliases and the internal boat-carrier job retain their original bytes.
 

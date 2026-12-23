@@ -4,7 +4,7 @@
 
 **Antes de editar una partida, haz una copia de seguridad de toda la carpeta SAVE.**
 
-[Abre el editor en español](https://hylmarj.github.io/settlers2-savegame-editor/es/) o descarga `Settlers-II-Editor-v2.0.0.html` desde la sección **Assets** de [Releases](https://github.com/hylmarj/settlers2-savegame-editor/releases) y ábrelo en el navegador. El archivo funciona sin conexión. Si el editor aparece en otro idioma, elige **Español** en el menú superior. Al cambiar de idioma conservas el edificio seleccionado, los valores que estabas escribiendo y el historial de cambios.
+[Abre el editor en español](https://hylmarj.github.io/settlers2-savegame-editor/es/) o descarga `Settlers-II-Editor-v2.0.1.html` desde la sección **Assets** de [Releases](https://github.com/hylmarj/settlers2-savegame-editor/releases) y ábrelo en el navegador. El archivo funciona sin conexión. Si el editor aparece en otro idioma, elige **Español** en el menú superior. Al cambiar de idioma conservas el edificio seleccionado, los valores que estabas escribiendo y el historial de cambios.
 
 Los archivos permanecen en tu dispositivo. Si cierras la pestaña sin descargar una copia, perderás los cambios. **Probar un ejemplo** te permite practicar con datos ficticios. El ejemplo no admite descargas.
 
@@ -22,7 +22,9 @@ El editor admite archivos .sav de RttR con versión interna 9, 14 o 15. En los p
 
 En la barra del edificio, pulsa **Oficios civiles** para ir a la lista de profesiones. La **Carne** procede de la carnicería y el **Jamón** de la granja de cerdos.
 
-El mínimo protege las existencias reservadas y a los soldados que ya llevan armadura. Se aplica tanto a cambios individuales como a cambios en grupo.
+El mínimo protege las existencias reservadas y a los soldados que ya llevan armadura. Se aplica tanto a cambios individuales como a cambios en grupo. Si hay un tronco y dos tablas reservados, la cantidad mínima que puedes asignar a todo el grupo es 2.
+
+En una partida individual, el editor te avisa si cambias las existencias de jugadores controlados por el ordenador, aunque no seas el primer jugador. Si juegan varias personas, el resumen muestra los nombres de todos los jugadores afectados.
 
 El puerto aparece en la lista cuando termina su construcción. El punto portuario indica dónde se puede construir un puerto. En el astillero se construyen barcos.
 

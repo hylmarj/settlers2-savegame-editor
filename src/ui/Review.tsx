@@ -8,6 +8,7 @@ import { Glyph } from './Glyph';
 import { Edits } from './Edits';
 import { ArmyChanges } from './ArmyChanges';
 import { armyRows } from '../app/armyRows';
+import { ownerNotice } from './ownerNotice';
 import { ExportPanel } from './ExportPanel';
 
 /**
@@ -21,6 +22,7 @@ export function Review({ doc }: EditorProps) {
   const t = useContext(Locale);
   const changed = index.world.buildings.filter((b) => session.entriesFor(b.id).length > 0);
   const owners = new Set(changed.map((b) => b.owner));
+  const notice = ownerNotice(doc, owners, t);
   const armies = armyRows(doc, owners);
   const armyWarning = armies.some((row) => row.warn)
     ? numbers(t, t.armyGrowthIndicator, { limit: ARMY_WARNING_THRESHOLD })
@@ -78,9 +80,9 @@ export function Review({ doc }: EditorProps) {
         <ArmyChanges index={index} rows={armies} />
         <Edits doc={doc} buildings={changed} select={reveal} />
       </div>
-      {changed.some((b) => b.owner !== 0) && (
-        <p class="notice" data-testid="opponent">
-          {t.opposing}
+      {notice && (
+        <p class="notice" data-testid={notice.id}>
+          {notice.text}
         </p>
       )}
       {firstInvalid && (
