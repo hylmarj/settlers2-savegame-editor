@@ -4,9 +4,10 @@ import { website, repository, directory, download, illustration } from '../src/i
 import { guideText } from '../src/i18n/guide.ts';
 import { GOODS_LIMIT, RANK_LIMIT } from '../src/model/quantityLimits.ts';
 import metadata from '../package.json' with { type: 'json' };
+import { verifyAsset } from './release-asset.mjs';
 
-// Run directly with Node, including in the deployment job without node_modules.
-// Import data only. The interactive code comes from the published HTML asset.
+// The interactive editor comes from the matching standalone build. Check it
+// before writing any localized output, including when regenerating only the guides.
 const tag = 'v' + metadata.version;
 if (process.env.RELEASE_TAG && process.env.RELEASE_TAG !== tag) {
   throw new Error('Release tag does not match package.json');
@@ -15,7 +16,10 @@ const token = process.env.GOOGLE_SITE_VERIFICATION?.trim();
 if (token && !/^[a-zA-Z0-9_-]+$/.test(token)) {
   throw new Error('GOOGLE_SITE_VERIFICATION must contain only the HTML verification token');
 }
-const offline = await readFile('dist/Settlers-II-Gold-editor.html', 'utf8');
+const builtHtml = await readFile('dist/Settlers-II-Gold-editor.html');
+const receipt = JSON.parse(await readFile('dist/standalone.json', 'utf8'));
+verifyAsset(builtHtml, metadata.version, receipt);
+const offline = builtHtml.toString('utf8');
 const texts = await Promise.all(
   codes.map(async (code) => (await import(`../src/i18n/${code}.ts`))[code]),
 );

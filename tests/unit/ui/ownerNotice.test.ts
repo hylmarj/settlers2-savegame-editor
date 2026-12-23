@@ -1,6 +1,7 @@
 import { describe, expect, it } from '@jest/globals';
 import { BuildingIndex } from '../../../src/app/BuildingIndex';
 import { demoWorld } from '../../../src/app/Demo';
+import { EditorDocument } from '../../../src/app/EditorDocument';
 import { openSave } from '../../../src/core/openSave';
 import { cs } from '../../../src/i18n/cs';
 import { en } from '../../../src/i18n/en';
@@ -9,11 +10,11 @@ import { rttrFixture } from '../../fixtures/rttr';
 
 /** Decode the complete lobby and storage registers without mounting the view.
  * @param options - Fixture version and slot order to serialize.
- * @returns The same edition and building index used by Review.
+ * @returns An unmodified document with the initial selection used by the editor.
  */
 function island(options: Parameters<typeof rttrFixture>[0]) {
-  const { world, edition } = openSave(rttrFixture({ packed: false, ...options }).bytes);
-  return { edition, index: new BuildingIndex(world) };
+  const { bytes } = rttrFixture({ packed: false, ...options });
+  return EditorDocument.fromGame(openSave(bytes), 'Island.sav');
 }
 
 describe('Player notices', () => {
@@ -27,7 +28,8 @@ describe('Player notices', () => {
     const doc = island({ version, players: ['computer', 'human'] });
     expect(Object.isFrozen(doc.index.world.controllers)).toBe(true);
     expect(doc.index.world.controllers).toEqual(['computer', 'human', null]);
-    expect(ownerNotice(doc, new Set([1]), en)).toBeUndefined();
+    expect(doc.selected.owner).toBe(1);
+    expect(ownerNotice(doc, new Set([doc.selected.owner]), en)).toBeUndefined();
     for (const owners of [[0], [0, 1]]) {
       expect(ownerNotice(doc, new Set(owners), en)).toEqual({
         id: 'opponent',
@@ -57,6 +59,15 @@ describe('Player notices', () => {
     expect(ownerNotice(doc, new Set([0, 1]), cs)?.text.replace(/\s+/gu, ' ')).toBe(
       cs.reviewPlayers.replace('{players}', 'Hráč 1 · Kai a Hráč 2 · Ada'),
     );
+  });
+
+  it('warns about the initial selection when the sole human has lost all storage', () => {
+    const doc = island({ players: ['computer', 'computer', 'human'] });
+    expect(doc.selected.owner).toBe(0);
+    expect(ownerNotice(doc, new Set([doc.selected.owner]), en)).toEqual({
+      id: 'opponent',
+      text: en.computerEdits.replace('{players}', 'Player 1 · Kai'),
+    });
   });
 
   it('counts a second human even when that player owns no warehouse or headquarters', () => {

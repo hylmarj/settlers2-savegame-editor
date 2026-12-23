@@ -31,6 +31,8 @@ export const fr = {
   history: {
     title: 'Historique des versions',
     current:
+      "En solo dans RttR, l'éditeur ouvre en priorité votre quartier général. Les trois premiers grades sont désormais Tireurs, Affranchis et Sous-officiers.",
+    review:
       'Dans RttR, le récapitulatif tient compte du type de joueur. Les modifications groupées indiquent le minimum le plus élevé du groupe. Deux grades ont été corrigés en tchèque.',
     dualFormat:
       "L'éditeur reconnaît les sauvegardes de Return to the Roots et permet d'y modifier les stocks, les soldats et les métiers civils. Le français est disponible.",

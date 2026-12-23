@@ -4,7 +4,7 @@ import { screen } from '@testing-library/preact';
 import { TextDecoder } from 'node:util';
 import { rttrFixture } from '../../fixtures/rttr';
 import { choose, click, control, enter, mount, pick, quantity } from './fixture';
-import { rttr } from '../../../src/i18n/rttr';
+import { rttrVocabulary } from '../../fixtures/rttrVocabulary';
 import { openSave } from '../../../src/core/openSave';
 
 // jsdom supplies DOM controls but lacks the browser's UTF-8 decoder.
@@ -26,7 +26,7 @@ it('preserves transit reservations through edits, validation, translation and do
   expect(document.getElementById('original-boards')?.textContent).toContain('Available 118');
   choose('language', 'fr');
   enter('builders', 42);
-  expect(quantity('builders').getAttribute('aria-label')).toBe(rttr.fr.builders);
+  expect(quantity('builders').getAttribute('aria-label')).toBe(rttrVocabulary.builders.labels.fr);
   click('agree');
   click('save');
   const [file, name] = download.mock.calls[0]!;

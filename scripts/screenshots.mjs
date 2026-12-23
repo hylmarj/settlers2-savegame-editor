@@ -5,7 +5,7 @@ import { languages } from '../src/i18n/Language.ts';
 import { illustration } from '../src/i18n/publication.ts';
 import { chromium } from 'playwright';
 import { runnerImport } from 'vite';
-import { rttr } from '../src/i18n/rttr.ts';
+import { rttr, rttrItemOverrides } from '../src/i18n/rttr.ts';
 import { resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 
@@ -27,7 +27,10 @@ async function capture(page, language, screen) {
   const label =
     screen === 'welcome' ? page.getByTestId('demo') : page.locator('label[for="boards"]');
   await label.waitFor({ state: 'visible' });
-  assert.equal((await label.innerText()).trim(), screen === 'welcome' ? t.example : t.items.boards);
+  // A harbor and a DOS headquarters can use different names in one language.
+  const boards =
+    screen === 'rttr' ? (rttrItemOverrides[language].boards ?? t.items.boards) : t.items.boards;
+  assert.equal((await label.innerText()).trim(), screen === 'welcome' ? t.example : boards);
   await page.evaluate(() => Promise.all(Array.from(document.images, (image) => image.decode())));
   const clip = screen === 'rttr' ? await frameHarbor(page, language) : undefined;
   if (!clip) await page.evaluate(() => scrollTo(0, 0));

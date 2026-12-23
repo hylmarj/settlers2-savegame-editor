@@ -1,6 +1,6 @@
 {
   "name": "settlers2-savegame-editor",
-  "version": "2.0.1",
+  "version": "2.0.2",
   "description": "Offline inventory and army editor for The Settlers II Gold Edition, DOS 1.51 and Return to the Roots",
   "private": true,
   "license": "MIT",
@@ -27,7 +27,7 @@
     "docs": "node scripts/docs.mjs",
     "check": "npm run format:check && npm run lint && npm run test:pages && npm run test:risk && npm run risk && npm run build && npm run test:docs && npm run docs && npm run e2e",
     "risk": "npm run coverage && node scripts/risk.mjs",
-    "test:pages": "node --test scripts/pages-guard.test.mjs",
+    "test:pages": "node --test scripts/pages-guard.test.mjs scripts/release-asset.test.mjs",
     "test:risk": "node --test scripts/risk.test.mjs",
     "test:docs": "node --test scripts/docs.test.mjs",
     "test:saves": "node scripts/real-saves.mjs dist/Settlers-II-Gold-editor.html"

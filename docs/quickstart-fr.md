@@ -4,7 +4,7 @@
 
 **Faites une copie de tout le dossier SAVE avant de commencer.** Enregistrez votre partie, quittez le jeu et conservez la copie en lieu sûr. Les fichiers restent sur votre appareil. Fermer la page entraîne la perte des modifications qui n'ont pas été téléchargées.
 
-Pour travailler sans Internet, téléchargez `Settlers-II-Editor-v2.0.1.html` dans la rubrique **Assets** de la [page des versions](https://github.com/hylmarj/settlers2-savegame-editor/releases). Ouvrez le fichier dans votre navigateur. Si l'interface est en anglais, choisissez **Français** dans le menu en haut à droite. Le bâtiment sélectionné, les valeurs saisies et l'historique restent en mémoire quand vous changez de langue. **Essayer un exemple** ouvre des données fictives. Le téléchargement est désactivé pour cet exemple.
+Pour travailler sans Internet, téléchargez `Settlers-II-Editor-v2.0.2.html` dans la rubrique **Assets** de la [page des versions](https://github.com/hylmarj/settlers2-savegame-editor/releases). Ouvrez le fichier dans votre navigateur. Si l'interface est en anglais, choisissez **Français** dans le menu en haut à droite. Le bâtiment sélectionné, les valeurs saisies et l'historique restent en mémoire quand vous changez de langue. **Essayer un exemple** ouvre des données fictives. Le téléchargement est désactivé pour cet exemple.
 
 ![Premiers pas](images/welcome-fr.jpg)
 
@@ -21,7 +21,7 @@ Dans la barre de sélection du bâtiment, cliquez sur **Métiers civils** pour a
 
 Le minimum protège les stocks réservés et les soldats qui portent déjà une armure. Il vaut pour les modifications individuelles et groupées. Si une bûche et deux planches sont réservées, la valeur minimale pour tout le groupe est de 2.
 
-En solo, le récapitulatif signale les modifications chez les joueurs contrôlés par ordinateur, même si vous ne figurez pas en tête de liste. Si plusieurs personnes jouent, il indique le nom de tous les joueurs concernés.
+Si vous êtes le seul joueur humain, l'éditeur sélectionne votre quartier général en priorité. Si vous l'avez perdu, il ouvre votre premier entrepôt ou port disponible. En solo, le récapitulatif signale les modifications chez les joueurs contrôlés par ordinateur, même si vous ne figurez pas en tête de liste. Si plusieurs personnes jouent, il indique le nom de tous les joueurs concernés.
 
 Le port apparaît dans la liste une fois sa construction terminée. Un emplacement portuaire indique où vous pouvez construire un port. Le chantier naval sert à construire des navires.
 

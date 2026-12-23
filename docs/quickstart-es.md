@@ -4,7 +4,7 @@
 
 **Antes de editar una partida, haz una copia de seguridad de toda la carpeta SAVE.**
 
-[Abre el editor en español](https://hylmarj.github.io/settlers2-savegame-editor/es/) o descarga `Settlers-II-Editor-v2.0.1.html` desde la sección **Assets** de [Releases](https://github.com/hylmarj/settlers2-savegame-editor/releases) y ábrelo en el navegador. El archivo funciona sin conexión. Si el editor aparece en otro idioma, elige **Español** en el menú superior. Al cambiar de idioma conservas el edificio seleccionado, los valores que estabas escribiendo y el historial de cambios.
+[Abre el editor en español](https://hylmarj.github.io/settlers2-savegame-editor/es/) o descarga `Settlers-II-Editor-v2.0.2.html` desde la sección **Assets** de [Releases](https://github.com/hylmarj/settlers2-savegame-editor/releases) y ábrelo en el navegador. El archivo funciona sin conexión. Si el editor aparece en otro idioma, elige **Español** en el menú superior. Al cambiar de idioma conservas el edificio seleccionado, los valores que estabas escribiendo y el historial de cambios.
 
 Los archivos permanecen en tu dispositivo. Si cierras la pestaña sin descargar una copia, perderás los cambios. **Probar un ejemplo** te permite practicar con datos ficticios. El ejemplo no admite descargas.
 
@@ -15,16 +15,16 @@ Los archivos permanecen en tu dispositivo. Si cierras la pestaña sin descargar 
 El editor admite archivos .sav de RttR con versión interna 9, 14 o 15. En los puertos, almacenes y cuarteles generales también puedes cambiar el número de trabajadores de cada oficio. Los recursos y oficios adicionales dependen de los complementos activos.
 
 1. Guarda la partida, sal del juego y haz una copia de seguridad fuera de la carpeta `SAVE`. Arrastra el archivo `.sav` al editor o pulsa **Abrir partida**. El editor reconoce el juego. Comprueba el juego, el jugador y las coordenadas del edificio.
-2. Cambia la cantidad de tablas en un puerto. Si hay 20 y quedan 18 disponibles, al introducir 25 quedarán 23 disponibles. Las dos tablas reservadas seguirán reservadas. El total del jugador aumentará en cinco. Las expediciones en curso y las unidades fuera del almacén se mantienen intactas.
+2. Cambia la cantidad de tablones en un puerto. Si hay 20 y quedan 18 disponibles, al introducir 25 quedarán 23 disponibles. Los dos tablones reservados seguirán reservados. El total del jugador aumentará en cinco. Las expediciones en curso y las unidades fuera del almacén se mantienen intactas.
 3. Revisa los cambios, confirma que tienes una copia de seguridad y descarga el archivo. Comprueba la descarga. Guarda el nuevo archivo `.sav` junto al original con un nombre distinto y ábrelo en la versión correspondiente de RttR. Revisa las existencias del edificio y el total del jugador. Guarda la partida y vuelve a cargarla. Si algo falla, recupera la copia de seguridad. Cambiar la extensión no convierte un archivo DAT en SAV ni al revés.
 
-![Puerto de RttR tras modificar las tablas. Total 25, disponibles 23, mínimo 2.](images/rttr-es.jpg)
+![Puerto de RttR tras modificar los tablones. Total 25, disponibles 23, mínimo 2.](images/rttr-es.jpg)
 
 En la barra del edificio, pulsa **Oficios civiles** para ir a la lista de profesiones. La **Carne** procede de la carnicería y el **Jamón** de la granja de cerdos.
 
-El mínimo protege las existencias reservadas y a los soldados que ya llevan armadura. Se aplica tanto a cambios individuales como a cambios en grupo. Si hay un tronco y dos tablas reservados, la cantidad mínima que puedes asignar a todo el grupo es 2.
+El mínimo protege las existencias reservadas y a los soldados que ya llevan armadura. Se aplica tanto a cambios individuales como a cambios en grupo. Si hay una unidad de madera y dos tablones reservados, la cantidad mínima que puedes asignar a todo el grupo es 2.
 
-En una partida individual, el editor te avisa si cambias las existencias de jugadores controlados por el ordenador, aunque no seas el primer jugador. Si juegan varias personas, el resumen muestra los nombres de todos los jugadores afectados.
+Si eres el único jugador humano, el editor selecciona primero tu cuartel general. Si lo has perdido, abre tu primer almacén o puerto disponible. En una partida individual, el editor te avisa si cambias las existencias de jugadores controlados por el ordenador, aunque no seas el primer jugador. Si juegan varias personas, el resumen muestra los nombres de todos los jugadores afectados.
 
 El puerto aparece en la lista cuando termina su construcción. El punto portuario indica dónde se puede construir un puerto. En el astillero se construyen barcos.
 

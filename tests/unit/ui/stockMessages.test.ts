@@ -5,7 +5,9 @@ import { TextDecoder } from 'node:util';
 import { dictionaries, languages } from '../../../src/i18n/locale';
 import type { Language } from '../../../src/i18n/Language';
 import { createSave, fixtureLayout } from '../../fixtures/createSave';
+import { inventoryContract } from '../../fixtures/inventoryContract';
 import { rttrFixture } from '../../fixtures/rttr';
+import { rttrVocabulary } from '../../fixtures/rttrVocabulary';
 import {
   batch,
   choose,
@@ -36,86 +38,112 @@ async function openIsland(
   await screen.findByTestId('editor');
 }
 
-/** Independent vocabulary for the two production stages and the worker preview. */
-const wording = {
-  en: ['Meat', 'Ham', 'professions'],
-  cs: ['Maso', 'Vepř', 'profesí'],
-  de: ['Schinken', 'Fleisch', 'Berufe'],
-  es: ['Carne', 'Jamón', 'oficios'],
-  fr: ['Jambon (boucherie)', 'Jambon (élevage)', 'métiers'],
-  ru: ['Мясо', 'Окорок (ветчина)', 'профессий'],
-  uk: ["М'ясо", 'Окіст', 'професій'],
-  pl: ['Mięso', 'Szynka', 'zawodów'],
-} as const satisfies Record<Language, readonly [string, string, string]>;
+/** The profession preview uses this term even when the file has no optional jobs. */
+const professionTerm = {
+  en: 'professions',
+  cs: 'profesí',
+  de: 'Berufe',
+  es: 'oficios',
+  fr: 'métiers',
+  ru: 'профессий',
+  uk: 'професій',
+  pl: 'zawodów',
+} as const satisfies Record<Language, string>;
+
+// These products and ranks share editor keys but have different wire positions
+// and, in some languages, different names in the two games.
+const changedKeys = [
+  'ham',
+  'pigs',
+  'privates',
+  'corporals',
+  'sergeants',
+  'officers',
+  'generals',
+] as const;
 
 /**
- * Check the field, its accessible name and its own review row together.
- * @param key - Stable key for the same production stage or rank in both editions.
- * @param label - Name shown by the selected edition and language.
- * @param amount - Unique quantity linking this label to the intended change.
- * @returns Nothing. A different or exchanged name fails the assertion.
+ * Build a reference export for each edition without invoking either encoder's
+ * inventory logic. The first private count differs between the two fixtures.
+ * @returns Original SAV, both expected downloads and the names and counts to check.
  */
-function checkEntry(
-  key: 'ham' | 'pigs' | 'corporals' | 'officers',
-  label: string,
-  amount: number,
+function expectedChanges() {
+  const gold = Buffer.from(createSave());
+  const island = rttrFixture({ packed: false, version: 15 });
+  const expected = Buffer.from(island.raw);
+  const changes = changedKeys.map((key) => {
+    const [, offset, goldLabels] = inventoryContract.find(([item]) => item === key)!;
+    const { row, labels } = rttrVocabulary[key];
+    const value = 100 + row;
+    const dos = fixtureLayout.inventories + offset;
+    const beforeGold = gold.readUInt16LE(dos);
+    gold.writeUInt16LE(value, dos);
+
+    // Keep the reservation and update the player's total by the same delta.
+    const start = island.locations[1]! + 9 * row;
+    const total = island.totals[0]! + 4 * row;
+    const beforeRttr = expected.readUInt32BE(start);
+    const delta = value - beforeRttr;
+    expected.writeUInt32BE(value, start);
+    expected.writeUInt32BE(expected.readUInt32BE(start + 4) + delta, start + 4);
+    expected.writeUInt32BE(expected.readUInt32BE(total) + delta, total);
+
+    return {
+      key,
+      value,
+      gold: { before: beforeGold, labels: goldLabels },
+      rttr: { before: beforeRttr, labels },
+    };
+  });
+  return { changes, bytes: island.bytes, downloads: { gold, rttr: island.encode(expected) } };
+}
+
+/**
+ * Check field text, accessible name, and the change list against the same
+ * independently reviewed vocabulary after each language switch.
+ * @param changes - Expected counts and names for both editions.
+ * @param edition - Edition currently open in the shared application instance.
+ * @param language - Language selected in the editor.
+ * @returns Nothing. Any missing, duplicated or swapped label fails the check.
+ */
+function checkEntries(
+  changes: ReturnType<typeof expectedChanges>['changes'],
+  edition: 'gold' | 'rttr',
+  language: Language,
 ): void {
-  const field = quantity(key);
-  expect(field.labels?.[0]?.textContent).toBe(label);
-  expect(field.getAttribute('aria-label')).toBe(label);
   const review = [...control('changes').querySelectorAll('button.change')];
-  expect(
-    review.find((button) => button.querySelector('span')?.textContent === label)?.querySelector('b')
-      ?.textContent,
-  ).toBe('0 → ' + amount);
+  expect(review).toHaveLength(changes.length);
+  for (const change of changes) {
+    const { before, labels } = change[edition];
+    const label = labels[language];
+    const field = quantity(change.key);
+    expect(field.labels?.[0]?.textContent).toBe(label);
+    expect(field.getAttribute('aria-label')).toBe(label);
+    expect(field.value).toBe(String(change.value));
+    const entry = review.find((button) => button.querySelector('span')?.textContent === label);
+    expect(entry?.querySelector('b')?.textContent).toBe(before + ' → ' + change.value);
+  }
 }
 
 it('keeps product and rank labels tied to their bytes when switching from Gold to RttR and back', async () => {
   const { read, download, confirm } = mount();
   confirm.mockReturnValue(true);
-  const gold = Buffer.from(createSave());
-  // The DOS inventory uses little-endian 16-bit fields for goods and soldiers.
-  gold.writeUInt16LE(37, fixtureLayout.inventories + 14);
-  gold.writeUInt16LE(48, fixtureLayout.inventories + 6);
-  gold.writeUInt16LE(7, fixtureLayout.inventories + 108);
-  gold.writeUInt16LE(9, fixtureLayout.inventories + 112);
-  const island = rttrFixture({ packed: false });
-  const expected = Buffer.from(island.raw);
-  // RttR stores separate visible, available and global quantities for each row.
-  for (const [row, amount] of [
-    [32, 37],
-    [33, 48],
-    [island.goods + 22, 7],
-    [island.goods + 24, 9],
-  ] as const) {
-    const start = island.locations[1]! + 9 * row;
-    expected.writeUInt32BE(amount, start);
-    expected.writeUInt32BE(amount, start + 4);
-    expected.writeUInt32BE(200 + amount, island.totals[0]! + 4 * row);
-  }
-  for (const rttr of [false, true, false]) {
-    if (rttr) read.mockResolvedValueOnce(island.bytes);
-    pick('file', rttr ? 'Island.sav' : 'TRANS900.DAT');
+  const { changes, bytes, downloads } = expectedChanges();
+  for (const edition of ['gold', 'rttr', 'gold'] as const) {
+    if (edition === 'rttr') read.mockResolvedValueOnce(bytes);
+    pick('file', edition === 'rttr' ? 'Island.sav' : 'TRANS900.DAT');
     await screen.findByTestId('editor');
-    enter('ham', 37);
-    enter('pigs', 48);
-    enter('corporals', 7);
-    enter('officers', 9);
+    for (const { key, value } of changes) enter(key, value);
     for (const language of languages) {
       choose('language', language);
-      const [meat, ham] = wording[language];
-      const names = dictionaries[language].items;
-      checkEntry('ham', rttr ? meat : names.ham, 37);
-      checkEntry('pigs', rttr ? ham : names.pigs, 48);
-      const czechRanks = rttr && language === 'cs';
-      checkEntry('corporals', czechRanks ? 'Desátníci' : names.corporals, 7);
-      checkEntry('officers', czechRanks ? 'Plukovníci' : names.officers, 9);
+      checkEntries(changes, edition, language);
     }
     downloadCopy();
     const [file] = download.mock.calls.at(-1)!;
-    expect(Buffer.from(file).equals(rttr ? island.encode(expected) : gold)).toBe(true);
+    expect(Buffer.from(file).equals(downloads[edition])).toBe(true);
     click('exit');
   }
+  expect(download).toHaveBeenCalledTimes(3);
 });
 
 const floors = [
@@ -170,7 +198,11 @@ it.each(languages.flatMap((language) => floors.map((floor) => ({ language, ...fl
     );
     batch(group, 'set', minimum - 1);
     expect(control('bulk-error').textContent).toBe(
-      t.items[item] + ' · ' + t.bulkMinimum.replace('{minimum}', String(minimum)) + ' ' + t[reason],
+      rttrVocabulary[item].labels[language] +
+        ' · ' +
+        t.bulkMinimum.replace('{minimum}', String(minimum)) +
+        ' ' +
+        t[reason],
     );
     expect(control('amount').getAttribute('aria-invalid')).toBe('true');
     expect(quantity(item).value).toBe(original);
@@ -219,7 +251,7 @@ it.each(['set', 'add'] as const)(
     for (const language of languages) {
       choose('language', language);
       const copy = control('bulk-preview').querySelector('span')?.textContent;
-      expect(copy).toContain(wording[language][2]);
+      expect(copy).toContain(professionTerm[language]);
       expect(copy).toContain('26');
       expect(copy).toContain('12');
       if (mode === 'add') expect(copy).toContain('312');

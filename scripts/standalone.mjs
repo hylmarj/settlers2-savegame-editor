@@ -1,4 +1,6 @@
 import { readFile, writeFile } from 'node:fs/promises';
+import metadata from '../package.json' with { type: 'json' };
+import { describeAsset } from './release-asset.mjs';
 
 // Keep the development server and its websocket out of the release policy.
 // An inline application needs inline scripts and styles but no network access.
@@ -26,3 +28,7 @@ const offline =
 for (const name of ['index', 'Settlers-II-Gold-editor']) {
   await writeFile('dist/' + name + '.html', offline);
 }
+
+// Keep the receipt outside dist/site. The single HTML file still works offline.
+const receipt = describeAsset(Buffer.from(offline), metadata.version);
+await writeFile('dist/standalone.json', JSON.stringify(receipt) + '\n');

@@ -34,6 +34,8 @@ export class BuildingIndex {
   readonly world: World;
   /** Zero-based player ids with at least one editable building. */
   readonly owners: readonly number[];
+  /** Unique human lobby slot, including players who have lost their last building. */
+  readonly soleHuman: number | undefined;
 
   /** One-based map number for each storage slot, across all owners. */
   private readonly markers = new Map<number, number>();
@@ -49,6 +51,10 @@ export class BuildingIndex {
    * @throws RangeError if a storage record occurs more than once.
    */
   constructor(world: World) {
+    // Filtering the occupied seats would renumber owners after a free or locked slot.
+    const controllers = world.controllers ?? [];
+    const human = controllers.indexOf('human');
+    this.soleHuman = human >= 0 && human === controllers.lastIndexOf('human') ? human : undefined;
     const buildings = [...world.buildings].sort(compareBuildings);
     const groups = new Map<number, Building[]>();
     const counters = new Map<string, number>();

@@ -1,4 +1,41 @@
-# Version 2.0.1 verification
+# Version 2.0.2 verification
+
+The baseline is [the published 2.0.1 commit](https://github.com/hylmarj/settlers2-savegame-editor/commit/be52651382ae2f526c6b9791e97b585e3b56083f). These local results use Linux, Node.js 24.24.0 and Playwright 1.66.1. GitHub Actions and a physical Windows machine are separate checks.
+
+| Check | Result |
+| --- | --- |
+| Jest | 1,504 tests passed in 50 suites |
+| Measured application coverage | All 2,295 statements, 987 branches, 454 functions and 2,039 lines covered |
+| CRAP | 451 functions checked, maximum 15, limit 30 |
+| Inventory names | 73 physical rows and eight locales, 584 comparisons. The [warehouse notes](rttr-format.md#warehouse-labels) explain the sources and editorial translations. |
+| Playwright | 25 focused RttR cases passed across five profiles with one worker, tracing enabled and no retries. Chromium passed 14 other publication and layout cases. An eight-language dialog loop hit its shared 30-second limit under load. All eight independent cases passed after splitting the loop, with the original limit per case. The full suite contains 635 cases. |
+| Tooling | TypeScript, build, ESLint, Prettier, API generation, 20 documentation checks and 8 risk checks passed. |
+| Pages | 48 policy tests passed. The local generator and the deployment guard both rejected the actual 2.0.1 HTML and a single altered byte in 2.0.2. The tag guard also resolved v2.0.1 to [the successful main push](https://github.com/hylmarj/settlers2-savegame-editor/actions/runs/51429739065). |
+
+## Save compatibility
+
+- Two private DOS saves contained 2 and 14 buildings. All 24 exports matched both 2.0.1 and the independent byte offsets across 6,912 assignments.
+- In a real RttR snapshot 15 without add-ons, each of the 310 editable counts in five buildings was changed. A separate check rebuilt the expected uncompressed bytes from known warehouse and player offsets. All 744 changed counters and every other byte matched. Restoring all quantities reproduced the exact original compressed file.
+- The six native checks described under 2.0.0 covered snapshots 9, 14 and 15, including harbors. Each export matched 2.0.1 byte for byte. The engine reloaded the saves after 1,000 simulation frames.
+- In Chromium, Firefox and WebKit the offline editor opened the human headquarters with 49 privates. All 62 available field labels matched the reference in each language. The same edits produced identical downloads, which were reopened before switching to two Gold saves. These private samples and the native client stay outside the source archive.
+
+The standalone file `Settlers-II-Editor-v2.0.2.html` has SHA-256 `078687d038dc2952831764d628954455f7c1ea986bf8a081b52fb17e82d94e13`.
+
+## Reproduce the public checks
+
+```sh
+npm ci
+npm run browsers
+npm run build
+npm run test:pages
+npm run risk
+npx playwright test tests/e2e/rttr.spec.ts -g "@patch202" --workers=1
+npm run check
+```
+
+Keep the full check enabled for the pull request. The focused run is for diagnosis. Publish the release only after the push check for the merged commit passes. See the [release procedure](../README.md#publish-a-release-and-update-github-pages).
+
+# Archived verification for version 2.0.1
 
 These are local results on Linux with Node.js 24.24.0 and Playwright 1.66.1. The source change is based on the [released 2.0.0 commit](https://github.com/hylmarj/settlers2-savegame-editor/commit/c9febb5908afb733a4823f01506e7afc1e107b35). Keep the results for each version separate.
 
