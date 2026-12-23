@@ -1,5 +1,5 @@
 import type { FileDrop } from './FileDrop';
-import { canonicalName, relevantName } from './selection';
+import { canonicalName, relevantName, savName } from './selection';
 import { TransferError } from './TransferError';
 
 // Preserve the 1.0 preflight cutoff (22 + 50 * 141 bytes) to reject tiny
@@ -19,7 +19,8 @@ const releaseDelayMs = 60_000;
  * @example const bytes = await readSave(file);
  */
 export async function readSave(file: File): Promise<Uint8Array> {
-  if (file.size < minimumSize || file.size > maximumSize) throw new TransferError('size');
+  if (file.size < (savName(file.name) === file.name ? 32 : minimumSize) || file.size > maximumSize)
+    throw new TransferError('size');
   try {
     return new Uint8Array(await file.arrayBuffer());
   } catch (cause) {
@@ -121,7 +122,7 @@ function clickDownload(url: string, name: string): void {
  * @example download(bytes, 'TRANS900.DAT');
  */
 export function download(bytes: Uint8Array, name: string): void {
-  const canonical = canonicalName(name);
+  const canonical = canonicalName(name) ?? savName(name);
   if (!canonical) throw new TransferError('download');
   let url: string | undefined;
   try {

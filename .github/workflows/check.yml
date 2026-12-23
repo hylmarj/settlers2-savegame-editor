@@ -84,7 +84,7 @@ jobs:
         run: npm.cmd run test:webkit
 
       - name: Check file selection and immediate drops on desktop and emulated iOS
-        run: npx.cmd playwright test tests/e2e/opening.spec.ts tests/e2e/interface.spec.ts --project=webkit --project=ios
+        run: npx.cmd playwright test tests/e2e/opening.spec.ts tests/e2e/interface.spec.ts tests/e2e/rttr.spec.ts --project=webkit --project=ios
 
       - name: Save WebKit failure diagnostics
         if: failure()

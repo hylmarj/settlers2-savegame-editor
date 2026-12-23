@@ -1,18 +1,19 @@
 import type { Dictionary } from './Dictionary';
 
-/** German interface and help for the DOS edition. Keep filenames unchanged throughout. */
+/** German interface and help for both editions. Keep filenames unchanged throughout. */
 export const de = {
   locale: 'de',
   languageName: 'Deutsch',
   language: 'Sprache',
-  guide: 'Anleitung',
+  guide: 'Bebilderte Anleitung',
   project: 'Quellcode',
   offline: 'Offline-Editor herunterladen',
   report: 'Fehler melden',
-  pageTitle: 'Die Siedler II Gold Edition | Spielstand-Editor für DOS 1.51',
+  pageTitle: 'Die Siedler II | Spielstand-Editor für Gold Edition und RttR',
   description:
-    'Ändere Waren und Soldaten in Die Siedler II Gold Edition für DOS 1.51. Wähle ein Lager auf der Karte. Dein Spielstand bleibt auf deinem Gerät.',
-  guideTitle: 'Wie ändere ich Waren und Soldaten in Die Siedler II Gold Edition?',
+    'Ändere Waren und Soldaten in Die Siedler II Gold Edition und Return to the Roots. Öffne eine DAT- oder SAV-Datei und lade den bearbeiteten Spielstand herunter.',
+  guideTitle:
+    'Wie bearbeite ich einen Spielstand von Die Siedler II Gold Edition oder Return to the Roots?',
   back: 'Editor öffnen',
   screenshot: 'Karte mit Gebäuden, bearbeitbaren Beständen und einer Übersicht der Änderungen.',
   downloadTip:
@@ -31,6 +32,8 @@ export const de = {
   history: {
     title: 'Versionsverlauf',
     current:
+      'Der Editor erkennt Spielstände aus Return to the Roots. Dort kannst du Waren, Soldaten und die Zahl der Siedler je Beruf ändern. Französisch ist jetzt verfügbar.',
+    links:
       'Deutsch, Polnisch und Spanisch sind hinzugekommen. Jede Sprache hat einen eigenen Link. Beim Sprachwechsel bleibt das gewählte Gebäude in der Liste sichtbar.',
     languages:
       'Russisch und Ukrainisch stehen zur Auswahl. Beim Sprachwechsel bleiben deine Änderungen erhalten.',
@@ -66,42 +69,44 @@ export const de = {
   editedPlayers: 'Betroffene Spieler',
   reviewGroup: 'Änderungen ein- oder ausblenden für',
   title: 'Spielstand-Editor',
-  edition: 'Gold Edition',
+  edition: 'Gold · RttR',
   help: 'Hilfe',
   close: 'Schließen',
   tagline:
-    'Ändere Waren und Soldaten im Hauptquartier, im Lagerhaus oder im Hafen. Wähle dazu einen Spieler und ein Gebäude auf der Karte.',
+    'Wähle ein Hauptquartier, Lagerhaus oder einen Hafen auf der Karte. Ändere Waren und Soldaten, in RttR auch die Zahl der Siedler je Beruf.',
   local: 'Deine Dateien bleiben auf deinem Gerät',
   unofficial: 'Inoffizielles Fanprojekt',
   open: 'Spielstand öffnen',
   folder: 'Ordner öffnen',
   example: 'Beispiel ausprobieren',
-  drag: 'Oder ziehe den Ordner SAVE oder eine TRANS-Datei hierher.',
+  drag: 'Oder ziehe den Ordner SAVE, eine TRANS-Datei oder eine .sav-Datei hierher.',
   start: 'Erste Schritte',
   backup: 'SAVE sichern',
   backupText:
     'Speichere dein Spiel, beende es und kopiere den gesamten Ordner SAVE an einen sicheren Ort.',
   choose: 'Gebäude auswählen',
   chooseText:
-    'Öffne TRANS900.DAT für den ersten Speicherplatz oder TRANS901.DAT für den zweiten. Wähle eine Gebäudenummer auf der Karte.',
-  play: 'Mit F1 laden',
+    'Öffne TRANS900.DAT für den ersten Speicherplatz in Gold oder eine .sav-Datei für RttR. Der Editor erkennt das Spiel. Wähle eine Nummer auf der Karte.',
+  play: 'Kopie laden',
   playText:
-    'Prüfe deine Änderungen und lade die Kopie herunter. Ersetze die zugehörige TRANS-Datei im aktiven SAVE-Ordner. Lade im Spiel mit F1 denselben Spielstand.',
-  format: 'Originalversion 1.51 für DOS',
+    'Prüfe die Änderungen und lade die Kopie herunter. Ersetze in Gold die passende TRANS-Datei in SAVE und lade den Spielstand mit F1. Lege in RttR die neue .sav-Datei in SAVE ab und lade sie im Spiel.',
+  format: 'Gold Edition für DOS 1.51 und Return to the Roots',
   control: 'Bedienung',
   dragActive: 'Zum Öffnen loslassen',
   loading: 'Spielstand wird geprüft...',
   selectSlot: 'Spielstand auswählen',
   cancel: 'Abbrechen',
   slot: 'Speicherplatz',
+  helpRttr:
+    'Der Editor liest .sav-Dateien aus RttR mit der internen Version 9, 14 oder 15. In Häfen, Lagerhäusern und Hauptquartieren kannst du auch die Zahl der Siedler je Beruf ändern. Zusätzliche Waren und Berufe hängen von den aktiven Erweiterungen ab.',
   helpOwner:
-    'Im Editor bist du Spieler 1. Alle anderen Spieler gelten als Gegner. Jeder Spieler hat eine eigene Farbe. Namen und Bündnisse liest der Editor nicht aus.',
+    'In Gold bist du Spieler 1. Alle anderen gelten als Gegner. Prüfe vor dem Bearbeiten Spieler und Koordinaten. Die Farben unterscheiden die Spieler unabhängig von Bündnissen.',
   helpChanges:
     'Mit Rückgängig nimmst du die letzte Änderung zurück, auch nach einem Wechsel des Spielers oder Gebäudes. Wenn du den Bestand zurücksetzt, betrifft das nur das ausgewählte Gebäude.',
   helpCounts:
-    'Im Buch des Hauptquartiers findest du auf der zweiten Seite die Bevölkerung und auf der dritten die Reserve. Nach dem Laden kann das Spiel Soldaten in die Reserve versetzen.',
+    'In Gold zeigt das Buch im Hauptquartier auf Seite zwei die Bevölkerung und auf Seite drei die Reserve. In RttR können Teile des Bestands bereits reserviert sein. Der Editor erhält diese Reservierungen.',
   helpExport:
-    'Der Editor prüft die Kopie Byte für Byte. Prüfe vor der Bestätigung deinen Downloadordner. Der DOS-Dateiname muss genau mit der Angabe im Editor übereinstimmen. Entferne Zusätze wie (1) oder (2). Du kannst die Kopie erneut herunterladen.',
+    'Prüfe vor der Bestätigung deinen Downloadordner. In Gold muss der DOS-Dateiname genau mit der Angabe im Editor übereinstimmen. Entferne Zusätze wie (1) oder (2). In RttR kannst du die neue .sav-Datei neben dem Original behalten.',
   overview: 'Karte und Gebäude',
   map: 'Wegenetz',
   buildings: 'Gebäude',
@@ -207,14 +212,15 @@ export const de = {
   fix: 'Fehler',
   whole: 'Gib eine ganze Zahl von 0 bis {limit} ein.',
   errors: {
-    format: 'Die Datei hat nicht das erwartete TRANS-Format für DOS 1.51.',
+    format:
+      'Unbekanntes Format. Öffne eine TRANS-Datei für DOS 1.51 oder eine unterstützte .sav-Datei aus RttR.',
     truncated: 'Der Spielstand ist unvollständig. Wähle eine intakte Kopie.',
     inconsistent: 'Die Daten im Spielstand widersprechen sich. Wähle eine intakte Kopie.',
     empty: 'Kein aktives Lagergebäude ließ sich eindeutig zuordnen.',
     invalidChange: 'Überprüfe die geänderten Mengen.',
     verification:
       'Die Kopie hat die Prüfung nicht bestanden. Es wurde keine Datei heruntergeladen.',
-    size: 'Unerwartete Dateigröße. Wähle die vollständige TRANS-Datei.',
+    size: 'Unerwartete Dateigröße. Wähle einen vollständigen Spielstand.',
     read: 'Die Datei lässt sich nicht lesen. Versuche es mit einer lokalen Kopie.',
     folders: 'Ziehe jeweils nur einen SAVE-Ordner hierher.',
     download: 'Der Browser konnte die Datei nicht herunterladen. Versuche es erneut.',
@@ -223,6 +229,7 @@ export const de = {
     messages: 'MAILS enthält Nachrichten. Öffne die zugehörige Datei mit den Lagerbeständen.',
     related: 'Das ist eine Begleitdatei. Öffne die zugehörige Datei mit den Lagerbeständen.',
     zip: 'Entpacke zuerst das ZIP-Archiv und öffne dann den Ordner SAVE.',
-    unknown: 'Wähle eine TRANS-Datei wie TRANS900.DAT oder den gesamten Ordner SAVE.',
+    unknown:
+      'Wähle eine TRANS-Datei wie TRANS900.DAT, eine .sav-Datei aus RttR oder den gesamten Ordner SAVE.',
   },
 } satisfies Dictionary;

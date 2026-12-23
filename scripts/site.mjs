@@ -1,5 +1,6 @@
 import { copyFile, mkdir, readFile, writeFile } from 'node:fs/promises';
-import { website, repository, directory, download } from '../src/i18n/publication.ts';
+import { languages as codes } from '../src/i18n/Language.ts';
+import { website, repository, directory, download, illustration } from '../src/i18n/publication.ts';
 import { GOODS_LIMIT, RANK_LIMIT } from '../src/model/quantityLimits.ts';
 import metadata from '../package.json' with { type: 'json' };
 
@@ -14,7 +15,6 @@ if (token && !/^[a-zA-Z0-9_-]+$/.test(token)) {
   throw new Error('GOOGLE_SITE_VERIFICATION must contain only the HTML verification token');
 }
 const offline = await readFile('dist/Settlers-II-Gold-editor.html', 'utf8');
-const codes = ['en', 'cs', 'ru', 'uk', 'de', 'pl', 'es'];
 const texts = await Promise.all(
   codes.map(async (code) => (await import(`../src/i18n/${code}.ts`))[code]),
 );
@@ -24,16 +24,6 @@ const images = [
   'preview.png',
   ...codes.flatMap((code) => [illustration(code, 'editor'), illustration(code, 'welcome')]),
 ];
-
-/**
- * Match the screenshot names written by the optional browser capture script.
- * @param {string} language Language of the visible controls.
- * @param {'welcome'|'editor'} screen Screen shown in the guide.
- * @returns {string} File name relative to the shared images directory.
- */
-function illustration(language, screen) {
-  return language === 'en' ? screen + '.png' : screen + '-' + language + '.jpg';
-}
 
 /**
  * Escape catalog content for text nodes and double-quoted attributes.
@@ -98,7 +88,7 @@ function head(t, route, alternate) {
           operatingSystem: 'Cross-platform',
           softwareVersion: metadata.version,
           offers: { '@type': 'Offer', price: 0, priceCurrency: 'EUR' },
-          screenshot: website + 'images/editor.png',
+          screenshot: website + 'images/' + illustration(t.locale, 'editor'),
           license: repository + '/blob/' + tag + '/LICENSE',
           downloadUrl: `${repository}/releases/download/${tag}/Settlers-II-Editor-${tag}.html`,
         }),
@@ -146,7 +136,7 @@ function article(t, root, guide, links) {
   <h2>2. ${escape(t.choose)}</h2><p>${escape(t.chooseText)}</p>
   ${
     guide
-      ? `<p>${escape(t.helpOwner)}</p>
+      ? `<p>${escape(t.helpOwner)}</p><p>${escape(t.helpRttr)}</p>
     <img src="${root}images/${illustration(t.locale, 'editor')}" alt="${escape(t.screenshot)}">
     <dl><dt>${escape(t.goods)}</dt><dd>${escape(goods)}</dd>
     <dt>${escape(t.soldiers)}</dt><dd>${escape(army)}</dd></dl>

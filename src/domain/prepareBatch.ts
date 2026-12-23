@@ -1,4 +1,4 @@
-import type { ItemId } from '../model/ItemId';
+import type { StockKey } from '../model/StockKey';
 import { groupLimit, limitFor } from '../model/limits';
 import type { BulkError } from './BulkError';
 import type { BulkMode } from './BulkMode';
@@ -14,7 +14,7 @@ import type { PreparedBatch } from './PreparedBatch';
  * @param amount - Validated nonnegative operand.
  * @returns The sum or the reason this batch cannot be applied.
  */
-function increment(current: number | null, item: ItemId, amount: number): number | BulkError {
+function increment(current: number | null, item: StockKey, amount: number): number | BulkError {
   if (current === null) return 'invalid';
   if (amount === 0) return current;
   const total = current + amount;
@@ -35,7 +35,7 @@ function increment(current: number | null, item: ItemId, amount: number): number
  */
 export function prepareBatch(
   draft: InventoryDraft,
-  items: readonly ItemId[],
+  items: readonly StockKey[],
   mode: BulkMode,
   amount: string,
 ): PreparedBatch | BulkError {
@@ -47,13 +47,14 @@ export function prepareBatch(
   // Adding zero still checks every field. Keep spellings such as 0022 so a
   // numerically unchanged addition cannot consume an undo step.
   const preserveText = mode === 'add' && operand === 0;
-  const patch = new Map<ItemId, string>();
+  const patch = new Map<StockKey, string>();
   let before: number | null = 0;
   let after = 0;
   for (const item of selected) {
     const current = draft.value(item);
     const result = mode === 'set' ? operand : increment(current, item, operand);
     if (typeof result === 'string') return result;
+    if (!draft.permits(item, result)) return 'invalid';
     before = before === null || current === null ? null : before + current;
     after += result;
     patch.set(item, preserveText ? draft.text(item) : String(result));

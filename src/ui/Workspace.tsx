@@ -28,6 +28,10 @@ export function Workspace({ doc, controls }: { doc: EditorDocument; controls: Co
           <span class="eyebrow">
             {doc.isDemo ? t.title : t.source}
             {slot && ' · ' + t.slot + ' ' + slot}
+            {' · '}
+            <span data-testid="edition">
+              {doc.edition === 'rttr' ? 'Return to the Roots' : 'Gold Edition'}
+            </span>
           </span>
           <h1 data-testid="filename">{doc.sourceName || t.demo}</h1>
         </div>

@@ -835,3 +835,22 @@
     scroll-padding-top: 8px;
   }
 }
+
+.availability {
+  display: block;
+  color: #325b52;
+  font-size: 0.76rem;
+  overflow-wrap: anywhere;
+}
+.goods .field:has(.availability) small {
+  grid-column: 2/-1;
+  grid-row: 2;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.4rem;
+}
+.goods .field:has(.availability) input {
+  grid-column: 4;
+  grid-row: 1;
+}

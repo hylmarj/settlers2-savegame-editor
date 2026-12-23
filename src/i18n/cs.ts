@@ -5,14 +5,14 @@ export const cs = {
   locale: 'cs',
   languageName: 'Čeština',
   language: 'Jazyk',
-  guide: 'Návod',
+  guide: 'Obrázkový průvodce',
   project: 'Zdrojový kód',
   offline: 'Stáhnout offline editor',
   report: 'Nahlásit chybu',
-  pageTitle: 'Editor uložených pozic The Settlers II Gold Edition | DOS 1.51',
+  pageTitle: 'Editor uložených pozic The Settlers II | Gold Edition a RttR',
   description:
-    'Uprav zásoby a vojáky v uložené pozici The Settlers II Gold Edition. Vyber na mapě sklad nebo přístav a stáhni upravenou kopii. Soubory zůstávají u tebe.',
-  guideTitle: 'Jak upravit zásoby a vojáky v The Settlers II Gold Edition?',
+    'Uprav zásoby a vojáky v The Settlers II Gold Edition i Return to the Roots. Otevři DAT nebo SAV, zkontroluj změny a stáhni kopii. Funguje i bez internetu.',
+  guideTitle: 'Jak upravit uloženou pozici The Settlers II Gold Edition nebo Return to the Roots?',
   back: 'Otevřít editor',
   screenshot: 'Mapa, vybrané velitelství, zásoby a přehled změn v editoru',
   downloadTip:
@@ -30,6 +30,8 @@ export const cs = {
   history: {
     title: 'Historie verzí',
     current:
+      'Editor sám rozpozná pozice Return to the Roots. Upravíš v nich zásoby, vojáky i počty civilistů podle profese. Přibyla francouzština.',
+    links:
       'Přibyla němčina, polština a španělština. Každý jazyk má vlastní odkaz. Při změně jazyka zůstane vybraná budova v seznamu vidět.',
     languages:
       'Nově můžeš přepnout do ruštiny a ukrajinštiny. Rozpracované změny zůstanou zachované.',
@@ -63,41 +65,43 @@ export const cs = {
   editedPlayers: 'Hráči se změnami',
   reviewGroup: 'Zobrazit nebo skrýt úpravy pro',
   title: 'Editor uložených pozic',
-  edition: 'Gold Edition',
+  edition: 'Gold · RttR',
   help: 'Návod',
   close: 'Zavřít',
   tagline:
-    'Uprav zásoby a vojáky ve velitelstvích, skladech a přístavech. Na mapě si vyber hráče a konkrétní budovu.',
+    'Na mapě vyber velitelství, sklad nebo přístav. Uprav zásoby a vojáky, v RttR i počty civilistů podle profese.',
   local: 'Soubory zůstávají u tebe',
   unofficial: 'Neoficiální fanouškovský projekt',
   open: 'Otevřít pozici',
   folder: 'Otevřít složku',
   example: 'Vyzkoušet ukázku',
-  drag: 'Nebo sem přetáhni složku SAVE či soubor TRANS.',
+  drag: 'Nebo sem přetáhni složku SAVE, soubor TRANS či soubor .sav.',
   start: 'Jak začít',
   backup: 'Zálohuj složku SAVE',
   backupText: 'Ulož hru, ukonči ji a zkopíruj celou složku SAVE na bezpečné místo.',
   choose: 'Vyber budovu',
   chooseText:
-    'Pro první slot otevři TRANS900.DAT, pro druhý TRANS901.DAT. Na mapě vyber číslo budovy.',
-  play: 'Načti pozici přes F1',
+    'Pro první slot v Gold otevři TRANS900.DAT, pro RttR soubor .sav. Editor sám pozná hru. Na mapě vyber číslo budovy.',
+  play: 'Načti upravenou kopii',
   playText:
-    'Zkontroluj změny a stáhni kopii. V pracovní složce SAVE nahraď odpovídající TRANS a ve hře načti stejnou pozici klávesou F1.',
-  format: 'Původní verze pro DOS 1.51',
+    'Zkontroluj změny a stáhni kopii. V Gold nahraď příslušný TRANS ve složce SAVE a načti pozici přes F1. V RttR vlož nový .sav do složky SAVE a načti ho ve hře.',
+  format: 'Gold Edition pro DOS 1.51 a Return to the Roots',
   control: 'Ovládání',
   dragActive: 'Přetažením otevřeš pozici',
   loading: 'Kontroluji pozici...',
   selectSlot: 'Vyber uloženou pozici',
   cancel: 'Zrušit',
   slot: 'Slot',
+  helpRttr:
+    'RttR používá soubory .sav. Editor podporuje vnitřní verze 9, 14 a 15. V přístavu, skladu i velitelství můžeš měnit také počty civilistů podle profese. Další zboží a profese závisí na zapnutých rozšířeních.',
   helpOwner:
-    'Hráče 1 editor označuje jako tebe, ostatní jako soupeře. Barvy v editoru slouží k rozlišení hráčů. Jména hráčů ani spojenectví tu nezjistíš.',
+    'V Gold tě editor označuje jako hráče 1 a ostatní jako soupeře. Před úpravou zkontroluj hráče a souřadnice. Barvy rozlišují hráče bez ohledu na spojenectví.',
   helpChanges:
     'Tlačítkem Zpět vrátíš poslední úpravu i po změně hráče nebo budovy. Tlačítkem Obnovit původní počty vrátíš původní stav jen ve vybrané budově.',
   helpCounts:
-    'Tlačítkem s knihou ve velitelství přejdeš na druhou stranu s lidmi a na třetí stranu se zálohou. Po načtení může hra část vojáků převést do zálohy.',
+    'V Gold otevři ve velitelství knihu. Na druhé straně najdeš lidi, na třetí zálohu. V RttR už může být část zásob rezervovaná. Editor tyto rezervace zachová.',
   helpExport:
-    'Editor ověří kopii po bajtech. Stažení potvrď až po kontrole souboru ve složce se staženými soubory. Použij přesně název uvedený u položky Název souboru pro DOS, i když prohlížeč přidal (1) nebo (2). Kopii můžeš stáhnout znovu.',
+    'Stažení potvrď až po kontrole souboru ve složce se staženými soubory. V Gold použij přesně název uvedený u položky Název souboru pro DOS, i když prohlížeč přidal (1) nebo (2). V RttR ponech upravený .sav vedle originálu.',
   overview: 'Mapa a přehled budov',
   map: 'Mapa cest',
   buildings: 'Budovy',
@@ -199,13 +203,13 @@ export const cs = {
   fix: 'Opravit',
   whole: 'Zadej celé číslo od 0 do {limit}.',
   errors: {
-    format: 'Soubor nemá podporovaný formát TRANS pro DOS 1.51.',
+    format: 'Neznámý formát pozice. Otevři TRANS pro DOS 1.51 nebo podporovaný soubor .sav z RttR.',
     truncated: 'Pozice je neúplná. Vyber celý soubor.',
     inconsistent: 'Tabulky v pozici nesouhlasí. Vyber neporušenou kopii.',
     empty: 'Nepodařilo se ověřit žádnou aktivní budovu se zásobami.',
     invalidChange: 'Zkontroluj upravené počty.',
     verification: 'Kopie neprošla kontrolou. Nic se nestáhlo.',
-    size: 'Neočekávaná velikost souboru. Vyber celý soubor TRANS.',
+    size: 'Neočekávaná velikost souboru. Vyber celou uloženou pozici.',
     read: 'Soubor nelze přečíst. Vyber místní kopii.',
     folders: 'Přetáhni vždy jen jednu složku SAVE.',
     download: 'Prohlížeči se nepodařilo soubor stáhnout. Zkus to znovu.',
@@ -214,6 +218,7 @@ export const cs = {
     messages: 'Soubor MAILS obsahuje zprávy. Otevři odpovídající soubor se zásobami.',
     related: 'Toto je doprovodný soubor. Otevři odpovídající soubor se zásobami.',
     zip: 'Nejdřív rozbal archiv ZIP a otevři složku SAVE.',
-    unknown: 'Vyber soubor TRANS, například TRANS900.DAT, nebo celou složku SAVE.',
+    unknown:
+      'Vyber soubor TRANS, například TRANS900.DAT, soubor .sav z RttR nebo celou složku SAVE.',
   },
 } satisfies Dictionary;

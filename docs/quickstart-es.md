@@ -1,14 +1,22 @@
-# Editor de partidas guardadas de The Settlers II Gold Edition
+# Editor de partidas guardadas de The Settlers II Gold Edition y Return to the Roots
 
 [Guía con capturas de pantalla](https://hylmarj.github.io/settlers2-savegame-editor/es/guide/)
 
-**Antes de editar una partida, haz una copia de seguridad de toda la carpeta SAVE.** Este editor es para la versión original 1.51 de DOS.
+**Antes de editar una partida, haz una copia de seguridad de toda la carpeta SAVE.**
 
-[Abre el editor en español](https://hylmarj.github.io/settlers2-savegame-editor/es/) o descarga `Settlers-II-Editor-v1.2.0.html` desde la sección **Assets** de [Releases](https://github.com/hylmarj/settlers2-savegame-editor/releases) y ábrelo en el navegador. El archivo funciona sin conexión. Si el editor aparece en otro idioma, elige **Español** en el menú superior. Al cambiar de idioma conservas el edificio seleccionado, los valores que estabas escribiendo y el historial de cambios.
+[Abre el editor en español](https://hylmarj.github.io/settlers2-savegame-editor/es/) o descarga `Settlers-II-Editor-v2.0.0.html` desde la sección **Assets** de [Releases](https://github.com/hylmarj/settlers2-savegame-editor/releases) y ábrelo en el navegador. El archivo funciona sin conexión. Si el editor aparece en otro idioma, elige **Español** en el menú superior. Al cambiar de idioma conservas el edificio seleccionado, los valores que estabas escribiendo y el historial de cambios.
 
 Los archivos permanecen en tu dispositivo. Si cierras la pestaña sin descargar una copia, perderás los cambios. **Probar un ejemplo** te permite practicar con datos ficticios. El ejemplo no admite descargas.
 
-## Cómo editar los recursos y los soldados
+## Return to the Roots (.sav)
+
+El editor admite archivos .sav de RttR con versión interna 9, 14 o 15. En los puertos, almacenes y cuarteles generales también puedes cambiar el número de trabajadores de cada oficio. Los recursos y oficios adicionales dependen de los complementos activos.
+
+1. Guarda la partida, sal del juego y haz una copia de seguridad fuera de la carpeta `SAVE`. Arrastra el archivo `.sav` al editor o pulsa **Abrir partida**. El editor reconoce el juego. Comprueba el juego, el jugador y las coordenadas del edificio.
+2. Cambia la cantidad de tablas en un puerto. Si hay 20 y quedan 18 disponibles, al introducir 25 quedarán 23 disponibles. Las dos tablas reservadas seguirán reservadas. El total del jugador aumentará en cinco. Las expediciones en curso y las unidades fuera del almacén se mantienen intactas.
+3. Revisa los cambios, confirma que tienes una copia de seguridad y descarga el archivo. Comprueba la descarga. Guarda el nuevo archivo `.sav` junto al original con un nombre distinto y ábrelo en la versión correspondiente de RttR. Revisa las existencias del edificio y el total del jugador. Guarda la partida y vuelve a cargarla. Si algo falla, recupera la copia de seguridad. Cambiar la extensión no convierte un archivo DAT en SAV ni al revés.
+
+## Gold Edition para DOS 1.51 (.DAT)
 
 1. Guarda la partida, sal del juego y copia toda la carpeta `SAVE` en un lugar seguro. Guarda la copia de seguridad aparte.
 2. Pulsa **Abrir partida**. Elige `TRANS900.DAT` para la primera posición de guardado o `TRANS901.DAT` para la segunda. También puedes pulsar **Abrir carpeta** y seleccionar la carpeta `SAVE` para elegir una partida de la lista.

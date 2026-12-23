@@ -19,7 +19,7 @@ async function expectResponsiveWorkflow(editor: EditorPage): Promise<void> {
   await expectPageToFit(editor.page);
   await editor.load();
   await editor.planBatch('equipment', 'set', 1000);
-  for (const language of ['en', 'ru', 'uk', 'de', 'pl', 'es', 'cs'] as const) {
+  for (const language of ['en', 'ru', 'uk', 'de', 'pl', 'es', 'fr', 'cs'] as const) {
     if (language !== 'en') await editor.language(language);
     await expect(editor.control('bulk-preview')).toContainText(
       dictionaries[language].groups.equipment,
@@ -63,6 +63,7 @@ it.describe('Translation and layout', () => {
       'Deutsch',
       'Polski',
       'Español',
+      'Français',
     ]);
     for (const locale of languages) {
       const t = dictionaries[locale];
@@ -75,6 +76,19 @@ it.describe('Translation and layout', () => {
       await expect(error).toContainText('TRANS900.DAT');
       await expectPageToFit(editor.page);
     }
+  });
+
+  it('distinguishes Czech help from the illustrated guide in the footer', async ({
+    editor,
+    page,
+  }) => {
+    await editor.language('cs');
+    await expect(editor.control('help')).toHaveAccessibleName('Návod');
+    const guide = page
+      .locator('nav.resources')
+      .getByRole('link', { name: 'Obrázkový průvodce', exact: true });
+    await expect(guide).toHaveJSProperty('href', new URL('./guide/', page.url()).href);
+    await expect(guide).toHaveAttribute('target', '_blank');
   });
 
   it('shows the current release and the exact DOS naming guidance in every language', async ({
@@ -91,11 +105,13 @@ it.describe('Translation and layout', () => {
       ['de', 'Versionsverlauf', 'DOS-Dateiname'],
       ['pl', 'Historia wersji', 'Nazwa pliku dla DOS'],
       ['es', 'Historial de versiones', 'Nombre del archivo para DOS'],
+      ['fr', 'Historique des versions', 'Nom du fichier DOS'],
     ] as const) {
       await editor.language(locale);
       await editor.control('help').click();
       const help = page.getByRole('dialog');
       await expect(help).toContainText(target);
+      await expect(help).toContainText('.sav');
       await expect(help).toContainText('(2)');
       const history = editor.control('history');
       const summary = history.locator('summary');
@@ -103,6 +119,7 @@ it.describe('Translation and layout', () => {
       await summary.click();
       await expect(history.locator('dt')).toHaveText([
         metadata.version,
+        '1.2.0',
         '1.1.6',
         '1.1.5',
         '1.1.4',
@@ -115,6 +132,7 @@ it.describe('Translation and layout', () => {
       const notes = dictionaries[locale].history;
       await expect(history.locator('dd')).toHaveText([
         notes.current,
+        notes.links,
         notes.languages,
         notes.drop,
         notes.layout,
@@ -181,7 +199,7 @@ it.describe('Translation and layout', () => {
     // Map numbers start at one. Use the actual fifth pin rather than the fifth storage record.
     await page.locator('.directory button').nth(4).waitFor();
     await editor.selectMarker(5);
-    for (const code of ['uk', 'en', 'ru', 'de', 'pl', 'es', 'cs', 'en'] as const) {
+    for (const code of ['uk', 'en', 'ru', 'de', 'pl', 'es', 'fr', 'cs', 'en'] as const) {
       await editor.language(code);
       await expect(editor.control('row-5')).toHaveAttribute('aria-pressed', 'true');
       await expect(editor.control('row-5').locator('.pin')).toHaveText('5');

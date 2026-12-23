@@ -2,7 +2,7 @@ import { readFile } from 'node:fs/promises';
 import { expect, type Download, type FileChooser, type Locator, type Page } from '@playwright/test';
 import type { BulkMode } from '../../../src/domain/BulkMode';
 import type { groups } from '../../../src/model/groups';
-import type { ItemId } from '../../../src/model/ItemId';
+import type { StockKey } from '../../../src/model/StockKey';
 import type { Language } from '../../../src/i18n/Language';
 import type { Control } from './Control';
 import { upload } from './inputFiles';
@@ -45,7 +45,7 @@ export class EditorPage {
    * @param key - Stable key used across all locales.
    * @returns The editable field for the currently selected building.
    */
-  quantity(key: ItemId): Locator {
+  quantity(key: StockKey): Locator {
     return this.page.getByTestId('item-' + key);
   }
 
@@ -112,15 +112,30 @@ export class EditorPage {
   }
 
   /**
-   * Load one file through the native input. Wait for the first building instead
-   * of relying on the timing of the File API or a framework render.
+   * Load one file through the native input. Wait for the asynchronous read to
+   * finish on either the expected document or an error screen before checking
+   * the exact filename and the first editable inventory. A different document
+   * can still be on screen when the file input changes.
    * @param name - Input filename including any browser-generated suffix.
    * @param bytes - Optional file body for reimporting a download.
    * @returns A promise resolved when an inventory can be edited.
    */
   async load(name = 'TRANS900.DAT', bytes?: Uint8Array): Promise<void> {
     await this.control('file').setInputFiles(upload(name, bytes));
-    await expect(this.control('filename')).toHaveText(name);
+    await this.expectDocument(name);
+  }
+
+  /**
+   * Wait for a file choice to finish before checking positive or negative inventory assertions.
+   * @param name - Exact basename shown in the source banner.
+   * @returns A promise resolved only after a valid document has replaced the loading screen.
+   */
+  async expectDocument(name: string): Promise<void> {
+    const filename = this.control('filename');
+    const error = this.control('error');
+    await filename.filter({ hasText: name }).or(error).first().waitFor();
+    expect(await error.allTextContents(), 'File import errors').toEqual([]);
+    await expect(filename).toHaveText(name);
     await expect(this.quantity('boards')).toBeEditable();
   }
 
@@ -130,7 +145,7 @@ export class EditorPage {
    * @param value - Number, or literal invalid text for a validation test.
    * @returns A promise resolved after the field loses focus.
    */
-  async enter(item: ItemId, value: number | string): Promise<void> {
+  async enter(item: StockKey, value: number | string): Promise<void> {
     const field = this.quantity(item);
     await field.fill(String(value));
     await field.blur();
@@ -143,7 +158,7 @@ export class EditorPage {
    * @param value - Complete decimal number typed one key at a time.
    * @returns A promise resolved once the field contains the requested text.
    */
-  async typeQuantity(item: ItemId, value: number): Promise<void> {
+  async typeQuantity(item: StockKey, value: number): Promise<void> {
     const field = this.quantity(item);
     await field.click();
     await field.press('ControlOrMeta+a');
@@ -188,7 +203,11 @@ export class EditorPage {
    * @param count - Number per inventory item.
    * @returns A promise resolved after filling the final input.
    */
-  async planBatch(scope: keyof typeof groups, mode: BulkMode, count: number): Promise<void> {
+  async planBatch(
+    scope: keyof typeof groups | 'workers' | 'extras',
+    mode: BulkMode,
+    count: number,
+  ): Promise<void> {
     await this.control('scope').selectOption(scope);
     await this.control('operation').selectOption(mode);
     await this.control('amount').fill(String(count));
@@ -201,7 +220,11 @@ export class EditorPage {
    * @param count - Number per inventory item.
    * @returns A promise resolved after dispatching the change.
    */
-  async batch(scope: keyof typeof groups, mode: BulkMode, count: number): Promise<void> {
+  async batch(
+    scope: keyof typeof groups | 'workers' | 'extras',
+    mode: BulkMode,
+    count: number,
+  ): Promise<void> {
     await this.planBatch(scope, mode, count);
     await this.control('apply').click();
   }

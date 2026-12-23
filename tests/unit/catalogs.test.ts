@@ -39,6 +39,7 @@ describe('Translation catalogs', () => {
     { locale: 'de', unchanged: ['edition'] },
     { locale: 'pl', unchanged: ['edition'] },
     { locale: 'es', unchanged: ['edition', 'total'] },
+    { locale: 'fr', unchanged: ['edition', 'groups.building', 'total'] },
   ] as const)('leaves only the expected English labels in $locale', ({ locale, unchanged }) => {
     const same = [...messages(dictionaries[locale])].filter(
       ([path, text]) => english.get(path) === text,
@@ -71,6 +72,7 @@ describe('Quantities and translated templates', () => {
     },
   );
   it.each([
+    { locale: 'fr', formatted: '30\u202f000', rank: '9\u202f999' },
     { locale: 'de', formatted: '30.000', rank: '9.999' },
     { locale: 'es', formatted: '30.000', rank: '9999' },
     { locale: 'pl', formatted: '30\u00a0000', rank: '9999' },

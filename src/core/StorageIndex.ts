@@ -1,3 +1,4 @@
+import type { StockKey } from '../model/StockKey';
 import type { Building } from '../model/Building';
 import type { Inventory } from '../model/Inventory';
 import type { ItemId } from '../model/ItemId';
@@ -86,10 +87,10 @@ export class StorageIndex {
    * @returns Absolute address of a two-byte quantity.
    * @throws SaveError for an unknown key or unverified building.
    */
-  address(id: number, item: ItemId): number {
+  address(id: number, item: StockKey): number {
     if (typeof item !== 'string' || !Object.hasOwn(stockOffsets, item))
       throw new SaveError('invalidChange');
-    return this.table.at(this.get(id).id) + stockOffsets[item];
+    return this.table.at(this.get(id).id) + stockOffsets[item as ItemId];
   }
 
   /**

@@ -28,7 +28,7 @@ function BackupNotice({ doc }: EditorProps) {
         {t.agree}
       </label>
       <div class="destination">
-        <span>{t.destination}</span>
+        <span>{doc.edition === 'rttr' ? 'RttR · SAV' : t.destination}</span>
         <strong data-testid="export-name">{doc.exportName}</strong>
       </div>
     </>

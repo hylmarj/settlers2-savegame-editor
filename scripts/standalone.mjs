@@ -8,8 +8,9 @@ if (/<script\b[^>]*\bsrc=|<link\b[^>]*rel="stylesheet"/i.test(page)) {
 }
 const license = await readFile('LICENSE', 'utf8');
 const notice = await readFile('node_modules/preact/LICENSE', 'utf8');
+const bz = (await readFile('third-party/bzip2/LICENSE', 'utf8')).replace(/^-+$/gm, '');
 const policy =
-  "default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'";
+  "default-src 'none'; script-src 'unsafe-inline' 'wasm-unsafe-eval'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'";
 const offline =
   page.replace(
     '<head>',
@@ -19,6 +20,8 @@ const offline =
   license +
   '-->\n<!-- Preact\n' +
   notice +
+  '\nlibbzip2\n' +
+  bz +
   '-->\n';
 for (const name of ['index', 'Settlers-II-Gold-editor']) {
   await writeFile('dist/' + name + '.html', offline);

@@ -1,3 +1,4 @@
+import type { EditableSave } from './EditableSave';
 import type { Change } from '../model/Change';
 import type { World } from '../model/World';
 import { BinaryReader } from './BinaryReader';
@@ -13,7 +14,9 @@ import { PatchPlan } from './PatchPlan';
  * const game = SaveGame.open(bytes);
  * const output = game.export([{id: 0, item: 'boards', value: 500}]);
  */
-export class SaveGame {
+export class SaveGame implements EditableSave {
+  /** DOS inventories always export to a TRANS file. */
+  readonly edition = 'gold';
   /** Map data and verified inventories at the moment this file was opened. */
   readonly world: World;
   /** The source of all write coordinates, isolated from the public map. */

@@ -77,7 +77,7 @@ export function Header({
             ))}
           </ol>
           <h3>{t.control}</h3>
-          {[t.helpOwner, t.helpChanges, t.helpCounts, t.helpExport].map((text) => (
+          {[t.helpOwner, t.helpRttr, t.helpChanges, t.helpCounts, t.helpExport].map((text) => (
             <p key={text}>{text}</p>
           ))}
           <details class="history" data-testid="history">
@@ -85,6 +85,7 @@ export function Header({
             <dl>
               {[
                 [version, t.history.current],
+                ['1.2.0', t.history.links],
                 ['1.1.6', t.history.languages],
                 ['1.1.5', t.history.drop],
                 ['1.1.4', t.history.layout],

@@ -1,4 +1,55 @@
-# Version 1.2.0 verification
+# Version 2.0.0 verification
+
+## What the public tests cover
+
+The public test suite uses constructed game records. Run `npm ci`, `npm run browsers` and `npm run check` with Node.js 24. For only the new import and export cases, run `npm run build` and `npx playwright test tests/e2e/rttr.spec.ts --workers=1`. Playwright opens the downloaded HTML, changes the player, edits a harbor, changes language, verifies the downloaded bytes, opens the result again and switches back to a DOS save. It also checks mixed folder candidates and unknown versions.
+
+A known-good export is computed from hand-specified row positions and signed stock changes, independently of the parser's key table. The suite compares the whole file, not just decoded fields. Tests cover two exports from the original, reordered transactions, changes with zero net effect, overflow, armor and shipment floors, disabled production chains, clipped roads, a shipyard, a temple, malformed references, changed check words, corrupt compression and extra trailing bytes. The browser suite uses the same public controls as the Gold editor. The DOS test suite still uses its own byte layout.
+
+Local run on Linux, Node.js 24.24.0 and Playwright 1.66.1.
+
+| Check | Result |
+| --- | --- |
+| Jest | 1,403 tests in 45 suites passed |
+| Instrumented application code | 2,220 statements, 924 branches, 442 functions and 1,975 lines covered out of the same totals |
+| CRAP | 439 measured functions, highest score 15 for grid traversal, threshold 30 |
+
+Coverage measures the TypeScript application under `src`. It cannot establish compatibility with every game build. The native engine checks below used separate private data and do not run in CI.
+
+## Native SAV checks
+
+A headless harness used the C++ reader, game state, simulation and writer from stable 0.9.5 (`397f2b23`) for snapshot 9 and from revision `ae98f3f4` for snapshots 14 and 15. It loaded each source and each editor export and checked every stored pair of visual and real counts and every player total. The harness then saved and reloaded the export, ran 1,000 game frames without AI commands, saved again and compared the reloaded state to the simulated state. No original save, private map, game code or player name is included in this repository.
+
+| Snapshot | Case | Independent check |
+| --- | --- | --- |
+| 15 | 128 by 128 private match, two HQ and three warehouses | Edited a different field in each building. The 921,071-byte snapshot differed only at 15 expected 32-bit counters. A stack of 27 logs with 26 free became 127 with 126 free. The owner total went from 58 to 158. |
+| 15 | Two generated maps with two HQ, two warehouses and three harbors each | Edited all three ports and one warehouse per map. One map had an active expedition and empty lobby slots between players. The expedition and slot indices were preserved. |
+| 9 | Stable 0.9.5, two generated matches with and without gaps in the lobby | Set boards to 91 at one harbor, builders to 15 at a second harbor and 12 in a store, and generals to 8 at the opponent's harbor. The 251,943-byte and 243,727-byte uncompressed snapshots both matched the independently expected changes. |
+| 14 | Eight headquarters in an engine regression map | Changed builders to 100 through 107 by player. The native reader confirmed every value and total. |
+
+The packed and equivalent raw snapshots in all six cases produced the same inventories. The native checks do not include rendering the game, testing online play or validating AI behavior. A newer Nightly may introduce a different binary layout. The editor rejects unsupported snapshots before exposing any fields.
+
+The newer engine also loaded the two edited version 9 saves, wrote version 15 files and reloaded the simulated state. The editor itself always writes the input version.
+
+## Browser checks and scope
+
+The 25 RttR cases cover five scenarios on each of Chromium, Firefox, WebKit and the Pixel 7 and iPhone 13 profiles. On this shared Linux host, two Firefox cases exceeded the default 30-second test timeout. A diagnostic run used one worker, no tracing and a 120-second per-test budget. It passed 24 cases. WebKit was still reading the replacement DOS file when the filename assertion expired. The helper now waits for either the requested file or a visible error, then checks the exact basename and editable stock. The mixed-drop test also waits for the selected inventory before checking the absence of a disabled field.
+
+Both affected WebKit cases passed on the targeted repeat, including the version 14 export and return to Gold. This is a focused validation across runs. It is not a full run of the 565 Playwright cases on the final tree. The default configuration and assertion timeouts remain unchanged. Run the normal checks in CI before tagging.
+
+The standalone HTML opened the private 128 by 128 match at a 375-pixel viewport, edited all five buildings, switched from Czech to French and downloaded the same bytes in Chromium, Firefox and WebKit. Each engine reopened the resulting SAV and both Gold files without making an HTTP request.
+
+The optional Gold regression check edited and reopened 72 fields in one DOS save and 504 in another. All three desktop engines checked each label against the eight-language test contract, compared the entire downloaded bytes with independently patched copies and checked that the inputs did not change.
+
+The standalone HTML for version 2.0.0 has SHA-256 digest `b1f8e254c0bced510641f73147e80db3b61d3afbe41950ff6410b9b2cef4e55b`.
+
+## Localized guides
+
+All 11 Chromium publication checks passed, including the eight localized guide pages with JavaScript disabled. Two additional Chromium tests verified that Czech help and the illustrated guide have distinct labels, and that every language displays the expected release history and DOS naming advice. The publication tests compare the two resolved URLs, localized alternatives, width and response digests with a capture manifest. To reproduce the negative check, run the preview against a disposable build. Replace the two Czech image paths in `dist/site/cs/guide/index.html` with German paths. Run `npx playwright test tests/e2e/publication.spec.ts --project=chromium -g "guide in cs"`. Then restore those paths and replace only the Czech welcome image bytes with the German image. Both changes must fail. Build again and the same test must pass. Refresh the manifest only from reviewed captures using `node scripts/screenshots.mjs`. The capture script checks the language of the rendered editor first.
+
+---
+
+## Archived verification for version 1.2.0
 
 ## Switching languages
 

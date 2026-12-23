@@ -1,21 +1,39 @@
+import { strict as assert } from 'node:assert';
+import { createHash } from 'node:crypto';
+import { writeFile } from 'node:fs/promises';
+import { languages } from '../src/i18n/Language.ts';
+import { illustration } from '../src/i18n/publication.ts';
 import { chromium } from 'playwright';
 import { resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 
 /**
  * Capture the demonstration only. English doubles as the README illustration.
- * The other guides use JPEG to keep the repository and web downloads small.
+ * Verify visible labels before associating the image digest with a language.
+ * The publication test compares the served bytes against this record, so even
+ * replacing an image without changing its filename will fail the test.
  * @param {import('playwright').Page} page Packaged editor opened from disk.
  * @param {string} language Code from the language picker.
  * @param {'editor'|'welcome'} screen Name of the illustrated step.
- * @returns {Promise<void>} Resolves when the screenshot is written.
+ * @returns {Promise<string>} SHA-256 digest of the bytes committed with the guide.
  */
 async function capture(page, language, screen) {
+  const t = (await import(`../src/i18n/${language}.ts`))[language];
+  assert.equal(await page.locator('html').getAttribute('lang'), language);
+  assert.equal(await page.getByTestId('language').inputValue(), language);
+  const label =
+    screen === 'welcome' ? page.getByTestId('demo') : page.locator('label[for="boards"]');
+  await label.waitFor({ state: 'visible' });
+  assert.equal((await label.innerText()).trim(), screen === 'welcome' ? t.example : t.items.boards);
   await page.evaluate(() => Promise.all(Array.from(document.images, (image) => image.decode())));
   await page.evaluate(() => scrollTo(0, 0));
-  const path = 'docs/images/' + screen;
-  if (language === 'en') await page.screenshot({ path: path + '.png', fullPage: true });
-  else await page.screenshot({ path: `${path}-${language}.jpg`, quality: 90, fullPage: true });
+  const path = 'docs/images/' + illustration(language, screen);
+  const image = await page.screenshot({
+    path,
+    fullPage: true,
+    ...(language === 'en' ? {} : { quality: 90 }),
+  });
+  return createHash('sha256').update(image).digest('hex');
 }
 
 // Build once before capturing and again afterwards to refresh dist/site.
@@ -28,13 +46,15 @@ try {
   await page.goto(pathToFileURL(resolve('dist/Settlers-II-Gold-editor.html')).href);
   await page.evaluate(() => document.fonts.ready);
   const picker = page.getByTestId('language');
-  const codes = await picker
-    .locator('option')
-    .evaluateAll((options) => options.map((option) => option.value));
-  for (const language of codes) {
+  const captures = {};
+  assert.deepEqual(
+    await picker.locator('option').evaluateAll((options) => options.map((option) => option.value)),
+    languages,
+  );
+  for (const language of languages) {
     await picker.selectOption(language);
     await page.locator(`main[lang="${language}"]`).waitFor();
-    await capture(page, language, 'welcome');
+    captures[language] = { welcome: await capture(page, language, 'welcome') };
   }
   await picker.selectOption('en');
   await page.setViewportSize({ width: 1200, height: 630 });
@@ -44,11 +64,12 @@ try {
   await page.getByTestId('item-boards').fill('240');
   await page.getByTestId('item-generals').fill('12');
   await page.getByTestId('item-generals').blur();
-  for (const language of codes) {
+  for (const language of languages) {
     await picker.selectOption(language);
     await page.locator(`main[lang="${language}"]`).waitFor();
-    await capture(page, language, 'editor');
+    captures[language].editor = await capture(page, language, 'editor');
   }
+  await writeFile('docs/images/captures.json', JSON.stringify(captures, null, 2) + '\n');
 } finally {
   await browser.close();
 }

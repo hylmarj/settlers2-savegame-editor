@@ -1,3 +1,4 @@
+import { inventoryLabels, inventoryGroups } from './inventoryLabels';
 import { useContext, useLayoutEffect, useState } from 'preact/hooks';
 import type { BulkMode } from '../domain/BulkMode';
 import type { BatchEffectProps } from './BatchEffectProps';
@@ -5,7 +6,7 @@ import type { BatchFeedback } from './BatchFeedback';
 import { Locale } from '../i18n/locale';
 import { count, numbers } from '../i18n/numbers';
 import { groupLimit } from '../model/limits';
-import { groups } from '../model/groups';
+
 import type { EditorProps } from './EditorProps';
 
 /**
@@ -50,6 +51,8 @@ function Effect(props: BatchEffectProps) {
  */
 export function BulkEditor({ doc }: EditorProps) {
   const t = useContext(Locale);
+  const groups = inventoryGroups(doc.selected.stock);
+  const labels = inventoryLabels(t);
   const [scope, setScope] = useState<keyof typeof groups>('all');
   const [mode, setMode] = useState<BulkMode>('set');
   const [amount, setAmount] = useState('');
@@ -110,11 +113,13 @@ export function BulkEditor({ doc }: EditorProps) {
             value={scope}
             onChange={(e) => setScope(e.currentTarget.value as keyof typeof groups)}
           >
-            {(Object.keys(groups) as (keyof typeof groups)[]).map((key) => (
-              <option key={key} value={key}>
-                {t.groups[key]}
-              </option>
-            ))}
+            {(Object.keys(groups) as (keyof typeof groups)[])
+              .filter((key) => groups[key].length)
+              .map((key) => (
+                <option key={key} value={key}>
+                  {labels[key]}
+                </option>
+              ))}
           </select>
         </label>
         <label>
@@ -146,7 +151,7 @@ export function BulkEditor({ doc }: EditorProps) {
         </label>
         <div id="batch-effect" data-testid="bulk-preview" class="effect" aria-live="polite">
           <strong>
-            {t.groups[scope]} ({items.length})
+            {labels[scope]} ({items.length})
           </strong>
           {typeof preview !== 'string' ? (
             <Effect mode={mode} army={scope === 'army'} result={preview} />

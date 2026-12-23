@@ -5,6 +5,7 @@ export type { Selection } from './FileSelection';
 // Accept the aliases supported by the original Czech editor. Never accept extra extensions.
 const inventory = /^(?:TRANS|S)(\d{3})(?:-upraveno)?(?: ?\(\d+\))?(?:\.dat)?$/i;
 const companion = /^(MAILS|WORLD|COMPY|CNTRL|CONTI|DESKT)(\d{3})(?: ?\(\d+\))?(?:\.dat)?$/i;
+const sav = /^[^\\/]+\.sav$/i;
 const archive = /\.zip$/i;
 const nameOrder = new Intl.Collator('en', { numeric: true, sensitivity: 'base' });
 
@@ -18,6 +19,18 @@ const nameOrder = new Intl.Collator('en', { numeric: true, sensitivity: 'base' }
 export function canonicalName(name: string): string | undefined {
   const digits = inventory.exec(name)?.[1];
   return digits === undefined ? undefined : 'TRANS' + digits + '.DAT';
+}
+
+/**
+ * Keep a safe SAV basename. An inventory identified by magic under a DOS alias
+ * receives the correct extension instead of overwriting a TRANS companion.
+ * @param name - Browser-supplied basename.
+ * @returns A local download name, or undefined for paths and unrelated files.
+ */
+export function savName(name: string): string | undefined {
+  if (sav.test(name) && !Array.from(name).some((c) => c.charCodeAt(0) < 32)) return name;
+  if (canonicalName(name)) return name.replace(/\.dat$/i, '') + '.sav';
+  return undefined;
 }
 
 /**
@@ -37,7 +50,7 @@ export function slotNumber(name: string): number | undefined {
  * @returns True for inventory, companion and archive candidates.
  */
 export function relevantName(name: string): boolean {
-  return inventory.test(name) || companion.test(name) || archive.test(name);
+  return inventory.test(name) || sav.test(name) || companion.test(name) || archive.test(name);
 }
 
 /**
@@ -59,7 +72,7 @@ function directChild(file: File): boolean {
 function candidates(files: readonly File[]): File[] {
   return files
     .flatMap((file) => {
-      const name = canonicalName(file.name);
+      const name = canonicalName(file.name) ?? savName(file.name);
       return name === undefined
         ? []
         : [{ file, name, alias: Number(name !== file.name.toUpperCase()) }];

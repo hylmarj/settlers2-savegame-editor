@@ -1,14 +1,22 @@
-# Spielstand-Editor für Die Siedler II Gold Edition
+# Spielstand-Editor für Die Siedler II Gold Edition und Return to the Roots
 
 [Anleitung mit Bildern](https://hylmarj.github.io/settlers2-savegame-editor/de/guide/)
 
-**Sichere vor der ersten Änderung den gesamten Ordner `SAVE`.** Der Editor ist für die DOS-Version 1.51 von Die Siedler II Gold Edition (The Settlers II Gold Edition) gedacht.
+**Sichere vor der ersten Änderung den gesamten Ordner `SAVE`.**
 
-[Editor auf Deutsch öffnen](https://hylmarj.github.io/settlers2-savegame-editor/de/) oder auf der [Release-Seite](https://github.com/hylmarj/settlers2-savegame-editor/releases) unter **Assets** die Datei `Settlers-II-Editor-v1.2.0.html` herunterladen. Die HTML-Datei kannst du ohne Internetverbindung direkt im Browser öffnen. Wähle im Sprachmenü oben rechts **Deutsch**. Die Auswahl des Gebäudes, deine Eingaben und die bisherigen Änderungen bleiben beim Sprachwechsel erhalten.
+[Editor auf Deutsch öffnen](https://hylmarj.github.io/settlers2-savegame-editor/de/) oder auf der [Release-Seite](https://github.com/hylmarj/settlers2-savegame-editor/releases) unter **Assets** die Datei `Settlers-II-Editor-v2.0.0.html` herunterladen. Die HTML-Datei kannst du ohne Internetverbindung direkt im Browser öffnen. Wähle im Sprachmenü oben rechts **Deutsch**. Die Auswahl des Gebäudes, deine Eingaben und die bisherigen Änderungen bleiben beim Sprachwechsel erhalten.
 
 Dein Spielstand bleibt auf deinem Gerät. Mit **Beispiel ausprobieren** kannst du dich mit der Karte und den Beständen vertraut machen. Für das Beispiel ist der Download deaktiviert.
 
-## Waren und Soldaten ändern
+## Return to the Roots (.sav)
+
+Der Editor liest .sav-Dateien aus RttR mit der internen Version 9, 14 oder 15. In Häfen, Lagerhäusern und Hauptquartieren kannst du auch die Zahl der Siedler je Beruf ändern. Zusätzliche Waren und Berufe hängen von den aktiven Erweiterungen ab.
+
+1. Speichere das Spiel, beende es und lege eine Sicherung außerhalb von `SAVE` an. Ziehe die `.sav`-Datei in den Editor oder wähle **Spielstand öffnen**. Der Editor erkennt das Spiel. Prüfe Spiel, Spieler und Koordinaten des Gebäudes.
+2. Ändere die Zahl der Bretter im Hafen. Sind von 20 Brettern 18 verfügbar und du stellst den Bestand auf 25, sind danach 23 verfügbar. Zwei Bretter bleiben reserviert. Der Gesamtbestand des Spielers steigt um fünf. Laufende Expeditionen und Einheiten außerhalb des Lagers bleiben unverändert.
+3. Prüfe die Änderungen, bestätige deine Sicherung und lade die Kopie herunter. Prüfe den Download. Lege die neue `.sav`-Datei unter einem eigenen Namen neben dem Original ab und öffne sie in der passenden RttR-Version. Prüfe den Bestand im Gebäude und den Gesamtbestand. Speichere und lade erneut. Bei Problemen verwende die Sicherung. Umbenennen wandelt DAT und SAV nicht ineinander um.
+
+## Gold Edition für DOS 1.51 (.DAT)
 
 1. Speichere das Spiel, beende es und kopiere den gesamten Ordner `SAVE` an einen sicheren Ort.
 2. Klicke auf **Spielstand öffnen**. Wähle für den ersten Speicherplatz `TRANS900.DAT`, für den zweiten `TRANS901.DAT`. Über **Ordner öffnen** kannst du auch den gesamten Ordner `SAVE` auswählen und dann den gewünschten Spielstand anklicken.

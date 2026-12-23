@@ -1,0 +1,48 @@
+# Éditeur de sauvegardes de The Settlers II Gold Edition et Return to the Roots
+
+[Ouvrir l'éditeur en français](https://hylmarj.github.io/settlers2-savegame-editor/fr/) · [Guide illustré](https://hylmarj.github.io/settlers2-savegame-editor/fr/guide/)
+
+**Faites une copie de tout le dossier SAVE avant de commencer.** Enregistrez votre partie, quittez le jeu et conservez la copie en lieu sûr. Les fichiers restent sur votre appareil. Fermer la page entraîne la perte des modifications qui n'ont pas été téléchargées.
+
+Pour travailler sans Internet, téléchargez `Settlers-II-Editor-v2.0.0.html` dans la rubrique **Assets** de la [page des versions](https://github.com/hylmarj/settlers2-savegame-editor/releases). Ouvrez le fichier dans votre navigateur. Si l'interface est en anglais, choisissez **Français** dans le menu en haut à droite. Le bâtiment sélectionné, les valeurs saisies et l'historique restent en mémoire quand vous changez de langue. **Essayer un exemple** ouvre des données fictives. Le téléchargement est désactivé pour cet exemple.
+
+## Return to the Roots (.sav)
+
+1. Cliquez sur **Ouvrir une sauvegarde** ou déposez le fichier `.sav` sur la page. L'éditeur reconnaît le jeu et accepte les versions internes 9, 14 et 15 de RttR. Une version de développement plus récente peut employer un autre format. Changer l'extension ne convertit pas un fichier.
+2. Vérifiez le jeu, le joueur et les coordonnées. Sélectionnez un quartier général, un entrepôt ou un port. Modifiez les marchandises, les soldats et le nombre de travailleurs par métier. Les marchandises et métiers supplémentaires dépendent des extensions actives.
+3. Essayez de modifier le nombre de planches dans un port. Si 18 planches sur 20 sont disponibles et que vous saisissez 25, vous disposerez de 23 planches. Deux restent réservées. Le total du joueur augmente de cinq. Les cargaisons des expéditions et les unités déjà sur le terrain restent intactes.
+4. Vérifiez les modifications, confirmez que vous avez fait une sauvegarde et téléchargez la copie. Vérifiez le téléchargement. Placez le nouveau fichier `.sav` sous un nom distinct à côté de l'original. Ouvrez-le dans la version correspondante de RttR. Contrôlez les stocks du bâtiment et le total du joueur, enregistrez la partie et rechargez-la. En cas de problème, revenez à la copie de sécurité.
+
+## Gold Edition pour DOS 1.51 (.DAT)
+
+1. Choisissez **Ouvrir une sauvegarde**. Sélectionnez `TRANS900.DAT` pour le premier emplacement ou `TRANS901.DAT` pour le deuxième. Vous pouvez aussi cliquer sur **Ouvrir un dossier**, choisir `SAVE` puis une partie dans la liste.
+2. Sélectionnez un numéro sur la carte ou une ligne de la liste. Par convention, le joueur 1 porte la mention **Vous** et les autres la mention **Adversaire**. Vérifiez le joueur et les coordonnées. Les couleurs servent à distinguer les joueurs sans tenir compte des alliances.
+3. Saisissez des nombres entiers sans espaces. Dans chaque bâtiment, vous pouvez indiquer de 0 à 30 000 unités par marchandise et de 0 à 9 999 soldats par grade. Commencez par de petites quantités. Le jeu peut déplacer des soldats vers la réserve du quartier général au chargement.
+4. Dans **Modifications**, dépliez les bâtiments et contrôlez les valeurs. Confirmez que vous avez fait une sauvegarde et téléchargez le fichier. Vérifiez sa présence avant de cliquer sur **Confirmer le téléchargement**. S'il manque, choisissez **Télécharger à nouveau**.
+5. Comparez **Fichier source** et **Nom du fichier DOS**. Les fichiers `TRANS901(1).DAT` et `TRANS901.DAT` peuvent correspondre à deux parties différentes. Remplacez uniquement le fichier TRANS correspondant dans le dossier de travail. Utilisez le nom DOS affiché par l'éditeur, même si le navigateur a ajouté `(2)`. Conservez les fichiers associés à cette partie.
+6. Appuyez sur F1 dans le jeu et ouvrez le même emplacement. Vérifiez le bâtiment choisi, la réserve et les autres joueurs. Enregistrez dans un emplacement libre, rechargez et comparez les bâtiments par joueur et coordonnées. Les numéros sur la carte peuvent changer. En cas de doute, restaurez tout le dossier de sauvegarde.
+
+## Modifier plusieurs bâtiments
+
+- Agrandissez la carte jusqu'à 400 %. Déplacez-la avec le doigt ou les touches fléchées quand la carte a le focus. Après les commandes de zoom, utilisez **Aller aux stocks** pour atteindre directement le premier grade militaire.
+- **Définir** remplace chaque valeur du groupe choisi. **Ajouter** augmente chacune de la quantité indiquée. Ajouter 10 soldats à chacun des cinq grades apporte 50 soldats. Vérifiez le bâtiment et le résultat prévu avant de cliquer sur **Appliquer**.
+- **Annuler** rétablit la dernière modification, même après un changement de joueur ou de bâtiment. **Rétablir les quantités initiales** concerne uniquement le bâtiment sélectionné. **Aller à la première quantité incorrecte** fonctionne aussi dans un groupe replié.
+- Après une nouvelle modification, téléchargez et confirmez une nouvelle copie avant de fermer l'éditeur.
+
+## Alertes militaires
+
+Une alerte apparaît si le nombre de soldats d'un bâtiment augmente et dépasse 1 000 après modification. Passer de 990 à 1 010 déclenche cette alerte. Passer de 1 200 à 1 100 ne la déclenche pas.
+
+Une autre alerte signale un gain net de plus de 1 000 soldats pour un joueur, tous bâtiments confondus. Ajouter 600 soldats dans deux entrepôts du même joueur donne **+1 200**. Transférer 600 soldats de l'un à l'autre laisse le total inchangé. Ces seuils sont des précautions. Les limites exactes du jeu restent inconnues. Le téléchargement reste possible.
+
+## Si un fichier ne s'ouvre pas
+
+- Décompressez l'archive ZIP avant de choisir un fichier. Si le navigateur ne propose pas de dossier ou si deux copies ont le même nom, la même taille et la même date de modification, ouvrez le fichier voulu séparément.
+- Dans Gold, `S900` est accepté si le fichier contient les données TRANS du premier emplacement. `MAILS900.DAT` contient les messages. Les bâtiments dont les coordonnées sont ambiguës peuvent être écartés.
+- Dans RttR, utilisez une sauvegarde complète dans un format pris en charge. Gardez l'original jusqu'à ce que le jeu ait chargé la nouvelle copie.
+
+## Travailler avec le code source
+
+Installez Node.js 24 et ouvrez dans VS Code le dossier contenant `package.json`. Lancez `npm run setup` dans le terminal, puis `npm start` lors des utilisations suivantes. Sous PowerShell, utilisez `npm.cmd` si le script npm est bloqué. Pour vérifier le projet, installez Git et lancez `npm ci`, `npm run browsers` puis `npm run check`.
+
+[Historique des versions](changelog.html#fr) · [Guide de développement](architecture.md)

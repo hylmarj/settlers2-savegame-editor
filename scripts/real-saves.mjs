@@ -117,7 +117,7 @@ async function inspect(page, bytes, edit) {
 async function checkTranslations(page) {
   const building = page.getByTestId('building');
   const selected = await building.inputValue();
-  for (const language of ['en', 'cs', 'ru', 'uk', 'de', 'pl', 'es']) {
+  for (const language of Object.keys(inventoryContract[0][2])) {
     await page.getByTestId('language').selectOption(language);
     await page.locator('html[lang="' + language + '"]').waitFor();
     assert.equal(await building.inputValue(), selected);

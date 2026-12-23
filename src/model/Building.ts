@@ -11,4 +11,8 @@ export interface Building extends OwnedPoint {
   readonly type: 'hq' | 'warehouse' | 'harbor';
   /** Imported quantities before any changes in the edit session. */
   readonly stock: Inventory;
+  /** Protected quantities already reserved or armored. Gold has no such counters. */
+  readonly minimum?: Partial<Inventory>;
+  /** Stock free for use when the RttR snapshot was taken. */
+  readonly available?: Partial<Inventory>;
 }

@@ -1,8 +1,10 @@
 import { describe, expect, it } from '@jest/globals';
 import { icon } from '../../src/icons/icon';
 import { village } from '../../src/icons/village';
-import { itemIds } from '../../src/model/items';
+import { extras, workers } from '../../src/model/extra';
+import { itemIds as gold } from '../../src/model/items';
 
+const itemIds = [...gold, ...extras, ...workers];
 const prefix = 'data:image/svg+xml;charset=utf-8,';
 
 /**
