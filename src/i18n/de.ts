@@ -32,6 +32,8 @@ export const de = {
   history: {
     title: 'Versionsverlauf',
     current:
+      'In RttR berücksichtigt die Vorschau den Spielertyp. Bei Sammeländerungen siehst du den höchsten Mindestwert der Gruppe. Zwei tschechische Dienstgrade wurden angeglichen.',
+    dualFormat:
       'Der Editor erkennt Spielstände aus Return to the Roots. Dort kannst du Waren, Soldaten und die Zahl der Siedler je Beruf ändern. Französisch ist jetzt verfügbar.',
     links:
       'Deutsch, Polnisch und Spanisch sind hinzugekommen. Jede Sprache hat einen eigenen Link. Beim Sprachwechsel bleibt das gewählte Gebäude in der Liste sichtbar.',
@@ -210,6 +212,9 @@ export const de = {
     'Du hast den Download der letzten Änderungen noch nicht bestätigt. Änderungen verwerfen? Mit Abbrechen kehrst du zum Editor zurück und kannst die Kopie herunterladen oder den Download bestätigen.',
   blank:
     'Sobald du eine Menge änderst, siehst du die Änderung hier. Die Kopie enthält die Änderungen an allen bearbeiteten Gebäuden.',
+  computerEdits: 'Diese Kopie enthält Änderungen für computergesteuerte Spieler ({players}).',
+  reviewPlayers:
+    'Prüfe vor dem Speichern, welche Spieler von den Änderungen betroffen sind ({players}).',
   opposing: 'Diese Kopie enthält Änderungen für einen anderen Spieler.',
   invalid: 'Korrigiere vor dem Herunterladen die markierten Mengen.',
   fix: 'Fehler',

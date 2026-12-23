@@ -111,3 +111,88 @@ it('refuses a future snapshot without retaining the previous warehouse', async (
   await expect(loaded.control('error')).toBeVisible();
   await expect(loaded.control('editor')).toHaveCount(0);
 });
+
+it.describe('RttR inventory review @patch201', () => {
+  // A full review includes three edits and undo on a traced, multi-building map.
+  // Limit the whole journey separately from each five-second UI assertion.
+  it.setTimeout(60_000);
+
+  it('warns about the computer in slot one and leaves the human in slot two unflagged', async ({
+    editor,
+  }) => {
+    const { bytes } = rttrFixture({ packed: false, players: ['computer', 'human'] });
+    await editor.language('cs');
+    await editor.load('Reordered.sav', bytes);
+    await editor.control('player').selectOption('1');
+    await editor.enter('corporals', 7);
+    await expect(editor.quantity('corporals')).toHaveAccessibleName('Desátníci');
+    await expect(editor.control('changes')).toContainText('Desátníci');
+    const warning = editor.control('opponent');
+    await expect(warning).toHaveCount(0);
+    await expect(editor.control('review-players')).toHaveCount(0);
+    await editor.control('player').selectOption('0');
+    await editor.enter('officers', 9);
+    await expect(editor.quantity('officers')).toHaveAccessibleName('Plukovníci');
+    await expect(editor.control('changes')).toContainText('Plukovníci');
+    await expect(warning).toHaveText(
+      'Kopie obsahuje změny u hráčů řízených počítačem (Hráč 1 · Kai).',
+    );
+    await editor.control('undo').click();
+    await expect(warning).toHaveCount(0);
+    await editor.expectScope(1, 1, 1);
+  });
+
+  it('names affected players once and updates the neutral reminder after undo', async ({
+    editor,
+  }) => {
+    await editor.page.setViewportSize({ width: 320, height: 760 });
+    await editor.load(
+      'Shared.sav',
+      rttrFixture({ packed: false, players: ['human', 'human'] }).bytes,
+    );
+    await editor.enter('boards', 27);
+    await editor.control('building').selectOption('3');
+    await editor.enter('boards', 28);
+    await editor.control('player').selectOption('1');
+    await editor.enter('boards', 29);
+    const reminder = editor.control('review-players');
+    await expect(reminder).toHaveText(
+      'Before saving, check whose inventories you changed (Player 1 · Kai and Player 2 · Ada).',
+    );
+    await expect(editor.control('opponent')).toHaveCount(0);
+    await editor.language('cs');
+    await expect(reminder).toContainText('Hráč 1 · Kai a Hráč 2 · Ada');
+    await expectPageToFit(editor.page);
+    await editor.control('undo').click();
+    await expect(reminder).toContainText('(Hráč 1 · Kai)');
+  });
+
+  it('reports the two reserved boards before the single reserved log and applies only a valid batch', async ({
+    editor,
+  }) => {
+    const { bytes } = rttrFixture({
+      packed: false,
+      // Logs precede boards in the goods array. Reserve one by raising only the visible counter.
+      mutate: (raw, at) => raw.writeUInt32BE(1, at[1]! + 22 * 9),
+    });
+    await editor.load('Reserved.sav', bytes);
+    await expect(editor.control('scope')).toHaveValue('all');
+    await expect(editor.control('operation')).toHaveValue('set');
+    // Keep the same form open and correct only the rejected amount.
+    for (const amount of [0, 1]) {
+      await editor.submitBatchAmount(amount);
+      await expect(editor.control('bulk-error')).toContainText('Boards · The minimum is 2.');
+      await expect(editor.quantity('logs')).toHaveValue('1');
+      await expect(editor.quantity('boards')).toHaveValue('20');
+      await expect(editor.control('undo')).toBeDisabled();
+    }
+    await editor.submitBatchAmount(2);
+    await expect(editor.control('bulk-error')).toHaveCount(0);
+    for (const item of ['logs', 'boards'] as const) {
+      await expect(editor.quantity(item)).toHaveValue('2');
+    }
+    await editor.control('undo').click();
+    await expect(editor.quantity('boards')).toHaveValue('20');
+    await expect(editor.quantity('logs')).toHaveValue('1');
+  });
+});

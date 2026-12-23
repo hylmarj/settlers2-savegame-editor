@@ -146,7 +146,7 @@ function players(graph: Graph, container: Container) {
   for (const [owner, slot] of container.slots.entries()) {
     const state = r.byte();
     requireData(state === slot.state);
-    if (state !== 1 && state !== 3) continue;
+    if (!slot.controller) continue;
     requireData(r.byte() <= 1);
     register(graph, owner, registered);
     totals.set(owner, playerData(graph));
@@ -194,6 +194,7 @@ export function snapshot(container: Container) {
     skipped: 0,
     buildings: Object.freeze(Array.from(records.values(), (entry) => entry.building)),
     names: Object.freeze(container.slots.map((slot) => slot.name)),
+    controllers: Object.freeze(container.slots.map((slot) => slot.controller)),
   });
   return { world, records, totals, keys, version };
 }

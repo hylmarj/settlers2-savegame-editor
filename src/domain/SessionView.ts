@@ -6,5 +6,13 @@ import type { EditSession } from './EditSession';
  */
 export type SessionView = Pick<
   EditSession,
-  'originalStock' | 'text' | 'value' | 'canUndo' | 'dirty' | 'entries' | 'preview' | 'entriesFor'
+  | 'originalStock'
+  | 'text'
+  | 'value'
+  | 'canUndo'
+  | 'dirty'
+  | 'entries'
+  | 'preview'
+  | 'entriesFor'
+  | 'minimumAmount'
 >;

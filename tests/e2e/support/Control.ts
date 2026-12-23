@@ -41,6 +41,7 @@ export type Control =
   | 'review-scope'
   | 'invalid'
   | 'opponent'
+  | 'review-players'
   | 'army-total'
   | `army-change-${number}`
   | `army-growth-warning-${number}`

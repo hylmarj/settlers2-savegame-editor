@@ -1,4 +1,41 @@
-# Version 2.0.0 verification
+# Version 2.0.1 verification
+
+These are local results on Linux with Node.js 24.24.0 and Playwright 1.66.1. The source change is based on the [released 2.0.0 commit](https://github.com/hylmarj/settlers2-savegame-editor/commit/c9febb5908afb733a4823f01506e7afc1e107b35). Keep the results for each version separate.
+
+| Check | Result |
+| --- | --- |
+| Jest | 1,484 tests passed in 49 suites |
+| Measured application coverage | 2,292 statements, 975 branches, 455 functions and 2,035 lines covered out of the same totals |
+| CRAP | 452 functions checked, maximum 15, limit 30 |
+| Gold Edition | 24 exports from two private inputs with 2 and 14 buildings. All 6,912 field assignments across the exports matched the independent DOS offsets and the previous release byte for byte. The original files remained unchanged. |
+| Return to the Roots | Repeated the six native engine checks described under 2.0.0, using snapshots 9, 14 and 15. All six exports were byte-identical to their 2.0.0 counterparts. Each was loaded by the native reader, saved, reloaded, simulated for 1,000 frames and reloaded again. The comparison covered player totals and the difference between visible and available stock. |
+| New Playwright cases | All 15 passed in one run with one worker, tracing enabled and zero retries. The three cases ran in Chromium, Firefox, WebKit and the Android and iOS profiles. This is a focused run of the 590 registered tests. |
+| Tooling | TypeScript, build, ESLint, Prettier, API generation, 20 documentation checks and 8 risk checks passed. |
+| Pages policy | 33 local checks. The release guard also resolved the annotated tag `v2.0.0` and selected [the successful main push](https://github.com/hylmarj/settlers2-savegame-editor/actions/runs/51403792587) via a read-only GitHub request. |
+
+The native data and game binaries are private test inputs. Neither the release archive nor the GitHub Actions workflow requires a local game installation. The complete editor file `Settlers-II-Editor-v2.0.1.html` built in this environment has SHA-256 `0f240178f9227665f1f043f4607e001d6b93eee0cdc8c793b5f558f2070ba68a`.
+
+## Reproduce the patch checks
+
+Use Node.js 24. Run `npm ci`, `npm run browsers` and `npm run build` from the source directory, then run these commands.
+
+```sh
+npm run test:pages
+npm run risk
+npx playwright test tests/e2e/rttr.spec.ts -g "@patch201" --workers=1
+npm run check
+```
+
+- Put a computer first and a human second. Editing the human alone must show no warning. Editing the computer must identify the first slot and name. Undo must clear that warning while retaining the human edit.
+- Give two people warehouses. Changes to two buildings of the same owner must produce a single name. Change language and undo the other owner's edit. Only the first name should remain.
+- Reserve a log and two boards. Replacements of 0 and 1 must identify boards and the minimum of 2. Neither rejection may create an undo step. Apply 2 and undo once to recover the original quantities.
+- The [component test](../tests/unit/ui/stockMessages.test.ts) checks rank names and exact binary positions while switching between editions and all eight languages. The [lobby tests](../tests/unit/ui/ownerNotice.test.ts) cover empty slots, missing names and a human without a store.
+
+During the initial browser run, the default 30-second budget expired in three WebKit tests and one iOS profile test. The review cases now use uncompressed inputs, avoid unnecessary navigation and reuse the same form after a rejection. Only these three multi-step tests have a 60-second budget in this group. Locator assertions keep their five-second timeout. The existing offline tests still cover compressed input and output.
+
+The full browser matrix remains part of `npm run check`. Run the entire workflow on the pull request and wait for a separate successful push check on the merged commit. The publishing guard verifies the source commit. Verify the SHA-256 of the uploaded HTML separately against the standalone build.
+
+# Archived verification for version 2.0.0
 
 ## What the public tests cover
 

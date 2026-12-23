@@ -85,6 +85,7 @@ export function Header({
             <dl>
               {[
                 [version, t.history.current],
+                ['2.0.0', t.history.dualFormat],
                 ['1.2.0', t.history.links],
                 ['1.1.6', t.history.languages],
                 ['1.1.5', t.history.drop],

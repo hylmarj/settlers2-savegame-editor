@@ -8,7 +8,7 @@ import type { PreparedBatch } from './PreparedBatch';
  * - invalid: the selection is empty, the key is absent or addition needs a numeric value.
  * - overflow: addition would exceed a field's editing limit.
  * - minimum: a replacement would consume reserved stock or protected soldiers.
- *   Keep the key and floor untranslated so the message can follow language changes.
+ *   Keep the strictest floor and its key untranslated so the message can follow language changes.
  */
 export type BulkError =
   | 'amount'

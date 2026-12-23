@@ -109,6 +109,7 @@ async function expectStaticPage(page: Page, code: Language, guide: boolean): Pro
     for (const paragraph of [
       details.example,
       details.minimum,
+      details.owners,
       details.harbor,
       details.helpers,
       details.copy,

@@ -13,7 +13,7 @@ Open a save from **The Settlers II Gold Edition (DOS 1.51)** or **Return to the 
 
 ## Choose a language
 
-Every guide shows the welcome screen, a Gold headquarters and an RttR harbor in the selected language. The [French guide on GitHub](docs/quickstart-fr.md) and its [web version](https://hylmarj.github.io/settlers2-savegame-editor/fr/guide/) are new in 2.0.0. Changing languages keeps your selected building, draft quantities and undo history.
+Every guide shows the welcome screen, a Gold headquarters and an RttR harbor in the selected language. The [French guide on GitHub](docs/quickstart-fr.md) and its [web version](https://hylmarj.github.io/settlers2-savegame-editor/fr/guide/) are new in 2.0.1. Changing languages keeps your selected building, draft quantities and undo history.
 
 | Open the editor | Illustrated guide on the web | Illustrated guide on GitHub |
 | --- | --- | --- |
@@ -32,7 +32,7 @@ On the website, changing languages updates the address without reloading the edi
 
 ## Use the editor offline
 
-Download **Settlers-II-Editor-v2.0.0.html** under **Assets** in [release 2.0.0](https://github.com/hylmarj/settlers2-savegame-editor/releases/tag/v2.0.0). Open the downloaded file directly in a modern browser. It starts in English and includes all eight languages, the inventory icons and built-in help. The illustrated guides are separate. You can disconnect from the internet before opening it.
+Download **Settlers-II-Editor-v2.0.1.html** under **Assets** in [release 2.0.1](https://github.com/hylmarj/settlers2-savegame-editor/releases/tag/v2.0.1). Open the downloaded file directly in a modern browser. It starts in English and includes all eight languages, the inventory icons and built-in help. The illustrated guides are separate. You can disconnect from the internet before opening it.
 
 GitHub also lists source archives. Their development page needs Vite. To build a standalone copy from source, run `npm ci` and `npm run build`, then open `dist/Settlers-II-Gold-editor.html`.
 
@@ -43,8 +43,8 @@ GitHub also lists source archives. Their development page needs Vite. To build a
 1. Save, quit and back up your original. Open or drop the `.sav` file. The file banner should say **Return to the Roots**. A folder can contain both DOS and RttR files.
 2. Check the player name and coordinates. Click a numbered marker or choose a building from the list. A harbor appears after construction finishes. A harbor site marks a place to build, and a shipyard builds ships.
 3. Edit goods and soldiers or use the **Civilian workers** shortcut to jump to professions. In the English RttR interface, the butcher produces **Meat** and the pig farm produces **Ham**.
-4. Check **Available** and **Minimum** before reducing stock. A harbor with 20 boards and 18 available has two reserved. Set the total to 25 and 23 become available. The same minimum of two applies to individual edits and bulk changes. Soldiers already wearing armor are protected too.
-5. Review the affected players and buildings, confirm your backup and download. For `Island.sav` the suggested name is `Island-edited.sav`. Keep both files. Load the copy in the same RttR build, inspect the warehouses, let the simulation advance, save again and reload. RttR 0.9.5 gradually adjusts the number of helpers in each warehouse toward 100.
+4. Check **Available** and **Minimum** before reducing stock. A harbor with 20 boards and 18 available has two reserved. Set the total to 25 and 23 become available. When you set a whole group to one value, the highest minimum in that group applies. If one log and two boards are reserved, entering zero immediately points to the boards and the minimum of two. Soldiers already wearing armor are protected too.
+5. Review the affected players and buildings. If there is one human, the editor flags changes to computer-controlled players, even when the human is in slot two. With multiple humans or none, the review names all affected players. Confirm your backup and download. For `Island.sav` the suggested name is `Island-edited.sav`. Keep both files. Load the copy in the same RttR build, inspect the warehouses, let the simulation advance, save again and reload. RttR 0.9.5 gradually adjusts the number of helpers in each warehouse toward 100.
 
 ![Harbor with 25 boards, 23 available and a minimum of two](docs/images/rttr.png)
 
@@ -112,6 +112,7 @@ npm run check
 | `npm test` | Jest unit tests and component interactions |
 | `npm run coverage` | HTML report at `coverage/lcov-report/index.html` plus JSON and LCOV |
 | `npm run risk` | Runs fresh coverage and writes scores to `coverage/crap.json` |
+| `npm run test:pages` | Check release tags and main push results using local GitHub API fixtures |
 | `npm run test:risk` | Isolated checks for the scoring and failure rules |
 | `npm run test:e2e` | Production build followed by Playwright |
 | `npm run test:webkit` | Run ten rounds of the three save selection checks against an existing standalone build |
@@ -167,13 +168,13 @@ Browser tests use synthetic save records with independently specified byte posit
 
 ## Publish a release and update GitHub Pages
 
-A release gives players the offline HTML file. The **Publish Pages** workflow updates the website in a separate step. For version 2.0.0, use the same commit, tag and asset throughout.
+A release gives players the offline HTML file. The **Publish Pages** workflow updates the website in a separate step. For version 2.0.1, use the same commit, tag and asset throughout.
 
-1. Merge the reviewed changes into `main` and wait for **Check editor** to pass. Start with a clean checkout of that commit on `main`. Run `npm ci`, `npm run browsers` and `npm run check` with Node.js 24.
-2. Copy `dist/Settlers-II-Gold-editor.html` to `dist/Settlers-II-Editor-v2.0.0.html`. Open the copy offline and try the example. Keep the generated `dist` directory out of Git.
-3. If `v2.0.0` already exists, verify that it points to the checked commit. Otherwise create and push the annotated tag with `git tag -a v2.0.0 -m "Settlers II Savegame Editor 2.0.0"` and `git push origin v2.0.0`.
-4. In **Releases**, start a release for `v2.0.0` or edit its existing draft. Paste the contents of [the release notes](.github/release-notes/v2.0.0.md) into the description, attach `Settlers-II-Editor-v2.0.0.html` and publish the release. A draft or a tag alone cannot be deployed.
-5. Set the Pages source to **GitHub Actions**. In **Actions**, select **Publish Pages**, then **Run workflow**. Choose branch `main` and enter `v2.0.0` as the tag. The workflow downloads the published HTML and builds the site with the generator and guides from that tag.
+1. After both pull request jobs pass, merge the reviewed changes into `main`. Wait for the **Check editor** push run on that exact merge or squash commit. The Windows job runs on pull requests and manual checks only. Start with a clean checkout of that commit on `main`. Run `npm ci`, `npm run browsers` and `npm run check` with Node.js 24.
+2. Copy `dist/Settlers-II-Gold-editor.html` to `dist/Settlers-II-Editor-v2.0.1.html`. Open the copy offline and try the example. Keep the generated `dist` directory out of Git.
+3. If `v2.0.1` already exists, verify that it points to the checked commit. Otherwise create and push the annotated tag with `git tag -a v2.0.1 -m "Settlers II Savegame Editor 2.0.1"` and `git push origin v2.0.1`.
+4. In **Releases**, start a release for `v2.0.1` or edit its existing draft. Paste the contents of [the release notes](.github/release-notes/v2.0.1.md) into the description, attach `Settlers-II-Editor-v2.0.1.html` and publish the release. A draft or a tag alone cannot be deployed.
+5. Set the Pages source to **GitHub Actions**. In **Actions**, select **Publish Pages**, then **Run workflow**. Choose branch `main` and enter `v2.0.1` as the tag. The workflow resolves the tag and checks the latest **Check editor** push to `main` for that exact SHA. A pull request check or a manual run cannot satisfy this step. If the check is pending, wait for it to pass, then launch **Publish Pages** again. The site uses the published HTML and the generator and guides from the verified commit.
 6. After deployment, open the [French editor](https://hylmarj.github.io/settlers2-savegame-editor/fr/), its [guide with three French screenshots](https://hylmarj.github.io/settlers2-savegame-editor/fr/guide/) and the [sitemap](https://hylmarj.github.io/settlers2-savegame-editor/sitemap.xml). See [how the site is built](docs/architecture.md#build-the-public-site) for local checks and optional search verification.
 
 ## Scope and license

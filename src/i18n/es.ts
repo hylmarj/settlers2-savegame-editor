@@ -32,6 +32,8 @@ export const es = {
   history: {
     title: 'Historial de versiones',
     current:
+      'En RttR, el resumen tiene en cuenta el tipo de jugador. Los cambios en grupo muestran el mínimo más alto del grupo. Se han corregido dos rangos en checo.',
+    dualFormat:
       'El editor reconoce las partidas de Return to the Roots. En ellas puedes modificar los recursos, los soldados y el número de trabajadores de cada oficio. Ya puedes usar el editor en francés.',
     links:
       'Ya puedes usar el editor en alemán, polaco y español. Cada idioma tiene su propio enlace. Al cambiar de idioma, el edificio seleccionado sigue visible en la lista.',
@@ -205,6 +207,9 @@ export const es = {
     'Aún no has confirmado la descarga de los últimos cambios. ¿Quieres descartarlos? Cancela para volver al editor y descargar o confirmar la copia.',
   blank:
     'Modifica una cantidad para verla aquí. Los cambios de todos los edificios se guardan en un solo archivo.',
+  computerEdits:
+    'Esta copia incluye cambios para jugadores controlados por el ordenador ({players}).',
+  reviewPlayers: 'Antes de guardar, comprueba a qué jugadores afectan los cambios ({players}).',
   opposing: 'Esta copia incluye cambios en los inventarios de otro jugador.',
   invalid: 'Corrige las cantidades resaltadas antes de descargar.',
   fix: 'Error',

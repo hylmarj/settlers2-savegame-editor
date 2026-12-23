@@ -4,7 +4,7 @@
 
 [Otevřít editor v češtině](https://hylmarj.github.io/settlers2-savegame-editor/cs/) · [Obrázkový průvodce](https://hylmarj.github.io/settlers2-savegame-editor/cs/guide/)
 
-Pro práci bez internetu si z [Releases](https://github.com/hylmarj/settlers2-savegame-editor/releases) v části **Assets** stáhni `Settlers-II-Editor-v2.0.0.html` a otevři ho v prohlížeči. Pokud je rozhraní v jiném jazyce, vyber v rozbalovací nabídce nahoře **Čeština**. Při změně jazyka zůstane vybraná budova vidět v seznamu a zachovají se i rozepsané hodnoty a historie úprav.
+Pro práci bez internetu si z [Releases](https://github.com/hylmarj/settlers2-savegame-editor/releases) v části **Assets** stáhni `Settlers-II-Editor-v2.0.1.html` a otevři ho v prohlížeči. Pokud je rozhraní v jiném jazyce, vyber v rozbalovací nabídce nahoře **Čeština**. Při změně jazyka zůstane vybraná budova vidět v seznamu a zachovají se i rozepsané hodnoty a historie úprav.
 
 Soubory zůstávají na tvém zařízení. Po zavření stránky se neuložené změny ztratí. Přes **Vyzkoušet ukázku** si můžeš editor projít se smyšlenými daty. Stažení je v ukázce vypnuté.
 
@@ -22,7 +22,9 @@ RttR používá soubory .sav. Editor podporuje vnitřní verze 9, 14 a 15. V př
 
 V liště s výběrem budovy klikni na **Civilní profese**. V zásobách najdeš pod názvem **Maso** výrobek řezníka a pod názvem **Vepř** produkt chovatele prasat.
 
-Minimum chrání rezervované zásoby a u vojáků také ty, kteří už mají zbroj. Platí pro jednotlivé i hromadné úpravy.
+Minimum chrání rezervované zásoby a u vojáků také ty, kteří už mají zbroj. Platí pro jednotlivé i hromadné úpravy. Když je rezervovaná jedna kláda a dvě prkna, můžeš pro celou skupinu zadat nejméně 2. Druhá a čtvrtá hodnost se v RttR jmenují Desátníci a Plukovníci.
+
+Ve hře pro jednoho tě editor upozorní na změny u počítače, i když nejsi první hráč. Pokud hraje víc lidí, uvidíš jména všech hráčů, kterým jsi změnil zásoby.
 
 Přístav se v seznamu objeví až po dokončení stavby. Přístavní bod označuje místo, kde lze přístav postavit. Loděnice slouží ke stavbě lodí.
 

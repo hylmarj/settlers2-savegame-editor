@@ -30,6 +30,8 @@ export const cs = {
   history: {
     title: 'Historie verzí',
     current:
+      'Při kontrole změn v RttR editor rozlišuje člověka a počítač podle údajů ve hře. Hromadná úprava ukáže nejvyšší minimum skupiny. Opravili jsme dvě české hodnosti.',
+    dualFormat:
       'Editor sám rozpozná pozice Return to the Roots. Upravíš v nich zásoby, vojáky i počty civilistů podle profese. Přibyla francouzština.',
     links:
       'Přibyla němčina, polština a španělština. Každý jazyk má vlastní odkaz. Při změně jazyka zůstane vybraná budova v seznamu vidět.',
@@ -200,6 +202,8 @@ export const cs = {
     'U těchto úprav nemáš potvrzené stažení kopie. Chceš je zahodit? Po zrušení se můžeš vrátit, stáhnout kopii nebo potvrdit její převzetí.',
   blank:
     'Změň některý počet a tady uvidíš výsledek. Změny ve všech budovách se uloží do jednoho souboru.',
+  computerEdits: 'Kopie obsahuje změny u hráčů řízených počítačem ({players}).',
+  reviewPlayers: 'Před uložením zkontroluj, kterých hráčů se změny týkají ({players}).',
   opposing: 'Kopie obsahuje také změny u soupeře.',
   invalid: 'Před stažením oprav označené počty.',
   fix: 'Opravit',

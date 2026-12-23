@@ -4,7 +4,7 @@
 
 **Zanim cokolwiek zmienisz, zrób kopię całego folderu `SAVE`.**
 
-[Otwórz edytor po polsku](https://hylmarj.github.io/settlers2-savegame-editor/pl/). Aby korzystać z niego bez internetu, pobierz plik `Settlers-II-Editor-v2.0.0.html` z sekcji **Assets** na [stronie wydań](https://github.com/hylmarj/settlers2-savegame-editor/releases) i otwórz go w przeglądarce. Jeśli widzisz angielski interfejs, z listy języków w prawym górnym rogu wybierz **Polski**. Po zmianie języka zachowasz wybrany budynek, wpisane wartości i historię zmian.
+[Otwórz edytor po polsku](https://hylmarj.github.io/settlers2-savegame-editor/pl/). Aby korzystać z niego bez internetu, pobierz plik `Settlers-II-Editor-v2.0.1.html` z sekcji **Assets** na [stronie wydań](https://github.com/hylmarj/settlers2-savegame-editor/releases) i otwórz go w przeglądarce. Jeśli widzisz angielski interfejs, z listy języków w prawym górnym rogu wybierz **Polski**. Po zmianie języka zachowasz wybrany budynek, wpisane wartości i historię zmian.
 
 Pliki zostają na Twoim urządzeniu. Edytor nie zapisuje zmian na dysku automatycznie. Jeśli chcesz najpierw obejrzeć mapę i zapasy, wybierz **Otwórz przykład**. Przykład zawiera fikcyjne dane i nie pozwala pobrać pliku.
 
@@ -22,7 +22,9 @@ Edytor obsługuje pliki .sav z RttR w wersji wewnętrznej 9, 14 lub 15. W portac
 
 Na pasku wyboru budynku kliknij **Zawody cywilne**, aby przejść do listy profesji. **Mięso** pochodzi z rzeźni, a **Szynka** z hodowli świń.
 
-Minimum chroni zarezerwowane zapasy oraz żołnierzy, którzy już noszą zbroję. Obowiązuje przy zmianach pojedynczych i zbiorczych.
+Minimum chroni zarezerwowane zapasy oraz żołnierzy, którzy już noszą zbroję. Obowiązuje przy zmianach pojedynczych i zbiorczych. Jeśli zarezerwowano jedną kłodę i dwie deski, najmniejsza wartość dla całej grupy to 2.
+
+W grze jednoosobowej zobaczysz ostrzeżenie o zmianach u graczy komputerowych, nawet jeśli nie zajmujesz pierwszego miejsca na liście. Gdy gra kilka osób, w podsumowaniu znajdziesz nazwy wszystkich graczy, których zapasy się zmieniły.
 
 Port pojawi się na liście po zakończeniu budowy. Punkt portowy wskazuje miejsce, w którym można zbudować port. W stoczni buduje się statki.
 

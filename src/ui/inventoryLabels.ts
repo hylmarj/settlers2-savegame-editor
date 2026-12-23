@@ -3,7 +3,7 @@ import type { Language } from '../i18n/Language';
 import type { EditableSave } from '../core/EditableSave';
 import type { StockKey } from '../model/StockKey';
 import { ranks } from '../model/items';
-import { rttr, rttrProducts } from '../i18n/rttr';
+import { rttr, rttrItemOverrides } from '../i18n/rttr';
 import { groups } from '../model/groups';
 import { extras, workers } from '../model/extra';
 import type { Inventory } from '../model/Inventory';
@@ -27,7 +27,7 @@ export function inventoryLabels(t: Dictionary, edition: EditableSave['edition'])
   if (previous) return previous[edition];
   const locale = t.locale as Language;
   const gold = { ...rttr[locale], ...t.items, ...t.groups };
-  const labels = { gold, rttr: { ...gold, ...rttrProducts[locale] } };
+  const labels = { gold, rttr: { ...gold, ...rttrItemOverrides[locale] } };
   localized.set(t, labels);
   return labels[edition];
 }

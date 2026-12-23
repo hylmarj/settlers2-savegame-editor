@@ -26,7 +26,13 @@ describe('Illustrated quick starts', () => {
       expect(captures[code]).toHaveProperty(step, createHash('sha256').update(bytes).digest('hex'));
     }
     const prose = source.replaceAll('`', '');
-    for (const note of [details.minimum, details.harbor, details.helpers, details.copy]) {
+    for (const note of [
+      details.minimum,
+      details.owners,
+      details.harbor,
+      details.helpers,
+      details.copy,
+    ]) {
       expect(prose).toContain(note);
     }
   });

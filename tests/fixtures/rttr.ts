@@ -126,6 +126,12 @@ const sites = [
   [6, 2, 1],
 ] as const;
 
+/** Kai and Ada own the test sites. A third player can remain in the lobby without any stores. */
+type Controller = 'human' | 'computer';
+type Lobby =
+  | readonly [Controller, Controller, Controller?]
+  | readonly [Controller, 'locked' | 'free', Controller];
+
 /** Build a document without relying on the production reader or patch planner.
  * @param options - Snapshot variant, compression and optional malformed data mutations.
  * @returns A stand-alone binary fixture and independently computed locations for assertions.
@@ -133,6 +139,7 @@ const sites = [
 export function rttrFixture(
   options: {
     version?: 9 | 14 | 15;
+    players?: Lobby;
     packed?: boolean;
     wine?: boolean;
     leather?: boolean;
@@ -150,7 +157,14 @@ export function rttrFixture(
   const extraObjects = (industry ? 2 : 1) + (queued ? 3 : 0);
   const goods = modern ? 40 : 35;
   const rows = modern ? 78 : 67;
-  const slots = sites.filter(() => !empty);
+  const [first, second, third = 'locked'] = options.players ?? ['human', 'computer'];
+  const codes = { free: 0, human: 1, locked: 2, computer: 3 };
+  const states = [codes[first], codes[second], codes[third]];
+  const active = states.flatMap((state, index) => (state === 1 || state === 3 ? [index] : []));
+  const names = ['Kai', 'Ada', 'Bo'].slice(0, active.length);
+  const slots = sites
+    .filter(() => !empty)
+    .map(([id, kind, owner]) => [id, kind, active[owner]!] as const);
   const map = [
     Buffer.from('VER\0'),
     int(version),
@@ -251,10 +265,11 @@ export function rttrFixture(
   else map.push(int(3), Buffer.from('lua'), int(0xc0deba5e), int(1), byte(13), int(0xc001c0de));
   map.push(empty ? int(0) : join(int(1), int(9)), int(10));
   if (!industry) map.push(int(8), int(100), byte(0), byte(0), trailer(8, 65));
-  for (const owner of [0, 1]) {
+  for (const [owner, state] of states.entries()) {
+    map.push(byte(state));
+    if (!active.includes(owner)) continue;
     const mine = slots.filter((s) => s[2] === owner);
     map.push(
-      byte(owner ? 3 : 1),
       byte(0),
       list(...mine.map((s) => s[0])),
       list(...mine.filter((s) => s[1] === 7).map((s) => s[0])),
@@ -267,13 +282,12 @@ export function rttrFixture(
       zero(46 * goods),
       zero(1 + (modern ? 38 : 32) + goods + 32),
     );
-    totals.push(length());
+    totals[owner] = length();
     map.push(
       ...Array.from({ length: modern ? 83 : 67 }, (_, i) => int(i >= 78 ? 15 : 200)),
       zero(7921),
     );
   }
-  map.push(byte(2));
   const raw = join(...map);
   options.mutate?.(raw, locations, totals);
   /** Construct an occupied lobby slot.
@@ -289,7 +303,12 @@ export function rttrFixture(
       Buffer.from(name),
       zero(modern ? 10 : 6),
     );
-  const lobby = join(byte(3), player(1, 'Kai'), player(3, 'Ada'), byte(2));
+  const lobby = join(
+    byte(states.length),
+    ...states.map((state, owner) =>
+      active.includes(owner) ? player(state, names[active.indexOf(owner)]!) : byte(state),
+    ),
+  );
   const settings = join(
     byte(0),
     byte(industry ? 0 : 3),
@@ -306,9 +325,8 @@ export function rttrFixture(
     byte(+modern),
     zero(16),
     text('Island'),
-    le(2),
-    text('Kai'),
-    text('Ada'),
+    le(names.length),
+    ...names.map(text),
     le(200),
     block(lobby),
     block(settings),

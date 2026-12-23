@@ -10,6 +10,8 @@ interface GuideText {
   readonly screenshot: string;
   /** Explains reservations and soldiers protected by armor. */
   readonly minimum: string;
+  /** Explains which owners appear in the review for each lobby composition. */
+  readonly owners: string;
   /** Describes the helper adjustment specific to version 0.9.5. */
   readonly helpers: string;
   /** Gives the input name and the suggested output name. */
@@ -25,7 +27,9 @@ export const guideText = {
       'The harbor holds 20 boards, of which 18 are available. Enter 25. The two reserved boards stay reserved, leaving 23 available. The player total goes up by five.',
     screenshot: 'RttR harbor after editing the boards. Total 25, available 23, minimum 2.',
     minimum:
-      'The minimum protects reserved stock and, for soldiers, those already wearing armor. It applies to individual edits and bulk changes.',
+      'The minimum protects reserved stock and, for soldiers, those already wearing armor. It applies to individual edits and bulk changes. If one log and two boards are reserved, the smallest value you can set for the whole group is 2.',
+    owners:
+      'In a single-player game, the review flags changes to computer-controlled players even if you are in a later slot. With several human players, it lists everyone whose inventory you changed.',
     helpers:
       'After you resume play, RttR 0.9.5 gradually adjusts the number of helpers in each warehouse toward 100.',
     copy: 'For Island.sav the editor suggests Island-edited.sav. Keep both files and load the edited copy in the same version of RttR.',
@@ -37,7 +41,9 @@ export const guideText = {
       'V přístavu je 20 prken, z toho 18 volných. Zadej 25. Dvě prkna zůstanou rezervovaná, takže volných bude 23. Celkový počet prken hráče se zvýší o pět.',
     screenshot: 'Přístav v RttR po úpravě zásob prken. Celkem 25, k dispozici 23, minimum 2.',
     minimum:
-      'Minimum chrání rezervované zásoby a u vojáků také ty, kteří už mají zbroj. Platí pro jednotlivé i hromadné úpravy.',
+      'Minimum chrání rezervované zásoby a u vojáků také ty, kteří už mají zbroj. Platí pro jednotlivé i hromadné úpravy. Když je rezervovaná jedna kláda a dvě prkna, můžeš pro celou skupinu zadat nejméně 2. Druhá a čtvrtá hodnost se v RttR jmenují Desátníci a Plukovníci.',
+    owners:
+      'Ve hře pro jednoho tě editor upozorní na změny u počítače, i když nejsi první hráč. Pokud hraje víc lidí, uvidíš jména všech hráčů, kterým jsi změnil zásoby.',
     helpers:
       'Po spuštění simulace v RttR 0.9.5 hra v každém skladu postupně zvyšuje nebo snižuje počet pomocníků směrem ke 100.',
     copy: 'Pro soubor Island.sav editor navrhne název Island-edited.sav. Ponech si oba soubory a upravenou kopii načti ve stejné verzi RttR.',
@@ -49,7 +55,9 @@ export const guideText = {
       'В порту 20 досок, из них доступно 18. Введите 25. Две доски останутся в резерве, поэтому доступно будет 23. Общее число досок игрока увеличится на пять.',
     screenshot: 'Порт в RttR после изменения запаса досок. Всего 25, доступно 23, минимум 2.',
     minimum:
-      'Минимум защищает зарезервированные запасы и солдат, которые уже носят доспехи. Он действует и при изменении одной позиции, и при групповой правке.',
+      'Минимум защищает зарезервированные запасы и солдат, которые уже носят доспехи. Он действует и при изменении одной позиции, и при групповой правке. Если зарезервированы одно бревно и две доски, для всей группы можно задать не меньше 2.',
+    owners:
+      'В одиночной игре редактор предупредит об изменениях у компьютерных игроков, даже если вы не первый в списке. Если играют несколько человек, в сводке появятся имена всех игроков, чьи запасы вы изменили.',
     helpers:
       'После возобновления игры RttR 0.9.5 постепенно доводит число подсобных рабочих на каждом складе до 100, увеличивая или уменьшая его.',
     copy: 'Для файла Island.sav редактор предлагает имя Island-edited.sav. Сохраните оба файла и загрузите изменённую копию в той же версии RttR.',
@@ -61,7 +69,9 @@ export const guideText = {
       "У порту 20 дощок, з них доступно 18. Введіть 25. Дві дошки залишаться в резерві, тож доступно буде 23. Загальна кількість дощок гравця зросте на п'ять.",
     screenshot: 'Порт у RttR після зміни запасу дощок. Усього 25, доступно 23, мінімум 2.',
     minimum:
-      'Мінімум захищає зарезервовані запаси та солдатів, які вже мають обладунки. Він діє як для окремих, так і для групових змін.',
+      'Мінімум захищає зарезервовані запаси та солдатів, які вже мають обладунки. Він діє як для окремих, так і для групових змін. Якщо зарезервовано одну колоду й дві дошки, для всієї групи можна вказати щонайменше 2.',
+    owners:
+      "У грі для одного редактор попередить про зміни у гравців під керуванням комп'ютера, навіть якщо ви не перші в списку. Якщо грають кілька людей, у підсумку з'являться імена всіх гравців, чиї запаси ви змінили.",
     helpers:
       'Після відновлення гри RttR 0.9.5 поступово збільшує або зменшує кількість підсобних робітників на кожному складі до 100.',
     copy: 'Для файлу Island.sav редактор пропонує назву Island-edited.sav. Збережіть обидва файли та завантажте змінену копію в тій самій версії RttR.',
@@ -74,7 +84,9 @@ export const guideText = {
     screenshot:
       'Hafen in RttR nach der Änderung. Insgesamt 25 Bretter, davon 23 verfügbar, Minimum 2.',
     minimum:
-      'Das Minimum schützt reservierte Bestände und Soldaten, die bereits eine Rüstung tragen. Es gilt für einzelne Änderungen und für Gruppenänderungen.',
+      'Das Minimum schützt reservierte Bestände und Soldaten, die bereits eine Rüstung tragen. Es gilt für einzelne Änderungen und für Gruppenänderungen. Sind ein Baumstamm und zwei Bretter reserviert, kannst du für die gesamte Gruppe mindestens 2 einstellen.',
+    owners:
+      'Im Einzelspiel weist die Übersicht auf Änderungen bei Computerspielern hin, auch wenn du nicht an erster Stelle stehst. Spielen mehrere Menschen mit, siehst du die Namen aller Spieler, deren Bestände du geändert hast.',
     helpers:
       'Wenn du weiterspielst, erhöht oder senkt RttR 0.9.5 die Zahl der Gehilfen in jedem Lager schrittweise auf 100.',
     copy: 'Für Island.sav schlägt der Editor den Namen Island-edited.sav vor. Behalte beide Dateien und lade die bearbeitete Kopie in derselben Version von RttR.',
@@ -86,7 +98,9 @@ export const guideText = {
       'W porcie jest 20 desek, z czego 18 jest dostępnych. Wpisz 25. Dwie deski pozostaną zarezerwowane, więc dostępne będą 23. Łączna liczba desek gracza wzrośnie o pięć.',
     screenshot: 'Port w RttR po zmianie liczby desek. Razem 25, dostępne 23, minimum 2.',
     minimum:
-      'Minimum chroni zarezerwowane zapasy oraz żołnierzy, którzy już noszą zbroję. Obowiązuje przy zmianach pojedynczych i zbiorczych.',
+      'Minimum chroni zarezerwowane zapasy oraz żołnierzy, którzy już noszą zbroję. Obowiązuje przy zmianach pojedynczych i zbiorczych. Jeśli zarezerwowano jedną kłodę i dwie deski, najmniejsza wartość dla całej grupy to 2.',
+    owners:
+      'W grze jednoosobowej zobaczysz ostrzeżenie o zmianach u graczy komputerowych, nawet jeśli nie zajmujesz pierwszego miejsca na liście. Gdy gra kilka osób, w podsumowaniu znajdziesz nazwy wszystkich graczy, których zapasy się zmieniły.',
     helpers:
       'Po wznowieniu gry RttR 0.9.5 stopniowo zwiększa lub zmniejsza liczbę pomocników w każdym magazynie do 100.',
     copy: 'Dla pliku Island.sav edytor proponuje nazwę Island-edited.sav. Zachowaj oba pliki i wczytaj zmienioną kopię w tej samej wersji RttR.',
@@ -98,7 +112,9 @@ export const guideText = {
       'El puerto tiene 20 tablas, de las que hay 18 disponibles. Escribe 25. Dos tablas siguen reservadas, así que ahora hay 23 disponibles. El total del jugador aumenta en cinco.',
     screenshot: 'Puerto de RttR tras modificar las tablas. Total 25, disponibles 23, mínimo 2.',
     minimum:
-      'El mínimo protege las existencias reservadas y a los soldados que ya llevan armadura. Se aplica tanto a cambios individuales como a cambios en grupo.',
+      'El mínimo protege las existencias reservadas y a los soldados que ya llevan armadura. Se aplica tanto a cambios individuales como a cambios en grupo. Si hay un tronco y dos tablas reservados, la cantidad mínima que puedes asignar a todo el grupo es 2.',
+    owners:
+      'En una partida individual, el editor te avisa si cambias las existencias de jugadores controlados por el ordenador, aunque no seas el primer jugador. Si juegan varias personas, el resumen muestra los nombres de todos los jugadores afectados.',
     helpers:
       'Al reanudar la partida, RttR 0.9.5 aumenta o reduce poco a poco el número de ayudantes de cada almacén hasta llegar a 100.',
     copy: 'Para Island.sav, el editor propone el nombre Island-edited.sav. Conserva ambos archivos y carga la copia modificada en la misma versión de RttR.',
@@ -111,7 +127,9 @@ export const guideText = {
     screenshot:
       'Port dans RttR après modification du stock de planches. Total 25, disponibles 23, minimum 2.',
     minimum:
-      'Le minimum protège les stocks réservés et les soldats qui portent déjà une armure. Il vaut pour les modifications individuelles et groupées.',
+      'Le minimum protège les stocks réservés et les soldats qui portent déjà une armure. Il vaut pour les modifications individuelles et groupées. Si une bûche et deux planches sont réservées, la valeur minimale pour tout le groupe est de 2.',
+    owners:
+      'En solo, le récapitulatif signale les modifications chez les joueurs contrôlés par ordinateur, même si vous ne figurez pas en tête de liste. Si plusieurs personnes jouent, il indique le nom de tous les joueurs concernés.',
     helpers:
       'À la reprise de la partie, RttR 0.9.5 augmente ou diminue progressivement le nombre de manœuvres dans chaque entrepôt pour le ramener à 100.',
     copy: "Pour Island.sav, l'éditeur propose le nom Island-edited.sav. Conservez les deux fichiers et chargez la copie modifiée dans la même version de RttR.",
