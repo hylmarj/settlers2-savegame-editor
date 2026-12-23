@@ -1,6 +1,6 @@
 import { expect } from '@playwright/test';
 import { rttrFixture } from '../fixtures/rttr';
-import { rttr } from '../../src/i18n/rttr';
+import { rttrVocabulary } from '../fixtures/rttrVocabulary';
 import { upload } from './support/inputFiles';
 import { expectOptionsToFit, expectPageToFit } from './support/layout';
 import { it } from './support/scenarios';
@@ -27,7 +27,9 @@ it.describe('Offline Return to the Roots files', () => {
       await editor.enter('boards', 120);
       await editor.enter('builders', 42);
       await editor.language('fr');
-      await expect(editor.quantity('builders')).toHaveAccessibleName(rttr.fr.builders);
+      await expect(editor.quantity('builders')).toHaveAccessibleName(
+        rttrVocabulary.builders.labels.fr,
+      );
       await expect(editor.quantity('boards')).toHaveValue('120');
       await editor.control('player').selectOption('1');
       await editor.enter('generals', 7);
@@ -112,18 +114,22 @@ it('refuses a future snapshot without retaining the previous warehouse', async (
   await expect(loaded.control('editor')).toHaveCount(0);
 });
 
-it.describe('RttR inventory review @patch201', () => {
-  // A full review includes three edits and undo on a traced, multi-building map.
-  // Limit the whole journey separately from each five-second UI assertion.
+it.describe('RttR inventory review @patch201 @patch202', () => {
+  // Use one plain snapshot for owner and reservation cases. The version
+  // matrix above exercises compression, armor and the extra inventory rows.
+  const plain = { packed: false, wine: false, leather: false } as const;
   it.setTimeout(60_000);
 
   it('warns about the computer in slot one and leaves the human in slot two unflagged', async ({
     editor,
   }) => {
-    const { bytes } = rttrFixture({ packed: false, players: ['computer', 'human'] });
+    const { bytes } = rttrFixture({ ...plain, players: ['computer', 'human'] });
     await editor.language('cs');
     await editor.load('Reordered.sav', bytes);
-    await editor.control('player').selectOption('1');
+    const player = editor.control('player');
+    await expect(player).toHaveValue('1');
+    await expect(player.locator('option:checked')).toHaveText('Hráč 2 · Ada');
+    await expect(editor.control('building')).toHaveValue('6');
     await editor.enter('corporals', 7);
     await expect(editor.quantity('corporals')).toHaveAccessibleName('Desátníci');
     await expect(editor.control('changes')).toContainText('Desátníci');
@@ -142,17 +148,48 @@ it.describe('RttR inventory review @patch201', () => {
     await editor.expectScope(1, 1, 1);
   });
 
-  it('names affected players once and updates the neutral reminder after undo', async ({
+  it('keeps German rank names attached to their own quantities in the review', async ({
     editor,
   }) => {
-    await editor.page.setViewportSize({ width: 320, height: 760 });
+    await editor.language('de');
+    await editor.load('Ranks.sav', rttrFixture(plain).bytes);
+    await expect(editor.quantity('privates')).toHaveAccessibleName('Schützen');
+    await expect(editor.quantity('privates')).toHaveValue('10');
+    await expect(editor.quantity('corporals')).toHaveAccessibleName('Gefreite');
+    await editor.enter('corporals', 7);
+    await expect(editor.control('changes')).toContainText('Gefreite');
+    await expect(editor.quantity('privates')).toHaveValue('10');
+    await editor.language('fr');
+    await expect(editor.control('changes')).toContainText('Affranchis');
+    await expect(editor.quantity('corporals')).toHaveValue('7');
+  });
+
+  it('lists one owner once for two buildings and keeps the original multiplayer order', async ({
+    editor,
+  }) => {
     await editor.load(
-      'Shared.sav',
-      rttrFixture({ packed: false, players: ['human', 'human'] }).bytes,
+      'TwoStores.sav',
+      rttrFixture({ ...plain, players: ['human', 'human'] }).bytes,
     );
+    await expect(editor.control('building')).toHaveValue('1');
     await editor.enter('boards', 27);
     await editor.control('building').selectOption('3');
     await editor.enter('boards', 28);
+    await expect(editor.control('review-players')).toHaveText(
+      'Before saving, check whose inventories you changed (Player 1 · Kai).',
+    );
+    await editor.expectScope(2, 2, 1);
+    await editor.language('es');
+    await expect(editor.control('row-3').getByAltText('Tablones')).toHaveCount(1);
+    await expect(editor.control('changes')).toContainText('Tablones');
+  });
+
+  it('updates both player names after a language switch and undo on a narrow screen', async ({
+    editor,
+  }) => {
+    await editor.page.setViewportSize({ width: 320, height: 760 });
+    await editor.load('Shared.sav', rttrFixture({ ...plain, players: ['human', 'human'] }).bytes);
+    await editor.enter('boards', 27);
     await editor.control('player').selectOption('1');
     await editor.enter('boards', 29);
     const reminder = editor.control('review-players');
@@ -171,7 +208,7 @@ it.describe('RttR inventory review @patch201', () => {
     editor,
   }) => {
     const { bytes } = rttrFixture({
-      packed: false,
+      ...plain,
       // Logs precede boards in the goods array. Reserve one by raising only the visible counter.
       mutate: (raw, at) => raw.writeUInt32BE(1, at[1]! + 22 * 9),
     });

@@ -34,6 +34,8 @@ export const en = {
   history: {
     title: 'Version history',
     current:
+      "RttR starts at the sole human player's headquarters when available. Rank and inventory names now follow the warehouse view.",
+    review:
       'RttR now checks player types when you review changes. Bulk edits show the highest minimum in the group. Two Czech rank names now match the game.',
     dualFormat:
       'The editor now recognizes Return to the Roots saves and lets you edit goods, soldiers and civilian workers. French is available throughout the editor.',

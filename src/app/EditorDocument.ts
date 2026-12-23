@@ -57,8 +57,9 @@ export class EditorDocument {
   private lastFailure: SaveErrorCode | TransferErrorCode | undefined;
 
   /**
-   * Build the editing session in display order, starting at its first building.
-   * The factories establish which source is allowed to supply the map.
+   * Prefer the sole human in RttR without reordering the map or the edit session.
+   * The index puts the headquarters first within each group. If ownership is
+   * ambiguous or that player has no storage, keep the first building on the map.
    * @param world - The game's decoded world or a synthetic example.
    * @param sourceName - Exact input basename, empty for an example.
    * @param exportName - DOS slot name or suggested RttR copy name, empty for an example.
@@ -74,7 +75,11 @@ export class EditorDocument {
     this.index = new BuildingIndex(world);
     const first = this.index.world.buildings[0];
     if (!first) throw new RangeError('No editable building');
-    this.current = first;
+    const human = this.index.soleHuman;
+    this.current =
+      this.edition === 'rttr' && human !== undefined
+        ? (this.index.forOwner(human)[0] ?? first)
+        : first;
     this.edits = new EditSession(this.index.world.buildings);
   }
 

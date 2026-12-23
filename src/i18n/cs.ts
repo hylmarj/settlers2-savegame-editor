@@ -30,6 +30,8 @@ export const cs = {
   history: {
     title: 'Historie verzí',
     current:
+      'V RttR se při hře pro jednoho přednostně otevře tvoje velitelství. Upravili jsme názvy hodností, profesí a zboží podle skladů ve hře.',
+    review:
       'Při kontrole změn v RttR editor rozlišuje člověka a počítač podle údajů ve hře. Hromadná úprava ukáže nejvyšší minimum skupiny. Opravili jsme dvě české hodnosti.',
     dualFormat:
       'Editor sám rozpozná pozice Return to the Roots. Upravíš v nich zásoby, vojáky i počty civilistů podle profese. Přibyla francouzština.',

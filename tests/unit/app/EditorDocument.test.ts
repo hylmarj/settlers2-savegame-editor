@@ -1,6 +1,9 @@
 import { describe, expect, it, jest } from '@jest/globals';
 import { demoWorld } from '../../../src/app/Demo';
 import { EditorDocument } from '../../../src/app/EditorDocument';
+import type { EditableSave } from '../../../src/core/EditableSave';
+import { openSave } from '../../../src/core/openSave';
+import { rttrFixture } from '../../fixtures/rttr';
 import { openDocument, readyDocument } from './documentFixtures';
 
 describe('EditorDocument', () => {
@@ -14,6 +17,55 @@ describe('EditorDocument', () => {
     doc.agreed = true;
     expect(openDocument().agreed).toBe(false);
   });
+
+  it.each([
+    { players: ['human', 'computer'], human: 0, owner: 0, id: 1 },
+    { players: ['computer', 'human'], human: 1, owner: 1, id: 6 },
+    { players: ['computer', 'free', 'human'], human: 2, owner: 2, id: 6 },
+    { players: ['computer', 'locked', 'human'], human: 2, owner: 2, id: 6 },
+    { players: ['computer', 'computer'], human: undefined, owner: 0, id: 1 },
+    { players: ['computer', 'human', 'human'], human: undefined, owner: 0, id: 1 },
+    { players: ['computer', 'computer', 'human'], human: 2, owner: 0, id: 1 },
+  ] as const)(
+    'opens headquarters $id for the $players lobby without renumbering map markers',
+    ({ players, human, owner, id }) => {
+      const { bytes } = rttrFixture({ packed: false, players });
+      const doc = EditorDocument.fromGame(openSave(bytes), 'Island.sav');
+      expect(doc.index.soleHuman).toBe(human);
+      expect(doc.selected).toMatchObject({ id, owner, type: 'hq' });
+      expect(doc.index.number(1)).toBe(1);
+      expect(doc.session.dirty).toBe(false);
+      expect(doc.session.canUndo).toBe(false);
+    },
+  );
+
+  it.each([
+    { remaining: [5, 2, 6], expected: 6 },
+    { remaining: [5, 2], expected: 2 },
+    { remaining: [5], expected: 5 },
+  ])(
+    'selects storage $expected when the human retains sites $remaining',
+    ({ remaining, expected }) => {
+      // Give Ada a harbor (5), a warehouse (2) or both. Her headquarters (6)
+      // comes last by record id but takes priority while it still exists.
+      const { bytes } = rttrFixture({ packed: false, players: ['computer', 'human'] });
+      const { world } = openSave(bytes);
+      const buildings = world.buildings
+        .filter(({ id }) => id === 1 || remaining.includes(id))
+        .map((building) => ({ ...building, owner: building.id === 1 ? 0 : 1 }));
+      const game: EditableSave = {
+        edition: 'rttr',
+        world: { ...world, buildings },
+        export: jest.fn<EditableSave['export']>(),
+      };
+      const doc = EditorDocument.fromGame(game, 'Island.sav');
+      expect(doc.selected).toMatchObject({ id: expected, owner: 1 });
+      doc.selectOwner(0);
+      expect(doc.selected.id).toBe(1);
+      doc.selectOwner(1);
+      expect(doc.selected.id).toBe(expected);
+    },
+  );
 
   it.each(['', 'MAILS900.DAT', '../TRANS900.DAT'])(
     'rejects an ambiguous export target %j',

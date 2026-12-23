@@ -2,6 +2,15 @@
 
 The original regression package found defects in a build with complete measured line coverage. This page ties the fixes to user-visible results. The [verification notes](verification.md) describe the checks that still require a game installation or physical device.
 
+## Version 2.0.2
+
+| Finding in 2.0.1 | Change | Regression checks |
+| --- | --- | --- |
+| Some RttR ranks inherited misleading Gold names | Review all warehouse rows across the eight locales. Keep Gold and the wire order unchanged. | [Independent names and physical rows](../tests/unit/rttrVocabulary.test.ts), [role labels and exported bytes](../tests/unit/ui/stockMessages.test.ts) |
+| The first computer could be selected instead of the sole human | Use the same lobby information for initial selection and owner notices. Prefer the human headquarters, with a fallback for lost buildings. | [Document cases](../tests/unit/app/EditorDocument.test.ts) |
+| An older release file could receive newer site metadata | Check the local receipt before generating a site. In Pages compare the release attachment with a clean build of the verified commit. | [SHA-256 and version checks](../scripts/release-asset.test.mjs) |
+| A long WebKit review scenario timed out once under load | Separate the two-building case from multilingual undo. Use uncompressed fixtures without optional inventory groups in focused checks. The history dialog checks also run independently per language after a shared timeout in Chromium. | [RttR browser cases](../tests/e2e/rttr.spec.ts) |
+
 ## Version 2.0.1
 
 | Finding in 2.0.0 | Change | Regression checks |

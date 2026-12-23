@@ -32,6 +32,8 @@ export const es = {
   history: {
     title: 'Historial de versiones',
     current:
+      'En partidas individuales de RttR, el editor da prioridad a tu cuartel general. El segundo y el cuarto rango se llaman ahora Cadetes y Tenientes.',
+    review:
       'En RttR, el resumen tiene en cuenta el tipo de jugador. Los cambios en grupo muestran el mínimo más alto del grupo. Se han corregido dos rangos en checo.',
     dualFormat:
       'El editor reconoce las partidas de Return to the Roots. En ellas puedes modificar los recursos, los soldados y el número de trabajadores de cada oficio. Ya puedes usar el editor en francés.',

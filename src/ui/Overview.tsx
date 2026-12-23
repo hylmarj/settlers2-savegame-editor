@@ -2,7 +2,6 @@ import { inventoryLabels } from './inventoryLabels';
 import type { DirectoryRowProps } from './DirectoryRowProps';
 import { memo } from 'preact/compat';
 import { count } from '../i18n/numbers';
-import type { StockSummary } from '../domain/StockSummary';
 import { summarizeStock } from '../domain/summarizeStock';
 import { icon } from '../icons/icon';
 import type { Building } from '../model/Building';
@@ -19,16 +18,17 @@ import { Glyph } from './Glyph';
  * Show materials and soldiers for quick comparisons across inventories.
  * Keep values in item order, including invalid drafts, without counting
  * soldiers currently stationed in forts.
- * @param props - Stable inventory totals for one building.
+ * @param props - Save edition and stable inventory totals for one building.
  * @returns Four illustrated counts with localized accessible captions.
  */
-function Snapshot({ summary }: { summary: StockSummary }) {
+function Snapshot({ summary, edition }: Pick<DirectoryRowProps, 'summary' | 'edition'>) {
   const t = useContext(Locale);
+  const items = inventoryLabels(t, edition);
   return (
     <span class="snapshot">
       {(['logs', 'boards', 'stones', 'army'] as const).map((key) => {
         const value = summary[key];
-        const name = key === 'army' ? t.soldiers : t.items[key];
+        const name = key === 'army' ? t.soldiers : items[key];
         return (
           <span key={key} title={name}>
             <img alt={name} src={icon(key === 'army' ? 'privates' : key)} />
@@ -46,7 +46,16 @@ function Snapshot({ summary }: { summary: StockSummary }) {
  * @param props - Building address, localized labels, totals and selection state.
  * @returns A keyboard accessible directory button.
  */
-function Row({ building, number, title, owner, selected, summary, select }: DirectoryRowProps) {
+function Row({
+  edition,
+  building,
+  number,
+  title,
+  owner,
+  selected,
+  summary,
+  select,
+}: DirectoryRowProps) {
   const t = useContext(Locale);
   return (
     <button
@@ -72,7 +81,7 @@ function Row({ building, number, title, owner, selected, summary, select }: Dire
       <small title={t.xy}>
         ({building.x}, {building.y})
       </small>
-      <Snapshot summary={summary} />
+      <Snapshot edition={edition} summary={summary} />
     </button>
   );
 }
@@ -155,6 +164,7 @@ export function Overview({ doc }: EditorProps) {
           {world.buildings.map((b) => (
             <DirectoryRow
               key={b.id}
+              edition={doc.edition}
               building={b}
               number={index.number(b.id)}
               title={index.title(b.id, t)}

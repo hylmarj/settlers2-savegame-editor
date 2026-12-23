@@ -30,6 +30,8 @@ export const pl = {
   history: {
     title: 'Historia wersji',
     current:
+      'W grze jednoosobowej RttR edytor otwiera najpierw twoją kwaterę główną. Nazwy stopni, zawodów i towarów odpowiadają teraz terminologii magazynu.',
+    review:
       'W RttR podsumowanie uwzględnia typ gracza. Przy zmianach zbiorczych zobaczysz najwyższe wymagane minimum w grupie. Poprawiliśmy dwie czeskie nazwy stopni.',
     dualFormat:
       'Edytor rozpoznaje zapisy gry Return to the Roots. Możesz w nich zmieniać zapasy oraz liczbę żołnierzy i pracowników poszczególnych zawodów. Dodano język francuski.',

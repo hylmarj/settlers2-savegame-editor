@@ -5,7 +5,7 @@ on:
   workflow_dispatch:
     inputs:
       tag:
-        description: Published release tag, for example v2.0.1
+        description: Published release tag, for example v2.0.2
         type: string
         required: true
 
@@ -19,7 +19,7 @@ jobs:
   package:
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-24.04
-    timeout-minutes: 5
+    timeout-minutes: 10
     permissions:
       contents: read
       actions: read
@@ -31,7 +31,9 @@ jobs:
         with:
           ref: ${{ github.sha }}
           path: policy
-          sparse-checkout: scripts/pages-guard.mjs
+          sparse-checkout: |
+            scripts/pages-guard.mjs
+            scripts/release-asset.mjs
           sparse-checkout-cone-mode: false
           persist-credentials: false
 
@@ -74,16 +76,33 @@ jobs:
             echo "::error::The download of $asset produced no HTML."
             exit 1
           fi
-          sha256sum editor.html
 
-      - name: Check out the site generator and guides from the verified commit
+      - name: Check out the verified release commit
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           ref: ${{ steps.verified.outputs.commit }}
           path: source
           persist-credentials: false
 
-      - name: Assemble Pages from the published HTML and matching sources
+      # Keep the download separate from dist. Older releases do not emit a
+      # receipt, so the policy on main always hashes the fresh build itself.
+      - name: Build the standalone editor from the checked sources
+        working-directory: source
+        shell: bash
+        run: |
+          set -euo pipefail
+          npm ci
+          npm run typecheck
+          ./node_modules/.bin/vite build
+          node scripts/standalone.mjs
+
+      - name: Require the release HTML to match the verified build
+        working-directory: source
+        env:
+          RELEASE_TAG: ${{ inputs.tag }}
+        run: node ../policy/scripts/release-asset.mjs
+
+      - name: Assemble Pages from the matching build
         working-directory: source
         env:
           RELEASE_TAG: ${{ inputs.tag }}
@@ -95,10 +114,8 @@ jobs:
           # serve that exact HTML without borrowing guides from a newer tag.
           if [[ ! -f scripts/site.mjs && "$RELEASE_TAG" =~ ^v(0\.[0-9]+|1\.[01])\. ]]; then
             mkdir ../site
-            mv ../editor.html ../site/index.html
+            cp dist/Settlers-II-Gold-editor.html ../site/index.html
           else
-            mkdir -p dist
-            mv ../editor.html dist/Settlers-II-Gold-editor.html
             node scripts/site.mjs
             test -s dist/site/index.html
             mv dist/site ../site

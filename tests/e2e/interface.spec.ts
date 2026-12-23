@@ -88,22 +88,24 @@ it.describe('Translation and layout', () => {
     await expect(guide).toHaveAttribute('target', '_blank');
   });
 
-  it('shows the current release and the exact DOS naming guidance in every language', async ({
-    editor,
-    page,
-  }) => {
-    await page.setViewportSize({ width: 320, height: 640 });
-    await expect(page.locator('footer')).toContainText('v' + metadata.version);
-    for (const [locale, title, target] of [
-      ['en', 'Version history', 'DOS filename'],
-      ['cs', 'Historie verzí', 'Název souboru pro DOS'],
-      ['ru', 'История версий', 'Имя файла для DOS'],
-      ['uk', 'Історія версій', 'Назва файлу для DOS'],
-      ['de', 'Versionsverlauf', 'DOS-Dateiname'],
-      ['pl', 'Historia wersji', 'Nazwa pliku dla DOS'],
-      ['es', 'Historial de versiones', 'Nombre del archivo para DOS'],
-      ['fr', 'Historique des versions', 'Nom du fichier DOS'],
-    ] as const) {
+  // Opening and closing the help dialog eight times under one timeout
+  // makes a slow machine report a failure against an arbitrary language.
+  for (const [locale, title, target] of [
+    ['en', 'Version history', 'DOS filename'],
+    ['cs', 'Historie verzí', 'Název souboru pro DOS'],
+    ['ru', 'История версий', 'Имя файла для DOS'],
+    ['uk', 'Історія версій', 'Назва файлу для DOS'],
+    ['de', 'Versionsverlauf', 'DOS-Dateiname'],
+    ['pl', 'Historia wersji', 'Nazwa pliku dla DOS'],
+    ['es', 'Historial de versiones', 'Nombre del archivo para DOS'],
+    ['fr', 'Historique des versions', 'Nom du fichier DOS'],
+  ] as const) {
+    it(`shows the current release and the exact DOS naming guidance in ${locale}`, async ({
+      editor,
+      page,
+    }) => {
+      await page.setViewportSize({ width: 320, height: 640 });
+      await expect(page.locator('footer')).toContainText('v' + metadata.version);
       await editor.language(locale);
       await editor.control('help').click();
       const help = page.getByRole('dialog');
@@ -116,6 +118,7 @@ it.describe('Translation and layout', () => {
       await summary.click();
       await expect(history.locator('dt')).toHaveText([
         metadata.version,
+        '2.0.1',
         '2.0.0',
         '1.2.0',
         '1.1.6',
@@ -130,6 +133,7 @@ it.describe('Translation and layout', () => {
       const notes = dictionaries[locale].history;
       await expect(history.locator('dd')).toHaveText([
         notes.current,
+        notes.review,
         notes.dualFormat,
         notes.links,
         notes.languages,
@@ -147,8 +151,8 @@ it.describe('Translation and layout', () => {
       await summary.click();
       await editor.control('close').click();
       await expect(help).toBeHidden();
-    }
-  });
+    });
+  }
 
   it('takes the player to a hidden invalid field without clipping the Czech error label', async ({
     loaded,

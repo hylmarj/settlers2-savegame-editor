@@ -39,6 +39,25 @@ The Czech inventory uses plural forms of the [game's rank names](https://github.
 
 The keys follow the production stage shared with Gold. Use [the RttR translations](../src/i18n/rttr.ts) for labels, including accessible names and the review. In French the producer distinguishes two entries called Jambon.
 
+### Warehouse labels
+
+The [warehouse window](https://github.com/Return-To-The-Roots/s25client/blob/ae98f3f488e688a8d0826e9306087fd374a3c23e/libs/s25main/ingameWindows/iwWares.cpp) uses `WARE_NAMES` and `JOB_NAMES`. Resolve the row in `gameData/GoodConsts.cpp` or `gameData/JobConsts.cpp`, then look up its message in the [matching catalogs](https://github.com/Return-To-The-Roots/languages/tree/e6903e5f1046f7ad16a62247df98a5421d1b77c8). Use the warehouse name without a numeric rank suffix. The editor uses plural labels for counts.
+
+| Language | Job 21 | Job 22 | Job 23 | Job 24 | Job 25 |
+| --- | --- | --- | --- | --- | --- |
+| English | Privates | Privates first class | Sergeants | Officers | Generals |
+| Czech | Vojíni | Desátníci | Seržanti | Plukovníci | Generálové |
+| German | Schützen | Gefreite | Unteroffiziere | Offiziere | Generäle |
+| French | Tireurs | Affranchis | Sous-officiers | Officiers | Généraux |
+| Spanish | Soldados rasos | Cadetes | Sargentos | Tenientes | Generales |
+| Polish | Szeregowi | Starsi szeregowi | Sierżanci | Oficerowie | Generałowie |
+| Russian | Рядовые | Ефрейторы (прапорщики) | Сержанты | Офицеры | Генералы |
+| Ukrainian | Рядові | Старші солдати | Сержанти | Офіцери | Генерали |
+
+The review covered all 73 editable items with both add-ons. The two checked sets of game files, 0.9.5 and the client revision above, contain no Ukrainian catalog. Ukrainian labels are project translations. Missing and fuzzy strings also use editorial translations. The Russian second rank changed from Прапорщик in 0.9.5 to Ефрейтор in the newer catalog. The save cannot identify the installed language pack, so the editor shows both names. Keep the two Russian leather trades distinct even when the game uses the same noun twice. Likewise, distinguish iron from iron ore in French.
+
+The [vocabulary test](../tests/unit/rttrVocabulary.test.ts) puts a different quantity at every physical row and compares the decoded keys with an independent table of names. The [component checks](../tests/unit/ui/stockMessages.test.ts) switch editions within one tab, edit the ranks and check the exported bytes.
+
 ## Edit and export
 
 A normal row stores two unsigned 32-bit quantities and one policy byte. The displayed count is the editable field. The UI shows the free count when it differs and calculates a floor to protect units already committed. One change to displayed stock produces the same signed change to free stock and the owner's total. The writer combines changes for each owner and row before checking unsigned bounds.

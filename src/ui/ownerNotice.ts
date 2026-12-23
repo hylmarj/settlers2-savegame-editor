@@ -22,8 +22,8 @@ export function ownerNotice(
   }
 
   const controllers = doc.index.world.controllers ?? [];
-  const humans = controllers.filter((controller) => controller === 'human');
-  const neutral = humans.length !== 1 || affected.some((owner) => !controllers[owner]);
+  const neutral =
+    doc.index.soleHuman === undefined || affected.some((owner) => !controllers[owner]);
   const listed = neutral ? affected : affected.filter((owner) => controllers[owner] === 'computer');
   if (!listed.length) return;
 

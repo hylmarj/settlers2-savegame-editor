@@ -4,7 +4,7 @@
 
 **Back up the entire SAVE folder before editing.** Save your game, quit and make the backup outside the game folder. The editor works on a copy in your browser. The original stays on disk until you replace it yourself.
 
-To work offline, download `Settlers-II-Editor-v2.0.1.html` under **Assets** in [Releases](https://github.com/hylmarj/settlers2-savegame-editor/releases) and open it directly in a browser. English is the default. Changing the language keeps your draft and your selected building. **Try an example** opens sample data with downloads disabled.
+To work offline, download `Settlers-II-Editor-v2.0.2.html` under **Assets** in [Releases](https://github.com/hylmarj/settlers2-savegame-editor/releases) and open it directly in a browser. English is the default. Changing the language keeps your draft and your selected building. **Try an example** opens sample data with downloads disabled.
 
 ![Getting started](images/welcome.png)
 
@@ -21,7 +21,7 @@ Use **Civilian workers** in the building toolbar to jump to professions. The but
 
 The minimum protects reserved stock and, for soldiers, those already wearing armor. It applies to individual edits and bulk changes. If one log and two boards are reserved, the smallest value you can set for the whole group is 2.
 
-In a single-player game, the review flags changes to computer-controlled players even if you are in a later slot. With several human players, it lists everyone whose inventory you changed.
+When you are the only human player, the editor selects your headquarters first. If you have lost it, the editor opens your first available warehouse or harbor. In a single-player game, the review flags changes to computer-controlled players even if you are in a later slot. With several human players, it lists everyone whose inventory you changed.
 
 A harbor appears in the list once construction is complete. A harbor site marks where you can build one. A shipyard builds ships.
 

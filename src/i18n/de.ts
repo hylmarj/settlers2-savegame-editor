@@ -32,6 +32,8 @@ export const de = {
   history: {
     title: 'Versionsverlauf',
     current:
+      'In RttR öffnet der Editor im Einzelspiel bevorzugt dein Hauptquartier. Die ersten beiden Ränge heißen jetzt Schützen und Gefreite.',
+    review:
       'In RttR berücksichtigt die Vorschau den Spielertyp. Bei Sammeländerungen siehst du den höchsten Mindestwert der Gruppe. Zwei tschechische Dienstgrade wurden angeglichen.',
     dualFormat:
       'Der Editor erkennt Spielstände aus Return to the Roots. Dort kannst du Waren, Soldaten und die Zahl der Siedler je Beruf ändern. Französisch ist jetzt verfügbar.',
