@@ -30,6 +30,8 @@ export const pl = {
   history: {
     title: 'Historia wersji',
     current:
+      'Pomoc do RttR wyjaśnia, który budynek może się otworzyć po utracie ostatniego magazynu. W polskim, rosyjskim i francuskim poradniku nazwy osadników są teraz takie same jak w wykazie zapasów.',
+    warehouseNames:
       'W grze jednoosobowej RttR edytor otwiera najpierw twoją kwaterę główną. Nazwy stopni, zawodów i towarów odpowiadają teraz terminologii magazynu.',
     review:
       'W RttR podsumowanie uwzględnia typ gracza. Przy zmianach zbiorczych zobaczysz najwyższe wymagane minimum w grupie. Poprawiliśmy dwie czeskie nazwy stopni.',
@@ -100,6 +102,8 @@ export const pl = {
   slot: 'Zapis',
   helpRttr:
     'Edytor obsługuje pliki .sav z RttR w wersji wewnętrznej 9, 14 lub 15. W portach, magazynach i sztabach możesz też zmieniać liczbę pracowników według zawodu. Dodatkowe towary i zawody zależą od włączonych dodatków.',
+  helpNoStorage:
+    'Jeśli nie masz już sztabu, magazynu ani portu, edytor może wybrać budynek innego gracza. Przed zmianą zapasów sprawdź, do kogo należy.',
   helpOwner:
     'W Gold edytor oznacza pierwszego gracza jako Ty, a pozostałych jako przeciwników. Sprawdź gracza i współrzędne przed edycją. Kolory rozróżniają graczy niezależnie od sojuszy.',
   helpChanges:

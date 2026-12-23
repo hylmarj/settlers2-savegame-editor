@@ -29,6 +29,7 @@ describe('Opening a position', () => {
     fireEvent.click(screen.getByRole('button', { name: catalog.help }));
     expect(dialog.open).toBe(true);
     expect(within(dialog).getByText(catalog.helpOwner)).toBeDefined();
+    expect(within(dialog).getByText(catalog.helpNoStorage)).toBeDefined();
     fireEvent.click(within(dialog).getByRole('button', { name: catalog.close }));
     expect(dialog.open).toBe(false);
     expect(control('demo').textContent).toContain(catalog.example);

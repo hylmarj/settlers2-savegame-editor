@@ -11,6 +11,21 @@ import { expectPageToFit } from './support/layout';
 const origin = 'https://hylmarj.github.io/settlers2-savegame-editor/';
 
 /**
+ * The visible action follows GitHub's latest release, even on an older site.
+ * The application metadata below continues to describe that particular build.
+ * @param page - Static guide, static editor or running application.
+ * @param code - Expected language of the accessible link name.
+ * @returns A promise that resolves when the public offline link is correct.
+ */
+async function expectLatestDownload(page: Page, code: Language): Promise<void> {
+  const link = page.getByRole('link', { name: dictionaries[code].offline, exact: true });
+  await expect(link).toHaveAttribute(
+    'href',
+    'https://github.com/hylmarj/settlers2-savegame-editor/releases/latest',
+  );
+}
+
+/**
  * Define the external URL contract independently from the publisher.
  * @param code - Locale or the hreflang fallback.
  * @returns Project-relative editor directory.
@@ -72,6 +87,7 @@ async function expectStaticPage(page: Page, code: Language, guide: boolean): Pro
   const title = guide ? t.guideTitle : t.pageTitle;
   await expect(page.locator('html')).toHaveAttribute('lang', code);
   await expect(page).toHaveTitle(title);
+  await expectLatestDownload(page, code);
   await expect(page.locator('h1')).toHaveText(title);
   await expect(page.locator('article')).toContainText('TRANS900.DAT');
   await expect(page.locator('article')).toContainText('.sav');
@@ -110,6 +126,7 @@ async function expectStaticPage(page: Page, code: Language, guide: boolean): Pro
       details.example,
       details.minimum,
       details.owners,
+      t.helpNoStorage,
       details.harbor,
       details.helpers,
       details.copy,
@@ -165,6 +182,7 @@ it('opens a localized address and switches it without losing a draft', async ({ 
   for (const code of ['pl', 'es', 'fr', 'uk', 'en'] as const) {
     await editor.language(code);
     await expect(editor.quantity('boards')).toHaveValue('271');
+    await expectLatestDownload(page, code);
     await expect(page).toHaveURL('./' + route(code) + '?from=test#start');
     await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
       'href',

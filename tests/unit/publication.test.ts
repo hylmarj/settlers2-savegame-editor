@@ -12,6 +12,7 @@ import { website, directory } from '../../src/i18n/publication';
 
 describe('Localized page state', () => {
   const root = document.documentElement;
+  const latest = 'https://github.com/hylmarj/settlers2-savegame-editor/releases/latest';
   const prefix = '/preview/settlers2-savegame-editor/';
   const originalURL = location.href;
   afterEach(() => {
@@ -34,6 +35,7 @@ describe('Localized page state', () => {
       syncPage(language, editorBase());
       expect(document.title).toBe(t.pageTitle);
       expect(resources(language)[0]).toEqual([t.guide, website + directory(language) + 'guide/']);
+      expect(resources(language)).toContainEqual([t.offline, latest]);
       expect(location.href).toBe(originalURL);
     },
   );
@@ -57,6 +59,7 @@ describe('Localized page state', () => {
       );
       expect(history.state).toEqual({ key: 5 });
       expect(resources(language)[0][1]).toBe('./guide/');
+      expect(resources(language)).toContainEqual([dictionaries[language].offline, latest]);
       const t = dictionaries[language];
       expect(document.querySelector('link')?.getAttribute('href')).toBe(website + path);
       expect(document.querySelector('meta')?.content).toBe(t.description);

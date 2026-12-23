@@ -4,7 +4,7 @@
 
 [Otevřít editor v češtině](https://hylmarj.github.io/settlers2-savegame-editor/cs/) · [Obrázkový průvodce](https://hylmarj.github.io/settlers2-savegame-editor/cs/guide/)
 
-Pro práci bez internetu si z [Releases](https://github.com/hylmarj/settlers2-savegame-editor/releases) v části **Assets** stáhni `Settlers-II-Editor-v2.0.2.html` a otevři ho v prohlížeči. Pokud je rozhraní v jiném jazyce, vyber v rozbalovací nabídce nahoře **Čeština**. Při změně jazyka zůstane vybraná budova vidět v seznamu a zachovají se i rozepsané hodnoty a historie úprav.
+Pro práci bez internetu si z [nejnovějšího vydání](https://github.com/hylmarj/settlers2-savegame-editor/releases/latest) v části **Assets** stáhni `Settlers-II-Editor-vX.Y.Z.html` a otevři ho v prohlížeči. Místo `X.Y.Z` je v názvu souboru číslo verze. Pokud je rozhraní v jiném jazyce, vyber v rozbalovací nabídce nahoře **Čeština**. Při změně jazyka zůstane vybraná budova vidět v seznamu a zachovají se i rozepsané hodnoty a historie úprav.
 
 Soubory zůstávají na tvém zařízení. Po zavření stránky se neuložené změny ztratí. Přes **Vyzkoušet ukázku** si můžeš editor projít se smyšlenými daty. Stažení je v ukázce vypnuté.
 
@@ -25,6 +25,8 @@ V liště s výběrem budovy klikni na **Civilní profese**. V zásobách najde�
 Minimum chrání rezervované zásoby a u vojáků také ty, kteří už mají zbroj. Platí pro jednotlivé i hromadné úpravy. Když je rezervovaná jedna kláda a dvě prkna, můžeš pro celou skupinu zadat nejméně 2. Druhá a čtvrtá hodnost se v RttR jmenují Desátníci a Plukovníci.
 
 Pokud jsi jediný lidský hráč, editor nejdřív vybere tvoje velitelství. Pokud už ho nemáš, otevře tvůj první dostupný sklad nebo přístav. Ve hře pro jednoho tě editor upozorní na změny u počítače, i když nejsi první hráč. Pokud hraje víc lidí, uvidíš jména všech hráčů, kterým jsi změnil zásoby.
+
+Když už nemáš velitelství, sklad ani přístav, editor může vybrat budovu jiného hráče. Před úpravou zkontroluj, komu patří.
 
 Přístav se v seznamu objeví až po dokončení stavby. Přístavní bod označuje místo, kde lze přístav postavit. Loděnice slouží ke stavbě lodí.
 

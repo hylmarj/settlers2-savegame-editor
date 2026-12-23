@@ -1,6 +1,7 @@
 import { expect } from '@playwright/test';
 import { rttrFixture } from '../fixtures/rttr';
 import { rttrVocabulary } from '../fixtures/rttrVocabulary';
+import type { EditorPage } from './support/EditorPage';
 import { upload } from './support/inputFiles';
 import { expectOptionsToFit, expectPageToFit } from './support/layout';
 import { it } from './support/scenarios';
@@ -204,32 +205,74 @@ it.describe('RttR inventory review @patch201 @patch202', () => {
     await expect(reminder).toContainText('(Hráč 1 · Kai)');
   });
 
-  it('reports the two reserved boards before the single reserved log and applies only a valid batch', async ({
-    editor,
-  }) => {
-    const { bytes } = rttrFixture({
-      ...plain,
-      // Logs precede boards in the goods array. Reserve one by raising only the visible counter.
-      mutate: (raw, at) => raw.writeUInt32BE(1, at[1]! + 22 * 9),
+  it.describe('Reserved stock @patch203', () => {
+    // The base inventory occupies rows 0 through 34. Only 31 are editable.
+    const goods = Object.entries(rttrVocabulary).filter(([, item]) => item.row < 35);
+    const original = {
+      ...Object.fromEntries(goods.map(([key]) => [key, '0'])),
+      logs: '1',
+      boards: '20',
+    };
+    const applied = Object.fromEntries(goods.map(([key]) => [key, '2']));
+
+    /**
+     * Compare the whole goods panel in one browser round trip per poll.
+     * Field ids keep the check independent of the order on screen.
+     * @param editor - The editor showing the reserved inventory.
+     * @param expected - Displayed quantities keyed by stock identifier.
+     * @returns A promise that resolves when all fields match the expected stock.
+     */
+    async function expectGoods(
+      editor: EditorPage,
+      expected: Record<string, string>,
+    ): Promise<void> {
+      const inputs = editor.page.locator('#goods input');
+      await expect
+        .poll(() =>
+          inputs.evaluateAll((fields: HTMLInputElement[]) =>
+            Object.fromEntries(fields.map((field) => [field.id, field.value])),
+          ),
+        )
+        .toEqual(expected);
+    }
+
+    it.beforeEach(async ({ editor }) => {
+      const { bytes } = rttrFixture({
+        ...plain,
+        // Logs precede boards in the goods array. Reserve one by raising only the visible counter.
+        mutate: (raw, at) => raw.writeUInt32BE(1, at[1]! + 22 * 9),
+      });
+      await editor.load('Reserved.sav', bytes);
+      await expect(editor.control('scope')).toHaveValue('all');
+      await expect(editor.control('operation')).toHaveValue('set');
     });
-    await editor.load('Reserved.sav', bytes);
-    await expect(editor.control('scope')).toHaveValue('all');
-    await expect(editor.control('operation')).toHaveValue('set');
-    // Keep the same form open and correct only the rejected amount.
-    for (const amount of [0, 1]) {
-      await editor.submitBatchAmount(amount);
+
+    it('reports the two reserved boards before the single reserved log and rejects both invalid amounts', async ({
+      editor,
+    }) => {
+      for (const amount of [0, 1]) {
+        await editor.submitBatchAmount(amount);
+        await expect(editor.control('bulk-error')).toContainText('Boards · The minimum is 2.');
+        await expectGoods(editor, original);
+        await expect(editor.control('undo')).toBeDisabled();
+      }
+    });
+
+    it('corrects a rejected 1 to 2 in the same form and undoes the entire batch in one step', async ({
+      editor,
+    }) => {
+      await editor.submitBatchAmount(1);
       await expect(editor.control('bulk-error')).toContainText('Boards · The minimum is 2.');
-      await expect(editor.quantity('logs')).toHaveValue('1');
-      await expect(editor.quantity('boards')).toHaveValue('20');
+      const amount = editor.control('amount');
+      await expect(amount).toHaveValue('1');
+      await amount.fill('2');
+      await expect(editor.control('bulk-preview')).toContainText('Set each of 31 items to 2.');
+      await editor.control('apply').click();
+      await expect(editor.control('bulk-error')).toHaveCount(0);
+      await expectGoods(editor, applied);
+      await editor.control('undo').click();
+      await expectGoods(editor, original);
       await expect(editor.control('undo')).toBeDisabled();
-    }
-    await editor.submitBatchAmount(2);
-    await expect(editor.control('bulk-error')).toHaveCount(0);
-    for (const item of ['logs', 'boards'] as const) {
-      await expect(editor.quantity(item)).toHaveValue('2');
-    }
-    await editor.control('undo').click();
-    await expect(editor.quantity('boards')).toHaveValue('20');
-    await expect(editor.quantity('logs')).toHaveValue('1');
+    });
   });
 });

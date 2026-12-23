@@ -1,6 +1,6 @@
 {
   "name": "settlers2-savegame-editor",
-  "version": "2.0.2",
+  "version": "2.0.3",
   "description": "Offline inventory and army editor for The Settlers II Gold Edition, DOS 1.51 and Return to the Roots",
   "private": true,
   "license": "MIT",

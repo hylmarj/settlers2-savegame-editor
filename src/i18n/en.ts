@@ -34,6 +34,8 @@ export const en = {
   history: {
     title: 'Version history',
     current:
+      'RttR help now explains which building can open if you lose your last store. The Russian, Polish and French guides use the same names for helpers as the inventory.',
+    warehouseNames:
       "RttR starts at the sole human player's headquarters when available. Rank and inventory names now follow the warehouse view.",
     review:
       'RttR now checks player types when you review changes. Bulk edits show the highest minimum in the group. Two Czech rank names now match the game.',
@@ -104,6 +106,8 @@ export const en = {
   slot: 'Slot',
   helpRttr:
     'The editor supports RttR .sav files with internal snapshot version 9, 14, or 15. You can also edit civilian workers by profession in harbors, warehouses and headquarters. Extra goods and professions depend on the active add-ons.',
+  helpNoStorage:
+    "If you have no headquarters, warehouse or harbor left, the editor may select another player's building. Check the owner before editing.",
   helpOwner:
     'In Gold, the editor labels player 1 as you and the others as opponents. Check the player and coordinates before editing. Colors distinguish players and do not indicate alliances.',
   helpChanges:
