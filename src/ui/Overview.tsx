@@ -1,3 +1,4 @@
+import { inventoryLabels } from './inventoryLabels';
 import type { DirectoryRowProps } from './DirectoryRowProps';
 import { memo } from 'preact/compat';
 import { count } from '../i18n/numbers';
@@ -184,7 +185,7 @@ export function Location({ doc }: EditorProps) {
   const t = useContext(Locale);
   const { index, selected } = doc;
   return (
-    <nav class="location" aria-label={t.current}>
+    <nav class="location" data-edition={doc.edition} aria-label={t.current}>
       <label>
         {t.player}
         <select
@@ -222,6 +223,7 @@ export function Location({ doc }: EditorProps) {
           ['overview', t.overviewShort],
           ['army', t.soldiers],
           ['goods', t.goods],
+          ...(doc.edition === 'rttr' ? [['workers', inventoryLabels(t, doc.edition).workers]] : []),
           ['review', t.changes + ' (' + count(t, doc.session.entries.length) + ')'],
         ].map(([id, label]) => (
           <a key={id} href={'#' + id}>

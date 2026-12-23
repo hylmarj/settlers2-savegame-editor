@@ -6,12 +6,26 @@
 
 Pour travailler sans Internet, téléchargez `Settlers-II-Editor-v2.0.0.html` dans la rubrique **Assets** de la [page des versions](https://github.com/hylmarj/settlers2-savegame-editor/releases). Ouvrez le fichier dans votre navigateur. Si l'interface est en anglais, choisissez **Français** dans le menu en haut à droite. Le bâtiment sélectionné, les valeurs saisies et l'historique restent en mémoire quand vous changez de langue. **Essayer un exemple** ouvre des données fictives. Le téléchargement est désactivé pour cet exemple.
 
+![Premiers pas](images/welcome-fr.jpg)
+
 ## Return to the Roots (.sav)
 
 1. Cliquez sur **Ouvrir une sauvegarde** ou déposez le fichier `.sav` sur la page. L'éditeur reconnaît le jeu et accepte les versions internes 9, 14 et 15 de RttR. Une version de développement plus récente peut employer un autre format. Changer l'extension ne convertit pas un fichier.
 2. Vérifiez le jeu, le joueur et les coordonnées. Sélectionnez un quartier général, un entrepôt ou un port. Modifiez les marchandises, les soldats et le nombre de travailleurs par métier. Les marchandises et métiers supplémentaires dépendent des extensions actives.
 3. Essayez de modifier le nombre de planches dans un port. Si 18 planches sur 20 sont disponibles et que vous saisissez 25, vous disposerez de 23 planches. Deux restent réservées. Le total du joueur augmente de cinq. Les cargaisons des expéditions et les unités déjà sur le terrain restent intactes.
 4. Vérifiez les modifications, confirmez que vous avez fait une sauvegarde et téléchargez la copie. Vérifiez le téléchargement. Placez le nouveau fichier `.sav` sous un nom distinct à côté de l'original. Ouvrez-le dans la version correspondante de RttR. Contrôlez les stocks du bâtiment et le total du joueur, enregistrez la partie et rechargez-la. En cas de problème, revenez à la copie de sécurité.
+
+![Port dans RttR après modification du stock de planches. Total 25, disponibles 23, minimum 2.](images/rttr-fr.jpg)
+
+Dans la barre de sélection du bâtiment, cliquez sur **Métiers civils** pour accéder à la liste des professions. **Jambon (boucherie)** provient de la boucherie et **Jambon (élevage)** de la porcherie.
+
+Le minimum protège les stocks réservés et les soldats qui portent déjà une armure. Il vaut pour les modifications individuelles et groupées.
+
+Le port apparaît dans la liste une fois sa construction terminée. Un emplacement portuaire indique où vous pouvez construire un port. Le chantier naval sert à construire des navires.
+
+Pour `Island.sav`, l'éditeur propose le nom `Island-edited.sav`. Conservez les deux fichiers et chargez la copie modifiée dans la même version de RttR.
+
+À la reprise de la partie, RttR 0.9.5 augmente ou diminue progressivement le nombre de manœuvres dans chaque entrepôt pour le ramener à 100.
 
 ## Gold Edition pour DOS 1.51 (.DAT)
 
@@ -21,6 +35,8 @@ Pour travailler sans Internet, téléchargez `Settlers-II-Editor-v2.0.0.html` da
 4. Dans **Modifications**, dépliez les bâtiments et contrôlez les valeurs. Confirmez que vous avez fait une sauvegarde et téléchargez le fichier. Vérifiez sa présence avant de cliquer sur **Confirmer le téléchargement**. S'il manque, choisissez **Télécharger à nouveau**.
 5. Comparez **Fichier source** et **Nom du fichier DOS**. Les fichiers `TRANS901(1).DAT` et `TRANS901.DAT` peuvent correspondre à deux parties différentes. Remplacez uniquement le fichier TRANS correspondant dans le dossier de travail. Utilisez le nom DOS affiché par l'éditeur, même si le navigateur a ajouté `(2)`. Conservez les fichiers associés à cette partie.
 6. Appuyez sur F1 dans le jeu et ouvrez le même emplacement. Vérifiez le bâtiment choisi, la réserve et les autres joueurs. Enregistrez dans un emplacement libre, rechargez et comparez les bâtiments par joueur et coordonnées. Les numéros sur la carte peuvent changer. En cas de doute, restaurez tout le dossier de sauvegarde.
+
+![Carte, quartier général sélectionné, stocks et liste des modifications](images/editor-fr.jpg)
 
 ## Modifier plusieurs bâtiments
 

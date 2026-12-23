@@ -4,7 +4,7 @@ import type { BulkMode } from '../domain/BulkMode';
 /**
  * Both views display the totals computed by the same domain operation.
  * A proposal needs the mode and unit for its instructions. A completed
- * addition names the building that actually received the goods or soldiers.
+ * addition names the building that actually received the goods, soldiers or workers.
  */
 export type BatchEffectProps = {
   /** Totals captured before committing the change. */
@@ -13,8 +13,8 @@ export type BatchEffectProps = {
   | {
       /** Selected operation for the next submission. */
       readonly mode: BulkMode;
-      /** Whether the selected group contains military ranks. */
-      readonly army: boolean;
+      /** Unit used by the preview when describing a per-entry change. */
+      readonly unit: 'army' | 'workers' | 'goods';
     }
   | {
       /** Localized owner and destination of the completed addition. */

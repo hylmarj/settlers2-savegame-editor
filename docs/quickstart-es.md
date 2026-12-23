@@ -8,6 +8,8 @@
 
 Los archivos permanecen en tu dispositivo. Si cierras la pestaña sin descargar una copia, perderás los cambios. **Probar un ejemplo** te permite practicar con datos ficticios. El ejemplo no admite descargas.
 
+![Primeros pasos](images/welcome-es.jpg)
+
 ## Return to the Roots (.sav)
 
 El editor admite archivos .sav de RttR con versión interna 9, 14 o 15. En los puertos, almacenes y cuarteles generales también puedes cambiar el número de trabajadores de cada oficio. Los recursos y oficios adicionales dependen de los complementos activos.
@@ -15,6 +17,18 @@ El editor admite archivos .sav de RttR con versión interna 9, 14 o 15. En los p
 1. Guarda la partida, sal del juego y haz una copia de seguridad fuera de la carpeta `SAVE`. Arrastra el archivo `.sav` al editor o pulsa **Abrir partida**. El editor reconoce el juego. Comprueba el juego, el jugador y las coordenadas del edificio.
 2. Cambia la cantidad de tablas en un puerto. Si hay 20 y quedan 18 disponibles, al introducir 25 quedarán 23 disponibles. Las dos tablas reservadas seguirán reservadas. El total del jugador aumentará en cinco. Las expediciones en curso y las unidades fuera del almacén se mantienen intactas.
 3. Revisa los cambios, confirma que tienes una copia de seguridad y descarga el archivo. Comprueba la descarga. Guarda el nuevo archivo `.sav` junto al original con un nombre distinto y ábrelo en la versión correspondiente de RttR. Revisa las existencias del edificio y el total del jugador. Guarda la partida y vuelve a cargarla. Si algo falla, recupera la copia de seguridad. Cambiar la extensión no convierte un archivo DAT en SAV ni al revés.
+
+![Puerto de RttR tras modificar las tablas. Total 25, disponibles 23, mínimo 2.](images/rttr-es.jpg)
+
+En la barra del edificio, pulsa **Oficios civiles** para ir a la lista de profesiones. La **Carne** procede de la carnicería y el **Jamón** de la granja de cerdos.
+
+El mínimo protege las existencias reservadas y a los soldados que ya llevan armadura. Se aplica tanto a cambios individuales como a cambios en grupo.
+
+El puerto aparece en la lista cuando termina su construcción. El punto portuario indica dónde se puede construir un puerto. En el astillero se construyen barcos.
+
+Para `Island.sav`, el editor propone el nombre `Island-edited.sav`. Conserva ambos archivos y carga la copia modificada en la misma versión de RttR.
+
+Al reanudar la partida, RttR 0.9.5 aumenta o reduce poco a poco el número de ayudantes de cada almacén hasta llegar a 100.
 
 ## Gold Edition para DOS 1.51 (.DAT)
 
@@ -34,6 +48,8 @@ En la versión 1.1.3 se comprobó que el juego cargaba los cambios del cuartel g
 Prepara dos copias de trabajo a partir de la misma copia de seguridad. En la primera, añade una tabla a un almacén secundario. En la segunda, añade un general a ese mismo almacén. Anota el jugador, las coordenadas, las cantidades iniciales, la posición de guardado y el nombre del archivo TRANS. En cada copia sustituye solo el TRANS correspondiente.
 
 Carga cada partida con F1 y comprueba el almacén, el cuartel general y los edificios rivales. Busca también al general en la reserva y en las guarniciones. Guarda en una posición libre, vuelve a cargarla y abre el nuevo archivo TRANS en el editor. Compara los edificios por jugador y coordenadas, ya que el número del marcador puede cambiar al guardar. Anota los resultados en la [tabla de comprobación](verification.md#dos-151-acceptance-record). Si no puedes explicar alguna diferencia, restaura la copia de seguridad completa.
+
+![Mapa de edificios con el inventario del cuartel general, las cantidades editables y el resumen de cambios.](images/editor-es.jpg)
 
 ## Cuándo aparece el aviso del ejército
 

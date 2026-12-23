@@ -354,3 +354,20 @@ export const rttr = {
   Language,
   Record<ExtraKey | 'workers' | 'extras' | 'available' | 'minimum', string>
 >;
+
+/**
+ * RttR's butcher output (row 32) and pig farm output (row 33) share Gold's
+ * internal keys by production stage. The names come from GoodConsts.cpp and
+ * the client catalogs for 0.9.5 and ae98f3f4. French uses Jambon twice, so
+ * identify the producer. Russian players may see either name for row 33.
+ */
+export const rttrProducts = {
+  en: { ham: 'Meat', pigs: 'Ham' },
+  cs: { ham: 'Maso', pigs: 'Vepř' },
+  de: { ham: 'Schinken', pigs: 'Fleisch' },
+  es: { ham: 'Carne', pigs: 'Jamón' },
+  fr: { ham: 'Jambon (boucherie)', pigs: 'Jambon (élevage)' },
+  pl: { ham: 'Mięso', pigs: 'Szynka' },
+  ru: { ham: 'Мясо', pigs: 'Окорок (ветчина)' },
+  uk: { ham: "М'ясо", pigs: 'Окіст' },
+} as const satisfies Record<Language, Record<'ham' | 'pigs', string>>;

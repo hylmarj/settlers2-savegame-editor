@@ -2,6 +2,7 @@ import { createHash } from 'node:crypto';
 import captures from '../../docs/images/captures.json' with { type: 'json' };
 import { expect, type Page } from '@playwright/test';
 import metadata from '../../package.json' with { type: 'json' };
+import { guideText } from '../../src/i18n/guide';
 import type { Language } from '../../src/i18n/Language';
 import { languages, dictionaries } from '../../src/i18n/locale';
 import { it } from './support/scenarios';
@@ -24,7 +25,7 @@ function route(code: Language | 'x-default'): string {
  * controls. A different locale has the same width and could share the same alt text.
  * @param page - Loaded guide in the local Pages preview.
  * @param code - Expected language, independently selected by the test.
- * @returns A promise resolved after both illustrations have been verified.
+ * @returns A promise resolved after all three illustrations have been verified.
  */
 async function expectIllustrations(page: Page, code: Language): Promise<void> {
   const images = await page.locator('article img').evaluateAll((nodes) =>
@@ -35,13 +36,14 @@ async function expectIllustrations(page: Page, code: Language): Promise<void> {
   );
   const directory = new URL(code === 'en' ? '../images/' : '../../images/', page.url());
   const suffix = code === 'en' ? '.png' : `-${code}.jpg`;
-  const screens = ['welcome', 'editor'] as const;
+  const screens = ['welcome', 'editor', 'rttr'] as const;
   const t = dictionaries[code];
+  const alternatives = { welcome: t.start, editor: t.screenshot, rttr: guideText[code].screenshot };
   expect(images).toEqual(
     screens.map((screen) => ({
       currentSrc: new URL(screen + suffix, directory).href,
       naturalWidth: 1280,
-      alt: screen === 'welcome' ? t.start : t.screenshot,
+      alt: alternatives[screen],
     })),
   );
   for (const [index, screen] of screens.entries()) {
@@ -51,7 +53,7 @@ async function expectIllustrations(page: Page, code: Language): Promise<void> {
     const digest = createHash('sha256')
       .update(await response.body())
       .digest('hex');
-    expect(digest, url).toBe(captures[code][screen]);
+    expect(captures[code], url).toHaveProperty(screen, digest);
     await response.dispose();
   }
 }
@@ -103,6 +105,16 @@ async function expectStaticPage(page: Page, code: Language, guide: boolean): Pro
   });
   if (guide) {
     await expect(page.locator('article')).toContainText(t.helpRttr);
+    const details = guideText[code];
+    for (const paragraph of [
+      details.example,
+      details.minimum,
+      details.harbor,
+      details.helpers,
+      details.copy,
+    ]) {
+      await expect(page.locator('article')).toContainText(paragraph);
+    }
     await expectIllustrations(page, code);
   } else {
     const image = code === 'en' ? 'editor.png' : `editor-${code}.jpg`;

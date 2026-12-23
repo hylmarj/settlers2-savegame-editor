@@ -60,9 +60,12 @@ export const de = {
   zoomReset: 'Ganze Karte',
   addArmy:
     'Erhöhe die Zahl der Soldaten in jedem der {count} Dienstgrade um {amount}. Insgesamt kommen {delta} hinzu.',
+  addWorkers:
+    'Füge in jedem der {count} Berufe {amount} Arbeitskräfte hinzu. Insgesamt kommen {delta} hinzu.',
   addGoods:
     'Erhöhe bei allen {count} Warenarten den Bestand um jeweils {amount}. Insgesamt kommen {delta} hinzu.',
   setArmy: 'Setze die Zahl der Soldaten in jedem der {count} Dienstgrade auf {amount}.',
+  setWorkers: 'Setze die Zahl der Arbeitskräfte in jedem der {count} Berufe auf {amount}.',
   setGoods: 'Setze bei allen {count} Warenarten den Bestand auf jeweils {amount}.',
   unknownTotal: 'Unvollständig',
   editedBuildings: 'Geänderte Gebäude',
@@ -155,7 +158,7 @@ export const de = {
     army: 'Alle Dienstgrade',
   },
   bulkErrors: {
-    amount: 'Gib für diese Gruppe eine ganze Zahl von 0 bis {limit} ein.',
+    amount: 'Gib für diese Gruppe eine ganze Zahl von {minimum} bis {limit} ein.',
     invalid: 'Korrigiere vor dem Addieren die fehlerhaften Eingaben.',
     overflow: 'Die Summe würde bei mindestens einem Eintrag den Höchstwert überschreiten.',
   },
@@ -210,7 +213,13 @@ export const de = {
   opposing: 'Diese Kopie enthält Änderungen für einen anderen Spieler.',
   invalid: 'Korrigiere vor dem Herunterladen die markierten Mengen.',
   fix: 'Fehler',
-  whole: 'Gib eine ganze Zahl von 0 bis {limit} ein.',
+  rttrHint: 'Gib ganze Zahlen bis {limit} ein. Beachte den Mindestwert bei geschützten Einträgen.',
+  bulkMinimum: 'Der Mindestwert beträgt {minimum}. Die Sammeländerung ist nicht möglich.',
+  reserved: 'Der Mindestwert entspricht der reservierten Menge.',
+  protectedRank: 'Der Mindestwert schützt reservierte oder gepanzerte Soldaten.',
+  keepOriginal:
+    'Behalte die ursprüngliche Anzahl von {original} bei. Der Mindestwert liegt über der Eingabegrenze.',
+  whole: 'Gib eine ganze Zahl von {minimum} bis {limit} ein.',
   errors: {
     format:
       'Unbekanntes Format. Öffne eine TRANS-Datei für DOS 1.51 oder eine unterstützte .sav-Datei aus RttR.',

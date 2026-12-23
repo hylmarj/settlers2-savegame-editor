@@ -58,6 +58,64 @@ const list = (...ids: number[]) => join(byte(ids.length), ...ids.map(int));
  */
 const text = (name: string) => join(byte(name.length + 1), Buffer.from(name), byte(0));
 
+/** Close a first occurrence of an object.
+ * @param id - Object identifier.
+ * @param kind - Type tag used at the start.
+ * @returns The expected 16-bit check word.
+ */
+const trailer = (id: number, kind: number) => word(65535 ^ id ^ kind);
+
+/** Serialize the three independent ship queues in the first harbor. The cargo
+ * and attacker have implicit types, but a passenger carries its own type tag.
+ * @param modern - Whether figures carry an additional armor flag.
+ * @returns One ware, one helper and one attacking private bound for port 5.
+ */
+function harborQueues(modern: boolean) {
+  const origin = join(word(2), word(0));
+  const target = join(word(4), word(0));
+  // Boards awaiting shipment at port 3. Both the location and HQ are references.
+  const ware = join(int(11), byte(6), byte(3), int(3), byte(23), int(1), target, trailer(11, 57));
+
+  // Neither figure is moving on a road. The helper has an explicit goal,
+  // while a soldier on duty stores its home building in the soldier record.
+  const movement = join(byte(9), origin, zero(2 + 4 + 9));
+  const route = zero(1 + 4 + (modern ? 5 : 4));
+  const passenger = join(
+    int(12),
+    word(41),
+    movement,
+    byte(0),
+    byte(0),
+    route,
+    int(1),
+    byte(0),
+    trailer(12, 41),
+  );
+  const attacker = join(
+    int(13),
+    movement,
+    byte(3),
+    byte(21),
+    route,
+    byte(0),
+    int(1),
+    byte(3),
+    byte(13),
+    int(0),
+    target,
+    int(0),
+    byte(1),
+    byte(0),
+    int(0),
+    word(1),
+    origin,
+    target,
+    int(0),
+    trailer(13, 10),
+  );
+  return join(byte(1), ware, int(1), target, passenger, int(1), target, attacker);
+}
+
 /** Three compact rows of independent buildings, with a second owner and two island ports. */
 const sites = [
   [1, 2, 0],
@@ -76,16 +134,20 @@ export function rttrFixture(
   options: {
     version?: 9 | 14 | 15;
     packed?: boolean;
-    addon?: boolean;
+    wine?: boolean;
+    leather?: boolean;
+    harborQueues?: boolean;
     empty?: boolean;
     industry?: boolean;
     mutate?: (raw: Buffer, locations: number[], totals: number[]) => void;
   } = {},
 ) {
-  const { version = 15, packed = true, addon = true, empty = false } = options;
+  const { version = 15, packed = true, empty = false } = options;
   const modern = version !== 9;
+  const { wine = modern, leather = modern } = options;
+  const queued = options.harborQueues && !empty;
   const industry = options.industry && modern && !empty;
-  const extraObjects = industry ? 2 : 1;
+  const extraObjects = (industry ? 2 : 1) + (queued ? 3 : 0);
   const goods = modern ? 40 : 35;
   const rows = modern ? 78 : 67;
   const slots = sites.filter(() => !empty);
@@ -97,7 +159,7 @@ export function rttrFixture(
     word(8),
     byte(9),
     Buffer.from('greenland'),
-    int(industry ? 10 : 8),
+    int(queued ? 13 : industry ? 10 : 8),
   ];
   const locations: number[] = [];
   const totals: number[] = [];
@@ -115,12 +177,6 @@ export function rttrFixture(
    */
   const objectStart = (id: number, kind: number, x: number, y: number, owner: number) =>
     join(int(id), word(kind), byte(kind === 46 ? 2 : 6), word(x), word(y), byte(owner), zero(24));
-  /** Close a first occurrence of an object.
-   * @param id - Object identifier.
-   * @param kind - Type tag used at the start.
-   * @returns The expected 16-bit check word.
-   */
-  const trailer = (id: number, kind: number) => word(65535 ^ id ^ kind);
   for (let tile = 0; tile < 64; tile++) {
     const site = slots[tile];
     map.push(
@@ -157,7 +213,10 @@ export function rttrFixture(
       }
       if (modern) map.push(int(3), zero(16), int(3), zero(16));
       if (kind === 2) map.push(byte(0));
-      if (kind === 7) map.push(int(2), int(3), byte(1), zero(2), int(1), zero(4 + 12 + 1 + 8));
+      if (kind === 7) {
+        map.push(int(2), int(3), byte(1), zero(2), int(1), zero(4 + 12));
+        map.push(queued && id === 3 ? harborQueues(modern) : zero(1 + 8));
+      }
       map.push(trailer(id, kind));
     } else if (industry && (tile === 6 || tile === 7)) {
       // The production register expects the base class even for these subclasses.
@@ -204,7 +263,7 @@ export function rttrFixture(
       industry && !owner ? join(list(9), list(10), zero(30)) : zero(modern ? 32 : 26),
       zero(3),
       industry && !owner ? join(int(1), byte(8), int(9)) : int(0),
-      zero(8),
+      queued && !owner ? join(list(11), zero(7)) : zero(8),
       zero(46 * goods),
       zero(1 + (modern ? 38 : 32) + goods + 32),
     );
@@ -237,9 +296,9 @@ export function rttrFixture(
     zero(5),
     int(2),
     int(0x1000000),
-    int(+addon),
+    int(+wine),
     int(0x1000001),
-    int(+addon),
+    int(+leather),
   );
   const prefix = join(
     Buffer.from('RTTRSV'),

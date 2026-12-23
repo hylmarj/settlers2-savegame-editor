@@ -109,14 +109,14 @@ export function choose(
 
 /**
  * Fill the bulk form without submitting, leaving its preview available.
- * @param group - Goods category, all goods or all five ranks.
+ * @param group - Available inventory group, including RttR professions and add-ons.
  * @param mode - Increment existing quantities or replace them.
  * @param amount - Operand supplied as typed, including partial numbers.
  * @returns Nothing. The selected building's quantities stay unchanged.
  * @example previewBatch('army', 'add', 150);
  */
 export function previewBatch(
-  group: keyof Dictionary['groups'],
+  group: keyof Dictionary['groups'] | 'workers' | 'extras',
   mode: BulkMode,
   amount: string | number,
 ): void {
@@ -127,14 +127,14 @@ export function previewBatch(
 
 /**
  * Apply one batch through the form, whether it succeeds or fails validation.
- * @param group - Goods category, all goods or all five ranks.
+ * @param group - Available inventory group, including RttR professions and add-ons.
  * @param mode - Increment existing quantities or replace them.
  * @param amount - Operand supplied as typed, including partial numbers.
  * @returns Nothing. Inspect the inputs or translated error after applying.
  * @example batch('army', 'add', 150);
  */
 export function batch(
-  group: keyof Dictionary['groups'],
+  group: keyof Dictionary['groups'] | 'workers' | 'extras',
   mode: BulkMode,
   amount: string | number,
 ): void {

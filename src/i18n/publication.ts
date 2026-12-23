@@ -23,6 +23,6 @@ export function directory(code: Language): string {
  * @returns File name inside the shared images directory.
  * @example illustration('fr', 'editor') // 'editor-fr.jpg'
  */
-export function illustration(language: Language, screen: 'welcome' | 'editor'): string {
+export function illustration(language: Language, screen: 'welcome' | 'editor' | 'rttr'): string {
   return language === 'en' ? screen + '.png' : screen + '-' + language + '.jpg';
 }

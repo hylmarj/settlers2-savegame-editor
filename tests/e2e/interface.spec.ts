@@ -5,7 +5,7 @@ import { it } from './support/scenarios';
 import { upload } from './support/inputFiles';
 import { inventoryContract } from '../fixtures/inventoryContract';
 import { createDenseSave } from '../fixtures/createDenseSave';
-import { expectOptionToFit, expectPageToFit } from './support/layout';
+import { expectOptionsToFit, expectPageToFit } from './support/layout';
 import type { EditorPage } from './support/EditorPage';
 
 /**
@@ -24,10 +24,7 @@ async function expectResponsiveWorkflow(editor: EditorPage): Promise<void> {
     await expect(editor.control('bulk-preview')).toContainText(
       dictionaries[language].groups.equipment,
     );
-    await expectOptionToFit(editor.control('player'));
-    await expectOptionToFit(editor.control('building'));
-    await expectOptionToFit(editor.control('scope'));
-    await expectOptionToFit(editor.control('operation'));
+    await expectOptionsToFit(editor.page, 'player', 'building', 'scope', 'operation');
     await expectPageToFit(editor.page);
   }
   const lines = await editor.page.locator('label[for="generals"]').evaluate((label) => {
@@ -287,6 +284,23 @@ it.describe('Translation and layout', () => {
 
   it('fits the default browser viewport from import to export @smoke', async ({ editor }) => {
     await expectResponsiveWorkflow(editor);
+  });
+
+  it('shows the full French HQ and its coordinates even with wide glyphs', async ({ loaded }) => {
+    await loaded.language('fr');
+    const building = loaded.control('building');
+    await expect(building.locator('option:checked')).toHaveText('1 · Quartier général (14, 30)');
+    // A compact system font can hide the regression on a developer machine.
+    // The local monospace fallback exercises wider glyphs without a network font.
+    await loaded.page.addStyleTag({
+      content:
+        '.location select { font-family: monospace; } .batch select { font-family: "DejaVu Sans", sans-serif; }',
+    });
+    for (const width of [320, 701, 941]) {
+      await loaded.page.setViewportSize({ width, height: 850 });
+      await expectOptionsToFit(loaded.page, 'building', 'scope');
+      await expectPageToFit(loaded.page);
+    }
   });
 
   for (const width of [320, 360, 390, 768, 941, 1024, 1061, 1121, 1440]) {

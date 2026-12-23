@@ -5,7 +5,7 @@ import type { BulkError } from '../domain/BulkError';
 import type { BulkMode } from '../domain/BulkMode';
 import { EditSession } from '../domain/EditSession';
 import type { SessionView } from '../domain/SessionView';
-import { canonicalName, savName } from '../files/selection';
+import { canonicalName, editedSavName } from '../files/selection';
 import { download } from '../files/transfer';
 import { TransferError } from '../files/TransferError';
 import type { TransferErrorCode } from '../files/TransferErrorCode';
@@ -16,7 +16,7 @@ import { BuildingIndex } from './BuildingIndex';
 import { ChangeSignal } from './ChangeSignal';
 
 /**
- * Keep navigation, edits and export decisions together for one opened slot.
+ * Keep navigation, edits and export decisions together for one opened save.
  * Each command updates all affected state before notifying subscribers.
  * The browser may reject a download silently. Only the user can confirm
  * that they received the copy containing a particular set of quantities.
@@ -61,7 +61,7 @@ export class EditorDocument {
    * The factories establish which source is allowed to supply the map.
    * @param world - The game's decoded world or a synthetic example.
    * @param sourceName - Exact input basename, empty for an example.
-   * @param exportName - Canonical DOS target, empty for an example.
+   * @param exportName - DOS slot name or suggested RttR copy name, empty for an example.
    * @param game - Owner of the immutable source bytes, absent in demo mode.
    * @throws RangeError for an empty world or duplicate storage identifiers.
    */
@@ -84,11 +84,12 @@ export class EditorDocument {
    * @param game - Verified save from the binary decoder.
    * @param sourceName - Original basename supplied by the file picker.
    * @returns An independent document with no backup acknowledgement.
-   * @throws RangeError if the name does not identify a supported slot.
+   * @throws RangeError if the name is invalid for the detected format.
    * @example EditorDocument.fromGame(game, 'S900').exportName // 'TRANS900.DAT'
    */
   static fromGame(game: EditableSave, sourceName: string): EditorDocument {
-    const exportName = game.edition === 'rttr' ? savName(sourceName) : canonicalName(sourceName);
+    const exportName =
+      game.edition === 'rttr' ? editedSavName(sourceName) : canonicalName(sourceName);
     if (!exportName) throw new RangeError('Unknown inventory filename');
     return new EditorDocument(game.world, sourceName, exportName, game);
   }

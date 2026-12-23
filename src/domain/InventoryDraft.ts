@@ -17,13 +17,13 @@ import { parseQuantity } from './parseQuantity';
 export class InventoryDraft {
   /** Changes in catalog order. Leading zeroes alone do not count as a change. */
   readonly entries: readonly Entry[];
-  /** Check the floor implied by stock in transit and armored soldiers.
-   * @param item - Key proposed for this particular building.
-   * @param value - Absolute displayed amount.
-   * @returns Whether the quantity is available to this edition.
+  /**
+   * Resolve the lower bound used by both individual edits and bulk operations.
+   * @param item - An entry in this building's stock.
+   * @returns The count protected by reservations or armor, or zero when unrestricted.
    */
-  permits(item: StockKey, value: number) {
-    return this.stock[item] !== undefined && value >= (this.minimum[item] ?? 0);
+  minimumFor(item: StockKey): number {
+    return this.minimum[item] ?? 0;
   }
 
   /**
@@ -79,7 +79,7 @@ export class InventoryDraft {
     if (original === undefined) return null;
     if (text === String(original)) return original;
     const value = parseQuantity(text, limitFor(item), original);
-    return value !== null && this.permits(item, value) ? value : null;
+    return value !== null && value >= this.minimumFor(item) ? value : null;
   }
 
   /**

@@ -34,6 +34,18 @@ export function savName(name: string): string | undefined {
 }
 
 /**
+ * Give each downloaded RttR copy a different basename from its input.
+ * Keep the original label intact, including accents and earlier edit suffixes.
+ * A second edit of the downloaded copy must also leave its source untouched.
+ * @param name - Browser basename accepted by the shared file picker.
+ * @returns Suggested copy name, or undefined if the name is unsafe or unsupported.
+ * @example editedSavName('Îles.SAV') // 'Îles-edited.sav'
+ */
+export function editedSavName(name: string): string | undefined {
+  return savName(name)?.replace(/\.sav$/i, '-edited.sav');
+}
+
+/**
  * Convert a manual save suffix to its one-based position in the load dialog.
  * @param name - Supported inventory name or alias.
  * @returns Slot 1 through 10, or undefined for other names including autosaves.

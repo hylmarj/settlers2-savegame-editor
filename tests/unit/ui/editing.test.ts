@@ -156,7 +156,9 @@ describe('Inventory summaries', () => {
       for (const language of ['en', 'ru', 'uk', 'cs'] as const) {
         choose('language', language);
         const catalog = dictionaries[language];
-        const hint = catalog.whole.replace('{limit}', limit.toLocaleString(language));
+        const hint = catalog.whole
+          .replace('{minimum}', '0')
+          .replace('{limit}', limit.toLocaleString(language));
         const description = hint + ' ' + catalog.original + ' ' + original;
         expect(screen.getByRole('textbox', { name: catalog.items[item], description })).toBe(field);
         expect(field.value).toBe(String(limit + 1));

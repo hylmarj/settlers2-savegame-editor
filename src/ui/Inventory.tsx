@@ -1,4 +1,4 @@
-import { inventoryLabels, inventoryGroups } from './inventoryLabels';
+import { inventoryLabels, inventoryGroups, minimumReason } from './inventoryLabels';
 import { useContext } from 'preact/hooks';
 import { Locale } from '../i18n/locale';
 import { icon } from '../icons/icon';
@@ -20,7 +20,7 @@ import type { EditorProps } from './EditorProps';
  */
 function Field({ doc, item }: EditorProps & { item: StockKey }) {
   const t = useContext(Locale);
-  const labels = inventoryLabels(t);
+  const labels = inventoryLabels(t, doc.edition);
   const { selected, session } = doc;
   const original = selected.stock[item]!;
   const floor = selected.minimum?.[item] ?? 0;
@@ -73,8 +73,10 @@ function Field({ doc, item }: EditorProps & { item: StockKey }) {
       />
       {invalid && (
         <small class="validation" id={hintId}>
-          {floor > 0 ? labels.minimum + ' ' + count(t, floor) + ' · ' : ''}
-          {numbers(t, t.whole, { limit })}
+          {floor > limit
+            ? numbers(t, t.keepOriginal, { original })
+            : numbers(t, t.whole, { minimum: floor, limit })}
+          {floor > 0 && ' ' + minimumReason(t, item)}
         </small>
       )}
     </div>
@@ -84,12 +86,13 @@ function Field({ doc, item }: EditorProps & { item: StockKey }) {
 /**
  * Use the same keys for visible inventory groups and bulk operations.
  * @param props - Active document with its selected building and draft values.
- * @returns All soldier ranks followed by the five goods groups.
+ * @returns Ranks and goods followed by any enabled add-ons and civilian professions.
  */
 export function Inventory(props: EditorProps) {
   const t = useContext(Locale);
   const groups = inventoryGroups(props.doc.selected.stock);
-  const labels = inventoryLabels(t);
+  const labels = inventoryLabels(t, props.doc.edition);
+  const rttr = props.doc.edition === 'rttr';
   const { army, initialArmy, large } = summarizeStock(props.doc.session, props.doc.selected);
   return (
     <>
@@ -101,7 +104,7 @@ export function Inventory(props: EditorProps) {
             {army !== initialArmy && <> → {army === null ? t.fix : count(t, army)}</>}
           </strong>
         </div>
-        <p>{numbers(t, t.armyHint, { limit: RANK_LIMIT })}</p>
+        <p>{numbers(t, rttr ? t.rttrHint : t.armyHint, { limit: RANK_LIMIT })}</p>
         {large && (
           <p data-testid="large" class="notice">
             {t.large}
@@ -115,7 +118,7 @@ export function Inventory(props: EditorProps) {
       </section>
       <section class="panel stock" id="goods">
         <h2>{t.goods}</h2>
-        <p>{numbers(t, t.stockHint, { limit: GOODS_LIMIT })}</p>
+        <p>{numbers(t, rttr ? t.rttrHint : t.stockHint, { limit: GOODS_LIMIT })}</p>
         {(Object.keys(sections) as (keyof typeof sections)[]).map((group) => (
           <section class="category" key={group}>
             <div class="bar">

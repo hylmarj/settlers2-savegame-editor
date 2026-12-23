@@ -58,8 +58,11 @@ export const fr = {
   zoomOut: 'Réduire',
   zoomReset: 'Voir toute la carte',
   addArmy: 'Ajoutez {amount} soldats à chacun des {count} grades, soit {delta} soldats au total.',
+  addWorkers:
+    'Ajoutez {amount} travailleurs à chacun des {count} métiers, soit {delta} travailleurs au total.',
   addGoods: 'Ajoutez {amount} unités à chacun des {count} articles, soit {delta} unités au total.',
   setArmy: 'Fixez à {amount} le nombre de soldats de chacun des {count} grades.',
+  setWorkers: 'Fixez à {amount} le nombre de travailleurs de chacun des {count} métiers.',
   setGoods: 'Fixez à {amount} la quantité de chacun des {count} articles.',
   unknownTotal: 'Incomplet',
   editedBuildings: 'Bâtiments modifiés',
@@ -152,7 +155,7 @@ export const fr = {
     army: 'Tous les grades',
   },
   bulkErrors: {
-    amount: 'Pour ce groupe, saisissez un nombre entier de 0 à {limit}.',
+    amount: 'Pour ce groupe, saisissez un nombre entier de {minimum} à {limit}.',
     invalid: "Corrigez les valeurs incorrectes avant l'ajout.",
     overflow: 'Cet ajout dépasserait la limite pour au moins un article.',
   },
@@ -206,7 +209,14 @@ export const fr = {
   opposing: 'Cette copie contient des modifications pour un autre joueur.',
   invalid: 'Corrigez les quantités signalées avant de télécharger la copie.',
   fix: 'Corriger',
-  whole: 'Saisissez un nombre entier de 0 à {limit}.',
+  rttrHint:
+    "Saisissez des nombres entiers jusqu'à {limit}. Respectez le minimum indiqué pour chaque entrée protégée.",
+  bulkMinimum: 'Le minimum est de {minimum}. La modification groupée est impossible.',
+  reserved: 'Le minimum correspond à la quantité réservée.',
+  protectedRank: 'Le minimum protège les soldats réservés ou en armure.',
+  keepOriginal:
+    'Conservez la quantité initiale de {original}. Le minimum dépasse la limite de saisie.',
+  whole: 'Saisissez un nombre entier de {minimum} à {limit}.',
   errors: {
     format:
       'Format non reconnu. Ouvrez un fichier TRANS de Gold pour DOS 1.51 ou une sauvegarde .sav compatible de RttR.',

@@ -2,6 +2,7 @@ import { expect } from '@playwright/test';
 import { rttrFixture } from '../fixtures/rttr';
 import { rttr } from '../../src/i18n/rttr';
 import { upload } from './support/inputFiles';
+import { expectOptionsToFit, expectPageToFit } from './support/layout';
 import { it } from './support/scenarios';
 
 it.describe('Offline Return to the Roots files', () => {
@@ -43,7 +44,7 @@ it.describe('Offline Return to the Roots files', () => {
         changed.writeUInt32BE(free, start + 4);
         changed.writeUInt32BE(200 + delta, totals[owner]! + row * 4);
       }
-      const output = await editor.download(fixture.encode(changed), name);
+      const output = await editor.download(fixture.encode(changed), 'Îles-edited.sav');
       await editor.load('copy.sav', output);
       await editor.selectMarker(3);
       await expect(editor.quantity('builders')).toHaveValue('42');
@@ -51,15 +52,49 @@ it.describe('Offline Return to the Roots files', () => {
       await editor.load();
       await expect(editor.control('edition')).toHaveText('Gold Edition');
       await expect(editor.quantity('builders')).toHaveCount(0);
+      await expect(editor.page.locator('a[href="#workers"]')).toHaveCount(0);
       await expect(editor.quantity('boards')).toHaveValue('22');
     });
   }
 });
 
+it('reaches civilian workers on a narrow screen and translates both previews', async ({
+  editor,
+}) => {
+  await editor.page.setViewportSize({ width: 320, height: 760 });
+  await editor.load('Island.sav', rttrFixture({ wine: false, leather: false }).bytes);
+  await editor.language('fr');
+  await expectOptionsToFit(editor.page, 'building');
+  const shortcut = editor.page.getByRole('link', { name: 'Métiers civils', exact: true });
+  await expect(shortcut).toHaveAttribute('href', '#workers');
+  await shortcut.click();
+  await expect(editor.page.locator('#workers h2')).toBeInViewport({ ratio: 1 });
+  await expectPageToFit(editor.page);
+  await editor.planBatch('workers', 'set', 12);
+  await expect(editor.control('bulk-preview')).toContainText('métiers');
+  await editor.language('cs');
+  await expect(editor.control('bulk-preview')).toContainText(
+    'U každé z 26 profesí nastavíš počet na 12.',
+  );
+  await editor.control('operation').selectOption('add');
+  await expect(editor.control('bulk-preview')).toContainText(
+    'U každé z 26 profesí zvýšíš počet o 12. Celkem přibude 312.',
+  );
+  await expect(editor.quantity('ham')).toHaveAccessibleName('Maso');
+  await expect(editor.quantity('pigs')).toHaveAccessibleName('Vepř');
+  await editor.enter('boards', 1);
+  await expect(editor.page.locator('#hint-boards')).toContainText('Zadej celé číslo od 2 do');
+  await editor.enter('boards', 2);
+  await expect(editor.quantity('boards')).not.toHaveAttribute('aria-invalid', 'true');
+});
+
 it('offers mixed drops, filters disabled add-ons and undoes civilian batches', async ({
   editor,
 }) => {
-  await editor.drop(upload('TRANS900.DAT'), upload('Map.sav', rttrFixture({ addon: false }).bytes));
+  await editor.drop(
+    upload('TRANS900.DAT'),
+    upload('Map.sav', rttrFixture({ wine: false, leather: false }).bytes),
+  );
   await expect(editor.control('slot-TRANS900.DAT')).toBeVisible();
   await editor.control('slot-Map.sav').click();
   await editor.expectDocument('Map.sav');

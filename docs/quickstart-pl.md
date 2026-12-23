@@ -8,6 +8,8 @@
 
 Pliki zostają na Twoim urządzeniu. Edytor nie zapisuje zmian na dysku automatycznie. Jeśli chcesz najpierw obejrzeć mapę i zapasy, wybierz **Otwórz przykład**. Przykład zawiera fikcyjne dane i nie pozwala pobrać pliku.
 
+![Jak zacząć](images/welcome-pl.jpg)
+
 ## Return to the Roots (.sav)
 
 Edytor obsługuje pliki .sav z RttR w wersji wewnętrznej 9, 14 lub 15. W portach, magazynach i sztabach możesz też zmieniać liczbę pracowników według zawodu. Dodatkowe towary i zawody zależą od włączonych dodatków.
@@ -15,6 +17,18 @@ Edytor obsługuje pliki .sav z RttR w wersji wewnętrznej 9, 14 lub 15. W portac
 1. Zapisz grę, zamknij ją i zrób kopię zapasową poza folderem `SAVE`. Przeciągnij plik `.sav` do edytora lub kliknij **Otwórz zapis**. Edytor rozpozna grę. Sprawdź jej nazwę, gracza i współrzędne budynku.
 2. Zmień liczbę desek w porcie. Jeżeli z 20 desek dostępnych jest 18, po wpisaniu 25 dostępne będą 23. Dwie deski pozostaną zarezerwowane. Zapas gracza wzrośnie o pięć. Trwające wyprawy i jednostki poza magazynem pozostaną bez zmian.
 3. Sprawdź zmiany, potwierdź wykonanie kopii zapasowej i pobierz plik. Sprawdź, czy plik się pobrał. Zachowaj nowy plik `.sav` pod inną nazwą obok oryginału i otwórz go w odpowiedniej wersji RttR. Sprawdź zapasy budynku i gracza. Zapisz grę i wczytaj ją ponownie. W razie problemów wróć do kopii zapasowej. Zmiana rozszerzenia nie zamienia formatu DAT w SAV ani odwrotnie.
+
+![Port w RttR po zmianie liczby desek. Razem 25, dostępne 23, minimum 2.](images/rttr-pl.jpg)
+
+Na pasku wyboru budynku kliknij **Zawody cywilne**, aby przejść do listy profesji. **Mięso** pochodzi z rzeźni, a **Szynka** z hodowli świń.
+
+Minimum chroni zarezerwowane zapasy oraz żołnierzy, którzy już noszą zbroję. Obowiązuje przy zmianach pojedynczych i zbiorczych.
+
+Port pojawi się na liście po zakończeniu budowy. Punkt portowy wskazuje miejsce, w którym można zbudować port. W stoczni buduje się statki.
+
+Dla pliku `Island.sav` edytor proponuje nazwę `Island-edited.sav`. Zachowaj oba pliki i wczytaj zmienioną kopię w tej samej wersji RttR.
+
+Po wznowieniu gry RttR 0.9.5 stopniowo zwiększa lub zmniejsza liczbę pomocników w każdym magazynie do 100.
 
 ## Gold Edition dla DOS 1.51 (.DAT)
 
@@ -32,6 +46,8 @@ Edytor obsługuje pliki .sav z RttR w wersji wewnętrznej 9, 14 lub 15. W portac
 Utwórz dwie kopie robocze tego samego zapisu. W pierwszej dodaj jedną deskę do dodatkowego magazynu, w drugiej dodaj do tego samego magazynu jednego generała. Zanotuj gracza, współrzędne, początkowe liczby, numer zapisu i nazwę pliku TRANS. W każdej kopii roboczej zastąp tylko właściwy plik TRANS.
 
 Wczytaj każdą kopię osobno klawiszem F1. Sprawdź magazyn, sztab i zapasy przeciwnika. Poszukaj generała także w rezerwie i garnizonach. Zapisz grę na wolnym miejscu, wczytaj ją ponownie i otwórz nowy plik TRANS w edytorze. Rozpoznawaj magazyny po graczu i współrzędnych, bo numery na mapie mogą się zmienić. Zanotuj wyniki w [tabeli kontrolnej](verification.md#dos-151-acceptance-record). Jeśli nie potrafisz wyjaśnić rozbieżności, przywróć kopię zapasową.
+
+![Mapa dróg i budynków, pola do edycji zapasów i żołnierzy oraz lista zmian.](images/editor-pl.jpg)
 
 ## Kiedy pojawia się ostrzeżenie o wielkości armii
 

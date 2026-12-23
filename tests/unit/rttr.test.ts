@@ -3,7 +3,7 @@ import { openSave } from '../../src/core/openSave';
 import { SaveError } from '../../src/core/SaveError';
 import { EditSession } from '../../src/domain/EditSession';
 import { readSave } from '../../src/files/transfer';
-import { savName, selectFiles } from '../../src/files/selection';
+import { editedSavName, savName, selectFiles } from '../../src/files/selection';
 import { Container } from '../../src/rttr/Container';
 import { Cursor } from '../../src/rttr/Cursor';
 import { snapshot } from '../../src/rttr/snapshot';
@@ -67,7 +67,7 @@ describe('Return to the Roots documents', () => {
     },
   );
   it.each([true, false])('keeps production chains consistent when enabled is %s', (addon) => {
-    const game = openSave(rttrFixture({ addon }).bytes);
+    const game = openSave(rttrFixture({ wine: addon, leather: addon }).bytes);
     const stock = game.world.buildings[0]!.stock;
     expect(Object.keys(stock)).toHaveLength(addon ? 73 : 62);
     const edits: Change[] = [
@@ -86,7 +86,11 @@ describe('Return to the Roots documents', () => {
   it('keeps added, protected and restored quantities consistent across undo and batch previews', () => {
     const game = openSave(rttrFixture().bytes);
     const session = new EditSession(game.world.buildings);
-    expect(session.apply(3, ['boards', 'generals'], 'set', '1')).toBe('invalid');
+    expect(session.apply(3, ['boards', 'generals'], 'set', '1')).toEqual({
+      kind: 'minimum',
+      item: 'boards',
+      minimum: 2,
+    });
     session.edit(3, 'privates', '2');
     expect(session.value(3, 'privates')).toBeNull();
     session.undo();
@@ -96,6 +100,7 @@ describe('Return to the Roots documents', () => {
     expect(session.dirty).toBe(false);
     const old = new EditSession(openSave(createSave()).world.buildings);
     expect(old.value(0, 'helpers')).toBeNull();
+    expect(old.apply(0, ['helpers'], 'set', '4')).toBe('invalid');
     expect(() => old.edit(0, 'helpers', '1')).toThrow(RangeError);
   });
   it('preserves six-digit imported stock without raising the editing limit', () => {
@@ -176,6 +181,15 @@ describe('Return to the Roots documents', () => {
     expect(Buffer.from(await readSave(file)).equals(bytes)).toBe(true);
     expect(savName('bad\0path.sav')).toBeUndefined();
   });
+  it.each([
+    ['Island.sav', 'Island-edited.sav'],
+    ['Îles.SAV', 'Îles-edited.sav'],
+    ['Island-edited.sav', 'Island-edited-edited.sav'],
+    ['S900.dat', 'S900-edited.sav'],
+    ['../Island.sav', undefined],
+  ])('suggests a separate RttR copy only for a valid basename (%s)', (name, expected) => {
+    expect(editedSavName(name)).toBe(expected);
+  });
   it('keeps DOS and RttR slots together without guessing the wrong target', () => {
     const sav = new File([], 'Island.SAV'),
       dos = new File([], 'TRANS901.DAT');
@@ -183,7 +197,7 @@ describe('Return to the Roots documents', () => {
     const game = openSave(rttrFixture().bytes);
     const doc = EditorDocument.fromGame(game, sav.name);
     expect(doc.edition).toBe('rttr');
-    expect(doc.exportName).toBe(sav.name);
+    expect(doc.exportName).toBe('Island-edited.sav');
     expect(savName('S900.dat')).toBe('S900.sav');
     expect(savName('../new.sav')).toBeUndefined();
   });

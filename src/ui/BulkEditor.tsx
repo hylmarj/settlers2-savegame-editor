@@ -1,5 +1,8 @@
-import { inventoryLabels, inventoryGroups } from './inventoryLabels';
+import { inventoryLabels, inventoryGroups, minimumReason } from './inventoryLabels';
 import { useContext, useLayoutEffect, useState } from 'preact/hooks';
+import type { Dictionary } from '../i18n/Dictionary';
+import type { StockKey } from '../model/StockKey';
+import { isBulkError, type BulkError } from '../domain/BulkError';
 import type { BulkMode } from '../domain/BulkMode';
 import type { BatchEffectProps } from './BatchEffectProps';
 import type { BatchFeedback } from './BatchFeedback';
@@ -28,9 +31,12 @@ function Effect(props: BatchEffectProps) {
       </span>
     );
   } else {
-    const { mode, army } = props;
-    const template =
-      mode === 'add' ? (army ? t.addArmy : t.addGoods) : army ? t.setArmy : t.setGoods;
+    const templates = {
+      army: { set: t.setArmy, add: t.addArmy },
+      workers: { set: t.setWorkers, add: t.addWorkers },
+      goods: { set: t.setGoods, add: t.addGoods },
+    };
+    const template = templates[props.unit][props.mode];
     message = <span>{numbers(t, template, { amount, count: size, delta })}</span>;
   }
   return (
@@ -44,6 +50,38 @@ function Effect(props: BatchEffectProps) {
 }
 
 /**
+ * For a malformed replacement, suggest the intersection of all editable
+ * ranges. A reservation can exceed the ceiling, leaving no replacement at
+ * all. An addition can always start at zero because it preserves reserves.
+ * @param t - Active message catalog.
+ * @param doc - Document supplying the edition and selected building.
+ * @param items - Nonempty group used to prepare the rejected operation.
+ * @param mode - Absolute replacement or per-entry addition.
+ * @param error - Reason returned by the shared batch validator.
+ * @returns Advice for the offending item or the whole group.
+ */
+function rejectionText(
+  t: Dictionary,
+  doc: EditorProps['doc'],
+  items: readonly StockKey[],
+  mode: BulkMode,
+  error: BulkError,
+): string {
+  if (typeof error !== 'string') {
+    const label = inventoryLabels(t, doc.edition)[error.item];
+    const message = numbers(t, t.bulkMinimum, { minimum: error.minimum });
+    return label + ' · ' + message + ' ' + minimumReason(t, error.item);
+  }
+  if (error !== 'amount') return t.bulkErrors[error];
+  const limit = groupLimit(items);
+  const floors = doc.selected.minimum;
+  const minimum = mode === 'set' ? Math.max(...items.map((item) => floors?.[item] ?? 0)) : 0;
+  return minimum > limit
+    ? numbers(t, t.bulkMinimum, { minimum })
+    : numbers(t, t.bulkErrors.amount, { minimum, limit });
+}
+
+/**
  * Collect a single atomic operation. Scope names come from the group catalog,
  * never from translated option text. No partial result is displayed on error.
  * @param props - Active document with its current building selection.
@@ -52,7 +90,7 @@ function Effect(props: BatchEffectProps) {
 export function BulkEditor({ doc }: EditorProps) {
   const t = useContext(Locale);
   const groups = inventoryGroups(doc.selected.stock);
-  const labels = inventoryLabels(t);
+  const labels = inventoryLabels(t, doc.edition);
   const [scope, setScope] = useState<keyof typeof groups>('all');
   const [mode, setMode] = useState<BulkMode>('set');
   const [amount, setAmount] = useState('');
@@ -69,8 +107,7 @@ export function BulkEditor({ doc }: EditorProps) {
   // The source inventory can change through typing, restore or undo. Recompute
   // against this revision instead of retaining an error from a previous attempt.
   const preview = doc.session.preview(doc.selected.id, items, mode, amount);
-  const error =
-    typeof preview === 'string' && (amount !== '' || feedback === 'rejected') ? preview : null;
+  const error = isBulkError(preview) && (amount !== '' || feedback === 'rejected') ? preview : null;
   /**
    * Bind an accepted addition's original totals to the resulting inventory.
    * Retain rejected amounts for correction and keep replacements repeatable.
@@ -78,7 +115,7 @@ export function BulkEditor({ doc }: EditorProps) {
    */
   function apply(): void {
     const failure = doc.apply(items, mode, amount);
-    if (failure === null && mode === 'add' && typeof preview !== 'string') {
+    if (failure === null && mode === 'add' && !isBulkError(preview)) {
       setFeedback({ result: preview, revision: doc.session.entriesFor(doc.selected.id) });
       setAmount('');
     } else {
@@ -141,7 +178,7 @@ export function BulkEditor({ doc }: EditorProps) {
             autoComplete="off"
             value={amount}
             aria-describedby="batch-effect"
-            aria-invalid={error === 'amount'}
+            aria-invalid={error === 'amount' || (error !== null && typeof error === 'object')}
             onFocus={(event) => {
               // Tabbing back from Apply can leave the amount under the sticky player bar.
               event.currentTarget.scrollIntoView?.({ block: 'nearest', inline: 'nearest' });
@@ -153,11 +190,15 @@ export function BulkEditor({ doc }: EditorProps) {
           <strong>
             {labels[scope]} ({items.length})
           </strong>
-          {typeof preview !== 'string' ? (
-            <Effect mode={mode} army={scope === 'army'} result={preview} />
+          {!isBulkError(preview) ? (
+            <Effect
+              mode={mode}
+              unit={scope === 'army' || scope === 'workers' ? scope : 'goods'}
+              result={preview}
+            />
           ) : error ? (
             <span class="problem" data-testid="bulk-error">
-              {numbers(t, t.bulkErrors[error], { limit: groupLimit(items) })}
+              {rejectionText(t, doc, items, mode, error)}
             </span>
           ) : addition ? (
             <Effect result={addition.result} building={building} />

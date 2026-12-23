@@ -4,7 +4,7 @@ import type { StorageRecord } from './StorageRecord';
 import type { OwnedPoint } from '../model/OwnedPoint';
 import type { Inventory } from '../model/Inventory';
 import type { StockKey } from '../model/StockKey';
-import { ranks } from '../model/items';
+import { armorRanks } from './layout';
 
 // Building type and serialized class are independent fields. An unfinished
 // site always uses class 8, even when its finished form would house troops.
@@ -156,8 +156,8 @@ function stockData(g: GraphPort, keys: readonly (StockKey | null)[]) {
     }
   }
   if (g.modern) {
-    const armor = ranks.map(() => r.int());
-    ranks.forEach((key, i) => {
+    const armor = armorRanks.map(() => r.int());
+    armorRanks.forEach((key, i) => {
       const visible = armor[i]!;
       const real = r.int();
       requireData(visible <= stock[key]! && real <= available[key]!);

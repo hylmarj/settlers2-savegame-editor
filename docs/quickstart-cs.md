@@ -8,6 +8,8 @@ Pro práci bez internetu si z [Releases](https://github.com/hylmarj/settlers2-sa
 
 Soubory zůstávají na tvém zařízení. Po zavření stránky se neuložené změny ztratí. Přes **Vyzkoušet ukázku** si můžeš editor projít se smyšlenými daty. Stažení je v ukázce vypnuté.
 
+![Jak začít](images/welcome-cs.jpg)
+
 ## Return to the Roots (.sav)
 
 RttR používá soubory .sav. Editor podporuje vnitřní verze 9, 14 a 15. V přístavu, skladu i velitelství můžeš měnit také počty civilistů podle profese. Další zboží a profese závisí na zapnutých rozšířeních.
@@ -15,6 +17,18 @@ RttR používá soubory .sav. Editor podporuje vnitřní verze 9, 14 a 15. V př
 1. Ulož hru, ukonči ji a mimo složku `SAVE` si udělej zálohu. Přetáhni soubor `.sav` do editoru nebo použij **Otevřít pozici**. Hru pozná editor sám. Zkontroluj označení hry, hráče a souřadnice budovy.
 2. Změň třeba počet prken v přístavu. Pokud ze 20 prken zbývá 18 dostupných a nastavíš 25, hra bude mít 23 dostupných. Dvě rezervovaná prkna zůstanou rezervovaná. Součet hráče vzroste o pět. Do rozběhnutých výprav ani do jednotek v terénu editor nezasahuje.
 3. Zkontroluj přehled změn, potvrď zálohu a stáhni kopii. Ověř stažení a přesuň nový `.sav` pod jiným názvem vedle původní pozice. Otevři kopii v odpovídající verzi RttR. Ověř sklad a součet hráče, hru znovu ulož a načti. Při chybě se vrať k záloze. Přejmenování souboru mezi DAT a SAV žádnou pozici nepřevede.
+
+![Přístav v RttR po úpravě zásob prken. Celkem 25, k dispozici 23, minimum 2.](images/rttr-cs.jpg)
+
+V liště s výběrem budovy klikni na **Civilní profese**. V zásobách najdeš pod názvem **Maso** výrobek řezníka a pod názvem **Vepř** produkt chovatele prasat.
+
+Minimum chrání rezervované zásoby a u vojáků také ty, kteří už mají zbroj. Platí pro jednotlivé i hromadné úpravy.
+
+Přístav se v seznamu objeví až po dokončení stavby. Přístavní bod označuje místo, kde lze přístav postavit. Loděnice slouží ke stavbě lodí.
+
+Pro soubor `Island.sav` editor navrhne název `Island-edited.sav`. Ponech si oba soubory a upravenou kopii načti ve stejné verzi RttR.
+
+Po spuštění simulace v RttR 0.9.5 hra v každém skladu postupně zvyšuje nebo snižuje počet pomocníků směrem ke 100.
 
 ## Gold Edition pro DOS 1.51 (.DAT)
 
@@ -31,6 +45,8 @@ RttR používá soubory .sav. Editor podporuje vnitřní verze 9, 14 a 15. V př
 Z jedné zálohy si připrav dvě samostatné pracovní kopie. V první přidej do vedlejšího skladu jedno prkno, ve druhé přidej do téhož skladu jednoho generála. Poznamenej si hráče, souřadnice, původní počty, číslo slotu a jméno souboru TRANS. V každé kopii nahraď jen příslušný soubor TRANS.
 
 Každou kopii načti ve hře přes F1. Zkontroluj vybraný sklad, velitelství a soupeře. U generála se podívej také do zálohy a posádek. Ulož hru do volného slotu, znovu ho načti a jeho TRANS otevři v editoru. Sklady porovnej podle hráče a souřadnic. Čísla značek se mohou po uložení změnit. Výsledky si poznamenej do [tabulky pro ověření hry](verification.md#dos-151-acceptance-record). Pokud rozdíl nedokážeš vysvětlit, vrať celou zálohu.
+
+![Mapa, vybrané velitelství, zásoby a přehled změn v editoru](images/editor-cs.jpg)
 
 ## Kontrola počtu vojáků
 

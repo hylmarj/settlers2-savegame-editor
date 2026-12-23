@@ -15,7 +15,7 @@ it('preserves transit reservations through edits, validation, translation and do
   read.mockResolvedValueOnce(rttrFixture({ packed: false }).bytes);
   pick('file', 'Island.sav');
   expect((await screen.findByTestId('edition')).textContent).toBe('Return to the Roots');
-  expect(control('export-name').textContent).toBe('Island.sav');
+  expect(control('export-name').textContent).toBe('Island-edited.sav');
   expect(control('player').textContent).toContain('Kai');
   choose('building', '3');
   expect(quantity('wine').value).toBe('0');
@@ -30,6 +30,6 @@ it('preserves transit reservations through edits, validation, translation and do
   click('agree');
   click('save');
   const [file, name] = download.mock.calls[0]!;
-  expect(name).toBe('Island.sav');
+  expect(name).toBe('Island-edited.sav');
   expect(openSave(file).world.buildings[2]!.stock).toMatchObject({ boards: 120, builders: 42 });
 });

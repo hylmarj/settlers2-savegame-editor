@@ -8,6 +8,8 @@
 
 Dein Spielstand bleibt auf deinem Gerät. Mit **Beispiel ausprobieren** kannst du dich mit der Karte und den Beständen vertraut machen. Für das Beispiel ist der Download deaktiviert.
 
+![Erste Schritte](images/welcome-de.jpg)
+
 ## Return to the Roots (.sav)
 
 Der Editor liest .sav-Dateien aus RttR mit der internen Version 9, 14 oder 15. In Häfen, Lagerhäusern und Hauptquartieren kannst du auch die Zahl der Siedler je Beruf ändern. Zusätzliche Waren und Berufe hängen von den aktiven Erweiterungen ab.
@@ -15,6 +17,18 @@ Der Editor liest .sav-Dateien aus RttR mit der internen Version 9, 14 oder 15. I
 1. Speichere das Spiel, beende es und lege eine Sicherung außerhalb von `SAVE` an. Ziehe die `.sav`-Datei in den Editor oder wähle **Spielstand öffnen**. Der Editor erkennt das Spiel. Prüfe Spiel, Spieler und Koordinaten des Gebäudes.
 2. Ändere die Zahl der Bretter im Hafen. Sind von 20 Brettern 18 verfügbar und du stellst den Bestand auf 25, sind danach 23 verfügbar. Zwei Bretter bleiben reserviert. Der Gesamtbestand des Spielers steigt um fünf. Laufende Expeditionen und Einheiten außerhalb des Lagers bleiben unverändert.
 3. Prüfe die Änderungen, bestätige deine Sicherung und lade die Kopie herunter. Prüfe den Download. Lege die neue `.sav`-Datei unter einem eigenen Namen neben dem Original ab und öffne sie in der passenden RttR-Version. Prüfe den Bestand im Gebäude und den Gesamtbestand. Speichere und lade erneut. Bei Problemen verwende die Sicherung. Umbenennen wandelt DAT und SAV nicht ineinander um.
+
+![Hafen in RttR nach der Änderung. Insgesamt 25 Bretter, davon 23 verfügbar, Minimum 2.](images/rttr-de.jpg)
+
+Über **Zivile Berufe** in der Gebäudeleiste gelangst du direkt zu den Berufen. **Schinken** stammt aus der Fleischerei, **Fleisch** aus der Schweinezucht.
+
+Das Minimum schützt reservierte Bestände und Soldaten, die bereits eine Rüstung tragen. Es gilt für einzelne Änderungen und für Gruppenänderungen.
+
+Ein Hafen erscheint in der Liste, sobald er fertig gebaut ist. Ein Hafenplatz zeigt, wo du einen Hafen bauen kannst. In der Werft entstehen Schiffe.
+
+Für `Island.sav` schlägt der Editor den Namen `Island-edited.sav` vor. Behalte beide Dateien und lade die bearbeitete Kopie in derselben Version von RttR.
+
+Wenn du weiterspielst, erhöht oder senkt RttR 0.9.5 die Zahl der Gehilfen in jedem Lager schrittweise auf 100.
 
 ## Gold Edition für DOS 1.51 (.DAT)
 
@@ -34,6 +48,8 @@ Lege aus einer Sicherung zwei getrennte Arbeitskopien an. Füge in der ersten ei
 Lade die Kopien einzeln mit F1. Prüfe das Lagerhaus, das Hauptquartier und die Bestände der Gegner. Der Editor ändert die Bestände der Gebäude. Soldaten im Feld bleiben unberührt. Das Spiel kann Soldaten nach dem Laden in die Reserve versetzen. Prüfe deshalb auch die Reserve im Hauptquartier und die Besatzungen der Militärgebäude.
 
 Speichere auf einem freien Platz, lade diesen Spielstand erneut und öffne seine TRANS-Datei im Editor. Vergleiche die Gebäude anhand von Spieler und Koordinaten, da sich die Nummern nach dem Speichern ändern können. Trage die Ergebnisse in die [Prüftabelle](verification.md#dos-151-acceptance-record) ein. Stelle bei ungeklärten Abweichungen die gesamte Sicherung wieder her.
+
+![Karte mit Gebäuden, bearbeitbaren Beständen und einer Übersicht der Änderungen.](images/editor-de.jpg)
 
 ## Warnungen zur Truppenstärke
 

@@ -17,13 +17,13 @@ Open the folder containing `package.json` in VS Code. Run **Tasks: Run Task** an
 
 A codec owns the original byte snapshot for the life of a document. The shared session addresses a change by stable storage ID and key. A DOS inventory ID is its table slot. An RttR inventory ID is the object ID, independent of the order in which the map introduces the building. Neither is the marker number.
 
-`ItemId` remains the original DOS catalog. `StockKey` is its union with the optional RttR keys. An unavailable item has no property. The batch selector, field list and review use the same set of keys. Preserve vector positions in `layout.ts` even for inactive entries. New jobs need labels in `src/i18n/rttr.ts`, artwork and a wire assertion independent of the reader.
+`ItemId` remains the original DOS catalog. `StockKey` is its union with the optional RttR keys. An unavailable item has no property. The batch selector, field list and review use the same set of keys. [The RttR layout](../src/rttr/layout.ts) assigns numeric positions separately for goods and jobs. An inactive add-on leaves its rows in place. The order of the field lists in the UI can change without moving any bytes. Add each new row independently to the [reference table in the tests](../tests/unit/rttrWireOrder.test.ts). A round trip through two routines that share the same wrong table can pass.
 
 See [the RttR format notes](rttr-format.md) before extending a version gate. New revisions need real engine round trips. A new game only needs another implementation of the small codec interface, a dispatch rule, filename policy and presentation metadata. Keep decoding out of the controller and rendering out of the binary reader.
 
 ### Rules for extending the editor
 
-- Keep the original file name separate from the DOS destination. Only the original identifies the particular copy the user selected.
+- Keep the original filename separate from the suggested download name. Gold needs a canonical DOS slot such as `TRANS900.DAT`. RttR suggests a separate copy such as `Island-edited.sav` for `Island.sav`.
 - Use `OwnedPoint` for ownership and map coordinates. A building and its entrance flag lie on different tiles. Their shared fields do not make a building a flag.
 - Call document methods from the workspace. Its `SessionView` exposes only queries to TypeScript callers. It is a compile-time boundary. The runtime object still implements the editing commands. Each command finishes its state changes before notifying observers through `ChangeSignal`. The open coordinator publishes screen transitions separately. A keystroke leaves the file picker and page header alone.
 - Keep a distinct input element for each inventory. Even when two fields display the same number, the browser may still remember a previous edit. `Workspace` changes the inventory key on selection. The document owns the independent, cross-building Undo button.
@@ -37,6 +37,8 @@ The map and directory each own a scrollable viewport. `observeViewport` follows 
 A language switch can change row heights without resizing the list itself. For example, the fifth building in the demo could end up below the visible area when switching from English to Ukrainian at 1348 by 926 CSS pixels. `App` sets `lang` directly on `main` during the render so the browser applies `:lang()` rules before `Overview` measures the selected row in its layout effect. Updating only `document.documentElement.lang` in the parent effect is too late. Keep the dictionary in the dependency list in `Overview` so it measures again after each switch. Adjust only the list's scroll position. Moving the whole page would also move the active inventory.
 
 The [language regression test](../tests/e2e/interface.spec.ts) selects marker 5 by its displayed number and checks that the full selected row stays inside the directory as the language changes. A visibility assertion alone misses a row clipped by its parent. The same test measures each word on the Undo button because a translation may wrap at a space but must not break in the middle of a word.
+
+The RttR toolbar includes a **Civilian workers** link to `#workers`. Keep the link and target together when changing the inventory sections. Exercise the longest translated toolbar at 320 CSS pixels and at the 941-pixel switch to two columns.
 
 The Changes shortcut targets a stationary wrapper around the sticky review panel. At the end of the page, the panel can slide behind the building toolbar. A link to that moving target could leave the top of the player warning obscured in Firefox. The wrapper spans the full inventory column so fragment navigation can bring the panel back under the toolbar.
 
@@ -69,7 +71,7 @@ A building triggers a warning only when its new total exceeds both 1,000 and its
 
 ### Which number identifies a building?
 
-Use `Building.id` for edits. This is the storage record number. Deleted records leave gaps. The building table has its own `buildingId`, and the map uses a one-based number assigned after sorting. In the synthetic fixture, the second map marker refers to storage record 3. Using its zero-based index in the sorted list would edit storage record 1, which belongs to another player.
+Use `Building.id` for edits. In RttR it identifies the serialized object. In Gold it is the storage record number. Deleted records leave gaps. The building table has its own `buildingId`, and the map uses a one-based number assigned after sorting. In the synthetic fixture, the second map marker refers to storage record 3. Using its zero-based index in the sorted list would edit storage record 1, which belongs to another player.
 
 The following example works with the synthetic fixture in `tests/fixtures/createSave.ts`. Production code gets the selected ID from the document.
 
@@ -85,13 +87,17 @@ const copy = game.export(session.changes());
 
 ### Add a quantity or a rank
 
-Verify the field against the [save format](savegame-format.md) first. Use an independent byte position in the synthetic fixture so a wrong offset in the reader and writer cannot pass a round trip unnoticed. Review the byte displacement and the labels in every language in `tests/fixtures/inventoryContract.ts` separately. Keep this table independent of the UI catalogs and production offsets. Add a case that proves the exported bytes change only at that position.
+For Gold, verify the field against the [DOS save format](savegame-format.md) first. Use an independent byte position in the synthetic fixture so a wrong offset in the reader and writer cannot pass a round trip unnoticed. Review the byte displacement and the labels in every language in `tests/fixtures/inventoryContract.ts` separately. Keep this table independent of the UI catalogs and production offsets. Add a case that proves the exported bytes change only at that position.
 
 Add goods to the matching section in `src/model/sections.ts` and ranks to `src/model/items.ts`. Add the explicit displacement to `src/core/stockOffsets.ts`. Check the constants in `src/model/quantityLimits.ts`, the field selection in `src/model/limits.ts`, the bulk groups, all language catalogs and the artwork in `src/icons`. Display order can change independently of the binary layout. If another game version stores a field differently, identify that layout before accepting writes.
+
+For RttR, check the [snapshot layout](rttr-format.md), the relevant production chain and the separate armor counters. Add new inventory keys in `src/model/extra.ts` as needed. Keep shared keys stable across editions even when the games use different names. For instance, `ham` identifies the butcher's output in both games. RttR calls it Meat in English. `inventoryLabels` resolves each edition separately for the field, its accessible name and its change summary.
 
 ### Add a bulk operation
 
 Extend `BulkMode` and `prepareBatch` in `src/domain`. Calculate all proposed values before publishing one new draft. Write tests for a rejected batch, an unchanged batch and undo after a successful batch. A failed operation must preserve both the current text and undo history. Read the projection with `doc.session.preview()` and submit with `doc.apply()`. Both routes call `prepareBatch`. A stale error disappears when the underlying inventory is repaired.
+
+An RttR field can have a positive minimum. Report the affected item and its minimum if a replacement would cross that bound. Adding to an invalid draft is a separate error. A bulk preview must name the selected category, including civilian professions. Check the exact minimum, one below it, and undo after a rejected operation in the [stock message tests](../tests/unit/ui/stockMessages.test.ts).
 
 `BatchEffectProps` distinguishes the proposed operation from the destination of a completed addition. `BatchFeedback` holds either a rejected submission or the result tied to a revision. A preview describes the next operation. Its count is the number of unique selected fields, even when adding zero. After a successful addition, `BulkEditor` keeps the accepted totals with the resulting revision and clears the amount. Changing the draft, target or proposal invalidates that message. Switching languages only reformats it. Never recalculate a past result against the updated inventory. Test a legal increment that would overflow if repeated.
 
@@ -103,11 +109,11 @@ Select a matching reader and writer at import time. Give the format its own bina
 
 English in `src/i18n/en.ts` defines the shape of `Dictionary`. Keep error codes and item IDs in application state. Resolve their captions from `Locale` during rendering. Use `numbers()` with named placeholders to let translators change word order and numeric grouping. Editable values retain their original text.
 
-To add a language, follow [the Spanish catalog](../src/i18n/es.ts). Supply a native name, a BCP 47 language tag and a complete catalog checked with `satisfies Dictionary`. Include the page title, description, guide text and image description. Register it in `src/i18n/locale.ts` under the same tag and add the tag to `codes` in `scripts/site.mjs`. The generator imports catalogs directly to avoid loading Preact during deployment. The header and `Language` type derive their codes from the registry. The native language menu displays each catalog's `languageName`. Keep the option value stable because it also identifies the language in links and browser tests.
-
-Review each localized item name against the corresponding byte offset in `tests/fixtures/inventoryContract.ts`. Add the expected labels to that independent table. Cover numeric grouping, allowed unchanged labels and the DOS filename guidance in the catalog and interface tests. Check a narrow layout and switch languages with a pending edit, an invalid value and a prepared download. Type checking catches missing keys. The tests also compare placeholder counts, visible messages and accessible labels.
-
-Update the help history in each catalog and the version list in `src/ui/Header.tsx` together. Keep the standalone `docs/changelog.html`, the quick starts, the [language links](../README.md#choose-a-language) and the release notes in sync. Verify that the new language has an editor, a guide, alternate links and entries in the generated sitemap.
+1. Add the BCP 47 code to `languages` in [Language.ts](../src/i18n/Language.ts). This array defines the `Language` type and picker order. `scripts/site.mjs` imports it as `codes` and needs no separate registration.
+2. Follow [the French catalog](../src/i18n/fr.ts). Provide the native name, locale, page metadata, help, image descriptions and a complete catalog checked with `satisfies Dictionary`. Import the catalog in [locale.ts](../src/i18n/locale.ts) and register it in `dictionaries`.
+3. Translate the extra inventory labels and edition-specific product names in [rttr.ts](../src/i18n/rttr.ts). Add the illustrated example to [guide.ts](../src/i18n/guide.ts). The publisher reads the main catalogs and guide text directly with Node. Keep runtime UI dependencies out of those files.
+4. Check the expected names independently in [the DOS inventory contract](../tests/fixtures/inventoryContract.ts) and [the RttR message tests](../tests/unit/ui/stockMessages.test.ts). Cover numeric grouping, placeholders, allowed unchanged labels and accessible names. Switch languages with a pending edit, an invalid value and a prepared download.
+5. Update help history and `src/ui/Header.tsx` together. Add a localized `docs/quickstart-<code>.md` with the welcome, RttR and Gold images. Update the [language links](../README.md#choose-a-language), `docs/changelog.html` and the release notes. Generate the images as described below, then check the new editor and guide addresses, alternate links and sitemap.
 
 ### Build the public site
 
@@ -119,7 +125,20 @@ Each of the 16 pages has a localized title and description, a canonical URL, Ope
 
 On a hosted editor page, [page.ts](../src/i18n/page.ts) reads the generated `data-language` marker. Switching languages updates the tab title, document language and metadata. The editor calls `history.replaceState` to change the address without navigating. The same document stays open, so the active save and undo history survive. The editor never puts save data in the address. Opening it in a new tab starts a fresh session. Section shortcuts can create same-document history entries. The app captures the project directory on mount. When Back or Forward restores one of those entries, it restores the language from that address and keeps the loaded document and undo stack. The standalone file and development server have no marker. Changing languages there leaves the address alone.
 
-To refresh screenshots, build first and install the Playwright browsers. Run `node scripts/screenshots.mjs`, inspect the files in `docs/images` and run `npm run build` again. The script uses the built-in example and the native language picker. It captures the landing page and the edited example in each language. English PNGs double as README illustrations. The other guides use language-specific JPEGs. Keep personal saves out of published images. Check the generated output with `npx playwright test tests/e2e/publication.spec.ts`.
+To refresh the guide images, run the following from the project root after `npm ci` and `npm run browsers`. Build the offline HTML separately first so a new language can be captured before the publisher tries to copy its images.
+
+```sh
+npx vite build
+node scripts/standalone.mjs
+node scripts/screenshots.mjs
+npm run build
+npm test -- --runTestsByPath tests/unit/guide.test.ts
+npx playwright test tests/e2e/publication.spec.ts
+```
+
+[The capture script](../scripts/screenshots.mjs) uses the language picker, the built-in Gold example and a synthetic RttR harbor. It checks the visible labels and the board counts before recording the image digests in `docs/images/captures.json`. Inspect all three screenshots per language and commit the images and manifest together. English PNGs also illustrate the README. Other languages use JPEGs. Keep personal saves out of published images.
+
+[Jest](../tests/unit/guide.test.ts) checks the Markdown links and image bytes. [Playwright](../tests/e2e/publication.spec.ts) checks the resolved URLs, descriptions, widths and hashes served by the site. This catches both an incorrect link and a different translation saved under the correct filename.
 
 ### Deploy a published release
 
@@ -138,13 +157,13 @@ For optional Google Search Console verification, set the Actions repository vari
 - Document public and private behavior in English, including parameter meanings, return values, failures and examples where useful. The checker verifies summaries, parameter names, return descriptions, direct throws and interface properties. Review accuracy and examples by hand. Run `npm run docs` and inspect `docs/api/index.html`.
 - Run `npm run check` before submitting. GitHub Actions uses the same command. It refreshes coverage before the [change risk check](risk.md) and builds before browser tests.
 
-The source stays modular during development. Vite bundles the production code and styles into a single page. `scripts/standalone.mjs` checks for external scripts and stylesheets, adds the offline content policy, includes the [editor license](../LICENSE) and [Preact notice](notices/Preact.txt) and writes `dist/Settlers-II-Gold-editor.html`. Edit the source and rebuild to change that file.
+The source stays modular during development. Vite bundles the production code and styles into a single page. `scripts/standalone.mjs` checks for external scripts and stylesheets, adds the offline content policy, includes the [editor license](../LICENSE), [Preact notice](notices/Preact.txt) and [bzip2 license](../third-party/bzip2/LICENSE) and writes `dist/Settlers-II-Gold-editor.html`. Edit the source and rebuild to change that file.
 
 ## Selection identity and responsive layouts
 
 The file chooser captures sizes and modification times for each selection. It keeps the original handles for the eventual read. A language change reformats dates using the captured values. Grouping by the displayed time also covers different millisecond values that users cannot distinguish.
 
-The inventory group menu reserves space for the longest label and the native arrow. The review grid reserves the intrinsic height of its controls. The retry button places its badge below the label, and the receipt occupies a separate track. When changing these rules, check 941 CSS pixels at the two-column breakpoint and 1152 by 744 with a receipt, a large army increase and edits to an opponent. Check the actual rectangles as well as which element receives a pointer hit.
+The inventory group menu reserves space for the longest label and the native arrow. The review grid reserves the intrinsic height of its controls. The retry button places its badge below the label, and the receipt occupies a separate track. When changing these rules, check 320 CSS pixels with the narrow toolbar, 941 CSS pixels at the two-column breakpoint and 1152 by 744 with a receipt, a large army increase and edits to an opponent. Check the actual rectangles as well as which element receives a pointer hit.
 
 ## Tooling decisions
 

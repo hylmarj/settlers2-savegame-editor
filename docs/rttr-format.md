@@ -22,6 +22,17 @@ The TypeScript implementation follows the file layout. It does not distribute a 
 4. Only a completed HQ, warehouse or harbor with matching class, coordinates, owner and register entry can become editable. The harbor subset must also match the separate harbor register. Ship queues, expedition costs and reserve counters are traversed without creating extra stock. The reader consumes the Lua section as data and never executes it.
 5. The player records follow the map, events and optional economy handler. Distribution, build order and job queues can shift each global inventory. `snapshot.ts` walks these records and consumes the statistical and pact tails. A failed structural check refuses the document. The reader does not simulate or validate every gameplay rule.
 
+## Inventory order
+
+[The layout](../src/rttr/layout.ts) indexes the engine's goods and jobs separately, starting each at zero. Jobs begin after all 35 goods rows in snapshot 9 or 40 in snapshots 14 and 15. Wine and leather have independent switches. Their disabled rows remain in the file. Changing the menu order leaves the serialized order intact.
+
+| Goods index | Producer | Stable editor key | RttR English | RttR Czech |
+| ---: | --- | --- | --- | --- |
+| 32 | Butcher | `ham` | Meat | Maso |
+| 33 | Pig farm | `pigs` | Ham | Vepř |
+
+The keys follow the production stage shared with Gold. Use [the RttR translations](../src/i18n/rttr.ts) for labels, including accessible names and the review. In French the producer distinguishes two entries called Jambon.
+
 ## Edit and export
 
 A normal row stores two unsigned 32-bit quantities and one policy byte. The displayed count is the editable field. The UI shows the free count when it differs and calculates a floor to protect units already committed. One change to displayed stock produces the same signed change to free stock and the owner's total. The writer combines changes for each owner and row before checking unsigned bounds.
@@ -29,15 +40,19 @@ A normal row stores two unsigned 32-bit quantities and one policy byte. The disp
 | Boards | Displayed | Free | Player total |
 | --- | ---: | ---: | ---: |
 | Imported | 20 | 18 | 73 |
-| Set to 120 | 120 | 118 | 173 |
+| Set to 25 | 25 | 23 | 78 |
 
-The floor in this example is two. Each armored rank in versions 14 and 15 is a protected subset of the corresponding rank. Newly added soldiers are ordinary soldiers. The editor leaves the armor counts unchanged. Grapes, wine, hides, leather, armor and their professions appear only when their production chain is active. The four water and shield aliases and the internal boat-carrier job retain their original bytes.
+The minimum in this example is two. A value of two leaves zero available. The same lower bound applies to an individual field and to a bulk replacement. A rejected batch leaves the whole draft and undo history intact.
+
+For ordinary rows the minimum is `max(0, displayed - free)`. In snapshots 14 and 15 each soldier rank has two armored subsets. Its minimum is `max(armoredDisplayed, displayed - free + armoredFree)`. The first term protects the armored soldiers in the displayed count. The second keeps the free count large enough for the available armored soldiers. Export also checks the player-wide armored subset after combining changes across buildings. Newly added soldiers are ordinary soldiers. The editor leaves the armor counts unchanged. Grapes, wine, hides, leather, armor and their professions appear only when their production chain is active. The four water and shield aliases and the internal boat-carrier job retain their original bytes.
 
 Every download starts with a detached copy. `StockPatch` permits only the planned four-byte fields. `Container.encode` retains the input compression mode, replacing only the compressed length and payload when necessary. The writer opens the result again and compares every uncompressed byte against the original and the plan. Compression can change bytes throughout the packed stream.
 
+The proposed download name for `Island.sav` is `Island-edited.sav`. Check the saved counts before advancing the simulation. In 0.9.5 the warehouse helper event periodically adds or removes a helper to move the count toward 100.
+
 ## Regression checks
 
-`tests/fixtures/rttr.ts` constructs small snapshots with two ports, two stores, two headquarters, a locked seat, a recurring timer reference, a script payload and an economy handler. These fixtures exercise the serialization grammar. They are not playable maps. The tests calculate expected offsets independently of `layout.ts`. Personal saves and the game sources stay outside the repository.
+`tests/fixtures/rttr.ts` constructs small snapshots with two ports, two stores, two headquarters, a locked seat, a recurring timer reference, a script payload and an economy handler. These fixtures exercise the serialization grammar. They are not playable maps. [The inventory order tests](../tests/unit/rttrWireOrder.test.ts) use an independent table and a distinct quantity for every editable row. They compare complete exports for raw and compressed snapshots, including each combination of the wine and leather switches supported by the version. Separate cases cover all five armored ranks and a harbor with a queued ware, passenger and attacker. Personal saves and the game sources stay outside the repository.
 
 ```sh
 npm test -- rttr bzip

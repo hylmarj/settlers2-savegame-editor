@@ -2,7 +2,7 @@ import { expect } from '@playwright/test';
 import { en } from '../../src/i18n/en';
 import { cs } from '../../src/i18n/cs';
 import { it } from './support/scenarios';
-import { expectOptionToFit, expectPageToFit, expectVisibleFocus } from './support/layout';
+import { expectOptionsToFit, expectPageToFit, expectVisibleFocus } from './support/layout';
 
 it.use({ localFile: true });
 
@@ -69,7 +69,7 @@ it.describe('Bulk editing', () => {
         const numbers = new Intl.NumberFormat(language);
         await expect(preview).toContainText(`${numbers.format(before)} → ${numbers.format(after)}`);
         if (mode === 'add') await expect(preview).toContainText(numbers.format(after - before));
-        await expectOptionToFit(loaded.control('scope'));
+        await expectOptionsToFit(loaded.page, 'scope');
         await expectPageToFit(loaded.page);
         await expect(loaded.control('undo')).toBeDisabled();
       }

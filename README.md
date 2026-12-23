@@ -13,9 +13,9 @@ Open a save from **The Settlers II Gold Edition (DOS 1.51)** or **Return to the 
 
 ## Choose a language
 
-Version 2.0.0 adds French. The language menu shows each language by its native name. You can switch while editing, even halfway through typing a quantity. Your selected building stays visible in the list, and you keep your drafts and undo history.
+Every guide shows the welcome screen, a Gold headquarters and an RttR harbor in the selected language. The [French guide on GitHub](docs/quickstart-fr.md) and its [web version](https://hylmarj.github.io/settlers2-savegame-editor/fr/guide/) are new in 2.0.0. Changing languages keeps your selected building, draft quantities and undo history.
 
-| Open the editor | Guide with screenshots | Instructions on GitHub |
+| Open the editor | Illustrated guide on the web | Illustrated guide on GitHub |
 | --- | --- | --- |
 | [English](https://hylmarj.github.io/settlers2-savegame-editor/) | [Guide](https://hylmarj.github.io/settlers2-savegame-editor/guide/) | [Edit a saved game](docs/quickstart-en.md) |
 | [Čeština](https://hylmarj.github.io/settlers2-savegame-editor/cs/) | [Obrázkový průvodce](https://hylmarj.github.io/settlers2-savegame-editor/cs/guide/) | [Jak upravit uloženou pozici](docs/quickstart-cs.md) |
@@ -32,7 +32,7 @@ On the website, changing languages updates the address without reloading the edi
 
 ## Use the editor offline
 
-Download **Settlers-II-Editor-v2.0.0.html** under **Assets** in [release 2.0.0](https://github.com/hylmarj/settlers2-savegame-editor/releases/tag/v2.0.0). Open the downloaded file directly in a modern browser. It starts in English and includes all eight languages, the illustrations and the built-in help. You can disconnect from the internet before opening it.
+Download **Settlers-II-Editor-v2.0.0.html** under **Assets** in [release 2.0.0](https://github.com/hylmarj/settlers2-savegame-editor/releases/tag/v2.0.0). Open the downloaded file directly in a modern browser. It starts in English and includes all eight languages, the inventory icons and built-in help. The illustrated guides are separate. You can disconnect from the internet before opening it.
 
 GitHub also lists source archives. Their development page needs Vite. To build a standalone copy from source, run `npm ci` and `npm run build`, then open `dist/Settlers-II-Gold-editor.html`.
 
@@ -41,9 +41,12 @@ GitHub also lists source archives. Their development page needs Vite. To build a
 ### Return to the Roots
 
 1. Save, quit and back up your original. Open or drop the `.sav` file. The file banner should say **Return to the Roots**. A folder can contain both DOS and RttR files.
-2. Check the lobby name and coordinates. Click a numbered marker or choose a building from the list. Only completed buildings with matching map and player records are editable.
-3. Edit goods, soldiers or civilian professions. A separate **Available** count appears when the displayed quantity differs from the free stock. **Minimum** protects units already assigned or wearing armor. Change a whole group with **Set** or **Add**. Use **Undo** to reverse the last operation.
-4. Review the affected players, confirm your backup and download. Keep a distinct filename such as `Island-edited.sav`. Place it beside your other saves. Open the copy in the same RttR build, check the selected warehouses, let the simulation advance, save again and reload.
+2. Check the player name and coordinates. Click a numbered marker or choose a building from the list. A harbor appears after construction finishes. A harbor site marks a place to build, and a shipyard builds ships.
+3. Edit goods and soldiers or use the **Civilian workers** shortcut to jump to professions. In the English RttR interface, the butcher produces **Meat** and the pig farm produces **Ham**.
+4. Check **Available** and **Minimum** before reducing stock. A harbor with 20 boards and 18 available has two reserved. Set the total to 25 and 23 become available. The same minimum of two applies to individual edits and bulk changes. Soldiers already wearing armor are protected too.
+5. Review the affected players and buildings, confirm your backup and download. For `Island.sav` the suggested name is `Island-edited.sav`. Keep both files. Load the copy in the same RttR build, inspect the warehouses, let the simulation advance, save again and reload. RttR 0.9.5 gradually adjusts the number of helpers in each warehouse toward 100.
+
+![Harbor with 25 boards, 23 available and a minimum of two](docs/images/rttr.png)
 
 The supported layouts are the stable 0.9.5 snapshot (9), snapshot 14 and the [ae98f3f4 snapshot](https://github.com/Return-To-The-Roots/s25client/tree/ae98f3f488e688a8d0826e9306087fd374a3c23e) (15). A Nightly build can change the layout. Unknown versions are rejected. The offline HTML includes its own bzip2 codec and requires WebAssembly for compressed SAV files. The uncompressed snapshot limit is 32 MiB.
 
@@ -70,7 +73,7 @@ An in-game check of version 1.1.3 confirmed edits at headquarters and additional
 | RttR grapes, wine, hides, leather and armor when enabled | 0 to 30,000 |
 | Gold workers, independent reserves, deployed units, expedition cargo and storage policies | Preserved |
 
-These limits apply to new edits. An original amount above a limit can be preserved. The game has its own population constraints. Start small and keep your backup. The headquarters may move some soldiers into its reserve after loading.
+These limits apply to new edits. In RttR, use the displayed minimum when it exceeds zero. You can keep an original amount above the upper limit. The game has its own population constraints. Start small and keep your backup. The headquarters may move some soldiers into its reserve after loading.
 
 A building shows an army warning when its new soldier count exceeds both its original count and 1,000. Going from 990 to 1,010 triggers it. Going from 1,200 to 1,100 does not. The review also warns when the net increase for one player exceeds 1,000 across all buildings. For example, adding 600 soldiers to each of two empty warehouses gives **+1,200**. Moving 600 between warehouses of the same player leaves the net count unchanged. Look for **Army growth > 1,000** at the top of **Changes**. The download button repeats the warning so you can still see it after scrolling past the heading. Scroll inside the review to find the affected players. The advisory leaves the download available. The threshold is a precaution built into the editor. The game has not been tested with these population sizes.
 
@@ -125,6 +128,7 @@ Run the catalog and component checks, then build before starting the browser sce
 
 ```sh
 npm test -- --runTestsByPath tests/unit/catalogs.test.ts tests/unit/ui/editing.test.ts tests/unit/core/InventoryContract.test.ts
+npm test -- --runTestsByPath tests/unit/guide.test.ts tests/unit/rttrLabels.test.ts tests/unit/ui/stockMessages.test.ts
 npm run build
 npx playwright test tests/e2e/interface.spec.ts tests/e2e/offline.spec.ts tests/e2e/publication.spec.ts tests/e2e/rttr.spec.ts
 ```
@@ -149,10 +153,12 @@ npx playwright test --project=ios --workers=1 -g "a dropped save|switches the la
 
 #### Other focused checks
 
-To check the layouts, keyboard shortcut and file choices fixed in 1.1.4, first run `npm run build`. Then run the focused browser tests below. The full `npm run check` still covers all five profiles.
+After `npm run build`, check the two layout widths that failed in CI and the RttR inventory order separately. The browser command uses all five profiles. Follow up with `npm run check` for the full suite.
 
 ```sh
-npx playwright test -g "941 CSS pixels|army warning outside|army advisory and download|skips all 200|indistinguishable|one millisecond separates|finishes the offline folder picker|uses the selected slot"
+npm test -- --runTestsByPath tests/unit/rttrWireOrder.test.ts
+npx playwright test tests/e2e/interface.spec.ts -g "keeps both screens usable at (320|941) CSS pixels"
+npx playwright test -g "army warning outside|army advisory and download|skips all 200|indistinguishable|one millisecond separates|finishes the offline folder picker|uses the selected slot"
 ```
 
 Failed runs of the full suite keep screenshots, traces and error descriptions under `test-results/`. Open a trace with `npx playwright show-trace path/to/trace.zip`. GitHub Actions retains these diagnostics for seven days on failed runs. Run only the synthetic fixtures in public CI.
@@ -168,7 +174,7 @@ A release gives players the offline HTML file. The **Publish Pages** workflow up
 3. If `v2.0.0` already exists, verify that it points to the checked commit. Otherwise create and push the annotated tag with `git tag -a v2.0.0 -m "Settlers II Savegame Editor 2.0.0"` and `git push origin v2.0.0`.
 4. In **Releases**, start a release for `v2.0.0` or edit its existing draft. Paste the contents of [the release notes](.github/release-notes/v2.0.0.md) into the description, attach `Settlers-II-Editor-v2.0.0.html` and publish the release. A draft or a tag alone cannot be deployed.
 5. Set the Pages source to **GitHub Actions**. In **Actions**, select **Publish Pages**, then **Run workflow**. Choose branch `main` and enter `v2.0.0` as the tag. The workflow downloads the published HTML and builds the site with the generator and guides from that tag.
-6. After deployment, open a [localized editor](https://hylmarj.github.io/settlers2-savegame-editor/de/), its [guide](https://hylmarj.github.io/settlers2-savegame-editor/de/guide/) and the [sitemap](https://hylmarj.github.io/settlers2-savegame-editor/sitemap.xml). See [how the site is built](docs/architecture.md#build-the-public-site) for local checks and optional search verification.
+6. After deployment, open the [French editor](https://hylmarj.github.io/settlers2-savegame-editor/fr/), its [guide with three French screenshots](https://hylmarj.github.io/settlers2-savegame-editor/fr/guide/) and the [sitemap](https://hylmarj.github.io/settlers2-savegame-editor/sitemap.xml). See [how the site is built](docs/architecture.md#build-the-public-site) for local checks and optional search verification.
 
 ## Scope and license
 

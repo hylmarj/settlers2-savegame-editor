@@ -1,4 +1,4 @@
-import { ranks } from '../model/items';
+import { armorRanks } from './layout';
 import type { Change } from '../model/Change';
 import { limitFor } from '../model/limits';
 import { SaveError } from '../core/SaveError';
@@ -37,7 +37,7 @@ export class StockPatch {
   private checkArmor() {
     for (const start of this.data.totals.values()) {
       const armor = start + this.data.keys.length * 4;
-      for (const [index, rank] of ranks.entries()) {
+      for (const [index, rank] of armorRanks.entries()) {
         const next = this.writes.get(start + this.data.keys.indexOf(rank) * 4);
         if (next !== undefined && next < this.view.getUint32(armor + index * 4))
           throw new SaveError('invalidChange');

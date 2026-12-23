@@ -58,8 +58,11 @@ export const es = {
   zoomOut: 'Alejar',
   zoomReset: 'Ver todo el mapa',
   addArmy: 'Suma {amount} a cada uno de los {count} rangos. El total aumenta en {delta}.',
+  addWorkers:
+    'Añade {amount} trabajadores a cada uno de los {count} oficios. El total aumenta en {delta}.',
   addGoods: 'Suma {amount} a cada uno de los {count} recursos. El total aumenta en {delta}.',
   setArmy: 'Fija en {amount} la cantidad de soldados de cada uno de los {count} rangos.',
+  setWorkers: 'Fija en {amount} el número de trabajadores de cada uno de los {count} oficios.',
   setGoods: 'Fija en {amount} la cantidad de cada uno de los {count} recursos.',
   unknownTotal: 'Incompleto',
   editedBuildings: 'Edificios modificados',
@@ -150,7 +153,7 @@ export const es = {
     army: 'Todos los rangos',
   },
   bulkErrors: {
-    amount: 'Introduce un número entero de 0 a {limit} para este grupo.',
+    amount: 'Introduce un número entero de {minimum} a {limit} para este grupo.',
     invalid: 'Corrige los errores antes de sumar.',
     overflow: 'La suma superaría el límite de al menos un campo.',
   },
@@ -205,7 +208,14 @@ export const es = {
   opposing: 'Esta copia incluye cambios en los inventarios de otro jugador.',
   invalid: 'Corrige las cantidades resaltadas antes de descargar.',
   fix: 'Error',
-  whole: 'Introduce un número entero de 0 a {limit}.',
+  rttrHint:
+    'Introduce números enteros hasta {limit}. Respeta el mínimo indicado para cada entrada protegida.',
+  bulkMinimum: 'La cantidad mínima es {minimum}. No se puede aplicar el cambio en grupo.',
+  reserved: 'El mínimo corresponde a la cantidad reservada.',
+  protectedRank: 'El mínimo protege a los soldados reservados o con armadura.',
+  keepOriginal:
+    'Conserva la cantidad original de {original}. El mínimo supera el límite de edición.',
+  whole: 'Introduce un número entero de {minimum} a {limit}.',
   errors: {
     format:
       'Formato desconocido. Abre un archivo TRANS para DOS 1.51 o un archivo .sav compatible de RttR.',
