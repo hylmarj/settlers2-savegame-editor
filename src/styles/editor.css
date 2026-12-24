@@ -401,6 +401,10 @@
   align-self: stretch;
   min-width: 0;
 }
+/* With no selected post, the overview already explains why the map is empty. */
+#review:only-child {
+  grid-column: 1 / -1;
+}
 .review {
   position: sticky;
   top: calc(var(--nav) + 10px);

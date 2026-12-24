@@ -80,14 +80,7 @@ export function Workspace({ doc, controls }: { doc: EditorDocument; controls: Co
       )}
       <div class="columns">
         {doc.militaryMode ? (
-          doc.post ? (
-            <PostDetails key={'post-' + doc.post.id} doc={doc} post={doc.post} />
-          ) : (
-            <div class="panel post-placeholder">
-              <Glyph name="fort" />
-              {t.posts.help}
-            </div>
-          )
+          doc.post && <PostDetails key={'post-' + doc.post.id} doc={doc} post={doc.post} />
         ) : (
           <div class="inventory">
             <BulkEditor key={'batch-' + doc.selected.id} doc={doc} />

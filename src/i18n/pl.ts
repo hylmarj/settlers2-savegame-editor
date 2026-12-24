@@ -95,6 +95,8 @@ export const pl = {
   history: {
     title: 'Historia wersji',
     current:
+      'Gdy żaden budynek wojskowy nie jest wybrany, na mapie zobaczysz powód. Podsumowanie zmian zajmuje całą szerokość. Wskazówki dotyczące mapy i filtrów nadal znajdziesz w pomocy.',
+    military:
       'W Gold i RttR możesz filtrować budynki wojskowe na mapie. Jeśli stan budynku na to pozwala, zmienisz skład załogi, stopnie żołnierzy, liczbę monet i ich dostawy.',
     storageHelp:
       'Pomoc do RttR wyjaśnia, który budynek może się otworzyć po utracie ostatniego magazynu. W polskim, rosyjskim i francuskim poradniku nazwy osadników są teraz takie same jak w wykazie zapasów.',

@@ -1,4 +1,24 @@
-# Version 2.1.0 verification
+# Version 2.1.1 verification
+
+The baseline is [version 2.1.0](https://github.com/hylmarj/settlers2-savegame-editor/releases/tag/v2.1.0), Git tree `8f7920d80b51bba922b51c48ba32609fe30e9f15`. The update changes the workspace and release history. Both save formats use the same readers and writers as 2.1.0.
+
+## Local checks for 2.1.1
+
+Four regression cases failed on the original workspace with the new assertions. They cover an empty table, two unreadable tables and a filter with no results. After the fix, the workspace shows the relevant message and a full-width review. Help still explains the map in all eight languages. Clearing the filter restores the details, and returning to storage preserves a pending change even if the military table is unreadable.
+
+| Check | Result |
+| --- | --- |
+| Offline editor | SHA-256 `281d5692be812164496b92f4f11f26cc24d93b9dea53845b213ee0957da95239` |
+| Jest | 1,769 tests in 60 suites passed. Coverage reached 100% for statements, lines, branches and functions in the configured scope. |
+| CRAP | 616 functions checked. Highest score 15, limit 30. |
+| Tooling | TypeScript, ESLint, Prettier, API generation, 55 publication and CI tests, 20 documentation tests and 8 risk analysis tests passed. |
+| Rosters | All 10,148 synthetic garrison round trips passed across Gold and RttR snapshots 9, 14 and 15. |
+| Playwright | 80 selected military, layout and help checks plus all 55 publication checks passed without retries on Linux. Each of Chromium, Firefox, WebKit and the Android and iOS profiles ran 27 checks. |
+| Real saves | The offline storage test checked two Gold saves with 16 inventories and 576 fields in each of Chromium, Firefox and WebKit. |
+
+These are targeted browser results with Node.js 24.24.0 and Playwright 1.66.1. Run the full suite before release and check GitHub Actions for the PR and the merged commit. The game clients were not run again for this UI fix.
+
+## Archived verification for 2.1.0
 
 The comparison baseline is [version 2.0.3](https://github.com/hylmarj/settlers2-savegame-editor/releases/tag/v2.0.3), Git tree `9e7534b3c438002812bc5aece2540b577f5f321a`. Results for that release are archived below. Local checks do not replace the required GitHub Actions runs on the pull request and merged commit.
 

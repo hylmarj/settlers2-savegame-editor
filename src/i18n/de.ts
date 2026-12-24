@@ -98,6 +98,8 @@ export const de = {
   history: {
     title: 'Versionsverlauf',
     current:
+      'Wenn kein Militärgebäude ausgewählt ist, zeigt die Karte den Grund an. Die Änderungsübersicht nutzt die gesamte Breite. Hinweise zur Karte und zu den Filtern findest du weiterhin in der Hilfe.',
+    military:
       'In Gold und RttR kannst du Militärgebäude auf der Karte filtern. Je nach Spielstand kannst du Besatzungen, Dienstgrade, Münzvorräte und Münzzufuhr ändern.',
     storageHelp:
       'Die RttR-Hilfe erklärt, welches Gebäude nach dem Verlust des letzten Lagers ausgewählt werden kann. Die russische, polnische und französische Anleitung verwenden jetzt dieselben Bezeichnungen für Gehilfen wie das Inventar.',

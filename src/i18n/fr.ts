@@ -99,6 +99,8 @@ export const fr = {
   history: {
     title: 'Historique des versions',
     current:
+      "Si aucun bâtiment militaire n'est sélectionné, la carte indique pourquoi. Le récapitulatif des modifications occupe toute la largeur. Les instructions sur la carte et les filtres restent disponibles dans l'aide.",
+    military:
       "Filtrez les bâtiments militaires sur la carte de Gold et de RttR. Si l'état du bâtiment le permet, modifiez la garnison, les grades des soldats, le stock de pièces et les livraisons.",
     storageHelp:
       "L'aide de RttR précise quel bâtiment peut s'ouvrir si vous perdez votre dernier entrepôt. Les guides français, russe et polonais reprennent le terme utilisé dans l'inventaire pour les assistants.",

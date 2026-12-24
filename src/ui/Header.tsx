@@ -97,6 +97,7 @@ export function Header({
             <dl>
               {[
                 [version, t.history.current],
+                ['2.1.0', t.history.military],
                 ['2.0.3', t.history.storageHelp],
                 ['2.0.2', t.history.warehouseNames],
                 ['2.0.1', t.history.review],
