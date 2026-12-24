@@ -91,6 +91,8 @@ export const cs = {
   history: {
     title: 'Historie verzí',
     current:
+      'Když není vybraná žádná vojenská budova, přímo na mapě uvidíš důvod. Přehled změn využije celou šířku. Pokyny k mapě a filtrům zůstávají v návodu.',
+    military:
       'V Goldu i RttR můžeš filtrovat vojenské budovy na mapě. Kde to stav hry dovolí, upravíš posádku, hodnosti vojáků, počet mincí i jejich příjem.',
     storageHelp:
       'Nápověda pro RttR vysvětluje, kterou budovu může editor vybrat po ztrátě posledního skladu. V ruském, polském a francouzském průvodci jsme sjednotili názvy pomocníků s inventářem.',

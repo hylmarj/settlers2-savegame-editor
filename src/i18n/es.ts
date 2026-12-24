@@ -99,6 +99,8 @@ export const es = {
   history: {
     title: 'Historial de versiones',
     current:
+      'Si no hay ningún edificio militar seleccionado, el mapa indica el motivo. El resumen de cambios ocupa todo el ancho. Las instrucciones sobre el mapa y los filtros siguen en la ayuda.',
+    military:
       'Filtra los edificios militares en el mapa de Gold y RttR. Si el estado del edificio lo permite, cambia la guarnición, los rangos de los soldados, las monedas y su entrega.',
     storageHelp:
       'La ayuda de RttR explica qué edificio puede abrirse si pierdes tu último almacén. Las guías en ruso, polaco y francés usan los mismos nombres para los ayudantes que el inventario.',

@@ -32,6 +32,7 @@ describe('Gold military import feedback', () => {
     await openPosts('gold', createSave());
     expect(control('post-empty').textContent).toBe(en.posts.none);
     expect(control('post-results').textContent).toBe('0 / 0');
+    expect(control('editor').textContent).not.toContain(en.posts.help);
     expect(screen.queryByTestId('post-diagnostic')).toBeNull();
   });
 
@@ -40,6 +41,7 @@ describe('Gold military import feedback', () => {
     async (fault) => {
       await openPosts('gold', goldMilitaryImportFixture(fault));
       expect(control('post-diagnostic').textContent).toBe(en.posts.unverified);
+      expect(control('editor').textContent).not.toContain(en.posts.help);
       for (const id of ['post-results', 'post-empty', 'post-owner', 'post-details'])
         expect(screen.queryByTestId(id)).toBeNull();
       expect(control('mode-military').querySelector('b')).toBeNull();
@@ -61,6 +63,7 @@ describe('Gold military import feedback', () => {
       expect(control('post-diagnostic').textContent).toBe(posts.partial);
       expect(control('post-results').textContent).toBe('0 / 3');
       expect(control('post-empty').textContent).toBe(posts.noMatch);
+      expect(control('editor').textContent).not.toContain(posts.help);
     }
     click('clear-posts');
     expect(screen.queryByTestId('post-empty')).toBeNull();

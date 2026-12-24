@@ -97,6 +97,8 @@ export const en = {
   history: {
     title: 'Version history',
     current:
+      'When no military building is selected, the map explains why. The change summary uses the full width. Instructions for the map and filters remain in Help.',
+    military:
       'Filter military buildings on the map in Gold and RttR. Change garrisons, soldier ranks, coin stocks and deliveries where the save allows it.',
     storageHelp:
       'RttR help now explains which building can open if you lose your last store. The Russian, Polish and French guides use the same names for helpers as the inventory.',
