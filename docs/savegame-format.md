@@ -108,6 +108,9 @@ coin orders against physical shipments. Military edits can change the
 resident rank bytes and their sum, coin stock, delivery bit, waiting orders,
 their allocation metadata and current player counters. The writer preserves
 staffing policy, deployment claims, training clocks and coins in transit.
+[Military import warnings](gold-military.md#military-import-warnings) are
+independent of rejected storage records. The editor can still export edits
+to verified storage if the military count is inconsistent.
 
 ## Editing storage quantities
 

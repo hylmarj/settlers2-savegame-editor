@@ -28,6 +28,15 @@ export const pl = {
     on: 'Włączone',
     off: 'Wyłączone',
     unknown: 'Nieznane',
+    partial:
+      'Nie udało się zweryfikować części budynków wojskowych. Na mapie widać tylko zweryfikowane budynki.',
+    unverified: 'Nie udało się bezpiecznie wczytać budynków wojskowych z tego zapisu.',
+    lockEmpty: 'Załogę można zmienić dopiero po przybyciu pierwszego żołnierza.',
+    lockPolicy: 'Nie udało się zweryfikować ustawienia dostaw monet do tego budynku.',
+    lockOrders: 'Nie udało się zweryfikować zamówień monet dla tego budynku.',
+    lockDelivery: 'Nie można przełączyć dostaw monet, dopóki trwa realizacja zamówienia.',
+    lockReserved: 'Nie można zmienić załogi, dopóki są zarezerwowane miejsca.',
+    lockArmor: 'Zbroje przechowywane w budynku uniemożliwiają zmianę załogi.',
     none: 'W tym zapisie nie ma budynków wojskowych.',
     noMatch: 'Żaden budynek nie spełnia tych kryteriów.',
     outside: 'Wybrany budynek już nie spełnia kryteriów.',
@@ -168,6 +177,8 @@ export const pl = {
     'W Gold edytor oznacza pierwszego gracza jako Ty, a pozostałych jako przeciwników. Sprawdź gracza i współrzędne przed edycją. Kolory rozróżniają graczy niezależnie od sojuszy.',
   helpChanges:
     'Przycisk Cofnij odwraca ostatnią zmianę nawet po wybraniu innego gracza lub budynku. Przycisk Przywróć stan początkowy działa tylko w wybranym budynku.',
+  helpGoldScope:
+    'W Gold edytor zmienia zapasy wybranego budynku bez ponownego przeliczania wszystkich zbiorczych statystyk gracza.',
   helpCounts:
     'W Gold na drugiej stronie księgi w sztabie znajdziesz listę ludzi, a na trzeciej rezerwę. Gdy zmienisz liczbę dostępnych żołnierzy na wartość dodatnią, edytor uzupełni też rezerwę tego stopnia w sztabie. Po wznowieniu gry żołnierze mogą wyruszyć do innych budynków. W RttR część zapasów może już być zarezerwowana. Edytor zachowuje te rezerwacje.',
   helpExport:

@@ -52,6 +52,8 @@ In RttR muss mindestens ein Soldat im besetzten Gebäude bleiben. Du kannst nur 
 
 ## Gold Edition für DOS 1.51 (.DAT)
 
+In Gold änderst du die Bestände des ausgewählten Gebäudes. Dabei werden nicht alle Gesamtstatistiken des Spielers neu berechnet.
+
 1. Speichere das Spiel, beende es und kopiere den gesamten Ordner `SAVE` an einen sicheren Ort.
 2. Klicke auf **Spielstand öffnen**. Wähle für den ersten Speicherplatz `TRANS900.DAT`, für den zweiten `TRANS901.DAT`. Über **Ordner öffnen** kannst du auch den gesamten Ordner `SAVE` auswählen und dann den gewünschten Spielstand anklicken.
 3. Wähle das Hauptquartier, ein Lagerhaus oder einen Hafen auf der Karte oder in der Liste. Prüfe Spieler und Koordinaten. Spieler 1 ist als **Du** gekennzeichnet, alle anderen als **Gegner**. Der Editor berücksichtigt keine Bündnisse. Die Farben können von denen im Spiel abweichen.

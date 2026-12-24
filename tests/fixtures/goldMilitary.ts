@@ -84,6 +84,23 @@ export function goldMilitaryFixture() {
 }
 
 /**
+ * Corrupt a complete post table while leaving every storage link intact.
+ * The first two cases mirror changes to the occupied count and first
+ * capacity byte in a real Gold save without depending on its offsets.
+ * @param fault - Mismatched occupancy, one impossible capacity or all capacities invalid.
+ * @returns Fresh bytes with the original military records still in place.
+ */
+export function goldMilitaryImportFixture(fault: 'count' | 'capacity' | 'all'): Uint8Array {
+  const { bytes } = goldMilitaryFixture();
+  if (fault === 'count') bytes[garrisons - 34 + 16] = 3;
+  else {
+    const slots = fault === 'all' ? [0, 2, 3, 4] : [0];
+    for (const slot of slots) bytes[garrisons + slot * 13 + 12] = 10;
+  }
+  return bytes;
+}
+
+/**
  * Expand a DOS table without altering its occupancy or any following tables.
  * @param body - First byte of the table's body.
  * @param capacity - New allocation in slots.

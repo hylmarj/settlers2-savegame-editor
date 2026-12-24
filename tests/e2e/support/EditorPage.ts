@@ -296,7 +296,14 @@ export class EditorPage {
   async confirmCopy(): Promise<void> {
     await expect(this.control('prepared')).toBeVisible();
     await expect(this.control('confirmed')).toBeHidden();
-    await this.control('confirm-saved').click();
+    // The new receipt changes the page height. On mobile WebKit a pending
+    // scroll can move the button between pointerdown and pointerup.
+    const receipt = this.control('confirm-saved');
+    await receipt.evaluate((button) =>
+      button.scrollIntoView({ block: 'center', behavior: 'instant' }),
+    );
+    await expect(receipt).toBeInViewport({ ratio: 0.99 });
+    await receipt.click();
     await expect(this.control('confirmed')).toBeVisible();
     await expect(this.control('confirm-saved')).toBeHidden();
   }

@@ -42,14 +42,15 @@ export class SaveGame implements EditableSave {
     this.tables = tables;
     this.storage = StorageIndex.read(reader, network, tables);
     const buildings = this.storage.list();
-    this.posts = readGoldMilitary(reader, network, tables, buildings);
+    const military = readGoldMilitary(reader, network, tables, buildings);
+    this.posts = military.military;
     this.world = Object.freeze({
       width: network.width,
       height: network.height,
       flags: network.flags(),
       roads: network.roads(),
       buildings,
-      military: this.posts,
+      ...military,
       skipped: this.storage.skipped(),
     });
   }

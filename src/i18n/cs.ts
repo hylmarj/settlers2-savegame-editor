@@ -28,6 +28,14 @@ export const cs = {
     on: 'Zapnuto',
     off: 'Vypnuto',
     unknown: 'Neznámé',
+    partial: 'Některé vojenské budovy se nepodařilo ověřit. Na mapě vidíš jen ověřené budovy.',
+    unverified: 'Vojenské budovy se z této pozice nepodařilo bezpečně načíst.',
+    lockEmpty: 'Posádku lze upravit až po příchodu prvního vojáka.',
+    lockPolicy: 'U této budovy se nepodařilo ověřit nastavení příjmu mincí.',
+    lockOrders: 'U této budovy se nepodařilo ověřit objednávky mincí.',
+    lockDelivery: 'Dokud je mince objednaná, nelze přepnout její příjem.',
+    lockReserved: 'Dokud jsou některá místa rezervovaná, nelze posádku upravit.',
+    lockArmor: 'Kvůli zbroji uložené v budově nelze posádku upravit.',
     none: 'V této pozici nejsou žádné vojenské budovy.',
     noMatch: 'Filtrům neodpovídá žádná budova.',
     outside: 'Vybraná budova už neodpovídá filtrům.',
@@ -165,6 +173,8 @@ export const cs = {
     'V Gold tě editor označuje jako hráče 1 a ostatní jako soupeře. Před úpravou zkontroluj hráče a souřadnice. Barvy rozlišují hráče bez ohledu na spojenectví.',
   helpChanges:
     'Tlačítkem Zpět vrátíš poslední úpravu i po změně hráče nebo budovy. Tlačítkem Obnovit původní počty vrátíš původní stav jen ve vybrané budově.',
+  helpGoldScope:
+    'Úprava zásob v Gold mění stav vybrané budovy a nepřepočítává všechny souhrnné statistiky hráče.',
   helpCounts:
     'V Gold otevři ve velitelství knihu. Na druhé straně najdeš lidi, na třetí zálohu. Při změně na kladný počet volných vojáků editor doplní i chybějící obránce dané hodnosti. Po spuštění hry mohou vojáci odejít do jiných budov. V RttR už může být část zásob rezervovaná. Editor tyto rezervace zachová.',
   helpExport:

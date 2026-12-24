@@ -360,6 +360,10 @@
 }
 .post-soldier select {
   grid-column: 2;
+  /* With only regular and bold faces, 550 selects bold and clips long
+     French and Russian ranks. Keep the full label at the root font size. */
+  font-weight: 400;
+  font-size: 1rem;
 }
 /* The full French Gold rank can exceed the space beside the insignia.
    The same narrow column occurs in a multi-column roster on desktop. */

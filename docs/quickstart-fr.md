@@ -49,6 +49,8 @@ Dans RttR, laissez au moins un soldat dans chaque bâtiment occupé. Seuls les s
 
 ## Gold Edition pour DOS 1.51 (.DAT)
 
+Dans Gold, le changement de stock concerne le bâtiment sélectionné sans recalculer toutes les statistiques globales du joueur.
+
 1. Choisissez **Ouvrir une sauvegarde**. Sélectionnez `TRANS900.DAT` pour le premier emplacement ou `TRANS901.DAT` pour le deuxième. Vous pouvez aussi cliquer sur **Ouvrir un dossier**, choisir `SAVE` puis une partie dans la liste.
 2. Sélectionnez un numéro sur la carte ou une ligne de la liste. Par convention, le joueur 1 porte la mention **Vous** et les autres la mention **Adversaire**. Vérifiez le joueur et les coordonnées. Les couleurs servent à distinguer les joueurs sans tenir compte des alliances.
 3. Saisissez des nombres entiers sans espaces. Dans chaque bâtiment de stockage, vous pouvez indiquer de 0 à 30 000 unités par marchandise et de 0 à 9 999 soldats par grade. Commencez par de petites quantités.

@@ -133,6 +133,7 @@ async function expectStaticPage(page: Page, code: Language, guide: boolean): Pro
       details.owners,
       t.helpNoStorage,
       t.helpHeadquarters,
+      t.helpGoldScope,
       details.harbor,
       details.helpers,
       details.copy,

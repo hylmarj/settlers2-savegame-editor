@@ -6,6 +6,7 @@ export type Control =
   | 'post-type'
   | 'post-details'
   | 'post-results'
+  | 'post-diagnostic'
   | 'post-empty'
   | 'post-total'
   | 'post-coins'

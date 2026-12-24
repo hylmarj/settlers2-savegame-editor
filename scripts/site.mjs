@@ -147,7 +147,7 @@ function article(t, root, guide, links) {
   <h2>2. ${escape(t.choose)}</h2><p>${escape(t.chooseText)}</p>
   ${
     guide
-      ? `<p>${escape(t.helpHeadquarters)}</p><h3>Gold Edition</h3><p>${escape(t.helpOwner)}</p>
+      ? `<p>${escape(t.helpHeadquarters)}</p><h3>Gold Edition</h3><p>${escape(t.helpOwner)}</p><p>${escape(t.helpGoldScope)}</p>
     <img src="${root}images/${illustration(t.locale, 'editor')}" alt="${escape(t.screenshot)}">
     <dl><dt>${escape(t.goods)}</dt><dd>${escape(goods)}</dd>
     <dt>${escape(t.soldiers)}</dt><dd>${escape(army)}</dd></dl>

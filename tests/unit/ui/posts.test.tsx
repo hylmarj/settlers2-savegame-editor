@@ -10,9 +10,10 @@ import { rttrVocabulary } from '../../fixtures/rttrVocabulary';
 import { en } from '../../../src/i18n/en';
 import type { MilitaryBuilding } from '../../../src/model/MilitaryBuilding';
 import { Workspace } from '../../../src/ui/Workspace';
-import { militaryFixture } from '../../fixtures/rttrMilitary';
-import { goldMilitaryFixture } from '../../fixtures/goldMilitary';
-import { choose, click, control, enter, mount, pick } from './fixture';
+import { createSave } from '../../fixtures/createSave';
+import { goldMilitaryImportFixture } from '../../fixtures/goldMilitary';
+import { choose, click, control, enter } from './fixture';
+import { openPosts } from './openPosts';
 import type { Control } from '../../e2e/support/Control';
 
 Object.defineProperty(globalThis, 'TextDecoder', { value: TextDecoder, configurable: true });
@@ -26,19 +27,47 @@ function select(id: Control, value: string) {
   fireEvent.change(control(id), { target: { value } });
 }
 
-/** Exercise the file picker with a real synthetic file, bypassing only disk IO.
- * @param edition - Format to present through the single open button.
- * @returns The mock recording any verified download.
- */
-async function openPosts(edition: 'gold' | 'rttr') {
-  const { read, download } = mount();
-  const gold = edition === 'gold';
-  read.mockResolvedValueOnce(gold ? goldMilitaryFixture().bytes : militaryFixture().bytes);
-  pick('file', gold ? 'TRANS900.DAT' : 'Garrison.sav');
-  await screen.findByTestId('mode-military');
-  click('mode-military');
-  return download;
-}
+describe('Gold military import feedback', () => {
+  it('distinguishes a verified empty table from a failed read', async () => {
+    await openPosts('gold', createSave());
+    expect(control('post-empty').textContent).toBe(en.posts.none);
+    expect(control('post-results').textContent).toBe('0 / 0');
+    expect(screen.queryByTestId('post-diagnostic')).toBeNull();
+  });
+
+  it.each(['count', 'all'] as const)(
+    'reports an unavailable list for a %s fault and keeps storage usable',
+    async (fault) => {
+      await openPosts('gold', goldMilitaryImportFixture(fault));
+      expect(control('post-diagnostic').textContent).toBe(en.posts.unverified);
+      for (const id of ['post-results', 'post-empty', 'post-owner', 'post-details'])
+        expect(screen.queryByTestId(id)).toBeNull();
+      expect(control('mode-military').querySelector('b')).toBeNull();
+      click('mode-storage');
+      enter('boards', 300);
+      expect(control('changes').textContent).toContain('300');
+    },
+  );
+
+  it('keeps the import warning distinct from an empty filter in every language', async () => {
+    await openPosts('gold', goldMilitaryImportFixture('capacity'));
+    expect(control('post-results').textContent).toBe('3 / 3');
+    expect(screen.queryByTestId('post-4')).toBeNull();
+    expect(control('post-5')).toBeDefined();
+    select('post-type', 'barracks');
+    for (const language of languages) {
+      choose('language', language);
+      const posts = dictionaries[language].posts;
+      expect(control('post-diagnostic').textContent).toBe(posts.partial);
+      expect(control('post-results').textContent).toBe('0 / 3');
+      expect(control('post-empty').textContent).toBe(posts.noMatch);
+    }
+    click('clear-posts');
+    expect(screen.queryByTestId('post-empty')).toBeNull();
+    expect(control('post-results').textContent).toBe('3 / 3');
+    expect(control('post-diagnostic')).toBeDefined();
+  });
+});
 
 describe('Military workspace', () => {
   it('matches the five physical rank codes in every language, including after a promotion', async () => {

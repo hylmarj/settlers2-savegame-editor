@@ -28,6 +28,16 @@ export const es = {
     on: 'Activada',
     off: 'Desactivada',
     unknown: 'Desconocido',
+    partial:
+      'No se han podido verificar algunos edificios militares. El mapa solo muestra los edificios verificados.',
+    unverified: 'No se han podido cargar de forma segura los edificios militares de esta partida.',
+    lockEmpty: 'La guarnición se podrá editar cuando llegue el primer soldado.',
+    lockPolicy:
+      'No se ha podido verificar la configuración de entrega de monedas de este edificio.',
+    lockOrders: 'No se han podido verificar los pedidos de monedas de este edificio.',
+    lockDelivery: 'No puedes cambiar la entrega de monedas mientras haya un pedido pendiente.',
+    lockReserved: 'No puedes modificar la guarnición mientras haya plazas reservadas.',
+    lockArmor: 'Las armaduras almacenadas aquí impiden modificar la guarnición.',
     none: 'Esta partida no tiene edificios militares.',
     noMatch: 'Ningún edificio coincide con estos filtros.',
     outside: 'El edificio seleccionado ya no coincide con los filtros.',
@@ -172,6 +182,8 @@ export const es = {
     'En Gold, el editor te identifica como el jugador 1 y marca a los demás como rivales. Comprueba el jugador y las coordenadas antes de editar. Los colores distinguen a los jugadores independientemente de las alianzas.',
   helpChanges:
     'Deshacer revierte el último cambio, aunque hayas cambiado de jugador o de edificio. Restaurar cantidades iniciales solo afecta al inventario seleccionado.',
+  helpGoldScope:
+    'En Gold, la edición de existencias modifica el edificio seleccionado sin recalcular todas las estadísticas globales del jugador.',
   helpCounts:
     'En Gold, la segunda página del libro del cuartel general muestra la población y la tercera, las reservas. Al cambiar a una cantidad positiva de soldados disponibles, el editor también completa la reserva de ese rango en el cuartel general. Al reanudar la partida, los soldados pueden salir hacia otros edificios. En RttR puede haber existencias ya reservadas. El editor conserva esas reservas.',
   helpExport:

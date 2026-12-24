@@ -51,6 +51,7 @@ describe('Illustrated quick starts', () => {
         details.owners,
         t.helpNoStorage,
         t.helpHeadquarters,
+        t.helpGoldScope,
         details.harbor,
         details.helpers,
         details.copy,

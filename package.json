@@ -27,7 +27,7 @@
     "docs": "node scripts/docs.mjs",
     "check": "npm run format:check && npm run lint && npm run test:pages && npm run test:risk && npm run risk && npm run test:rosters && npm run build && npm run test:docs && npm run docs && npm run e2e",
     "risk": "npm run coverage && node scripts/risk.mjs",
-    "test:pages": "node --test scripts/pages-guard.test.mjs scripts/release-asset.test.mjs",
+    "test:pages": "node --test scripts/pages-guard.test.mjs scripts/release-asset.test.mjs scripts/playwright-summary.test.mjs",
     "test:risk": "node --test scripts/risk.test.mjs",
     "test:docs": "node --test scripts/docs.test.mjs",
     "test:rosters": "node scripts/rosters.mjs",

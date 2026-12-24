@@ -90,6 +90,7 @@ export function PostOverview({ doc }: EditorProps) {
   const t = useContext(Locale);
   const p = t.posts;
   const ledger = doc.session.military;
+  const status = doc.index.world.militaryStatus;
   const query = doc.postFilters;
   const changes = ledger.changes;
   const rows = useMemo(() => doc.visiblePosts, [doc, query, changes]);
@@ -118,15 +119,24 @@ export function PostOverview({ doc }: EditorProps) {
     <section class="panel post-overview" id="overview">
       <div class="bar">
         <h2>{p.military}</h2>
-        <strong class="post-results" role="status" data-testid="post-results">
-          {rows.length} / {ledger.posts.length}
-        </strong>
+        {status !== 'unverified' && (
+          <strong class="post-results" role="status" data-testid="post-results">
+            {rows.length} / {ledger.posts.length}
+          </strong>
+        )}
       </div>
+      {status && (
+        <p class="notice" role="status" data-testid="post-diagnostic">
+          {p[status]}
+        </p>
+      )}
       {ledger.posts.length > 0 && <Filters doc={doc} />}
       {rows.length === 0 ? (
-        <p class="post-empty" data-testid="post-empty">
-          {ledger.posts.length ? p.noMatch : p.none}
-        </p>
+        status !== 'unverified' && (
+          <p class="post-empty" data-testid="post-empty">
+            {ledger.posts.length ? p.noMatch : p.none}
+          </p>
+        )
       ) : (
         <div class="atlas military-atlas">
           <RoadMap

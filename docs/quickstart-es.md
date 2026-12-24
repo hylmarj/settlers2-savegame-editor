@@ -52,6 +52,8 @@ En RttR debe quedar al menos un soldado en cada edificio ocupado. Solo puedes ed
 
 ## Gold Edition para DOS 1.51 (.DAT)
 
+En Gold, la edición de existencias modifica el edificio seleccionado sin recalcular todas las estadísticas globales del jugador.
+
 1. Guarda la partida, sal del juego y copia toda la carpeta `SAVE` en un lugar seguro. Guarda la copia de seguridad aparte.
 2. Pulsa **Abrir partida**. Elige `TRANS900.DAT` para la primera posición de guardado o `TRANS901.DAT` para la segunda. También puedes pulsar **Abrir carpeta** y seleccionar la carpeta `SAVE` para elegir una partida de la lista.
 3. Pulsa el número del edificio en el mapa o elígelo en la lista. Comprueba el jugador y las coordenadas. El editor identifica al jugador 1 como **Tú** y a los demás como **Rival**, independientemente de las alianzas. Los colores pueden diferir de los del juego.

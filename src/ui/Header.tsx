@@ -79,6 +79,7 @@ export function Header({
           <h3>{t.control}</h3>
           {[
             t.helpHeadquarters,
+            t.helpGoldScope,
             t.helpOwner,
             t.helpRttr,
             t.helpNoStorage,

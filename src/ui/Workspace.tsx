@@ -65,7 +65,9 @@ export function Workspace({ doc, controls }: { doc: EditorDocument; controls: Co
         >
           <Glyph name="fort" />
           {t.posts.military}
-          <b>{doc.session.military.posts.length}</b>
+          {doc.index.world.militaryStatus !== 'unverified' && (
+            <b>{doc.session.military.posts.length}</b>
+          )}
         </button>
       </div>
       {doc.militaryMode ? (

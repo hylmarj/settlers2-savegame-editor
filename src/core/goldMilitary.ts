@@ -1,4 +1,5 @@
 import type { MilitaryBuilding, PostType } from '../model/MilitaryBuilding';
+import type { MilitaryImport } from '../model/MilitaryImport';
 import type { Point } from '../model/Point';
 import type { BinaryReader } from './BinaryReader';
 import type { DosTables } from './DosTables';
@@ -6,6 +7,10 @@ import { GoldCoinOrders } from './GoldCoinOrders';
 import type { TransportNetwork } from './TransportNetwork';
 
 const FREE = 0xffff;
+const unverified: MilitaryImport = Object.freeze({
+  military: Object.freeze([]),
+  militaryStatus: 'unverified',
+});
 // Structure type, resident limit and coin slots in the DOS 1.51 building table.
 const kinds = new Map<number, readonly [PostType, number, number]>([
   [25, ['barracks', 2, 1]],
@@ -72,23 +77,23 @@ function capabilities(
  * Resolve a sparse garrison slot. Captured buildings may retain the former
  * owner's byte in the structure. Use the current owner from the garrison
  * and require agreement with the entrance flag.
- * @param reader - Checked source containing both linked tables.
+ * @param id - Structure number from an occupied garrison slot.
  * @param network - Verified entrance flags and wrapping map dimensions.
  * @param tables - Shared DOS record tables.
  * @param orders - Coin requests by player and entrance.
  * @param slot - Index in the garrison table, including unused holes.
- * @returns A frozen post or undefined for a free, unfinished or inconsistent record.
+ * @returns A frozen post or undefined for an unfinished or inconsistent record.
  */
 function readPost(
-  reader: BinaryReader,
+  id: number,
   network: TransportNetwork,
   tables: DosTables,
   orders: GoldCoinOrders,
   slot: number,
 ): MilitaryBuilding | undefined {
+  if (id >= tables.structures.capacity) return undefined;
+  const { reader } = tables;
   const at = tables.garrisons.at(slot);
-  const id = reader.word(at);
-  if (id === FREE || id >= tables.structures.capacity) return undefined;
   const structure = tables.structures.at(id);
   const kind = kinds.get(reader.byte(structure));
   if (!kind || reader.word(structure + 20) !== slot || reader.byte(structure + 5) !== 9)
@@ -124,34 +129,40 @@ function readPost(
  * @param network - Entrance flags and map dimensions.
  * @param tables - Tables from the same file.
  * @param storage - Already verified storage tiles, unavailable for military use.
- * @returns Immutable posts in garrison slot order, excluding disputed locations.
+ * @returns Verified posts in slot order and a warning if the list is incomplete.
+ * A contradictory header invalidates the whole list. A bad individual link
+ * leaves unrelated posts available when the allocation count is trustworthy.
  */
 export function readGoldMilitary(
   reader: BinaryReader,
   network: TransportNetwork,
   tables: DosTables,
   storage: readonly Point[],
-): readonly MilitaryBuilding[] {
+): MilitaryImport {
   const { garrisons, structures, orders } = tables;
   // Respect the original allocation ceilings before allocating auxiliary maps.
   if (
-    !garrisons.used ||
     garrisons.capacity > 4000 ||
     orders.capacity > 15000 ||
     garrisons.used + storage.length > structures.used
   )
-    return Object.freeze([]);
+    return unverified;
   const requests = new GoldCoinOrders(tables);
   const tiles = new Map<number, MilitaryBuilding | null>();
   for (const point of storage) tiles.set(point.y * network.width + point.x, null);
   let occupied = 0;
   for (let slot = 0; slot < garrisons.capacity; slot++) {
-    if (reader.word(garrisons.at(slot)) !== FREE) occupied++;
-    const post = readPost(reader, network, tables, requests, slot);
+    // Even a declared count of zero must agree with the occupied slots.
+    const id = reader.word(garrisons.at(slot));
+    if (id === FREE) continue;
+    occupied++;
+    const post = readPost(id, network, tables, requests, slot);
     if (!post) continue;
     const tile = post.y * network.width + post.x;
     tiles.set(tile, tiles.has(tile) ? null : post);
   }
-  if (occupied !== garrisons.used) return Object.freeze([]);
-  return Object.freeze([...tiles.values()].filter((post) => post !== null));
+  if (occupied !== garrisons.used) return unverified;
+  const military = Object.freeze([...tiles.values()].filter((post) => post !== null));
+  if (military.length === occupied) return { military };
+  return military.length ? { military, militaryStatus: 'partial' } : unverified;
 }

@@ -44,6 +44,8 @@ If a player has several headquarters, the **Storage** map and list number them s
 
 This also works for headquarters added with the in-game cheat in Gold 1.51 and in RttR builds that support it. Save the game after placing the new headquarters. The editor only changes buildings that already exist in the file.
 
+In Gold, a storage edit changes the inventory of the selected building. The editor does not recalculate every player statistic from local stock.
+
 ### Find a garrison
 
 The editor opens in **Storage** with headquarters, warehouses and harbors. Select **Military buildings** above the map to see only completed posts. Choose a player or building type, then combine **Free places**, **No coins**, **Deliveries off** and **Edited**. The map and list show the same results. Select a marker or row to check the owner and coordinates.
@@ -59,6 +61,8 @@ A fortress with five soldiers inside and three places reserved has **one free pl
 
 - **RttR**. Use **Coin deliveries** to permit or block new shipments. An outstanding coin order locks this switch. A quiet garrison may also allow changes to individual ranks, **Add soldier** or **Remove soldier**. Keep at least one resident. Reinforcements, missions, combat, armor and player settings can limit the choices. Check the copy before advancing the game. The simulation may then move troops or spend coins on promotions.
 - **Gold**. Select a soldier to change rank or remove them. Use **Add soldier** for a free place. Leave at least one resident. Set the coin count or turn deliveries off to withdraw requests still waiting for dispatch. Coins on the road still arrive. Requests routed through a harbor can lock the switch. New or transitioning posts can be viewed while the game completes their occupation. Once play resumes, the game can promote soldiers and return excess troops to storage.
+
+If a Gold military record cannot be verified, a warning appears above the filters. The count covers only verified buildings. If the table is unreliable, the editor hides the count and keeps verified storage available. A verified empty map shows **0 / 0**. If filters hide every building, use **Clear filters**.
 
 A change can move a building out of a filter. The details stay on the building you edited. Use **Clear filters** to see it on the map again. **Restore building** removes only that post's edits. Undo follows the order of your actions across both views. The review includes changes hidden by filters.
 
@@ -162,6 +166,12 @@ npm run build
 npx playwright test -g "@military" --workers=1
 ```
 
+To check the two rank selectors at 320 and 1,100 CSS pixels on all five profiles, run the following command after building. The test compares the native width of the selected text and controls with the available space. On Linux, use a font family with regular and bold faces such as DejaVu Sans to exercise the wider fallback.
+
+```sh
+npx playwright test tests/e2e/military.spec.ts -g "keeps the Gold rank names|shows long filter names"
+```
+
 #### Check a translation
 
 Run the catalog and component checks, then build before starting the browser scenarios. The offline scenarios switch languages while a save is open and compare the entire downloaded file with the expected bytes.
@@ -202,6 +212,8 @@ npm run test:pages
 npx playwright test tests/e2e/interface.spec.ts -g "keeps both screens usable at (320|941) CSS pixels"
 npx playwright test -g "army warning outside|army advisory and download|skips all 200|indistinguishable|one millisecond separates|finishes the offline folder picker|uses the selected slot"
 ```
+
+When a browser test fails in Actions, open the run summary and look for **Playwright failures**. If the runner produced a JSON report, the summary lists up to 25 failures with the profile, test, source location and first error. A crash before the report is written can leave only the job log.
 
 Failed runs of the full suite keep screenshots, traces and error descriptions under `test-results/`. Open a trace with `npx playwright show-trace path/to/trace.zip`. GitHub Actions retains these diagnostics for seven days on failed runs. Run only the synthetic fixtures in public CI.
 

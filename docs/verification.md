@@ -8,21 +8,44 @@ The release candidate was built on Linux with Node.js 24.24.0 and Playwright 1.6
 
 | Check | Result |
 | --- | --- |
-| Offline editor | SHA-256 `d239ea4acf713e178c0d44cc07207836b42d3696c0e9fc1ed97867243a842e53` |
-| Jest | 1,749 tests in 59 suites. All 3,215 statements, 2,846 lines, 1,634 branches and 617 functions covered in the configured scope. |
-| CRAP | 614 functions checked. Highest score 15, limit 30. |
-| Tooling | TypeScript, ESLint, Prettier, API generation, 50 publication tests, 20 documentation tests and 8 risk analysis tests passed. |
+| Offline editor | SHA-256 `fed43c41c63ea94dae5409cac81f3ca7b6db51e0f08da04083469dcf0b89fd7e` |
+| Jest | 1,769 tests in 60 suites. All 3,248 statements, 2,871 lines, 1,668 branches and 619 functions covered in the configured scope. |
+| CRAP | 616 functions checked. Highest score 15, limit 30. |
+| Tooling | TypeScript, ESLint, Prettier, API generation, 55 publication and CI tests, 20 documentation tests and 8 risk analysis tests passed. |
 | Rosters | 2,537 nonempty garrisons for DOS 1.51 and each of RttR snapshots 9, 14 and 15. All 10,148 synthetic exports were reopened and restored. In Gold the test also compared every byte of the modified and restored files. |
-| Playwright | 165 targeted scenarios passed on Linux across Chromium, Firefox, WebKit and the Android and iOS profiles. After final copy edits, 55 of these passed again on the packaged build. No retries. The full 750 cases and Windows still require CI. |
-| Real DOS files | All four inputs passed the offline storage checks in Chromium 161, Firefox 162 and WebKit 27.2. The three dedicated HQ cases were repeated in each engine on the packaged HTML. All nine downloads matched the input to the respective DOSBox check. |
+| Playwright | 775 of 775 passed in one Linux run with three workers and no retries. Chromium, Firefox, WebKit and the Android and iOS profiles each ran 155 scenarios. The mobile profiles are emulated. Windows and live Actions checks remain separate. |
+| File selection | All 30 cases in the separate WebKit selection suite passed on Linux with one worker. |
+| Real saves | Four Gold inputs passed the offline storage checks in Chromium, Firefox and WebKit. All nine exports in the three additional HQ cases matched the earlier candidate byte for byte. All three engines wrote the same RttR snapshot after editing stock and three posts, then reopened it. |
+
+### Rank layout and import regressions
+
+With Linux fontconfig limited to DejaVu and Liberation families, the previous
+HTML failed seven of ten profile and width combinations in the two rank
+tests. The French Gold rank needed up to 283 CSS pixels in a field about
+267 pixels wide. The Russian RttR rank needed 281 pixels in a 278-pixel
+field. The native rank selector now requests regular weight at 1 rem.
+The same tests passed on all five profiles without changing the one-pixel
+tolerance. An extra check measured every rank option in both games at 320
+and 1,100 pixels in all eight languages on those profiles.
+
+The offline editor opened a private Gold file with 54 verified posts in
+each desktop browser engine. A fresh copy with a mismatched occupancy count
+displayed a warning and no military total. Another copy with one invalid
+capacity showed 53 verified posts and a partial import warning. All seven
+inventories remained available in each case. Increasing the board count
+from 216 to 217 changed one byte and preserved the malformed data.
+The [browser tests](../tests/e2e/military-import.spec.ts) use synthetic
+records so the same failure modes can run in public CI.
+
+The in-game observations below belong to the development of 2.1.0.
+The final layout and diagnostic changes were retested in the editor and
+by comparing exported files. They did not change the writers.
 
 ### Counting available troops and reserved places
 
 In Gold, a short HQ reserve can account for an apparent loss of one soldier when the game resumes. The [reserve tests](../tests/unit/core/goldReserve.test.ts) exercise all 256 packed values for every rank. An independent check compared all output bytes, including unchanged targets and unrelated buildings. In the native game two same-player headquarters kept 100 and 200 available soldiers of each rank respectively, including after a further save and reload. A separate position sent privates from headquarters to a fortress after play resumed. No editor can promise constant inventory while the simulation runs.
 
 A watchtower with four residents, two claims and one shipment allowed four residents and three coins locally. One more soldier arrived. The remaining claim stayed recorded even though no corresponding soldier was identified. A second tower without claims accepted six soldiers and four coins. The [technical notes](gold-military.md) distinguish observed counts from inferred assignments.
-
-The 165 focused cases included 75 military and HQ checks, 45 responsive layout checks and 45 guide and navigation checks. The final rerun included the 15 new offline cases and 40 static guide checks. Each group ran on five browser profiles. The 735-case run on the earlier candidate predates this correction and is not included in the new totals.
 
 ### Native RttR checks
 

@@ -49,6 +49,8 @@ In RttR, keep at least one soldier in each occupied post. Only healthy, idle sol
 
 ## Gold Edition for DOS 1.51 (.DAT)
 
+Editing stock in Gold changes the selected building without recalculating all player statistics.
+
 1. Open `TRANS900.DAT` for slot 1 or `TRANS901.DAT` for slot 2. You can also select the `SAVE` folder and choose a slot. The file `MAILS900.DAT` contains messages. If you have a ZIP archive, extract it first.
 2. Select a numbered building on the map or in the list. Gold labels player 1 as **You** by convention. The other players are marked as opponents. Check the player and coordinates before editing. The colors distinguish players regardless of alliances.
 3. Enter whole numbers without grouping spaces. Set up to 30,000 per good or 9,999 per military rank in each storage building. Use modest increases.

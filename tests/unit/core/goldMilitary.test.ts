@@ -1,8 +1,10 @@
 import { describe, expect, it } from '@jest/globals';
 import { SaveGame } from '../../../src/core/SaveGame';
+import { createSave } from '../../fixtures/createSave';
 import {
   expandGoldTable,
   goldMilitaryFixture,
+  goldMilitaryImportFixture,
   goldMilitaryLayout,
 } from '../../fixtures/goldMilitary';
 import { expectBytes, expectSaveError } from './saveAssertions';
@@ -25,7 +27,10 @@ function changed(offset: number, value: number) {
 
 describe('Gold military buildings', () => {
   it('resolves all four types, keeps rank order and follows current owners across a capture', () => {
-    const { military, buildings } = SaveGame.open(goldMilitaryFixture().bytes).world;
+    const { military, buildings, militaryStatus } = SaveGame.open(
+      goldMilitaryFixture().bytes,
+    ).world;
+    expect(militaryStatus).toBeUndefined();
     expect(buildings).toHaveLength(1);
     expect(military).toMatchObject([
       {
@@ -116,6 +121,7 @@ describe('Gold military buildings', () => {
   ] as const)('omits a post with a %s and keeps the remaining posts', (_, at, value) => {
     const world = changed(at, value);
     expect(world.military?.map((b) => b.id)).toEqual([1, 5, 2]);
+    expect(world.militaryStatus).toBe('partial');
     expect(world.buildings).toHaveLength(1);
   });
 
@@ -123,13 +129,47 @@ describe('Gold military buildings', () => {
     const { bytes } = goldMilitaryFixture();
     bytes[structures + 2 * 28 + 1] = 1;
     bytes[structures + 5 * 28 + 1] = 1;
-    expect(SaveGame.open(bytes).world.military?.map((post) => post.id)).toEqual([1]);
+    const { military, militaryStatus } = SaveGame.open(bytes).world;
+    expect(military?.map((post) => post.id)).toEqual([1]);
+    expect(militaryStatus).toBe('partial');
   });
 
-  it('keeps storage usable when military occupancy contradicts its header', () => {
-    const world = changed(garrisons - 34 + 16, 3);
+  it('recognizes an empty military table when every slot is free', () => {
+    const world = SaveGame.open(createSave()).world;
     expect(world.military).toEqual([]);
-    expect(world.buildings).toHaveLength(1);
+    expect(world.militaryStatus).toBeUndefined();
+  });
+
+  it.each([
+    ['count', 'unverified', []],
+    ['all', 'unverified', []],
+    ['capacity', 'partial', [1, 5, 2]],
+  ] as const)(
+    'protects rejected records on a storage export after a %s fault',
+    (fault, status, ids) => {
+      const bytes = goldMilitaryImportFixture(fault);
+      const game = SaveGame.open(bytes);
+      expect(game.world.militaryStatus).toBe(status);
+      expect(game.world.military?.map((post) => post.id)).toEqual(ids);
+      expect(game.world.skipped).toBe(0);
+      // Disabling deliveries would cancel a real pending coin order on a
+      // valid barracks. A rejected record must never authorize that change.
+      expectSaveError(() => game.export([edit], [{ id: 4, acceptsCoins: false }]), 'invalidChange');
+      const expected = bytes.slice();
+      new DataView(expected.buffer).setUint16(inventories + 2, edit.value, true);
+      const copy = game.export([edit]);
+      expectBytes(copy, expected);
+      expect(SaveGame.open(copy).world.militaryStatus).toBe(status);
+    },
+  );
+
+  it('permits a verified tower edit when an unrelated barracks failed validation', () => {
+    const bytes = goldMilitaryImportFixture('capacity');
+    const copy = SaveGame.open(bytes).export([], [{ id: 5, coins: 3 }]);
+    const world = SaveGame.open(copy).world;
+    expect(world.militaryStatus).toBe('partial');
+    expect(world.military?.find((post) => post.id === 5)?.coins).toBe(3);
+    expect(copy[garrisons + 12]).toBe(10);
   });
 
   it.each([
@@ -139,14 +179,15 @@ describe('Gold military buildings', () => {
     expect(SaveGame.open(expandGoldTable(body, max)).world.military).toHaveLength(4);
     const game = SaveGame.open(expandGoldTable(body, max + 1));
     expect(game.world.military).toEqual([]);
+    expect(game.world.militaryStatus).toBe('unverified');
     expect(game.world.buildings).toHaveLength(1);
   });
 
   it.each([
-    ['no active garrisons', garrisons - 34 + 16, 0],
+    ['a false zero occupancy', garrisons - 34 + 16, 0],
     ['too few structures', structures - 34 + 16, 4],
   ] as const)('returns no posts for %s', (_, at, value) => {
-    expect(changed(at, value).military).toEqual([]);
+    expect(changed(at, value)).toMatchObject({ military: [], militaryStatus: 'unverified' });
   });
 
   it('reads physical stock and counts both waiting and dispatched coin orders', () => {

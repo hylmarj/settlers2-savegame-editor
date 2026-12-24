@@ -52,6 +52,8 @@ V obsazené budově v RttR musí zůstat alespoň jeden voják. Upravovat může
 
 ## Gold Edition pro DOS 1.51 (.DAT)
 
+Úprava zásob v Gold mění stav vybrané budovy a nepřepočítává všechny souhrnné statistiky hráče.
+
 1. Ulož hru, ukonči ji a zkopíruj celou složku `SAVE` na bezpečné místo.
 2. Klikni na **Otevřít pozici**. Pro první slot vyber `TRANS900.DAT`, pro druhý `TRANS901.DAT`. Můžeš také kliknout na **Otevřít složku**, zvolit `SAVE` a vybrat slot ze seznamu.
 3. Na mapě klikni na číslo budovy nebo ji vyber v seznamu. Zkontroluj hráče a souřadnice. Barvy v editoru nemusí odpovídat barvám ve hře. Hráče 1 editor označuje jako tebe, ostatní jako soupeře. Spojenectví nerozlišuje.

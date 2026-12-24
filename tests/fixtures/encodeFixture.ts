@@ -136,7 +136,12 @@ export function encodeFixture(plan: FixturePlan): Uint8Array {
   for (const stride of [9, 18, 12]) p = table(view, p, stride);
   p = table(view, p + 2, 28, plan.structureCount, plan.storage.length);
   p = table(view, p, 141, plan.inventoryCount, plan.storage.length);
-  for (const stride of [259, 31, 13, 36]) p = table(view, p, stride);
+  for (const stride of [259, 31, 13, 36]) {
+    p = table(view, p, stride);
+    // In a garrison slot, structure zero is a live reference. A free slot
+    // starts with 0xffff even when the header reports zero occupied slots.
+    if (stride === 13) view.setUint16(p - stride, 0xffff, true);
+  }
   p += 8929;
   for (const stride of [12, 170, 4]) p = table(view, p, stride);
   writeBuildings(view, plan, structures, inventories);

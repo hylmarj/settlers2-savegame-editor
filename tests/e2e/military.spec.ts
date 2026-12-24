@@ -129,6 +129,49 @@ it.describe('Offline military buildings @military', () => {
     await editor.control('mode-storage').click();
     await expect(editor.quantity('boards')).toHaveValue('48');
   });
+  it('keeps two RttR headquarters and a guardhouse separate through undo and reimport', async ({
+    editor,
+  }) => {
+    const { bytes } = militaryFixture({ secondHeadquarters: true });
+    await editor.load('Twin.sav', bytes);
+    await expect(editor.control('building')).toHaveValue('1');
+    await editor.enter('boards', 51);
+    await editor.control('row-4').click();
+    await editor.enter('boards', 8);
+    await editor.control('mode-military').click();
+    await editor.control('post-22').click();
+    await editor.control('post-coins').selectOption('2');
+    await editor.control('post-add').selectOption('4');
+
+    // Undo must follow the latest action even when the other map is open.
+    await editor.control('mode-storage').click();
+    await editor.control('undo').click();
+    await expect(editor.control('post-total')).toHaveText('1 / 3');
+    await expect(editor.control('post-coins')).toHaveValue('2');
+    await editor.control('post-add').selectOption('3');
+    await editor.expectScope(4, 3, 1);
+    await expect(editor.control('edits-1')).toContainText('Headquarters 1');
+    await expect(editor.control('edits-4')).toContainText('Headquarters 2');
+
+    const download = await editor.requestDownload();
+    const copy = await readFile((await download.path())!);
+    await editor.confirmCopy();
+    await editor.load('Twin-edited.sav', copy);
+    // The third HQ belongs to the computer and must retain its original stock.
+    for (const [id, boards] of [
+      [1, 51],
+      [4, 8],
+      [6, 20],
+    ] as const) {
+      await editor.control(`row-${id}`).click();
+      await expect(editor.quantity('boards')).toHaveValue(String(boards));
+    }
+    await editor.control('mode-military').click();
+    await editor.control('post-22').click();
+    await expect(editor.control('post-ranks').locator('b')).toHaveText(['1', '0', '0', '1', '0']);
+    await expect(editor.control('coin-total')).toHaveText('2 / 2');
+  });
+
   it('keeps both Gold headquarters separate from a post sharing the second inventory id', async ({
     editor,
     page,
@@ -178,6 +221,9 @@ it.describe('Offline military buildings @military', () => {
     bytes[goldMilitaryLayout.structures + 4 * 28 + 8] = 0xff;
     await openPosts(editor, bytes);
     await expect(editor.control('post-lock')).toBeVisible();
+    await expect(editor.control('post-lock')).toContainText(
+      'The editor cannot verify the coin delivery setting for this post.',
+    );
     await expect(editor.control('post-total')).toHaveText('1 / 2');
     for (const id of ['post-coins', 'post-delivery', 'post-add', 'post-rank-0'] as const)
       await expect(editor.control(id)).toHaveCount(0);
@@ -256,7 +302,7 @@ it.describe('Offline military buildings @military', () => {
     await openPosts(editor);
     await editor.control('post-type').selectOption('watchtower');
     await editor.control('post-add').selectOption('1');
-    for (const language of ['ru', 'uk', 'es', 'de', 'fr'] as const) {
+    for (const language of ['ru', 'uk', 'es', 'de', 'fr', 'cs', 'pl', 'en'] as const) {
       await editor.language(language);
       await expectOptionsToFit(
         page,
@@ -277,6 +323,7 @@ it.describe('Offline military buildings @military', () => {
       for (const language of ['cs', 'de', 'fr', 'pl', 'ru', 'uk', 'es', 'en'] as const) {
         await editor.language(language);
         await expectPageToFit(editor.page);
+        await expectOptionsToFit(editor.page, 'post-rank-0', 'post-rank-1');
         const rows = editor.page.locator('.post-row');
         expect(
           await rows.evaluateAll((posts) =>

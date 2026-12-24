@@ -52,6 +52,8 @@ W RttR w obsadzonym budynku musi zostać co najmniej jeden żołnierz. Możesz z
 
 ## Gold Edition dla DOS 1.51 (.DAT)
 
+W Gold edytor zmienia zapasy wybranego budynku bez ponownego przeliczania wszystkich zbiorczych statystyk gracza.
+
 1. Zapisz grę, zamknij ją i skopiuj cały folder `SAVE` w bezpieczne miejsce.
 2. Kliknij **Otwórz zapis**. Pierwszemu miejscu na liście zapisów odpowiada plik `TRANS900.DAT`, drugiemu `TRANS901.DAT`. Możesz też wybrać **Otwórz folder**, wskazać `SAVE` i wybrać zapis z listy.
 3. Kliknij numer budynku na mapie lub wybierz go z listy. Sprawdź właściciela i współrzędne. Edytor oznacza pierwszego gracza jako **Ty**, a pozostałych jako przeciwników. Nie uwzględnia sojuszy. Kolory graczy mogą różnić się od tych w grze.

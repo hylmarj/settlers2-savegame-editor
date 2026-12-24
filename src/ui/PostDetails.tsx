@@ -5,6 +5,7 @@ import { inventoryLabels } from './inventoryLabels';
 import { militaryRanks as ranks } from '../model/militaryRanks';
 import { canToggleDelivery, coinLimit, vacancies } from '../domain/postRules';
 import { fraction, deliveryLabel, orderHint } from './postLabels';
+import { postLockMessage } from './postLocks';
 import { PostBadge } from './PostBadge';
 import { icon } from '../icons/icon';
 import { Glyph } from './Glyph';
@@ -184,6 +185,7 @@ function Roster({ doc, post }: PostProps) {
 export function PostDetails({ doc, post }: PostProps) {
   const t = useContext(Locale);
   const p = t.posts;
+  const lock = postLockMessage(post, doc.edition, p);
   const meters = [
     [p.present, post.present],
     [p.reserved, post.reserved],
@@ -252,13 +254,10 @@ export function PostDetails({ doc, post }: PostProps) {
         {post.editableRanks && <p class="post-advice">{p.reassign}</p>}
       </section>
       <CoinPanel doc={doc} post={post} />
-      {(!post.editableDelivery ||
-        !post.editableCoins ||
-        !post.editableRanks ||
-        !post.editableCount) && (
+      {lock && (
         <p class="notice post-lock" data-testid="post-lock">
           <Glyph name="lock" />
-          {p.locked}
+          {lock}
         </p>
       )}
     </div>

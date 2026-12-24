@@ -7,6 +7,28 @@ studied has SHA-256
 `2ca89f363618ff012e29d21d064e39f5b0980b63c93306941ff5232c2cf066d5`.
 These observations apply to this format only.
 
+## Military import warnings
+
+The reader counts occupied garrison slots even when the header claims zero.
+It can reject an unsafe table before scanning, for example when the capacity
+exceeds the DOS limit. The [import result](../src/model/MilitaryImport.ts)
+distinguishes these outcomes.
+
+| Evidence | Display and permissions |
+| --- | --- |
+| Occupancy agrees and every occupied slot resolves | Show all posts. An empty table is the only case that displays 0 / 0. |
+| Occupancy agrees and only some posts resolve | Warn that the list is partial. Count and offer only the verified posts. |
+| The count is inconsistent, a limit fails or no occupied slot can be verified | Omit the military count and all post controls. Verified storage remains available. |
+
+Filters run on the verified list. A filter with no matches keeps the total
+and any import warning. A post that can be identified but cannot be edited
+still appears on the map. The detail panel explains known restrictions
+such as an unknown delivery flag or an outstanding shipment.
+
+[Import tests](../tests/e2e/military-import.spec.ts) change the allocation
+count or capacity in synthetic tables. Offsets in individual saves depend
+on the preceding tables and must not be used as format constants.
+
 ## How edits work
 
 [DosTables](../src/core/DosTables.ts) locates the tables using the

@@ -32,6 +32,15 @@ export const en = {
     on: 'On',
     off: 'Off',
     unknown: 'Unknown',
+    partial:
+      'Some military buildings could not be verified. Only verified buildings appear on the map.',
+    unverified: 'Military buildings could not be loaded safely from this save.',
+    lockEmpty: 'The garrison cannot be edited until a soldier is stationed here.',
+    lockPolicy: 'The editor cannot verify the coin delivery setting for this post.',
+    lockOrders: 'The editor cannot verify the coin orders for this post.',
+    lockDelivery: 'Coin deliveries cannot be switched while an order is pending.',
+    lockReserved: 'The garrison cannot be edited while places are reserved.',
+    lockArmor: 'Armor stored here prevents changes to the garrison.',
     none: 'No military buildings in this save.',
     noMatch: 'No buildings match these filters.',
     outside: 'The selected building no longer matches the filters.',
@@ -170,6 +179,8 @@ export const en = {
     'In Gold, the editor labels player 1 as you and the others as opponents. Check the player and coordinates before editing. Colors distinguish players and do not indicate alliances.',
   helpChanges:
     'Undo reverses your most recent edit, even after you switch players or buildings. Use Restore original quantities to reset only the selected inventory.',
+  helpGoldScope:
+    'Editing stock in Gold changes the selected building without recalculating all player statistics.',
   helpCounts:
     'In Gold, the book in headquarters shows people on the second page and reserves on the third. Changing a rank to a positive number of available soldiers also fills its HQ reserve. Once play resumes, soldiers can leave for other buildings. In RttR, some stock may already be reserved. The editor preserves these reservations.',
   helpExport:

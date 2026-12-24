@@ -28,6 +28,16 @@ export const de = {
     on: 'An',
     off: 'Aus',
     unknown: 'Unbekannt',
+    partial:
+      'Einige Militärgebäude konnten nicht überprüft werden. Die Karte zeigt nur überprüfte Gebäude.',
+    unverified: 'Die Militärgebäude konnten aus diesem Spielstand nicht sicher geladen werden.',
+    lockEmpty: 'Die Besatzung lässt sich erst ändern, wenn der erste Soldat eingetroffen ist.',
+    lockPolicy: 'Die Einstellung für die Münzzufuhr dieses Gebäudes konnte nicht überprüft werden.',
+    lockOrders: 'Die Münzbestellungen dieses Gebäudes konnten nicht überprüft werden.',
+    lockDelivery:
+      'Solange eine Münzbestellung offen ist, lässt sich die Münzzufuhr nicht umstellen.',
+    lockReserved: 'Solange Plätze reserviert sind, lässt sich die Besatzung nicht ändern.',
+    lockArmor: 'Die hier gelagerten Rüstungen verhindern Änderungen an der Besatzung.',
     none: 'Dieser Spielstand enthält keine Militärgebäude.',
     noMatch: 'Keine Gebäude entsprechen den Filtern.',
     outside: 'Das ausgewählte Gebäude passt nicht mehr zu den Filtern.',
@@ -174,6 +184,8 @@ export const de = {
     'In Gold bist du Spieler 1. Alle anderen gelten als Gegner. Prüfe vor dem Bearbeiten Spieler und Koordinaten. Die Farben unterscheiden die Spieler unabhängig von Bündnissen.',
   helpChanges:
     'Mit Rückgängig nimmst du die letzte Änderung zurück, auch nach einem Wechsel des Spielers oder Gebäudes. Wenn du den Bestand zurücksetzt, betrifft das nur das ausgewählte Gebäude.',
+  helpGoldScope:
+    'In Gold änderst du die Bestände des ausgewählten Gebäudes. Dabei werden nicht alle Gesamtstatistiken des Spielers neu berechnet.',
   helpCounts:
     'In Gold zeigt das Buch im Hauptquartier auf Seite zwei die Bevölkerung und auf Seite drei die Reserve. Wenn du die Anzahl verfügbarer Soldaten eines Dienstgrads auf einen positiven Wert änderst, füllt der Editor auch die HQ-Reserve für diesen Dienstgrad auf. Sobald das Spiel weiterläuft, können Soldaten zu anderen Gebäuden aufbrechen. In RttR können Teile des Bestands bereits reserviert sein. Der Editor erhält diese Reservierungen.',
   helpExport:

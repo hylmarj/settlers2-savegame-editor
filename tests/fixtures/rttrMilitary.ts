@@ -51,10 +51,12 @@ function post(modern: boolean, index: number) {
 
 /** Attach four military posts at (3,1) through (6,1) without altering any
  * storage building. IDs 21 and 22 belong to Kai, 23 and 24 belong to Ada.
- * @param options - Wire generation and compression for the save.
+ * @param options - Snapshot version, compression and optional second HQ for the human player.
  * @returns Independent envelope, uncompressed data and the four post offsets.
  */
-export function militaryFixture(options: { version?: 9 | 14 | 15; packed?: boolean } = {}) {
+export function militaryFixture(
+  options: { version?: 9 | 14 | 15; packed?: boolean; secondHeadquarters?: boolean } = {},
+) {
   const modern = options.version !== 9;
   const fixture = rttrFixture({ packed: false, ...options });
   let raw = Buffer.from(fixture.raw);

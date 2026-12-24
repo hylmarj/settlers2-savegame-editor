@@ -28,6 +28,17 @@ export const fr = {
     on: 'Activée',
     off: 'Désactivée',
     unknown: 'Inconnu',
+    partial:
+      "Certains bâtiments militaires n'ont pas pu être vérifiés. Seuls les bâtiments vérifiés figurent sur la carte.",
+    unverified:
+      "Les bâtiments militaires de cette sauvegarde n'ont pas pu être chargés de façon fiable.",
+    lockEmpty: "La garnison sera modifiable après l'arrivée du premier soldat.",
+    lockPolicy: 'Impossible de vérifier le réglage des livraisons de pièces pour ce bâtiment.',
+    lockOrders: 'Impossible de vérifier les commandes de pièces pour ce bâtiment.',
+    lockDelivery:
+      "Les livraisons de pièces ne peuvent pas être modifiées tant qu'une commande est en attente.",
+    lockReserved: 'Vous ne pouvez pas modifier la garnison tant que des places sont réservées.',
+    lockArmor: 'Les armures stockées ici empêchent de modifier la garnison.',
     none: 'Cette sauvegarde ne contient aucun bâtiment militaire.',
     noMatch: 'Aucun bâtiment ne correspond aux filtres.',
     outside: 'Le bâtiment sélectionné ne correspond plus aux filtres.',
@@ -171,6 +182,8 @@ export const fr = {
     'Dans Gold, le joueur 1 est indiqué comme étant vous, et les autres comme adversaires. Vérifiez le joueur et les coordonnées avant chaque modification. Les couleurs servent à distinguer les joueurs, pas les alliances.',
   helpChanges:
     'Annuler rétablit la dernière modification, même si vous avez changé de joueur ou de bâtiment. Rétablir les quantités initiales ne concerne que le bâtiment sélectionné.',
+  helpGoldScope:
+    'Dans Gold, le changement de stock concerne le bâtiment sélectionné sans recalculer toutes les statistiques globales du joueur.',
   helpCounts:
     "Dans Gold, le livre du quartier général indique les personnes en page deux et les réserves en page trois. Lorsque vous modifiez un effectif disponible en saisissant une valeur positive, l'éditeur complète aussi la réserve du quartier général pour ce grade. À la reprise du jeu, des soldats peuvent rejoindre d'autres bâtiments. Dans RttR, une partie du stock peut déjà être réservée. Cette part reste intacte.",
   helpExport:
