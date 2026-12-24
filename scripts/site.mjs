@@ -155,7 +155,7 @@ function article(t, root, guide, links) {
     <p>${escape(t.helpRttr)}</p><p>${escape(details.harbor)}</p>
     <p>${escape(details.example)}</p>
     <img src="${root}images/${illustration(t.locale, 'rttr')}" alt="${escape(details.screenshot)}">
-    <p>${escape(details.minimum)}</p><p>${escape(details.owners)}</p>`
+    <p>${escape(details.minimum)}</p><p>${escape(details.owners)}</p><p>${escape(t.helpNoStorage)}</p>`
       : ''
   }
   <h2>3. ${escape(t.play)}</h2><p>${escape(t.playText)}</p>

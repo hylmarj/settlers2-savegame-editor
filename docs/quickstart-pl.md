@@ -4,7 +4,7 @@
 
 **Zanim cokolwiek zmienisz, zrób kopię całego folderu `SAVE`.**
 
-[Otwórz edytor po polsku](https://hylmarj.github.io/settlers2-savegame-editor/pl/). Aby korzystać z niego bez internetu, pobierz plik `Settlers-II-Editor-v2.0.2.html` z sekcji **Assets** na [stronie wydań](https://github.com/hylmarj/settlers2-savegame-editor/releases) i otwórz go w przeglądarce. Jeśli widzisz angielski interfejs, z listy języków w prawym górnym rogu wybierz **Polski**. Po zmianie języka zachowasz wybrany budynek, wpisane wartości i historię zmian.
+[Otwórz edytor po polsku](https://hylmarj.github.io/settlers2-savegame-editor/pl/). Aby korzystać z niego bez internetu, pobierz plik `Settlers-II-Editor-vX.Y.Z.html` z sekcji **Assets** na [stronie najnowszego wydania](https://github.com/hylmarj/settlers2-savegame-editor/releases/latest) i otwórz go w przeglądarce. Zamiast `X.Y.Z` w nazwie pliku zobaczysz numer wersji. Jeśli widzisz angielski interfejs, z listy języków w prawym górnym rogu wybierz **Polski**. Po zmianie języka zachowasz wybrany budynek, wpisane wartości i historię zmian.
 
 Pliki zostają na Twoim urządzeniu. Edytor nie zapisuje zmian na dysku automatycznie. Jeśli chcesz najpierw obejrzeć mapę i zapasy, wybierz **Otwórz przykład**. Przykład zawiera fikcyjne dane i nie pozwala pobrać pliku.
 
@@ -24,13 +24,15 @@ Na pasku wyboru budynku kliknij **Zawody cywilne**, aby przejść do listy profe
 
 Minimum chroni zarezerwowane zapasy oraz żołnierzy, którzy już noszą zbroję. Obowiązuje przy zmianach pojedynczych i zbiorczych. Jeśli zarezerwowano jedną kłodę i dwie deski, najmniejsza wartość dla całej grupy to 2.
 
-Jeśli jesteś jedynym graczem sterowanym przez człowieka, edytor najpierw wybiera twoją kwaterę główną. Jeśli już jej nie masz, otwiera twój pierwszy dostępny magazyn lub port. W grze jednoosobowej zobaczysz ostrzeżenie o zmianach u graczy komputerowych, nawet jeśli nie zajmujesz pierwszego miejsca na liście. Gdy gra kilka osób, w podsumowaniu znajdziesz nazwy wszystkich graczy, których zapasy się zmieniły.
+Jeśli grasz bez innych osób, edytor najpierw wybiera twój sztab. Jeśli już go nie masz, otwiera twój pierwszy dostępny magazyn lub port. W grze jednoosobowej zobaczysz ostrzeżenie o zmianach u graczy komputerowych, nawet jeśli nie zajmujesz pierwszego miejsca na liście. Gdy gra kilka osób, w podsumowaniu znajdziesz nazwy wszystkich graczy, których zapasy się zmieniły.
+
+Jeśli nie masz już sztabu, magazynu ani portu, edytor może wybrać budynek innego gracza. Przed zmianą zapasów sprawdź, do kogo należy.
 
 Port pojawi się na liście po zakończeniu budowy. Punkt portowy wskazuje miejsce, w którym można zbudować port. W stoczni buduje się statki.
 
 Dla pliku `Island.sav` edytor proponuje nazwę `Island-edited.sav`. Zachowaj oba pliki i wczytaj zmienioną kopię w tej samej wersji RttR.
 
-Po wznowieniu gry RttR 0.9.5 stopniowo zwiększa lub zmniejsza liczbę pomocników w każdym magazynie do 100.
+Po wznowieniu gry RttR 0.9.5 stopniowo zwiększa lub zmniejsza liczbę osadników w każdym magazynie do 100.
 
 ## Gold Edition dla DOS 1.51 (.DAT)
 

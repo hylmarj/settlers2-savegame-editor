@@ -2,6 +2,15 @@
 
 The original regression package found defects in a build with complete measured line coverage. This page ties the fixes to user-visible results. The [verification notes](verification.md) describe the checks that still require a game installation or physical device.
 
+## Version 2.0.3
+
+| Finding in 2.0.2 | Change | Regression checks |
+| --- | --- | --- |
+| The WebKit reservation scenario could exceed 60 seconds under load | Split the two rejection checks from correction and undo. The second test still corrects a rejected value in the same form. | [Reserved stock](../tests/e2e/rttr.spec.ts) checks all 31 goods, the error and undo state without retries or a longer timeout. |
+| Helper names in three guides differed from the fields | Align Russian, Polish and French with the inventory. | [Guide terms](../tests/unit/guide.test.ts) checks independent references in all eight languages. |
+| A player can lose all storage buildings | Explain why another player's building can be selected and ask the player to check the owner. | [Help](../tests/e2e/interface.spec.ts), [published guides](../tests/e2e/publication.spec.ts) and Markdown checks cover all languages. |
+| A Pages rollback can leave the offline release ahead of the website | Keep the latest release as the public download target by design. Versioned metadata and release checks stay tied to the build. | [Download links](../tests/e2e/publication.spec.ts) cover both static and interactive pages. |
+
 ## Version 2.0.2
 
 | Finding in 2.0.1 | Change | Regression checks |

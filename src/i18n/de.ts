@@ -32,6 +32,8 @@ export const de = {
   history: {
     title: 'Versionsverlauf',
     current:
+      'Die RttR-Hilfe erklärt, welches Gebäude nach dem Verlust des letzten Lagers ausgewählt werden kann. Die russische, polnische und französische Anleitung verwenden jetzt dieselben Bezeichnungen für Gehilfen wie das Inventar.',
+    warehouseNames:
       'In RttR öffnet der Editor im Einzelspiel bevorzugt dein Hauptquartier. Die ersten beiden Ränge heißen jetzt Schützen und Gefreite.',
     review:
       'In RttR berücksichtigt die Vorschau den Spielertyp. Bei Sammeländerungen siehst du den höchsten Mindestwert der Gruppe. Zwei tschechische Dienstgrade wurden angeglichen.',
@@ -106,6 +108,8 @@ export const de = {
   slot: 'Speicherplatz',
   helpRttr:
     'Der Editor liest .sav-Dateien aus RttR mit der internen Version 9, 14 oder 15. In Häfen, Lagerhäusern und Hauptquartieren kannst du auch die Zahl der Siedler je Beruf ändern. Zusätzliche Waren und Berufe hängen von den aktiven Erweiterungen ab.',
+  helpNoStorage:
+    'Wenn du kein Hauptquartier, kein Lagerhaus und keinen Hafen mehr hast, kann der Editor ein Gebäude eines anderen Spielers auswählen. Prüfe vor dem Bearbeiten, wem es gehört.',
   helpOwner:
     'In Gold bist du Spieler 1. Alle anderen gelten als Gegner. Prüfe vor dem Bearbeiten Spieler und Koordinaten. Die Farben unterscheiden die Spieler unabhängig von Bündnissen.',
   helpChanges:

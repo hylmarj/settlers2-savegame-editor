@@ -32,6 +32,8 @@ export const es = {
   history: {
     title: 'Historial de versiones',
     current:
+      'La ayuda de RttR explica qué edificio puede abrirse si pierdes tu último almacén. Las guías en ruso, polaco y francés usan los mismos nombres para los ayudantes que el inventario.',
+    warehouseNames:
       'En partidas individuales de RttR, el editor da prioridad a tu cuartel general. El segundo y el cuarto rango se llaman ahora Cadetes y Tenientes.',
     review:
       'En RttR, el resumen tiene en cuenta el tipo de jugador. Los cambios en grupo muestran el mínimo más alto del grupo. Se han corregido dos rangos en checo.',
@@ -103,6 +105,8 @@ export const es = {
   slot: 'Posición',
   helpRttr:
     'El editor admite archivos .sav de RttR con versión interna 9, 14 o 15. En los puertos, almacenes y cuarteles generales también puedes cambiar el número de trabajadores de cada oficio. Los recursos y oficios adicionales dependen de los complementos activos.',
+  helpNoStorage:
+    'Si ya no tienes cuartel general, almacén ni puerto, el editor puede seleccionar un edificio de otro jugador. Comprueba a quién pertenece antes de cambiar las existencias.',
   helpOwner:
     'En Gold, el editor te identifica como el jugador 1 y marca a los demás como rivales. Comprueba el jugador y las coordenadas antes de editar. Los colores distinguen a los jugadores independientemente de las alianzas.',
   helpChanges:

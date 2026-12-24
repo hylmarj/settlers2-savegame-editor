@@ -31,6 +31,8 @@ export const fr = {
   history: {
     title: 'Historique des versions',
     current:
+      "L'aide de RttR précise quel bâtiment peut s'ouvrir si vous perdez votre dernier entrepôt. Les guides français, russe et polonais reprennent le terme utilisé dans l'inventaire pour les assistants.",
+    warehouseNames:
       "En solo dans RttR, l'éditeur ouvre en priorité votre quartier général. Les trois premiers grades sont désormais Tireurs, Affranchis et Sous-officiers.",
     review:
       'Dans RttR, le récapitulatif tient compte du type de joueur. Les modifications groupées indiquent le minimum le plus élevé du groupe. Deux grades ont été corrigés en tchèque.',
@@ -102,6 +104,8 @@ export const fr = {
   slot: 'Emplacement',
   helpRttr:
     "L'éditeur accepte les fichiers .sav de RttR de version interne 9, 14 ou 15. Dans les ports, les entrepôts et les quartiers généraux, vous pouvez aussi modifier le nombre de travailleurs par métier. Les marchandises et métiers supplémentaires dépendent des extensions actives.",
+  helpNoStorage:
+    "Si vous n'avez plus de quartier général, d'entrepôt ni de port, l'éditeur peut sélectionner un bâtiment d'un autre joueur. Vérifiez à qui il appartient avant de modifier les stocks.",
   helpOwner:
     'Dans Gold, le joueur 1 est indiqué comme étant vous, et les autres comme adversaires. Vérifiez le joueur et les coordonnées avant chaque modification. Les couleurs servent à distinguer les joueurs, pas les alliances.',
   helpChanges:

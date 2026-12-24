@@ -3,6 +3,7 @@ import type { Language } from './Language';
 /** Shared by the browser and the static publisher. No save data enters these URLs. */
 export const website = 'https://hylmarj.github.io/settlers2-savegame-editor/';
 export const repository = 'https://github.com/hylmarj/settlers2-savegame-editor';
+/** A Pages rollback does not change the default offline release. */
 export const download = repository + '/releases/latest';
 
 /**

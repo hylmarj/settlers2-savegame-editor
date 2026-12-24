@@ -59,7 +59,7 @@ export const guideText = {
     owners:
       'Если вы играете без других людей, редактор сначала выбирает ваш штаб. Если вы его потеряли, откроется ваш первый доступный склад или порт. В одиночной игре редактор предупредит об изменениях у компьютерных игроков, даже если вы не первый в списке. Если играют несколько человек, в сводке появятся имена всех игроков, чьи запасы вы изменили.',
     helpers:
-      'После возобновления игры RttR 0.9.5 постепенно доводит число подсобных рабочих на каждом складе до 100, увеличивая или уменьшая его.',
+      'После возобновления игры RttR 0.9.5 постепенно доводит число помощников на каждом складе до 100, увеличивая или уменьшая его.',
     copy: 'Для файла Island.sav редактор предлагает имя Island-edited.sav. Сохраните оба файла и загрузите изменённую копию в той же версии RttR.',
   },
   uk: {
@@ -100,9 +100,9 @@ export const guideText = {
     minimum:
       'Minimum chroni zarezerwowane zapasy oraz żołnierzy, którzy już noszą zbroję. Obowiązuje przy zmianach pojedynczych i zbiorczych. Jeśli zarezerwowano jedną kłodę i dwie deski, najmniejsza wartość dla całej grupy to 2.',
     owners:
-      'Jeśli jesteś jedynym graczem sterowanym przez człowieka, edytor najpierw wybiera twoją kwaterę główną. Jeśli już jej nie masz, otwiera twój pierwszy dostępny magazyn lub port. W grze jednoosobowej zobaczysz ostrzeżenie o zmianach u graczy komputerowych, nawet jeśli nie zajmujesz pierwszego miejsca na liście. Gdy gra kilka osób, w podsumowaniu znajdziesz nazwy wszystkich graczy, których zapasy się zmieniły.',
+      'Jeśli grasz bez innych osób, edytor najpierw wybiera twój sztab. Jeśli już go nie masz, otwiera twój pierwszy dostępny magazyn lub port. W grze jednoosobowej zobaczysz ostrzeżenie o zmianach u graczy komputerowych, nawet jeśli nie zajmujesz pierwszego miejsca na liście. Gdy gra kilka osób, w podsumowaniu znajdziesz nazwy wszystkich graczy, których zapasy się zmieniły.',
     helpers:
-      'Po wznowieniu gry RttR 0.9.5 stopniowo zwiększa lub zmniejsza liczbę pomocników w każdym magazynie do 100.',
+      'Po wznowieniu gry RttR 0.9.5 stopniowo zwiększa lub zmniejsza liczbę osadników w każdym magazynie do 100.',
     copy: 'Dla pliku Island.sav edytor proponuje nazwę Island-edited.sav. Zachowaj oba pliki i wczytaj zmienioną kopię w tej samej wersji RttR.',
   },
   es: {
@@ -131,7 +131,7 @@ export const guideText = {
     owners:
       "Si vous êtes le seul joueur humain, l'éditeur sélectionne votre quartier général en priorité. Si vous l'avez perdu, il ouvre votre premier entrepôt ou port disponible. En solo, le récapitulatif signale les modifications chez les joueurs contrôlés par ordinateur, même si vous ne figurez pas en tête de liste. Si plusieurs personnes jouent, il indique le nom de tous les joueurs concernés.",
     helpers:
-      'À la reprise de la partie, RttR 0.9.5 augmente ou diminue progressivement le nombre de manœuvres dans chaque entrepôt pour le ramener à 100.',
+      "À la reprise de la partie, RttR 0.9.5 augmente ou diminue progressivement le nombre d'assistants dans chaque entrepôt pour le ramener à 100.",
     copy: "Pour Island.sav, l'éditeur propose le nom Island-edited.sav. Conservez les deux fichiers et chargez la copie modifiée dans la même version de RttR.",
   },
 } as const satisfies Record<Language, GuideText>;

@@ -111,6 +111,7 @@ it.describe('Translation and layout', () => {
       const help = page.getByRole('dialog');
       await expect(help).toContainText(target);
       await expect(help).toContainText('.sav');
+      await expect(help).toContainText(dictionaries[locale].helpNoStorage);
       await expect(help).toContainText('(2)');
       const history = editor.control('history');
       const summary = history.locator('summary');
@@ -118,6 +119,7 @@ it.describe('Translation and layout', () => {
       await summary.click();
       await expect(history.locator('dt')).toHaveText([
         metadata.version,
+        '2.0.2',
         '2.0.1',
         '2.0.0',
         '1.2.0',
@@ -133,6 +135,7 @@ it.describe('Translation and layout', () => {
       const notes = dictionaries[locale].history;
       await expect(history.locator('dd')).toHaveText([
         notes.current,
+        notes.warehouseNames,
         notes.review,
         notes.dualFormat,
         notes.links,

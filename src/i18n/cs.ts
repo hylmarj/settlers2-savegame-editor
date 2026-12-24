@@ -30,6 +30,8 @@ export const cs = {
   history: {
     title: 'Historie verzí',
     current:
+      'Nápověda pro RttR vysvětluje, kterou budovu může editor vybrat po ztrátě posledního skladu. V ruském, polském a francouzském průvodci jsme sjednotili názvy pomocníků s inventářem.',
+    warehouseNames:
       'V RttR se při hře pro jednoho přednostně otevře tvoje velitelství. Upravili jsme názvy hodností, profesí a zboží podle skladů ve hře.',
     review:
       'Při kontrole změn v RttR editor rozlišuje člověka a počítač podle údajů ve hře. Hromadná úprava ukáže nejvyšší minimum skupiny. Opravili jsme dvě české hodnosti.',
@@ -100,6 +102,8 @@ export const cs = {
   slot: 'Slot',
   helpRttr:
     'RttR používá soubory .sav. Editor podporuje vnitřní verze 9, 14 a 15. V přístavu, skladu i velitelství můžeš měnit také počty civilistů podle profese. Další zboží a profese závisí na zapnutých rozšířeních.',
+  helpNoStorage:
+    'Když už nemáš velitelství, sklad ani přístav, editor může vybrat budovu jiného hráče. Před úpravou zkontroluj, komu patří.',
   helpOwner:
     'V Gold tě editor označuje jako hráče 1 a ostatní jako soupeře. Před úpravou zkontroluj hráče a souřadnice. Barvy rozlišují hráče bez ohledu na spojenectví.',
   helpChanges:
