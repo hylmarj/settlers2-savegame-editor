@@ -2,6 +2,72 @@ import type { Dictionary } from './Dictionary';
 
 /** German interface and help for both editions. Keep filenames unchanged throughout. */
 export const de = {
+  posts: {
+    stores: 'Lager',
+    military: 'Militärgebäude',
+    barracks: 'Baracke',
+    guardhouse: 'Wachstube',
+    watchtower: 'Wachturm',
+    fortress: 'Festung',
+    allPlayers: 'Alle Spieler',
+    allTypes: 'Alle Typen',
+    vacant: 'Freie Plätze',
+    empty: 'Ohne Münzen',
+    blocked: 'Zufuhr aus',
+    edited: 'Geändert',
+    clear: 'Filter löschen',
+    garrison: 'Besatzung',
+    present: 'Im Gebäude',
+    reserved: 'Reservierte Plätze',
+    incoming: 'Verstärkung unterwegs',
+    deployed: 'Im Einsatz',
+    defenders: 'Verteidiger',
+    armor: 'Rüstungen',
+    delivery: 'Münzzufuhr',
+    orders: 'Bestellte Münzen',
+    on: 'An',
+    off: 'Aus',
+    unknown: 'Unbekannt',
+    partial:
+      'Einige Militärgebäude konnten nicht überprüft werden. Die Karte zeigt nur überprüfte Gebäude.',
+    unverified: 'Die Militärgebäude konnten aus diesem Spielstand nicht sicher geladen werden.',
+    lockEmpty: 'Die Besatzung lässt sich erst ändern, wenn der erste Soldat eingetroffen ist.',
+    lockPolicy: 'Die Einstellung für die Münzzufuhr dieses Gebäudes konnte nicht überprüft werden.',
+    lockOrders: 'Die Münzbestellungen dieses Gebäudes konnten nicht überprüft werden.',
+    lockDelivery:
+      'Solange eine Münzbestellung offen ist, lässt sich die Münzzufuhr nicht umstellen.',
+    lockReserved: 'Solange Plätze reserviert sind, lässt sich die Besatzung nicht ändern.',
+    lockArmor: 'Die hier gelagerten Rüstungen verhindern Änderungen an der Besatzung.',
+    none: 'Dieser Spielstand enthält keine Militärgebäude.',
+    noMatch: 'Keine Gebäude entsprechen den Filtern.',
+    outside: 'Das ausgewählte Gebäude passt nicht mehr zu den Filtern.',
+    detail: 'Gebäudedetails',
+    restore: 'Gebäude zurücksetzen',
+    gold: 'In Gold muss in jedem besetzten Gebäude mindestens ein Soldat bleiben. Schaltet man die Münzzufuhr aus, entfallen offene Bestellungen. Münzen, die schon unterwegs sind, kommen noch an.',
+    cancelOrders:
+      'Wenn du die Münzzufuhr abschaltest, entfallen Bestellungen für noch nicht verschickte Münzen ({count}).',
+    restoreOrders:
+      'Schaltest du die Zufuhr in diesem Entwurf wieder ein, gelten die stornierten Bestellungen erneut ({count}).',
+    troopLimit:
+      'Höchstens {limit} / {capacity} vor Ort. Die übrigen Plätze sind im Spielstand als reserviert markiert.',
+    coinLimit:
+      'Höchstens {limit} / {capacity} vor Ort. Jede bestellte Münze braucht bei der Lieferung einen freien Platz.',
+    orderSpace:
+      'Senke den Münzvorrat auf höchstens {limit}, damit die ursprünglichen Bestellungen Platz haben.',
+    rules:
+      'In RttR muss mindestens ein Soldat im besetzten Gebäude bleiben. Du kannst nur gesunde Soldaten ohne Auftrag bearbeiten. Eine bestellte Münze belegt einen Platz und sperrt den Schalter für die Zufuhr bis zur Ankunft.',
+    rankLimit: 'Alle erlaubten Ränge sind voll besetzt. Prüfe die Militäreinstellungen im Spiel.',
+    locked:
+      'Einige Optionen sind wegen Bestellungen, Soldatenzustand oder laufender Ereignisse gesperrt.',
+    add: 'Soldat hinzufügen',
+    remove: 'Soldat entfernen',
+    rank: 'Rang',
+    soldier: 'Soldat',
+    help: 'Du beginnst bei den Lagern. Wechsle zu Militärgebäude und filtere die Karte nach Spieler, Typ oder Status. Reservierte Plätze gelten als belegt. Beide Karten haben einen gemeinsamen Verlauf. Alle Änderungen landen in einer Datei.',
+    reassign:
+      'Je nach Militäreinstellungen kann das Spiel nach dem Laden Soldaten ins Lager zurückschicken.',
+    alt: 'Eine Festung mit zwei Soldaten und drei Münzen in RttR.',
+  },
   locale: 'de',
   languageName: 'Deutsch',
   language: 'Sprache',
@@ -11,7 +77,7 @@ export const de = {
   report: 'Fehler melden',
   pageTitle: 'Die Siedler II | Spielstand-Editor für Gold Edition und RttR',
   description:
-    'Ändere Waren und Soldaten in Die Siedler II Gold Edition und Return to the Roots. Öffne eine DAT- oder SAV-Datei und lade den bearbeiteten Spielstand herunter.',
+    'Ändere Waren, Soldaten und Münzen in Die Siedler II Gold Edition und Return to the Roots. Öffne eine DAT- oder SAV-Datei und speichere die Kopie offline.',
   guideTitle:
     'Wie bearbeite ich einen Spielstand von Die Siedler II Gold Edition oder Return to the Roots?',
   back: 'Editor öffnen',
@@ -32,6 +98,8 @@ export const de = {
   history: {
     title: 'Versionsverlauf',
     current:
+      'In Gold und RttR kannst du Militärgebäude auf der Karte filtern. Je nach Spielstand kannst du Besatzungen, Dienstgrade, Münzvorräte und Münzzufuhr ändern.',
+    storageHelp:
       'Die RttR-Hilfe erklärt, welches Gebäude nach dem Verlust des letzten Lagers ausgewählt werden kann. Die russische, polnische und französische Anleitung verwenden jetzt dieselben Bezeichnungen für Gehilfen wie das Inventar.',
     warehouseNames:
       'In RttR öffnet der Editor im Einzelspiel bevorzugt dein Hauptquartier. Die ersten beiden Ränge heißen jetzt Schützen und Gefreite.',
@@ -82,7 +150,7 @@ export const de = {
   help: 'Hilfe',
   close: 'Schließen',
   tagline:
-    'Wähle ein Hauptquartier, Lagerhaus oder einen Hafen auf der Karte. Ändere Waren und Soldaten, in RttR auch die Zahl der Siedler je Beruf.',
+    'Lager und Militärgebäude haben eigene Karten. Ändere Vorräte, Besatzungen und Münzen. In RttR kannst du auch die Zahl der Siedler je Beruf anpassen.',
   local: 'Deine Dateien bleiben auf deinem Gerät',
   unofficial: 'Inoffizielles Fanprojekt',
   open: 'Spielstand öffnen',
@@ -108,14 +176,18 @@ export const de = {
   slot: 'Speicherplatz',
   helpRttr:
     'Der Editor liest .sav-Dateien aus RttR mit der internen Version 9, 14 oder 15. In Häfen, Lagerhäusern und Hauptquartieren kannst du auch die Zahl der Siedler je Beruf ändern. Zusätzliche Waren und Berufe hängen von den aktiven Erweiterungen ab.',
+  helpHeadquarters:
+    'Besitzt ein Spieler mehrere Hauptquartiere, hat jedes in beiden Spielen eine eigene Nummer und eigene Bestände. Prüfe Spieler und Koordinaten. Alle Änderungen stehen in einer Datei.',
   helpNoStorage:
     'Wenn du kein Hauptquartier, kein Lagerhaus und keinen Hafen mehr hast, kann der Editor ein Gebäude eines anderen Spielers auswählen. Prüfe vor dem Bearbeiten, wem es gehört.',
   helpOwner:
     'In Gold bist du Spieler 1. Alle anderen gelten als Gegner. Prüfe vor dem Bearbeiten Spieler und Koordinaten. Die Farben unterscheiden die Spieler unabhängig von Bündnissen.',
   helpChanges:
     'Mit Rückgängig nimmst du die letzte Änderung zurück, auch nach einem Wechsel des Spielers oder Gebäudes. Wenn du den Bestand zurücksetzt, betrifft das nur das ausgewählte Gebäude.',
+  helpGoldScope:
+    'In Gold änderst du die Bestände des ausgewählten Gebäudes. Dabei werden nicht alle Gesamtstatistiken des Spielers neu berechnet.',
   helpCounts:
-    'In Gold zeigt das Buch im Hauptquartier auf Seite zwei die Bevölkerung und auf Seite drei die Reserve. In RttR können Teile des Bestands bereits reserviert sein. Der Editor erhält diese Reservierungen.',
+    'In Gold zeigt das Buch im Hauptquartier auf Seite zwei die Bevölkerung und auf Seite drei die Reserve. Wenn du die Anzahl verfügbarer Soldaten eines Dienstgrads auf einen positiven Wert änderst, füllt der Editor auch die HQ-Reserve für diesen Dienstgrad auf. Sobald das Spiel weiterläuft, können Soldaten zu anderen Gebäuden aufbrechen. In RttR können Teile des Bestands bereits reserviert sein. Der Editor erhält diese Reservierungen.',
   helpExport:
     'Prüfe vor der Bestätigung deinen Downloadordner. In Gold muss der DOS-Dateiname genau mit der Angabe im Editor übereinstimmen. Entferne Zusätze wie (1) oder (2). In RttR kannst du die neue .sav-Datei neben dem Original behalten.',
   overview: 'Karte und Gebäude',
@@ -142,6 +214,10 @@ export const de = {
   overviewShort: 'Karte',
   large:
     'Eine zu große Armee kann das Spiel überfordern. Teste die Änderung zuerst an einer Kopie.',
+  reserve: 'HQ-Reserve',
+  reserveAdded: 'HQ-Reserve +{count}',
+  guardHint:
+    'Gib pro Dienstgrad 0 bis {limit} verfügbare Soldaten ein. Bei einer Änderung auf einen positiven Wert wird auch die Reserve dieses Dienstgrads im Hauptquartier aufgefüllt. Die Übersicht weist diese Verteidiger separat aus.',
   armyHint:
     '0 bis {limit} pro Dienstgrad. Im Hauptquartier können Soldaten in die Reserve wechseln.',
   stockHint: '0 bis {limit} je Warenart. Gib ganze Zahlen ohne Leerzeichen ein.',

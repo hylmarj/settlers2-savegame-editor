@@ -1,9 +1,10 @@
+import type { MilitaryImport } from './MilitaryImport';
 import type { Building } from './Building';
 import type { Flag } from './Flag';
 import type { PlayerController } from './PlayerController';
 import type { Road } from './Road';
 /** Transport network and editable buildings in one save. */
-export interface World {
+export interface World extends Partial<MilitaryImport> {
   /** Number of grid columns before horizontal wrapping. */
   readonly width: number;
   /** Number of grid rows before vertical wrapping. */

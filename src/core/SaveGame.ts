@@ -1,9 +1,14 @@
 import type { EditableSave } from './EditableSave';
 import type { Change } from '../model/Change';
+import type { MilitaryBuilding } from '../model/MilitaryBuilding';
+import type { MilitaryChange } from '../model/MilitaryChange';
 import type { World } from '../model/World';
 import { BinaryReader } from './BinaryReader';
 import { TransportNetwork } from './TransportNetwork';
 import { StorageIndex } from './StorageIndex';
+import { DosTables } from './DosTables';
+import { readGoldMilitary } from './goldMilitary';
+import { GoldMilitaryPatch } from './GoldMilitaryPatch';
 import { PatchPlan } from './PatchPlan';
 
 /**
@@ -19,7 +24,11 @@ export class SaveGame implements EditableSave {
   readonly edition = 'gold';
   /** Map data and verified inventories at the moment this file was opened. */
   readonly world: World;
-  /** The source of all write coordinates, isolated from the public map. */
+  /** Validated layout retained for garrison links and player counters. */
+  private readonly tables: DosTables;
+  /** Military authority is bound to the import and never read back from the UI. */
+  private readonly posts: readonly MilitaryBuilding[];
+  /** Approved inventory addresses, isolated from the public map. */
   private readonly storage: StorageIndex;
 
   /**
@@ -29,13 +38,19 @@ export class SaveGame implements EditableSave {
   private constructor(private readonly source: Uint8Array) {
     const reader = new BinaryReader(source);
     const network = TransportNetwork.read(reader);
-    this.storage = StorageIndex.read(reader, network);
+    const tables = new DosTables(reader);
+    this.tables = tables;
+    this.storage = StorageIndex.read(reader, network, tables);
+    const buildings = this.storage.list();
+    const military = readGoldMilitary(reader, network, tables, buildings);
+    this.posts = military.military;
     this.world = Object.freeze({
       width: network.width,
       height: network.height,
       flags: network.flags(),
       roads: network.roads(),
-      buildings: this.storage.list(),
+      buildings,
+      ...military,
       skipped: this.storage.skipped(),
     });
   }
@@ -54,12 +69,19 @@ export class SaveGame implements EditableSave {
   /**
    * Write a batch atomically, read the candidate back, and check its byte diff.
    * @param changes - Distinct targets addressed by storage ID and inventory key.
+   * @param military - At most one absolute revision for each military structure.
    * @returns A verified copy for download. Input and previous exports stay intact.
    * @throws SaveError for invalid edits, empty batches or verification failures.
    * @example const output = game.export([{id: 3, item: 'generals', value: 250}]);
    */
-  export(changes: readonly Change[]): Uint8Array {
-    const plan = new PatchPlan(this.storage, changes);
+  export(changes: readonly Change[], military: readonly MilitaryChange[] = []): Uint8Array {
+    const plan = new PatchPlan(
+      this.storage,
+      changes,
+      military.length
+        ? (edits) => new GoldMilitaryPatch(this.tables, this.posts, military, edits)
+        : undefined,
+    );
     const copy = plan.apply(this.source);
     plan.verify(this.source, copy, new SaveGame(copy).world);
     return copy;

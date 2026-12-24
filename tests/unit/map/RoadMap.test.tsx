@@ -34,6 +34,7 @@ describe('Road map', () => {
   it.each(['click', 'Enter', ' '])('selects the original storage ID on %j', (method) => {
     const { getByRole, onSelect } = setup();
     const marker = getByRole('button', { name: '3 · Record 3' });
+    expect(marker.getAttribute('tabindex')).toBe('0');
     if (method === 'click') fireEvent.click(marker);
     else fireEvent.keyDown(marker, { key: method });
     expect(onSelect).toHaveBeenCalledTimes(1);

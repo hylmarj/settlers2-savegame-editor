@@ -2,6 +2,74 @@ import type { Dictionary } from './Dictionary';
 
 /** French controls, validation and help. DOS filenames stay literal on French systems. */
 export const fr = {
+  posts: {
+    stores: 'Entrepôts',
+    military: 'Bâtiments militaires',
+    barracks: 'Baraquement',
+    guardhouse: 'Salle des gardes',
+    watchtower: 'Tour de garde',
+    fortress: 'Forteresse',
+    allPlayers: 'Tous les joueurs',
+    allTypes: 'Tous les types',
+    vacant: 'Places libres',
+    empty: 'Sans pièces',
+    blocked: 'Livraisons désactivées',
+    edited: 'Modifiés',
+    clear: 'Effacer les filtres',
+    garrison: 'Garnison',
+    present: 'Sur place',
+    reserved: 'Places réservées',
+    incoming: 'Renforts en route',
+    deployed: 'En mission',
+    defenders: 'Défenseurs',
+    armor: 'Armures',
+    delivery: 'Livraison de pièces',
+    orders: 'Pièces commandées',
+    on: 'Activée',
+    off: 'Désactivée',
+    unknown: 'Inconnu',
+    partial:
+      "Certains bâtiments militaires n'ont pas pu être vérifiés. Seuls les bâtiments vérifiés figurent sur la carte.",
+    unverified:
+      "Les bâtiments militaires de cette sauvegarde n'ont pas pu être chargés de façon fiable.",
+    lockEmpty: "La garnison sera modifiable après l'arrivée du premier soldat.",
+    lockPolicy: 'Impossible de vérifier le réglage des livraisons de pièces pour ce bâtiment.',
+    lockOrders: 'Impossible de vérifier les commandes de pièces pour ce bâtiment.',
+    lockDelivery:
+      "Les livraisons de pièces ne peuvent pas être modifiées tant qu'une commande est en attente.",
+    lockReserved: 'Vous ne pouvez pas modifier la garnison tant que des places sont réservées.',
+    lockArmor: 'Les armures stockées ici empêchent de modifier la garnison.',
+    none: 'Cette sauvegarde ne contient aucun bâtiment militaire.',
+    noMatch: 'Aucun bâtiment ne correspond aux filtres.',
+    outside: 'Le bâtiment sélectionné ne correspond plus aux filtres.',
+    detail: 'Détails du bâtiment',
+    restore: 'Rétablir le bâtiment',
+    gold: 'Dans Gold, laissez au moins un soldat dans chaque bâtiment occupé. La désactivation des livraisons annule les commandes en attente. Les pièces déjà en route arriveront à destination.',
+    cancelOrders:
+      "La désactivation des livraisons annule les commandes en attente d'envoi ({count}).",
+    restoreOrders:
+      'Réactivez les livraisons dans ce brouillon pour rétablir les commandes annulées ({count}).',
+    troopLimit:
+      'Maximum sur place {limit} / {capacity}. Les autres places sont réservées dans la sauvegarde.',
+    coinLimit:
+      'Maximum sur place {limit} / {capacity}. Chaque pièce commandée doit avoir une place libre à son arrivée.',
+    orderSpace:
+      'Ramenez le stock de pièces à {limit} au maximum pour rétablir les commandes initiales.',
+    rules:
+      "Dans RttR, laissez au moins un soldat dans chaque bâtiment occupé. Seuls les soldats en bonne santé et sans mission sont modifiables. Une pièce en route occupe une place et bloque le bouton des livraisons jusqu'à son arrivée.",
+    rankLimit:
+      'Tous les grades autorisés ont atteint leur limite. Vérifiez les réglages militaires du jeu.',
+    locked:
+      "Certaines commandes sont bloquées en raison des livraisons, de l'état des soldats ou des événements en cours.",
+    add: 'Ajouter un soldat',
+    remove: 'Retirer un soldat',
+    rank: 'Grade',
+    soldier: 'Soldat',
+    help: "La partie s'ouvre sur les entrepôts. Passez aux bâtiments militaires et filtrez la carte par joueur, type ou état. Les places réservées sont déjà déduites. Les deux cartes partagent le même historique. Toutes les modifications sont enregistrées dans un seul fichier.",
+    reassign:
+      "Selon les réglages militaires, le jeu peut renvoyer des soldats à l'entrepôt après le chargement.",
+    alt: 'Une forteresse avec deux soldats et trois pièces dans RttR.',
+  },
   locale: 'fr',
   languageName: 'Français',
   language: 'Langue',
@@ -11,7 +79,7 @@ export const fr = {
   report: 'Signaler un problème',
   pageTitle: 'Éditeur de sauvegardes The Settlers II | Gold Edition et RttR',
   description:
-    'Modifiez les stocks et les soldats de The Settlers II Gold Edition et Return to the Roots. Ouvrez un fichier DAT ou SAV et téléchargez la copie modifiée.',
+    'Modifiez les stocks, les garnisons et les pièces de The Settlers II Gold Edition et Return to the Roots. Ouvrez un fichier DAT ou SAV et enregistrez la copie hors ligne.',
   guideTitle:
     'Comment modifier une sauvegarde de The Settlers II Gold Edition ou de Return to the Roots ?',
   back: "Ouvrir l'éditeur",
@@ -31,6 +99,8 @@ export const fr = {
   history: {
     title: 'Historique des versions',
     current:
+      "Filtrez les bâtiments militaires sur la carte de Gold et de RttR. Si l'état du bâtiment le permet, modifiez la garnison, les grades des soldats, le stock de pièces et les livraisons.",
+    storageHelp:
       "L'aide de RttR précise quel bâtiment peut s'ouvrir si vous perdez votre dernier entrepôt. Les guides français, russe et polonais reprennent le terme utilisé dans l'inventaire pour les assistants.",
     warehouseNames:
       "En solo dans RttR, l'éditeur ouvre en priorité votre quartier général. Les trois premiers grades sont désormais Tireurs, Affranchis et Sous-officiers.",
@@ -79,7 +149,7 @@ export const fr = {
   help: 'Aide',
   close: 'Fermer',
   tagline:
-    'Sélectionnez un quartier général, un entrepôt ou un port sur la carte. Modifiez les stocks et les soldats, ainsi que les métiers civils dans RttR.',
+    'Les entrepôts et les bâtiments militaires ont chacun leur carte. Modifiez les stocks, les garnisons et les pièces. Dans RttR, ajustez aussi les effectifs par métier.',
   local: 'Les fichiers restent sur votre appareil',
   unofficial: 'Projet non officiel créé par des joueurs',
   open: 'Ouvrir une sauvegarde',
@@ -104,14 +174,18 @@ export const fr = {
   slot: 'Emplacement',
   helpRttr:
     "L'éditeur accepte les fichiers .sav de RttR de version interne 9, 14 ou 15. Dans les ports, les entrepôts et les quartiers généraux, vous pouvez aussi modifier le nombre de travailleurs par métier. Les marchandises et métiers supplémentaires dépendent des extensions actives.",
+  helpHeadquarters:
+    'Dans les deux jeux, si un joueur possède plusieurs quartiers généraux, chacun a son numéro et ses réserves. Vérifiez le joueur et les coordonnées. Un seul fichier contient toutes les modifications.',
   helpNoStorage:
     "Si vous n'avez plus de quartier général, d'entrepôt ni de port, l'éditeur peut sélectionner un bâtiment d'un autre joueur. Vérifiez à qui il appartient avant de modifier les stocks.",
   helpOwner:
     'Dans Gold, le joueur 1 est indiqué comme étant vous, et les autres comme adversaires. Vérifiez le joueur et les coordonnées avant chaque modification. Les couleurs servent à distinguer les joueurs, pas les alliances.',
   helpChanges:
     'Annuler rétablit la dernière modification, même si vous avez changé de joueur ou de bâtiment. Rétablir les quantités initiales ne concerne que le bâtiment sélectionné.',
+  helpGoldScope:
+    'Dans Gold, le changement de stock concerne le bâtiment sélectionné sans recalculer toutes les statistiques globales du joueur.',
   helpCounts:
-    'Dans Gold, le livre du quartier général indique les personnes en page deux et les réserves en page trois. Dans RttR, une partie du stock peut déjà être réservée. Cette part reste intacte.',
+    "Dans Gold, le livre du quartier général indique les personnes en page deux et les réserves en page trois. Lorsque vous modifiez un effectif disponible en saisissant une valeur positive, l'éditeur complète aussi la réserve du quartier général pour ce grade. À la reprise du jeu, des soldats peuvent rejoindre d'autres bâtiments. Dans RttR, une partie du stock peut déjà être réservée. Cette part reste intacte.",
   helpExport:
     'Vérifiez la présence de la copie avant de confirmer le téléchargement. Pour Gold, reprenez exactement le Nom du fichier DOS, même si le navigateur a ajouté (1) ou (2). Dans RttR, gardez la copie .sav à part.',
   overview: 'Carte et bâtiments',
@@ -139,6 +213,10 @@ export const fr = {
   overviewShort: 'Carte',
   large:
     'Une armée trop nombreuse peut dépasser les capacités du jeu. Faites un essai sur une copie.',
+  reserve: 'Réserve',
+  reserveAdded: 'Réserve du quartier général +{count}',
+  guardHint:
+    'Saisissez de 0 à {limit} soldats disponibles par grade. Si vous modifiez un effectif en indiquant une valeur positive, la réserve du quartier général est aussi complétée pour ce grade. Le récapitulatif indique ces défenseurs séparément.',
   armyHint:
     'De 0 à {limit} par grade. Le quartier général peut transférer des soldats dans la réserve.',
   stockHint: 'De 0 à {limit} par article. Saisissez des nombres entiers sans espaces.',

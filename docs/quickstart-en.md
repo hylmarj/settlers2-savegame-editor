@@ -31,23 +31,47 @@ For `Island.sav` the editor suggests `Island-edited.sav`. Keep both files and lo
 
 After you resume play, RttR 0.9.5 gradually adjusts the number of helpers in each warehouse toward 100.
 
+In both games, if a player already has several headquarters, each has its own number and stock. Check the owner and coordinates. You can edit them all in one download.
+
+## Military buildings
+
+Start in Storage. Switch to Military buildings and filter the map by player, type or status. Free places exclude reservations. Both maps share one undo history and one download.
+
+In Gold, keep at least one soldier in each occupied post. Turning deliveries off cancels pending requests. Coins already in transit still arrive.
+
+Some controls are locked to protect active orders, soldiers or game events. After loading, the game may send troops back to storage according to your military settings.
+
+In RttR, keep at least one soldier in each occupied post. Only healthy, idle soldiers can be edited. A coin in transit takes up a slot and locks the delivery switch until it arrives.
+
+**Watchtower limits.** In both games a watchtower holds 6 soldiers and 4 coins. If two places are reserved and one coin is in transit, the most you can keep inside is 4 soldiers (4/6) and 3 coins (3/4). With no reservations or orders, the limits are 6/6 and 4/4. Some controls may still be locked.
+
+![A fortress with two soldiers and three coins in RttR.](images/military.png)
+
 ## Gold Edition for DOS 1.51 (.DAT)
+
+Editing stock in Gold changes the selected building without recalculating all player statistics.
 
 1. Open `TRANS900.DAT` for slot 1 or `TRANS901.DAT` for slot 2. You can also select the `SAVE` folder and choose a slot. The file `MAILS900.DAT` contains messages. If you have a ZIP archive, extract it first.
 2. Select a numbered building on the map or in the list. Gold labels player 1 as **You** by convention. The other players are marked as opponents. Check the player and coordinates before editing. The colors distinguish players regardless of alliances.
-3. Enter whole numbers without grouping spaces. Set up to 30,000 per good or 9,999 per military rank in each building. Use modest increases. The game may move some soldiers into its headquarters reserve after loading.
+3. Enter whole numbers without grouping spaces. Set up to 30,000 per good or 9,999 per military rank in each storage building. Use modest increases.
 4. Expand the buildings in **Changes**, verify the quantities and confirm your backup. Download the file. Check your downloads folder before selecting **Confirm download**. Use **Download again** if the file is missing.
 5. The source name can differ from **DOS filename**. A file named `TRANS901(1).DAT` can contain a different save from `TRANS901.DAT`. Replace only the matching TRANS file in the working folder. Use the exact DOS name shown by the editor and keep all the companion files from the same save.
 6. Press F1 and load that slot. Check the selected building, the reserve and any other players you changed. Save to a free slot, reload and compare by player and coordinates. Map numbers can change after saving. Restore the entire backup if anything looks wrong.
+
+### Available soldiers and HQ defenders
+
+In the Gold headquarters book, page two shows available soldiers and page three shows the reserve. When you change the available count for a rank to a positive number, the editor also fills any shortfall in the reserve for that rank. For example, if one defender is missing and you enter 100, you get 100 available soldiers plus that defender. Entering 0 leaves the reserve intact. Unchanged ranks keep their original reserves.
+
+**Changes** lists the extra defenders separately and counts them in the player's net increase. The building warning uses the five available counts. Once you resume play, the game can send soldiers to other buildings.
 
 ![The map, selected headquarters, inventory fields and changes in the editor](images/editor.png)
 
 ## Working with several buildings
 
 - Zoom to 400% and pan by touch or with the arrow keys while the map has focus. After the zoom controls, use **Skip to inventory** to go straight to the first military rank.
-- **Set** replaces each value in the chosen group. **Add** increases each by the specified amount. Adding 10 to each of five ranks adds 50 soldiers in total. Check the building and the preview before applying the change.
+- **Set** replaces each value in the chosen group. **Add** increases each by the specified amount. Adding 10 to each of five ranks gives you 50 more available soldiers. Any new Gold HQ defenders are extra. Check the building and the preview before applying the change.
 - **Undo** follows the latest action across buildings and players. **Restore original quantities** only resets the selected building. Use **Go to first invalid quantity** even if the group containing the error is collapsed.
-- If the soldier count increases and ends above 1,000 in one building, a warning appears. The review also warns when a single player gains more than 1,000 soldiers across all buildings. Two increases of 600 produce a warning. A transfer of 600 between two buildings of the same player leaves the net count unchanged. These are precautions, not tested game limits. Downloads remain available.
+- If the soldier count in a storage building increases and ends above 1,000, a warning appears. The review also warns when a single player gains more than 1,000 soldiers across all buildings. Adding 600 soldiers to each of two warehouses owned by the same player triggers it. A transfer of 600 between two warehouses owned by the same player leaves the net count unchanged. The warnings are a precaution. The actual game limits are unknown. Downloads remain available.
 - If you change another quantity after confirming a download, download and confirm the revised copy. Closing the page loses unsaved changes.
 
 ## If a file will not open

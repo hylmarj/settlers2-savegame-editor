@@ -97,10 +97,10 @@ const nodes: Readonly<Record<number, (g: GraphPort) => void>> = {
 /** Read a non-building object, including embedded object and event definitions.
  * @param g - Shared graph reader at the start of the object.
  * @param kind - Serialized object type.
- * @returns Nothing. Control returns immediately before the safety word.
+ * @returns Identity, position and assignment for a soldier, nothing for other nodes.
  */
 export function readNode(g: GraphPort, kind: number) {
   const node = nodes[kind];
-  if (node) node(g);
-  else readFigure(g, kind);
+  if (node) return node(g);
+  return readFigure(g, kind);
 }

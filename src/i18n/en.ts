@@ -6,6 +6,69 @@ import type { BulkError } from '../domain/BulkError';
 
 /** English is the default and defines the key structure required of every other language. */
 export const en = {
+  posts: {
+    stores: 'Storage',
+    military: 'Military buildings',
+    barracks: 'Barracks',
+    guardhouse: 'Guardhouse',
+    watchtower: 'Watchtower',
+    fortress: 'Fortress',
+    allPlayers: 'All players',
+    allTypes: 'All types',
+    vacant: 'Free places',
+    empty: 'No coins',
+    blocked: 'Deliveries off',
+    edited: 'Edited',
+    clear: 'Clear filters',
+    garrison: 'Garrison',
+    present: 'Inside',
+    reserved: 'Reserved places',
+    incoming: 'Reinforcements',
+    deployed: 'On missions',
+    defenders: 'Defenders',
+    armor: 'Armor',
+    delivery: 'Coin deliveries',
+    orders: 'Coins on order',
+    on: 'On',
+    off: 'Off',
+    unknown: 'Unknown',
+    partial:
+      'Some military buildings could not be verified. Only verified buildings appear on the map.',
+    unverified: 'Military buildings could not be loaded safely from this save.',
+    lockEmpty: 'The garrison cannot be edited until a soldier is stationed here.',
+    lockPolicy: 'The editor cannot verify the coin delivery setting for this post.',
+    lockOrders: 'The editor cannot verify the coin orders for this post.',
+    lockDelivery: 'Coin deliveries cannot be switched while an order is pending.',
+    lockReserved: 'The garrison cannot be edited while places are reserved.',
+    lockArmor: 'Armor stored here prevents changes to the garrison.',
+    none: 'No military buildings in this save.',
+    noMatch: 'No buildings match these filters.',
+    outside: 'The selected building no longer matches the filters.',
+    detail: 'Building details',
+    restore: 'Restore building',
+    gold: 'In Gold, keep at least one soldier in each occupied post. Turning deliveries off cancels pending requests. Coins already in transit still arrive.',
+    cancelOrders:
+      'Turning deliveries off cancels orders for coins still awaiting dispatch ({count}).',
+    restoreOrders:
+      'Turning deliveries back on in this draft restores the cancelled orders ({count}).',
+    troopLimit:
+      'On-site limit {limit} / {capacity}. The save marks the remaining places as reserved.',
+    coinLimit:
+      'On-site limit {limit} / {capacity}. Each coin on order needs a free slot when it arrives.',
+    orderSpace: 'Reduce the coin stock to at most {limit} to restore the original orders.',
+    rules:
+      'In RttR, keep at least one soldier in each occupied post. Only healthy, idle soldiers can be edited. A coin in transit takes up a slot and locks the delivery switch until it arrives.',
+    rankLimit: 'The permitted ranks are full. Check the military settings in the game.',
+    locked: 'Some controls are locked to protect active orders, soldiers or game events.',
+    add: 'Add soldier',
+    remove: 'Remove soldier',
+    rank: 'Rank',
+    soldier: 'Soldier',
+    help: 'Start in Storage. Switch to Military buildings and filter the map by player, type or status. Free places exclude reservations. Both maps share one undo history and one download.',
+    reassign:
+      'After loading, the game may send troops back to storage according to your military settings.',
+    alt: 'A fortress with two soldiers and three coins in RttR.',
+  },
   locale: 'en',
   languageName: 'English',
   language: 'Language',
@@ -15,7 +78,7 @@ export const en = {
   report: 'Report a bug',
   pageTitle: 'The Settlers II Savegame Editor | Gold Edition and RttR',
   description:
-    'Edit goods and soldiers in The Settlers II Gold Edition and Return to the Roots. Open a DAT or SAV file, review changes and download the edited copy offline.',
+    'Edit stocks, soldiers and coins in The Settlers II Gold Edition and Return to the Roots. Open a DAT or SAV file and download the edited copy offline.',
   guideTitle: 'How do I edit a Settlers II Gold Edition or Return to the Roots save?',
   back: 'Open the editor',
   screenshot: 'The map, selected headquarters, inventory fields and changes in the editor',
@@ -34,6 +97,8 @@ export const en = {
   history: {
     title: 'Version history',
     current:
+      'Filter military buildings on the map in Gold and RttR. Change garrisons, soldier ranks, coin stocks and deliveries where the save allows it.',
+    storageHelp:
       'RttR help now explains which building can open if you lose your last store. The Russian, Polish and French guides use the same names for helpers as the inventory.',
     warehouseNames:
       "RttR starts at the sole human player's headquarters when available. Rank and inventory names now follow the warehouse view.",
@@ -81,7 +146,7 @@ export const en = {
   help: 'How to use',
   close: 'Close',
   tagline:
-    'Choose a headquarters, warehouse or harbor on the map. Edit goods and soldiers in both games and civilian workers in RttR.',
+    'Use separate maps for storage and military buildings. Edit stocks, garrisons and coins. In RttR you can also adjust the number of workers in each profession.',
   local: 'Files stay on your device',
   unofficial: 'Unofficial fan project',
   open: 'Open save',
@@ -106,14 +171,18 @@ export const en = {
   slot: 'Slot',
   helpRttr:
     'The editor supports RttR .sav files with internal snapshot version 9, 14, or 15. You can also edit civilian workers by profession in harbors, warehouses and headquarters. Extra goods and professions depend on the active add-ons.',
+  helpHeadquarters:
+    'In both games, if a player already has several headquarters, each has its own number and stock. Check the owner and coordinates. You can edit them all in one download.',
   helpNoStorage:
     "If you have no headquarters, warehouse or harbor left, the editor may select another player's building. Check the owner before editing.",
   helpOwner:
     'In Gold, the editor labels player 1 as you and the others as opponents. Check the player and coordinates before editing. Colors distinguish players and do not indicate alliances.',
   helpChanges:
     'Undo reverses your most recent edit, even after you switch players or buildings. Use Restore original quantities to reset only the selected inventory.',
+  helpGoldScope:
+    'Editing stock in Gold changes the selected building without recalculating all player statistics.',
   helpCounts:
-    'In Gold, the book in headquarters shows people on the second page and reserves on the third. In RttR, some stock may already be reserved. The editor preserves these reservations.',
+    'In Gold, the book in headquarters shows people on the second page and reserves on the third. Changing a rank to a positive number of available soldiers also fills its HQ reserve. Once play resumes, soldiers can leave for other buildings. In RttR, some stock may already be reserved. The editor preserves these reservations.',
   helpExport:
     'Check your downloads folder before confirming. For Gold, use the exact name shown under DOS filename, even if your browser added (1) or (2). For RttR, keep the edited .sav separate from the original.',
   overview: 'Map and buildings',
@@ -139,6 +208,10 @@ export const en = {
   changes: 'Changes',
   overviewShort: 'Map',
   large: 'Large armies can exceed the game capacity. Test on a backup first.',
+  reserve: 'Reserve',
+  reserveAdded: 'HQ reserve +{count}',
+  guardHint:
+    'Enter 0 to {limit} available soldiers per rank. Changing a rank to a positive number also fills any gaps in its HQ reserve. The review counts these defenders separately.',
   armyHint: '0 to {limit} per rank. Headquarters may move soldiers into reserve.',
   stockHint: '0 to {limit} per item. Use whole numbers without spaces.',
   demo: 'Example',
@@ -212,7 +285,7 @@ export const en = {
     'You have edits without a confirmed copy. Discard these edits? Cancel to return and download or confirm your copy.',
   blank: 'Change a quantity to see it here. Edits to different buildings are saved in one file.',
   computerEdits: 'This copy includes changes for computer-controlled players ({players}).',
-  reviewPlayers: 'Before saving, check whose inventories you changed ({players}).',
+  reviewPlayers: 'Before saving, check which players are affected ({players}).',
   opposing: 'This copy includes edits for another player.',
   invalid: 'Fix the highlighted quantities before downloading.',
   fix: 'Fix',

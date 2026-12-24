@@ -1,5 +1,30 @@
 /** Language-independent test hooks. A spelling change fails TypeScript before a browser launches. */
 export type Control =
+  | 'mode-storage'
+  | 'mode-military'
+  | 'post-owner'
+  | 'post-type'
+  | 'post-details'
+  | 'post-results'
+  | 'post-diagnostic'
+  | 'post-empty'
+  | 'post-total'
+  | 'post-coins'
+  | 'coin-total'
+  | 'ordered-coins'
+  | 'post-delivery'
+  | 'post-orders-hint'
+  | 'post-troop-limit'
+  | 'post-coin-limit'
+  | `reserve-${'privates' | 'corporals' | 'sergeants' | 'officers' | 'generals'}`
+  | 'post-lock'
+  | 'post-ranks'
+  | 'post-add'
+  | 'clear-posts'
+  | `filter-${'vacant' | 'empty' | 'blocked' | 'edited'}`
+  | `post-${number}`
+  | `post-rank-${number}`
+  | `review-post-${number}`
   | 'language'
   | 'file'
   | 'demo'

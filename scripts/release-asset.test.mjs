@@ -89,7 +89,7 @@ describe('Standalone build receipt', () => {
 });
 
 describe('Pages release HTML', () => {
-  for (const version of new Set(['2.0.0', '2.0.1', '2.0.2', metadata.version])) {
+  for (const version of new Set(['2.0.0', '2.0.1', '2.0.2', '2.0.3', metadata.version])) {
     it(
       'accepts a matching v' + version + ' release using only the fresh build as evidence',
       (t) => {

@@ -6,6 +6,8 @@ export default defineConfig({
   testDir: './tests/e2e',
   fullyParallel: true,
   forbidOnly: !!process.env.CI,
+  // Keep the CI console reporter and write a separate report for the Actions summary.
+  ...(process.env.PLAYWRIGHT_JSON_OUTPUT_FILE ? { reporter: [['dot'], ['json']] } : {}),
   retries: 0,
   // Keep a single browser worker on Windows. A worker that cannot start
   // should not trigger a cascade of replacement processes under memory pressure.

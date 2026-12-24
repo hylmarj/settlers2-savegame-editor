@@ -1,0 +1,563 @@
+/* Each map has its own address space. The segmented control stays outside
+   the map so an empty result never traps the user in the military view. */
+.switch-map {
+  display: flex;
+  gap: 4px;
+  padding: 4px;
+  border: 1px solid var(--edge);
+  background: #ebe5d5;
+  border-radius: 13px;
+  width: fit-content;
+  max-width: 100%;
+  margin-bottom: var(--space);
+}
+.switch-map button {
+  background: transparent;
+  box-shadow: none;
+  border-color: transparent;
+  line-height: 1.25;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.switch-map b,
+.post-results {
+  font-size: 0.82rem;
+  background: #153e3212;
+  color: var(--ink);
+  border-radius: 1em;
+  padding: 0.16em 0.68em;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.switch-map button[aria-pressed='true'],
+.post-chips button[aria-pressed='true'] {
+  color: #fffdf6;
+  background: var(--ink);
+  border-color: var(--ink);
+}
+.switch-map button[aria-pressed='true'] b {
+  color: #ffe09f;
+  background: #ffffff20;
+}
+.switch-map .glyph {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+}
+.post-overview {
+  margin-bottom: var(--space);
+}
+.post-filters {
+  margin-top: 15px;
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+  gap: 12px;
+}
+.post-filters label,
+.coin-controls label,
+.coin-controls small {
+  font-size: 0.83rem;
+  font-weight: 650;
+  color: var(--muted);
+  display: grid;
+  gap: 5px;
+  min-width: 0;
+}
+.post-filters select,
+.post-details select {
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  text-overflow: ellipsis;
+  color: var(--ink);
+  font-weight: 550;
+  font-size: 0.95rem;
+  background-color: #fffefa;
+}
+.post-chips {
+  grid-column: 1/-1;
+  display: flex;
+  gap: 7px;
+  flex-wrap: wrap;
+}
+.post-chips button {
+  border-radius: 22px;
+  min-height: 38px;
+  font-size: 0.86rem;
+  padding: 8px 14px;
+  box-shadow: none;
+}
+.post-chips .clear-filters {
+  margin-inline-start: auto;
+  border-color: transparent;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  background: transparent;
+}
+.post-empty,
+.post-placeholder {
+  padding: 24px 12px;
+  color: var(--muted);
+  text-align: center;
+}
+.post-placeholder .glyph {
+  display: block;
+  width: 40px;
+  height: 40px;
+  margin: 0 auto 10px;
+  color: var(--gold);
+}
+.military-atlas {
+  grid-template-columns: minmax(0, 1.45fr) minmax(370px, 1fr);
+  align-items: stretch;
+}
+.military-atlas .s2-viewer {
+  height: 100%;
+}
+.military-atlas .s2-map-scroll {
+  --s2-height: 350px;
+}
+.post-list {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  max-height: 360px;
+  overflow: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  padding: 4px;
+  scrollbar-color: #c1b89c transparent;
+}
+.post-row {
+  display: grid;
+  grid-template-columns: 28px 40px minmax(0, 1fr) auto;
+  gap: 5px 9px;
+  min-width: 0;
+  min-height: max-content;
+  text-align: left;
+  box-shadow: none;
+  border: 1px solid var(--edge);
+  border-radius: 10px;
+  padding: 8px 10px;
+  background: #fffdf7;
+  flex: none;
+}
+.post-row[aria-pressed='true'] {
+  background: #e3efe3;
+  border-color: var(--accent);
+  box-shadow: inset 3px 0 var(--accent);
+}
+.post-row .pin {
+  width: 28px;
+  height: 28px;
+  font-size: 0.79rem;
+}
+.post-badge {
+  width: 100%;
+  max-width: 56px;
+}
+.post-name {
+  display: grid;
+  gap: 1px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.post-name small {
+  font-size: 0.76rem;
+  font-weight: 500;
+  line-height: 1.32;
+}
+.post-name strong small {
+  white-space: nowrap;
+}
+.edit-dot {
+  color: #935717;
+}
+.post-summary {
+  grid-column: 2/-1;
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 13px;
+  row-gap: 4px;
+  font-size: 0.82rem;
+  align-items: center;
+  font-variant-numeric: tabular-nums;
+}
+.post-summary > span {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+.post-summary img {
+  width: 21px;
+  height: 21px;
+}
+.delivery {
+  margin-inline-start: auto;
+  line-height: 1.5;
+  color: var(--muted);
+  font-size: 0.76rem;
+}
+.delivery:before {
+  content: '';
+  display: block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: currentColor;
+}
+.delivery[data-active='true'] {
+  color: #196043;
+}
+.delivery[data-active='false'] {
+  color: #983f29;
+}
+.post-overview .caption,
+.post-overview .notice {
+  display: block;
+  margin-top: 12px;
+}
+.post-heading {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 20px;
+  background: #153f35;
+  color: var(--paper);
+  border-radius: var(--radius);
+  overflow-wrap: anywhere;
+}
+.post-heading .post-badge {
+  flex: 0 0 49px;
+}
+.post-heading span {
+  font-size: 0.84rem;
+  color: #ffe4a6;
+}
+.post-heading h2 {
+  color: inherit;
+  margin-top: 3px;
+  font-size: 1.28rem;
+}
+.post-heading nav {
+  margin-left: auto;
+  display: flex;
+  gap: 8px 15px;
+  flex-wrap: wrap;
+  font-size: 0.85rem;
+}
+.post-heading a {
+  color: inherit;
+}
+.post-details,
+.post-placeholder {
+  align-self: start;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.post-details .bar strong {
+  font-variant-numeric: tabular-nums;
+  font-size: 1.12rem;
+}
+.post-spaces {
+  display: flex;
+  gap: 5px;
+  margin: 12px 0 9px;
+}
+.post-spaces i {
+  height: 11px;
+  border-radius: 4px;
+  background: #e7e2d3;
+  flex: 1;
+}
+.post-spaces i.inside {
+  background: #20705a;
+}
+.post-spaces i.reserved {
+  background: repeating-linear-gradient(130deg, #a36317 0 4px, #dfb36c 4px 8px);
+}
+.post-meters,
+.coin-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 0 0 16px;
+}
+.post-meters > div,
+.coin-controls > div,
+.coin-controls > label {
+  flex: 1 1 95px;
+  min-width: 0;
+}
+.post-meters dt {
+  font-size: 0.81rem;
+  font-weight: 600;
+  color: var(--muted);
+}
+.post-meters dd {
+  margin: 0;
+  font-size: 1.12rem;
+  font-weight: 700;
+}
+.post-claims {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  font-size: 0.88rem;
+}
+.post-claims:not(:empty) {
+  border-top: 1px solid var(--edge);
+  padding: 10px 0;
+}
+.post-ranks {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 7px;
+}
+.post-ranks > div {
+  display: grid;
+  text-align: center;
+  align-content: start;
+  justify-items: center;
+  gap: 2px;
+  background: #f3eedf;
+  padding: 9px 5px;
+  border-radius: 9px;
+  min-width: 0;
+}
+.post-ranks img {
+  width: 40px;
+  height: 40px;
+}
+.post-ranks small {
+  font-size: 0.78rem;
+  line-height: 1.32;
+  min-width: 0;
+  max-width: 100%;
+  hyphens: auto;
+}
+.soldier-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 270px), 1fr));
+  gap: 10px;
+  margin-top: 16px;
+}
+.post-soldier {
+  container: soldier / inline-size;
+  display: grid;
+  gap: 3px 6px;
+  align-items: center;
+  grid-template-columns: 34px minmax(0, 1fr);
+  font-weight: 650;
+  font-size: 0.81rem;
+}
+.post-soldier > :first-child {
+  width: 32px;
+  grid-row: span 2;
+  font-size: 1.5rem;
+  text-align: center;
+}
+.post-soldier select {
+  grid-column: 2;
+  /* With only regular and bold faces, 550 selects bold and clips long
+     French and Russian ranks. Keep the full label at the root font size. */
+  font-weight: 400;
+  font-size: 1rem;
+}
+/* The full French Gold rank can exceed the space beside the insignia.
+   The same narrow column occurs in a multi-column roster on desktop. */
+@container soldier (max-width: 315px) {
+  .post-soldier > :first-child {
+    grid-row: 1;
+    justify-self: center;
+    width: 24px;
+  }
+  .post-soldier select {
+    grid-column: 1/-1;
+    padding-inline: 5px;
+  }
+}
+.post-coins h2 {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+.post-coins img {
+  width: 31px;
+  height: 31px;
+}
+.coin-controls {
+  margin: 15px 0 0;
+}
+.coin-controls > div {
+  display: grid;
+  align-content: space-between;
+  gap: 5px;
+}
+.coin-controls label.post-toggle,
+.coin-controls b {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 42px;
+  font-size: 0.96rem;
+  color: var(--ink);
+}
+.post-toggle input {
+  width: 21px;
+  min-height: 21px;
+  height: 21px;
+  margin: 0;
+}
+.order-delta {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 4px;
+  flex-basis: 100%;
+  color: var(--muted);
+}
+.post-lock {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.post-lock .glyph {
+  flex: none;
+}
+.entries .edit-group div.change {
+  display: flex;
+  justify-content: space-between;
+  gap: 7px;
+  font-size: 0.88rem;
+  padding: 7px 10px;
+  flex-wrap: wrap;
+}
+@media (min-width: 1100px) {
+  .post-filters {
+    grid-template-columns: minmax(220px, 1fr) minmax(220px, 0.88fr) minmax(0, 2.4fr);
+    align-items: end;
+  }
+  .post-chips {
+    grid-column: auto;
+    align-self: center;
+    gap: 6px;
+  }
+  .post-chips button {
+    padding-inline: 11px;
+  }
+}
+@media (max-width: 940px) {
+  .military-atlas {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .post-list {
+    display: grid;
+    grid-auto-rows: max-content;
+    max-height: 314px;
+    grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr));
+    align-content: start;
+  }
+  .post-row {
+    min-height: max-content;
+  }
+}
+@media (max-width: 630px) {
+  .switch-map {
+    width: 100%;
+    display: grid;
+    grid-template-columns: 0.9fr 1.15fr;
+  }
+  .switch-map button {
+    gap: 6px;
+    flex-wrap: wrap;
+    padding: 9px 5px;
+    font-size: 0.84rem;
+  }
+  .switch-map .glyph {
+    display: none;
+  }
+  .post-filters {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 8px;
+  }
+  .post-chips button {
+    flex: auto;
+    font-size: 0.82rem;
+    padding: 9px;
+  }
+  .post-heading {
+    flex-wrap: wrap;
+    gap: 8px 10px;
+    padding: 14px;
+  }
+  .post-heading > div {
+    flex: 1 1 125px;
+  }
+  .post-heading nav {
+    margin-left: 0;
+    flex-basis: 100%;
+    justify-content: space-evenly;
+  }
+  .post-ranks {
+    grid-template-columns: repeat(auto-fit, minmax(105px, 1fr));
+  }
+  .post-row {
+    grid-template-columns: 25px 31px minmax(0, 1fr) auto;
+    column-gap: 6px;
+    padding: 9px 7px;
+  }
+  .post-row .pin {
+    width: 25px;
+    height: 25px;
+  }
+  .post-summary {
+    grid-column: 1/-1;
+  }
+  .post-filters select,
+  .post-details select {
+    font-size: 1rem;
+  }
+  .post-meters > div {
+    flex-basis: 102px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 4px;
+  }
+  .post-meters {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 4px;
+  }
+  .military-atlas .s2-map-scroll {
+    --s2-height: 220px;
+  }
+}
+.post-advice {
+  font-size: 0.87rem;
+  color: var(--muted);
+  margin: 14px 0 0;
+  line-height: 1.55;
+}
+.post-list {
+  overflow-anchor: none;
+  scroll-behavior: auto;
+}
+.post-results {
+  flex: none;
+}
+.post-summary .delivery {
+  overflow-wrap: anywhere;
+  min-width: 0;
+}
+
+.capacity-note {
+  margin-block-end: 10px;
+  padding: 9px 12px;
+  color: #564018;
+  background: #fbf3dc;
+  border-inline-start: 3px solid #bc892e;
+  border-radius: 4px;
+}

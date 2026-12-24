@@ -1,5 +1,5 @@
 import type { Point } from '../model/Point';
-import type { World } from '../model/World';
+import type { MapWorld } from './RoadMapProps';
 
 /** Shared SVG units for path fitting and the grid used to place marker labels. */
 export const frame = { width: 416, height: 240 } as const;
@@ -23,7 +23,7 @@ function column(point: Point): number {
  * @returns A projection from staggered game cells to coordinates in the SVG.
  * @example const at = makeProjection(world); const entrance = at(flag);
  */
-export function makeProjection(world: World): (point: Point) => Point {
+export function makeProjection(world: MapWorld): (point: Point) => Point {
   let left = world.width,
     right = 0,
     top = world.height,

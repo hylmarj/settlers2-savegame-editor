@@ -1,5 +1,5 @@
 import type { Point } from '../model/Point';
-import type { World } from '../model/World';
+import type { MapWorld } from './RoadMapProps';
 
 /**
  * Format a point for an SVG path. Rounding happens only after projection and
@@ -19,7 +19,7 @@ function pair(point: Point): string {
  * @param project - The same projection used to place the markers.
  * @returns One path per player with at least one road.
  */
-export function roadPaths(world: World, project: (p: Point) => Point): Map<number, string> {
+export function roadPaths(world: MapWorld, project: (p: Point) => Point): Map<number, string> {
   const paths = new Map<number, string>();
   for (const road of world.roads) {
     let path = paths.get(road.owner) ?? '';
@@ -44,7 +44,7 @@ export function roadPaths(world: World, project: (p: Point) => Point): Map<numbe
  * @param project - Shared transform from cells to drawing coordinates.
  * @returns A path per player containing one independent dot for each flag.
  */
-export function flagPaths(world: World, project: (p: Point) => Point): Map<number, string> {
+export function flagPaths(world: MapWorld, project: (p: Point) => Point): Map<number, string> {
   const paths = new Map<number, string>();
   for (const flag of world.flags) {
     const dot = 'M' + pair(project(flag)) + 'h0.01';

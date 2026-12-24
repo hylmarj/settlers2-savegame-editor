@@ -40,7 +40,7 @@ function route(code: Language | 'x-default'): string {
  * controls. A different locale has the same width and could share the same alt text.
  * @param page - Loaded guide in the local Pages preview.
  * @param code - Expected language, independently selected by the test.
- * @returns A promise resolved after all three illustrations have been verified.
+ * @returns A promise resolved after all four illustrations have been verified.
  */
 async function expectIllustrations(page: Page, code: Language): Promise<void> {
   const images = await page.locator('article img').evaluateAll((nodes) =>
@@ -51,9 +51,14 @@ async function expectIllustrations(page: Page, code: Language): Promise<void> {
   );
   const directory = new URL(code === 'en' ? '../images/' : '../../images/', page.url());
   const suffix = code === 'en' ? '.png' : `-${code}.jpg`;
-  const screens = ['welcome', 'editor', 'rttr'] as const;
+  const screens = ['welcome', 'editor', 'rttr', 'military'] as const;
   const t = dictionaries[code];
-  const alternatives = { welcome: t.start, editor: t.screenshot, rttr: guideText[code].screenshot };
+  const alternatives = {
+    military: t.posts.alt,
+    welcome: t.start,
+    editor: t.screenshot,
+    rttr: guideText[code].screenshot,
+  };
   expect(images).toEqual(
     screens.map((screen) => ({
       currentSrc: new URL(screen + suffix, directory).href,
@@ -127,6 +132,8 @@ async function expectStaticPage(page: Page, code: Language, guide: boolean): Pro
       details.minimum,
       details.owners,
       t.helpNoStorage,
+      t.helpHeadquarters,
+      t.helpGoldScope,
       details.harbor,
       details.helpers,
       details.copy,

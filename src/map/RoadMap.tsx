@@ -1,9 +1,7 @@
 import type { JSX } from 'preact';
 import { useMemo } from 'preact/hooks';
-import type { Building } from '../model/Building';
-import type { World } from '../model/World';
 import type { LabelPosition } from './LabelPosition';
-import type { RoadMapProps } from './RoadMapProps';
+import type { RoadMapProps, MapWorld, MapSite } from './RoadMapProps';
 import { compassPosition, placeLabels } from './layout';
 import { flagPaths, roadPaths } from './paths';
 import { playerColor } from './playerColor';
@@ -13,10 +11,10 @@ import { maximumZoom, useMapZoom } from './useMapZoom';
 /**
  * Prepare the network and leader lines once per world. Their geometry is
  * independent of inventory edits, the active language and magnification.
- * @param world - An immutable view ordered exactly like the inventory list.
+ * @param world - An immutable view ordered exactly like the current directory.
  * @returns A reusable SVG layer and a marker position for every building.
  */
-function drawNetwork(world: World) {
+function drawNetwork(world: MapWorld) {
   const project = makeProjection(world);
   const positions = placeLabels(world.buildings.map(project));
   const compass = compassPosition(positions);
@@ -74,16 +72,16 @@ function drawNetwork(world: World) {
 
 /**
  * Render one keyboard-operable label. The selection callback receives the
- * stable storage ID even when a gap in the file changes the displayed number.
+ * stable building ID even when a gap in the file changes the displayed number.
  * @param props - Selection, localized descriptions and navigation callback.
- * @param building - The original storage record represented by this button.
+ * @param building - The original building record represented by this button.
  * @param number - One-based ordinal shown beside this building in the list.
  * @param position - Label center and size in SVG units.
  * @returns A focusable group whose accessible name and tooltip start with the visible number.
  */
-function marker(
-  props: RoadMapProps,
-  building: Building,
+function marker<T extends MapSite>(
+  props: RoadMapProps<T>,
+  building: T,
   number: number,
   position: LabelPosition,
 ): JSX.Element {
@@ -94,7 +92,7 @@ function marker(
     <g
       class="s2-pin"
       role="button"
-      tabIndex={0}
+      tabindex={0}
       key={building.id}
       transform={`translate(${center.x} ${center.y}) scale(${scale})`}
       data-testid={`marker-${building.id}`}
@@ -165,11 +163,11 @@ function zoomButton(
 }
 
 /**
- * Display storage buildings, roads and flags from a decoded game. Layout uses
+ * Display the active buildings, roads and flags from a decoded game. Layout uses
  * the supplied list order so clicking a number always selects the matching row.
  * The SVG grows inside a fixed viewport. Reuse its contents while zooming and
  * while unrelated inventory edits leave the selection and descriptions intact.
- * @param props - World, selected storage ID, labels and navigation callback.
+ * @param props - World, selected building ID, labels and navigation callback.
  * @returns A zoomable map with a localized toolbar and individual marker buttons.
  * @example
  * ```tsx
@@ -178,11 +176,11 @@ function zoomButton(
  *   describe={nameFor} />
  * ```
  */
-export function RoadMap(props: RoadMapProps): JSX.Element {
+export function RoadMap<T extends MapSite>(props: RoadMapProps<T>): JSX.Element {
   const { world, label, selected, describe, onSelect } = props;
   const drawing = useMemo(() => drawNetwork(world), [world]);
   const active = world.buildings.findIndex((building) => building.id === selected);
-  const { viewport, scale, zoomTo } = useMapZoom(drawing.positions[active]!);
+  const { viewport, scale, zoomTo } = useMapZoom(drawing.positions[Math.max(0, active)]!);
   const pins = useMemo(
     () => (
       <g>

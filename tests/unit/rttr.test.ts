@@ -66,6 +66,47 @@ describe('Return to the Roots documents', () => {
       expect(game.world.buildings[2]?.stock.boards).toBe(20);
     },
   );
+  it.each(variants)(
+    'updates two headquarters of one human in v$version with compression $packed',
+    (options) => {
+      const { bytes, raw, locations, totals, encode } = rttrFixture({
+        ...options,
+        secondHeadquarters: true,
+      });
+      const game = openSave(bytes);
+      const changes: Change[] = [
+        { id: 4, item: 'boards', value: 8 },
+        { id: 1, item: 'boards', value: 51 },
+      ];
+      // Keep the two reserved boards in each HQ. One player total receives
+      // both deltas (+31 and -12), leaving the computer's HQ untouched.
+      const expected = Buffer.from(raw);
+      for (const [id, visual, real] of [
+        [1, 51, 49],
+        [4, 8, 6],
+      ] as const) {
+        const row = locations[id]! + 23 * 9;
+        expected.writeUInt32BE(visual, row);
+        expected.writeUInt32BE(real, row + 4);
+      }
+      expected.writeUInt32BE(219, totals[0]! + 23 * 4);
+      const copy = game.export(changes);
+      expect(Buffer.from(copy).equals(encode(expected))).toBe(true);
+      const reopened = openSave(copy);
+      expect(reopened.world.controllers?.slice(0, 2)).toEqual(['human', 'computer']);
+      expect(
+        reopened.world.buildings
+          .filter((b) => b.type === 'hq')
+          .map((b) => [b.owner, b.id, b.stock.boards]),
+      ).toEqual([
+        [0, 1, 51],
+        [0, 4, 8],
+        [1, 6, 20],
+      ]);
+      const restored = reopened.export(changes.map((change) => ({ ...change, value: 20 })));
+      expect(Buffer.from(restored).equals(bytes)).toBe(true);
+    },
+  );
   it.each([true, false])('keeps production chains consistent when enabled is %s', (addon) => {
     const game = openSave(rttrFixture({ wine: addon, leather: addon }).bytes);
     const stock = game.world.buildings[0]!.stock;

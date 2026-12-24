@@ -188,10 +188,10 @@ export function Overview({ doc }: EditorProps) {
 
 /**
  * Keep the active player and inventory visible when scrolling through goods.
- * @param props - Document with a remembered building for each player.
+ * @param props - Document with a remembered building per player and the shared change count.
  * @returns Linked native selectors and local navigation.
  */
-export function Location({ doc }: EditorProps) {
+export function Location({ doc, fieldCount }: EditorProps & { fieldCount: number }) {
   const t = useContext(Locale);
   const { index, selected } = doc;
   return (
@@ -234,7 +234,7 @@ export function Location({ doc }: EditorProps) {
           ['army', t.soldiers],
           ['goods', t.goods],
           ...(doc.edition === 'rttr' ? [['workers', inventoryLabels(t, doc.edition).workers]] : []),
-          ['review', t.changes + ' (' + count(t, doc.session.entries.length) + ')'],
+          ['review', t.changes + ' (' + count(t, fieldCount) + ')'],
         ].map(([id, label]) => (
           <a key={id} href={'#' + id}>
             {label}

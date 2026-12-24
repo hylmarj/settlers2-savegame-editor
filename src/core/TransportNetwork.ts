@@ -1,4 +1,5 @@
 import type { Flag } from '../model/Flag';
+import type { OwnedPoint } from '../model/OwnedPoint';
 import type { Point } from '../model/Point';
 import type { Road } from '../model/Road';
 import type { BinaryReader } from './BinaryReader';
@@ -52,6 +53,21 @@ export class TransportNetwork {
    */
   entrance(id: number): Flag | undefined {
     return this.byId.get(id);
+  }
+
+  /**
+   * Move northwest from a verified entrance to its building. The staggered
+   * grid shifts X on even rows, and either coordinate can wrap at an edge.
+   * @param flag - Original entrance index stored in the structure.
+   * @param owner - Current owner from the relevant storage or garrison record.
+   * @returns Owned position or undefined for a missing or inconsistent entrance.
+   */
+  buildingSite(flag: number, owner: number): OwnedPoint | undefined {
+    const entrance = this.entrance(flag);
+    if (!entrance || entrance.owner !== owner) return undefined;
+    const x = (entrance.x + this.width - (entrance.y % 2 === 0 ? 1 : 0)) % this.width;
+    const y = (entrance.y + this.height - 1) % this.height;
+    return { x, y, owner };
   }
 
   /**

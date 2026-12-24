@@ -11,6 +11,7 @@ export type SessionView = Pick<
   | 'value'
   | 'canUndo'
   | 'dirty'
+  | 'military'
   | 'entries'
   | 'preview'
   | 'entriesFor'

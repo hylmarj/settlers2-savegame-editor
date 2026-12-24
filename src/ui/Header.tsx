@@ -78,9 +78,14 @@ export function Header({
           </ol>
           <h3>{t.control}</h3>
           {[
+            t.helpHeadquarters,
+            t.helpGoldScope,
             t.helpOwner,
             t.helpRttr,
             t.helpNoStorage,
+            t.posts.help,
+            t.posts.rules,
+            t.posts.gold,
             t.helpChanges,
             t.helpCounts,
             t.helpExport,
@@ -92,6 +97,7 @@ export function Header({
             <dl>
               {[
                 [version, t.history.current],
+                ['2.0.3', t.history.storageHelp],
                 ['2.0.2', t.history.warehouseNames],
                 ['2.0.1', t.history.review],
                 ['2.0.0', t.history.dualFormat],

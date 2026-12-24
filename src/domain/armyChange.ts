@@ -1,10 +1,11 @@
+import { reserveIncrease } from './reserveIncrease';
 import type { Building } from '../model/Building';
 import type { SessionView } from './SessionView';
 import { summarizeStock } from './summarizeStock';
 
 /**
- * Compare soldiers in one player's inventories with the original save. Moving
- * soldiers between buildings or promoting them cannot increase this total.
+ * Count changes to available stock and extra HQ defenders separately.
+ * A transfer within free stock contributes zero unless it also fills a quota.
  * Each building reuses the summary already shown in the map directory.
  *
  * @param session - Current inventory drafts, including any unfinished rank.
@@ -20,7 +21,14 @@ export function armyChange(session: SessionView, buildings: readonly Building[])
   for (const building of buildings) {
     const { army, initialArmy } = summarizeStock(session, building);
     // An unfinished rank makes the total unknown. Still validate later buildings.
-    total = army === null || total === null ? null : total + (army - initialArmy);
+    if (army === null || total === null) {
+      total = null;
+      continue;
+    }
+    total += army - initialArmy;
+    if (building.hqReserve)
+      for (const { item, value } of session.entriesFor(building.id))
+        total += reserveIncrease(building, item, value);
   }
   return total;
 }

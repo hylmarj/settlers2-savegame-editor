@@ -10,6 +10,10 @@ on:
 permissions:
   contents: read
 
+env:
+  # Resolve from the checkout even when the Windows config lives in tests/webkit.
+  PLAYWRIGHT_JSON_OUTPUT_FILE: playwright-report/results.json
+
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: true
@@ -38,6 +42,10 @@ jobs:
 
       - name: Check source, test, build and generate documentation
         run: npm run check
+
+      - name: Summarize failed browser tests
+        if: failure() && hashFiles(env.PLAYWRIGHT_JSON_OUTPUT_FILE) != ''
+        run: node scripts/playwright-summary.mjs
 
       # Only synthetic Playwright fixtures run in CI. Keep diagnostics away
       # from the release assets and retain them briefly for failed runs.
@@ -81,10 +89,14 @@ jobs:
         run: npm.cmd run build
 
       - name: Run ten rounds of save selection on Windows
-        run: npm.cmd run test:webkit
+        run: npm.cmd run test:webkit -- "--reporter=list,json"
 
       - name: Check file selection and immediate drops on desktop and emulated iOS
         run: npx.cmd playwright test tests/e2e/opening.spec.ts tests/e2e/interface.spec.ts tests/e2e/rttr.spec.ts --project=webkit --project=ios
+
+      - name: Summarize failed browser tests
+        if: failure() && hashFiles(env.PLAYWRIGHT_JSON_OUTPUT_FILE) != ''
+        run: node scripts/playwright-summary.mjs
 
       - name: Save WebKit failure diagnostics
         if: failure()

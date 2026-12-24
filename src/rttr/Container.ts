@@ -41,7 +41,7 @@ function players(data: Uint8Array, portraits: boolean) {
 }
 /** Read settings that affect the layout and available inventory fields.
  * @param data - Exact game settings block.
- * @returns Economy mode and the two optional production chains.
+ * @returns Economy mode, the military rank ceiling and the two optional production chains.
  */
 function options(data: Uint8Array) {
   const r = new Cursor(data);
@@ -50,15 +50,19 @@ function options(data: Uint8Array) {
   r.skip(5);
   const size = r.int();
   const active = new Set<number>();
+  let maxRank = 4;
   for (let i = 0; i < size; i++) {
     const id = r.int();
-    if (r.int()) active.add(id);
+    const value = r.int();
+    if (value) active.add(id);
+    if (id === 0x00900000) maxRank = 4 - value;
   }
   r.finish();
-  return { economy, wine: active.has(0x1000000), leather: active.has(0x1000001) };
+  return { economy, maxRank, wine: active.has(0x1000000), leather: active.has(0x1000001) };
 }
 /** A version 4 SAV envelope. The header stays opaque to the writer. */
 export class Container {
+  readonly frame: number;
   readonly slots;
   readonly options;
   readonly raw: Uint8Array;
@@ -78,7 +82,7 @@ export class Container {
     const names = r.int();
     requireData(names <= 8);
     for (let i = 0; i < names; i++) r.skip(r.byte());
-    r.skip(4);
+    this.frame = r.int();
     this.slots = players(r.take(r.int()), minor === 1);
     this.options = options(r.take(r.int()));
     const marker = r.int();
@@ -101,15 +105,16 @@ export class Container {
     r.finish();
   }
   /** Preserve the exact header and the input compression mode.
-   * @param raw - Validated snapshot of unchanged length.
+   * @param raw - Validated snapshot, including any new figures and events.
    * @returns A newly allocated SAV file.
    */
   encode(raw: Uint8Array) {
     const data = this.compressed ? compress(raw) : raw;
     const output = new Uint8Array(this.prefix.length + data.length);
     output.set(this.prefix);
-    if (this.compressed)
-      new DataView(output.buffer).setUint32(this.prefix.length - 4, data.length, true);
+    const view = new DataView(output.buffer);
+    view.setUint32(this.prefix.length - 4, data.length, true);
+    if (this.compressed) view.setUint32(this.prefix.length - 8, raw.length, true);
     output.set(data, this.prefix.length);
     return output;
   }

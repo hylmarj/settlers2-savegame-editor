@@ -34,16 +34,40 @@ Dla pliku `Island.sav` edytor proponuje nazwę `Island-edited.sav`. Zachowaj oba
 
 Po wznowieniu gry RttR 0.9.5 stopniowo zwiększa lub zmniejsza liczbę osadników w każdym magazynie do 100.
 
+W obu grach gracz może mieć kilka kwater głównych. Każda ma własny numer i zapasy. Sprawdź gracza i współrzędne. Pobierz wszystkie zmiany w jednym pliku.
+
+## Budynki wojskowe
+
+Na początku widzisz magazyny. Przejdź do budynków wojskowych i filtruj mapę według gracza, typu lub stanu budynku. Liczba wolnych miejsc uwzględnia rezerwacje. Obie mapy mają wspólną historię zmian. Wszystkie zmiany pobierzesz w jednym pliku.
+
+W Gold zostaw co najmniej jednego żołnierza w każdym obsadzonym budynku. Wyłączenie dostaw anuluje zamówienia na niewysłane monety. Monety w drodze nadal dotrą do celu.
+
+Niektóre opcje są zablokowane ze względu na zamówienia, stan żołnierzy lub zdarzenia w grze. Po wczytaniu gry część załogi może wrócić do magazynu zgodnie z ustawieniami wojska.
+
+W RttR w obsadzonym budynku musi zostać co najmniej jeden żołnierz. Możesz zmieniać tylko zdrowych żołnierzy bez przydzielonych zadań. Zamówiona moneta zajmuje miejsce i blokuje przełącznik dostaw aż do przybycia.
+
+**Pojemność wieży strażniczej.** W obu grach wieża mieści 6 żołnierzy i 4 monety. Jeśli dwa miejsca są zarezerwowane, a jedna moneta jest w drodze, w samej wieży może być najwyżej 4 żołnierzy (4/6) i 3 monety (3/4). Bez rezerwacji i zamówień limity wynoszą 6/6 i 4/4. Niektóre ustawienia mogą nadal być zablokowane.
+
+![Twierdza z dwoma żołnierzami i trzema monetami w RttR.](images/military-pl.jpg)
+
 ## Gold Edition dla DOS 1.51 (.DAT)
+
+W Gold edytor zmienia zapasy wybranego budynku bez ponownego przeliczania wszystkich zbiorczych statystyk gracza.
 
 1. Zapisz grę, zamknij ją i skopiuj cały folder `SAVE` w bezpieczne miejsce.
 2. Kliknij **Otwórz zapis**. Pierwszemu miejscu na liście zapisów odpowiada plik `TRANS900.DAT`, drugiemu `TRANS901.DAT`. Możesz też wybrać **Otwórz folder**, wskazać `SAVE` i wybrać zapis z listy.
 3. Kliknij numer budynku na mapie lub wybierz go z listy. Sprawdź właściciela i współrzędne. Edytor oznacza pierwszego gracza jako **Ty**, a pozostałych jako przeciwników. Nie uwzględnia sojuszy. Kolory graczy mogą różnić się od tych w grze.
-4. Wpisz nowe wartości. Dla każdego rodzaju towaru możesz podać od 0 do 30 000 sztuk, a dla każdego stopnia od 0 do 9999 żołnierzy. Wpisuj liczby całkowite bez spacji. Możesz przejść do następnego magazynu i zmienić zapasy również tam.
+4. Wpisz nowe wartości. W każdym magazynie dla każdego rodzaju towaru możesz podać od 0 do 30 000 sztuk, a dla każdego stopnia od 0 do 9999 żołnierzy. Wpisuj liczby całkowite bez spacji. Możesz przejść do następnego magazynu i zmienić zapasy również tam.
 5. W sekcji **Zmiany** rozwiń listę budynków i sprawdź, co zmieni się u każdego gracza. Przycisk **Przejdź do pierwszego błędu** przenosi do odpowiedniego pola nawet wtedy, gdy grupa jest zwinięta. Potwierdź, że masz kopię zapasową całego folderu SAVE, i kliknij **Pobierz**.
 6. Sprawdź, czy plik jest w folderze pobranych plików. Dopiero wtedy kliknij **Potwierdź pobranie**. Jeśli pliku brakuje, wybierz **Pobierz ponownie**. Gdy ponowne pobranie się nie uda, edytor wyświetli błąd. Wcześniejsze potwierdzenie nadal dotyczy tej samej zawartości. Po kolejnej zmianie pobierz nową kopię i potwierdź jej pobranie.
 7. Porównaj **Plik źródłowy** z polem **Nazwa pliku dla DOS**. Pliki `TRANS901(1).DAT` i `TRANS901.DAT` mogą zawierać różne zapisy. Użyj nazwy z drugiego pola. Usuń dodatkowy numer, np. `(2)`, jeśli dopisała go przeglądarka.
 8. W roboczym folderze `SAVE` zastąp tylko odpowiedni plik TRANS. Pozostałe pliki muszą pochodzić z tego samego zapisu. W grze naciśnij F1 i wczytaj ten sam zapis. Jeśli coś się nie zgadza, zamknij grę i przywróć cały folder z kopii zapasowej.
+
+### Dostępni żołnierze i obrońcy sztabu
+
+W Gold na drugiej stronie księgi w sztabie sprawdzisz liczbę dostępnych żołnierzy, a na trzeciej rezerwę. Gdy zmienisz liczbę żołnierzy danego stopnia na wartość dodatnią, edytor uzupełni też rezerwę tego stopnia do poziomu ustalonego w grze. Jeśli brakuje jednego obrońcy i wpiszesz 100, do dyspozycji będziesz mieć 100 żołnierzy, a w rezerwie jednego obrońcę więcej. Jeśli wpiszesz 0 albo nie zmienisz wartości w polu, rezerwa pozostanie bez zmian.
+
+W sekcji **Zmiany** zobaczysz dodatkowych obrońców osobno. Wliczają się do przyrostu armii gracza. Ostrzeżenie dla pojedynczego budynku uwzględnia pięć pól z liczbą żołnierzy. Po wznowieniu gry żołnierze mogą wyruszyć do innych budynków.
 
 ### Jak sprawdzić wynik w grze
 
@@ -55,9 +79,7 @@ Wczytaj każdą kopię osobno klawiszem F1. Sprawdź magazyn, sztab i zapasy prz
 
 ## Kiedy pojawia się ostrzeżenie o wielkości armii
 
-Edytujesz liczbę żołnierzy w budynkach. Jednostki w terenie pozostają bez zmian. Po wczytaniu zapisu gra może przenieść część żołnierzy do rezerwy sztabu. W księdze w sztabie sprawdzisz liczbę ludzi na drugiej stronie, a rezerwę na trzeciej.
-
-- **W jednym budynku** ostrzeżenie pojawia się, gdy łączna liczba żołnierzy wzrosła w porównaniu z oryginałem i po zmianie przekracza 1000. Zmiana z 990 na 1001 wywoła ostrzeżenie. Zmiana z 1200 na 1100 go nie wywoła.
+- **W jednym magazynie, sztabie lub porcie** ostrzeżenie pojawia się, gdy łączna liczba żołnierzy wzrosła w porównaniu z oryginałem i po zmianie przekracza 1000. Zmiana z 990 na 1001 wywoła ostrzeżenie. Zmiana z 1200 na 1100 go nie wywoła.
 - **U jednego gracza** edytor sumuje przyrosty i ubytki we wszystkich jego budynkach. Ostrzeżenie **Przyrost armii > 1000** pojawia się tylko wtedy, gdy łączny przyrost przekracza 1000. Dodanie po 600 żołnierzy w dwóch magazynach daje **+1200**. Przeniesienie 600 żołnierzy między magazynami tego samego gracza daje zero, więc wiersz się nie pojawi. Jeśli liczba żołnierzy któregoś stopnia jest błędna, zamiast wyniku zobaczysz **Popraw**.
 
 Ostrzeżenie o przyroście armii widać w nagłówku sekcji **Zmiany** i na przycisku pobierania. Szczegóły dla każdego gracza znajdziesz na liście zmian. Ostrzeżenie nie blokuje pobrania. Próg 1000 służy wyłącznie jako wskazówka. Nie wiadomo, przy jakiej liczbie jednostek gra może przestać działać stabilnie.
@@ -68,7 +90,7 @@ Ostrzeżenie o przyroście armii widać w nagłówku sekcji **Zmiany** i na przy
 - Za przyciskami powiększenia mapy klawisz Tab prowadzi do przycisku **Przejdź do zapasów**. Naciśnij Enter, aby przejść do pierwszego stopnia wojskowego, albo ponownie Tab, aby przejść do mapy.
 - **Cofnij** odwraca ostatnią zmianę nawet po wybraniu innego gracza. Skrót Ctrl+Z w polu tekstowym korzysta z historii przeglądarki. Po zmianie budynku edytor wyświetla nowe pola.
 - **Przywróć stan początkowy** działa tylko w wybranym budynku. Tę operację też można cofnąć.
-- W sekcji **Edycja grupowa** operacja **Ustaw** zastępuje wartości, a **Dodaj** zwiększa każdą o wpisaną liczbę. Dodanie po 10 żołnierzy każdego z pięciu stopni daje łącznie 50. Po dodaniu edytor pokaże budynek i sumy przed zmianą i po niej, a pole liczby zostanie wyczyszczone. Jeśli edytor odrzuci zmianę, wpisana liczba pozostanie w polu do poprawy.
+- W sekcji **Edycja grupowa** operacja **Ustaw** zastępuje wartości, a **Dodaj** zwiększa każdą o wpisaną liczbę. Dodanie po 10 żołnierzy każdego z pięciu stopni daje 50 dostępnych żołnierzy więcej. W Gold mogą też przybyć dodatkowi obrońcy sztabu. Po dodaniu edytor pokaże budynek i sumy przed zmianą i po niej, a pole liczby zostanie wyczyszczone. Jeśli edytor odrzuci zmianę, wpisana liczba pozostanie w polu do poprawy.
 - Mapę możesz powiększyć do 400%. Przesuwaj ją palcem lub strzałkami, gdy jest aktywna. Po obróceniu ekranu lub zmianie języka wybrany budynek pozostanie widoczny na liście.
 - Dopóki nie potwierdzisz pobrania, edytor zapyta, czy odrzucić zmiany, gdy zamkniesz zapis lub otworzysz inny. Przy zamykaniu karty o wyświetleniu ostrzeżenia decyduje przeglądarka.
 

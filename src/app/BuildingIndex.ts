@@ -107,15 +107,18 @@ export class BuildingIndex {
   }
 
   /**
-   * Distinguish stores and harbors with independent counts per player.
+   * Distinguish buildings of each type per player. A single headquarters
+   * keeps its familiar unnumbered title. As headquarters sort first within
+   * an owner group, the second row tells us whether to number every HQ.
    * @param id - Stable storage record number.
    * @param t - Active translation catalog.
    * @returns A localized building name, such as Warehouse 2.
    * @throws RangeError for a missing or inactive storage record.
    */
   title(id: number, t: Dictionary): string {
-    const { type } = this.get(id);
-    return type === 'hq' ? t.hq : t[type] + ' ' + this.ordinals.get(id);
+    const { type, owner } = this.get(id);
+    if (type === 'hq' && this.forOwner(owner)[1]?.type !== 'hq') return t.hq;
+    return t[type] + ' ' + this.ordinals.get(id);
   }
 
   /**

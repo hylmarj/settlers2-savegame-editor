@@ -1,3 +1,4 @@
+import type { Building } from '../model/Building';
 import type { EditableSave } from '../core/EditableSave';
 import type { Entry } from '../domain/Entry';
 
@@ -5,8 +6,8 @@ import type { Entry } from '../domain/Entry';
 export interface EditGroupProps {
   /** Detected format determines which product names to display. */
   readonly edition: EditableSave['edition'];
-  /** Stable storage address. */
-  readonly id: number;
+  /** Original stock and guard settings for this group. */
+  readonly building: Building;
   /** Localized owner, building and position. */
   readonly label: string;
   /** Changes from a single immutable inventory draft. */

@@ -870,3 +870,8 @@
   grid-column: 4;
   grid-row: 1;
 }
+.entries .entry-reserve {
+  grid-column: 1 / -1;
+  color: #325b52;
+  overflow-wrap: anywhere;
+}

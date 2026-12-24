@@ -17,7 +17,7 @@ import { pathToFileURL } from 'node:url';
  * replacing an image without changing its filename will fail the test.
  * @param {import('playwright').Page} page Packaged editor opened from disk.
  * @param {string} language Code from the language picker.
- * @param {'editor'|'welcome'|'rttr'} screen Name of the illustrated step.
+ * @param {'editor'|'welcome'|'rttr'|'military'} screen Name of the illustrated step.
  * @returns {Promise<string>} SHA-256 digest of the bytes committed with the guide.
  */
 async function capture(page, language, screen) {
@@ -25,12 +25,20 @@ async function capture(page, language, screen) {
   assert.equal(await page.locator('html').getAttribute('lang'), language);
   assert.equal(await page.getByTestId('language').inputValue(), language);
   const label =
-    screen === 'welcome' ? page.getByTestId('demo') : page.locator('label[for="boards"]');
+    screen === 'military'
+      ? page.locator('.post-heading h2')
+      : screen === 'welcome'
+        ? page.getByTestId('demo')
+        : page.locator('label[for="boards"]');
   await label.waitFor({ state: 'visible' });
   // A harbor and a DOS headquarters can use different names in one language.
   const boards =
     screen === 'rttr' ? (rttrItemOverrides[language].boards ?? t.items.boards) : t.items.boards;
-  assert.equal((await label.innerText()).trim(), screen === 'welcome' ? t.example : boards);
+  if (screen === 'military') {
+    assert.ok((await label.innerText()).startsWith(t.posts.fortress));
+    assert.equal(await page.getByTestId('post-coins').inputValue(), '3');
+    assert.equal(await page.getByTestId('post-total').innerText(), '2 / 9');
+  } else assert.equal((await label.innerText()).trim(), screen === 'welcome' ? t.example : boards);
   await page.evaluate(() => Promise.all(Array.from(document.images, (image) => image.decode())));
   const clip = screen === 'rttr' ? await frameHarbor(page, language) : undefined;
   if (!clip) await page.evaluate(() => scrollTo(0, 0));
@@ -153,6 +161,23 @@ try {
     await harbor.getByTestId('language').selectOption(language);
     await harbor.locator(`main[lang="${language}"]`).waitFor();
     captures[language].rttr = await capture(harbor, language, 'rttr');
+  }
+  await harbor.close();
+  const post = await openEditor(browser);
+  const { module } = await runnerImport('./tests/fixtures/rttrMilitary.ts', { configFile: false });
+  await post.getByTestId('file').setInputFiles({
+    name: 'Frontier.sav',
+    mimeType: 'application/octet-stream',
+    buffer: module.militaryFixture({ packed: false }).bytes,
+  });
+  await post.getByTestId('mode-military').click();
+  await post.getByTestId('post-24').click();
+  await post.getByTestId('post-add').selectOption('2');
+  await post.getByTestId('post-coins').selectOption('3');
+  for (const language of languages) {
+    await post.getByTestId('language').selectOption(language);
+    await post.locator(`main[lang="${language}"]`).waitFor();
+    captures[language].military = await capture(post, language, 'military');
   }
   await writeFile('docs/images/captures.json', JSON.stringify(captures, null, 2) + '\n');
 } finally {

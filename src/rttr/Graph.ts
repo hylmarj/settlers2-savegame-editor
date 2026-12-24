@@ -1,3 +1,4 @@
+import type { MilitaryRecord, SoldierRecord } from './MilitaryRecord';
 import { type Cursor, requireData } from './Cursor';
 import { readBuilding } from './buildings';
 import { readNode } from './nodes';
@@ -11,9 +12,12 @@ import type { Flag } from '../model/Flag';
  */
 export class Graph implements GraphPort {
   readonly records = new Map<number, StorageRecord>();
+  readonly posts = new Map<number, MilitaryRecord>();
+  readonly soldiers = new Map<number, SoldierRecord>();
   readonly flags: Flag[] = [];
   private readonly objects = new Map<number, number>();
-  private readonly timers = new Set<number>();
+  readonly timerReferences = new Map<number, number>();
+  highestTimer = 0;
   private depth = 0;
   /** Bind the reference tables to a single map.
    * @param r - Reader positioned at the start of the map grid.
@@ -32,31 +36,46 @@ export class Graph implements GraphPort {
    * @returns Game object ID, or zero when absent.
    */
   object(expected?: number): number {
+    const start = this.r.position;
     const id = this.r.int();
     if (!id) return 0;
     const known = this.objects.get(id);
-    if (known !== undefined) {
-      requireData(
-        expected === undefined ||
-          known === expected ||
-          (expected === 5 && (known === 6 || known === 70)),
-      );
-      return id;
-    }
+    if (known !== undefined) return this.reference(id, known, expected);
     const kind = expected ?? this.r.word();
     requireData(id <= this.lastId && kind >= 2 && kind <= (this.modern ? 73 : 65));
     requireData(++this.depth <= 512);
     this.objects.set(id, kind);
     if (kind <= 8 || kind === 46 || kind === 70) this.roadNode(kind, id);
-    else readNode(this, kind);
+    else {
+      const info = readNode(this, kind);
+      if (info) this.soldiers.set(id, { ...info, start, end: this.r.position + 2, shared: false });
+    }
     this.depth--;
     requireData(this.r.word() === ((65535 ^ kind ^ id) & 65535));
+    return id;
+  }
+  /** Check a backlink without consuming a second definition. Production
+   * registers also accept shipyards and temples through their base type.
+   * Any later link protects a resident from removal or reassignment.
+   * @param id - Instance number already seen in the graph.
+   * @param known - Concrete type at the first definition.
+   * @param expected - Type required by the referring field, if any.
+   * @returns The same object ID after checking the type.
+   */
+  private reference(id: number, known: number, expected?: number) {
+    requireData(
+      expected === undefined ||
+        known === expected ||
+        (expected === 5 && (known === 6 || known === 70)),
+    );
+    const soldier = this.soldiers.get(id);
+    if (soldier) soldier.shared = true;
     return id;
   }
   /** Traverse one flag or building, including access roads that introduce other objects.
    * @param kind - Wire type of the current node.
    * @param id - ID registered before following the first outgoing edge.
-   * @returns Nothing. Only verified storage definitions enter the patch index.
+   * @returns Nothing. Finished posts and storage buildings enter separate indexes.
    */
   private roadNode(kind: number, id: number) {
     const { r } = this;
@@ -70,7 +89,7 @@ export class Graph implements GraphPort {
       this.flags.push(Object.freeze(point));
       return;
     }
-    const record = readBuilding(this, kind, id, point, this.keys);
+    const record = readBuilding(this, kind, id, point, this.keys, this.posts);
     if (record) this.records.set(id, record);
   }
   /** Consume one timer and check its ID-dependent trailer.
@@ -78,8 +97,11 @@ export class Graph implements GraphPort {
    */
   event() {
     const id = this.r.int();
-    if (!id || this.timers.has(id)) return;
-    this.timers.add(id);
+    if (!id) return;
+    const references = (this.timerReferences.get(id) ?? 0) + 1;
+    this.timerReferences.set(id, references);
+    if (references > 1) return;
+    this.highestTimer = Math.max(this.highestTimer, id);
     this.object();
     this.r.skip(12);
     requireData(this.r.word() === ((65535 ^ id) & 65535));
@@ -100,7 +122,7 @@ export class Graph implements GraphPort {
    * @returns Nothing. Disagreement invalidates every candidate address.
    */
   verify(objects: number, events: number) {
-    requireData(this.objects.size + 1 === objects && this.timers.size === events);
+    requireData(this.objects.size + 1 === objects && this.timerReferences.size === events);
     this.r.finish();
   }
 }

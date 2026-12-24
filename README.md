@@ -2,18 +2,18 @@
 
 **[Open the editor in your browser](https://hylmarj.github.io/settlers2-savegame-editor/)** · [Download the latest offline version](https://github.com/hylmarj/settlers2-savegame-editor/releases/latest)
 
-Open a save from **The Settlers II Gold Edition (DOS 1.51)** or **Return to the Roots (RttR)**. Choose a player and a headquarters, warehouse or harbor on the road map. Edit stock, compare the changes and download a copy. Both formats use the same controls. The original file stays on your device.
+Open a save from **The Settlers II Gold Edition (DOS 1.51)** or **Return to the Roots (RttR)**. Start on the storage map or switch to **Military buildings** to edit garrisons, ranks, coins and deliveries. Review changes from both views and download one copy. Your save stays on your device.
 
-| Game | Open | Edit | Download |
-| --- | --- | --- | --- |
-| Gold Edition | `TRANS900.DAT` or the matching slot | 31 goods and five soldier ranks | Canonical DOS inventory file |
-| Return to the Roots | `.sav` with snapshot version 9, 14 or 15 | The same goods and ranks, civilian professions and active production chains | One SAV with its original compression mode |
+| Game | Open | Storage | Military buildings | Download |
+| --- | --- | --- | --- | --- |
+| Gold Edition | `TRANS900.DAT` or the matching slot | 31 goods and five soldier ranks | Coins, deliveries and all five ranks at established posts, subject to reservations | Canonical DOS inventory file |
+| Return to the Roots | `.sav` with snapshot version 9, 14 or 15 | The same goods and ranks, civilian professions and active production chains | Coins, deliveries, soldier counts and ranks where the game state permits | One SAV with its original compression mode |
 
 **Back up your entire SAVE folder before editing.** To try the editor without a save, select **Try an example**. Downloads are disabled in the example.
 
 ## Choose a language
 
-Every guide shows the welcome screen, a Gold headquarters and an RttR harbor in the selected language. Changing languages keeps your selected building, draft quantities and undo history.
+Every guide shows the welcome screen, a Gold headquarters, an RttR harbor and the military map in the selected language. Changing languages keeps your selected building, draft quantities and undo history.
 
 | Open the editor | Illustrated guide on the web | Illustrated guide on GitHub |
 | --- | --- | --- |
@@ -38,6 +38,36 @@ GitHub also lists source archives. Their development page needs Vite. To build a
 
 ## Edit a saved game
 
+### Edit more than one headquarters
+
+If a player has several headquarters, the **Storage** map and list number them separately for that player. For example, choose **Headquarters 1**, change the boards, then choose **Headquarters 2** and change the coins. Check both coordinates in the review and download once. Each building keeps its own inventory. A player with one headquarters still sees **Headquarters**.
+
+This also works for headquarters added with the in-game cheat in Gold 1.51 and in RttR builds that support it. Save the game after placing the new headquarters. The editor only changes buildings that already exist in the file.
+
+In Gold, a storage edit changes the inventory of the selected building. The editor does not recalculate every player statistic from local stock.
+
+### Find a garrison
+
+The editor opens in **Storage** with headquarters, warehouses and harbors. Select **Military buildings** above the map to see only completed posts. Choose a player or building type, then combine **Free places**, **No coins**, **Deliveries off** and **Edited**. The map and list show the same results. Select a marker or row to check the owner and coordinates.
+
+| Building | Soldier capacity in both games | Coin capacity in both games |
+| --- | ---: | ---: |
+| Barracks | 2 | 1 |
+| Guardhouse | 3 | 2 |
+| Watchtower | 6 | 4 |
+| Fortress | 9 | 6 |
+
+A fortress with five soldiers inside and three places reserved has **one free place**. A guardhouse with one coin on order can hold **one more coin**. A watchtower with two reserved places and one dispatched coin can hold four soldiers and three coins on site. Without those claims, it can hold six soldiers and four coins. **No coins** checks physical stock, so it can also find a building waiting for delivery.
+
+- **RttR**. Use **Coin deliveries** to permit or block new shipments. An outstanding coin order locks this switch. A quiet garrison may also allow changes to individual ranks, **Add soldier** or **Remove soldier**. Keep at least one resident. Reinforcements, missions, combat, armor and player settings can limit the choices. Check the copy before advancing the game. The simulation may then move troops or spend coins on promotions.
+- **Gold**. Select a soldier to change rank or remove them. Use **Add soldier** for a free place. Leave at least one resident. Set the coin count or turn deliveries off to withdraw requests still waiting for dispatch. Coins on the road still arrive. Requests routed through a harbor can lock the switch. New or transitioning posts can be viewed while the game completes their occupation. Once play resumes, the game can promote soldiers and return excess troops to storage.
+
+If a Gold military record cannot be verified, a warning appears above the filters. The count covers only verified buildings. If the table is unreliable, the editor hides the count and keeps verified storage available. A verified empty map shows **0 / 0**. If filters hide every building, use **Clear filters**.
+
+A change can move a building out of a filter. The details stay on the building you edited. Use **Clear filters** to see it on the map again. **Restore building** removes only that post's edits. Undo follows the order of your actions across both views. The review includes changes hidden by filters.
+
+![Military buildings with a separate map and garrison details](docs/images/military.png)
+
 ### Return to the Roots
 
 1. Save, quit and back up your original. Open or drop the `.sav` file. The file banner should say **Return to the Roots**. A folder can contain both DOS and RttR files.
@@ -55,7 +85,7 @@ The supported layouts are the stable 0.9.5 snapshot (9), snapshot 14 and the [ae
 1. Save in a free slot, quit the game and **copy the entire SAVE directory** to a safe place.
 2. Select **Open save** and choose `TRANS900.DAT` for slot 1, `TRANS901.DAT` for slot 2, and so on. Alternatively, open or drop the SAVE directory and choose a slot. If the browser cannot select folders, open a single file. Do the same when two copies have identical names, sizes and modification times. The editor keeps those copies out of the list.
 3. Pick a numbered building on the map or in the list. Player 1 is labeled **You** by convention. The other player numbers are labeled **Opponent**. Check the owner and coordinates before making changes. With a keyboard, use **Skip to inventory** after the zoom buttons to bypass the map and building list.
-4. Type a count or apply a bulk operation. **Set** replaces each value in the selected group. **Add** increases each value by the specified amount. Adding 10 to all five ranks adds 50 soldiers. After **Add**, check the building and totals in the confirmation. The amount clears on success. A rejected operation leaves the amount in place for correction.
+4. In Storage, type a count or apply a bulk operation. **Set** replaces each value in the selected group. **Add** increases each value by the specified amount. Adding 10 to all five ranks adds 50 to available stock. Check the review for any extra HQ defenders in Gold. After **Add**, check the building and totals in the confirmation. The amount clears on success. A rejected operation leaves the amount in place for correction. To change deployed units inside a post, switch to [Military buildings](#find-a-garrison).
 5. Check the number of affected players and buildings. **Net change in soldiers** totals all your rank edits separately for each player. Expand an inventory in **Changes** and select a row to revisit its field. Use **Go to first invalid quantity** to find an error even in a collapsed group. **Undo** follows the last 100 actions across all players. **Restore original quantities** resets just the selected inventory.
 6. Confirm your backup and download the copy. Look in your downloads before selecting **Confirm download**. If the file is missing, choose **Download again**. If a retry fails, the error concerns that attempt. A receipt you already confirmed still covers the same contents. A different set of edits requires a fresh download and confirmation.
 7. Compare **Source file** with **DOS filename**. A file such as `TRANS901(1).DAT` may be a different save from `TRANS901.DAT`. Replace only the matching TRANS in the working SAVE directory. Use the exact **DOS filename** from the panel, even if your browser added a number such as `(2)`. Keep all companion files from the same save together.
@@ -63,21 +93,23 @@ The supported layouts are the stable 0.9.5 snapshot (9), snapshot 14 and the [ae
 
 An in-game check of version 1.1.3 confirmed edits at headquarters and additional warehouses. The automated tests compare exported bytes. Saving to a different slot and loading that slot again is a separate [in-game check](docs/verification.md#manual-acceptance-still-required).
 
-### What can change
+### Storage limits
 
-| Inventory | Per field and building |
+| Storage inventory | Per field and storage building |
 | --- | --- |
 | 31 goods, including tools, equipment and boats | 0 to 30,000 |
 | Five military ranks, from private to general | 0 to 9,999 |
 | RttR civilian professions and pack donkeys | 0 to 30,000 |
 | RttR grapes, wine, hides, leather and armor when enabled | 0 to 30,000 |
-| Gold workers, independent reserves, deployed units, expedition cargo and storage policies | Preserved |
+| Gold civilian workers, HQ reserve targets, active missions, expedition cargo and storage policies | Preserved |
 
-These limits apply to new edits. In RttR, use the displayed minimum when it exceeds zero. You can keep an original amount above the upper limit. The game has its own population constraints. Start small and keep your backup. The headquarters may move some soldiers into its reserve after loading.
+These limits apply to new edits. In RttR, use the displayed minimum when it exceeds zero. You can keep an original amount above the upper limit. The game has its own population constraints. Start small and keep your backup.
+
+**Gold headquarters.** The field sets the soldiers available for dispatch. Each rank also has a defence reserve. If you change a rank to 100 and its reserve has zero of one, the copy contains 100 available soldiers and one defender. The editor shows the extra defender separately and includes it in the player total in the review. A zero or unchanged value leaves that reserve alone. In the game, compare pages two and three of the HQ book before resuming play. A soldier sent to a post will leave available stock.
 
 A building shows an army warning when its new soldier count exceeds both its original count and 1,000. Going from 990 to 1,010 triggers it. Going from 1,200 to 1,100 does not. The review also warns when the net increase for one player exceeds 1,000 across all buildings. For example, adding 600 soldiers to each of two empty warehouses gives **+1,200**. Moving 600 between warehouses of the same player leaves the net count unchanged. Look for **Army growth > 1,000** at the top of **Changes**. The download button repeats the warning so you can still see it after scrolling past the heading. Scroll inside the review to find the affected players. The advisory leaves the download available. The threshold is a precaution built into the editor. The game has not been tested with these population sizes.
 
-The road map helps locate headquarters, warehouses and harbors. Zoom up to 400% and pan the map by touch, by scrolling or with the arrow keys while the viewport is focused. Marker colors identify the players in the editor. They may differ in the game. Each marker has an accessible name with its number, owner and coordinates. Each quantity field describes its original value, preceded by any active error. In Gold, a broken or ambiguous link between an inventory, building and flag excludes that record from editing. Each export starts from the original bytes. The writer reads the new file back and checks the planned changes against the decoded bytes before requesting a download.
+The road map shows the buildings in the selected view. Zoom up to 400% and pan the map by touch, by scrolling or with the arrow keys while the viewport is focused. Marker colors identify the players in the editor. They may differ in the game. Each marker has an accessible name with its number, owner and coordinates. Each quantity field describes its original value, preceded by any active error. In Gold, a broken or ambiguous link between an inventory, building and flag excludes that record from editing. Each export starts from the original bytes. The writer reads the new file back and checks the planned changes against the decoded bytes before requesting a download.
 
 <details>
 <summary>View the inventory and change list</summary>
@@ -88,7 +120,7 @@ The road map helps locate headquarters, warehouses and harbors. Zoom up to 400% 
 
 ## Work in VS Code
 
-[Contributor guide](docs/architecture.md) · [Gold format](docs/savegame-format.md) · [RttR format](docs/rttr-format.md) · [Test and risk checks](docs/risk.md) · [Version history](docs/changelog.html)
+[Contributor guide](docs/architecture.md) · [Gold format](docs/savegame-format.md) · [Gold garrisons](docs/gold-military.md) · [RttR format](docs/rttr-format.md) · [RttR garrisons](docs/rttr-military.md) · [Native engine checks](docs/native-military/README.md) · [Test and risk checks](docs/risk.md) · [Version history](docs/changelog.html)
 
 Use Node.js 24 with npm. Unpack the source, then open the folder that contains `package.json` in VS Code. In the integrated terminal run the following command once.
 
@@ -112,6 +144,7 @@ npm run check
 | `npm test` | Jest unit tests and component interactions |
 | `npm run coverage` | HTML report at `coverage/lcov-report/index.html` plus JSON and LCOV |
 | `npm run risk` | Runs fresh coverage and writes scores to `coverage/crap.json` |
+| `npm run test:rosters` | Check 10,148 garrison round trips across Gold and three RttR layouts |
 | `npm run test:pages` | Check release tags, main push results and the HTML digest before publishing |
 | `npm run test:risk` | Isolated checks for the scoring and failure rules |
 | `npm run test:e2e` | Production build followed by Playwright |
@@ -121,7 +154,23 @@ npm run check
 | `npm run docs` | JSDoc checks and TypeDoc reference at `docs/api/index.html` |
 | `npm run build` | Type check, standalone HTML in `dist` and the multilingual Pages site in `dist/site` |
 | `npm run preview` | Serve the generated site locally after a build |
-| `npm run check` | Formatting, lint, coverage, risk, build, documentation and browser tests |
+| `npm run check` | Formatting, lint, coverage, risk, roster round trips, build, documentation and browser tests |
+
+#### Check military buildings
+
+Start with the independent DOS and RttR byte fixtures. Run the browser checks against a fresh build. The [verification notes](docs/verification.md) separate codec checks from game-engine acceptance.
+
+```sh
+npm test -- 'goldMilitary|goldHeadquarters|goldReserve|reserve.test|watchtowerLimits|rttrMilitary'
+npm run build
+npx playwright test -g "@military" --workers=1
+```
+
+To check the two rank selectors at 320 and 1,100 CSS pixels on all five profiles, run the following command after building. The test compares the native width of the selected text and controls with the available space. On Linux, use a font family with regular and bold faces such as DejaVu Sans to exercise the wider fallback.
+
+```sh
+npx playwright test tests/e2e/military.spec.ts -g "keeps the Gold rank names|shows long filter names"
+```
 
 #### Check a translation
 
@@ -164,20 +213,22 @@ npx playwright test tests/e2e/interface.spec.ts -g "keeps both screens usable at
 npx playwright test -g "army warning outside|army advisory and download|skips all 200|indistinguishable|one millisecond separates|finishes the offline folder picker|uses the selected slot"
 ```
 
+When a browser test fails in Actions, open the run summary and look for **Playwright failures**. If the runner produced a JSON report, the summary lists up to 25 failures with the profile, test, source location and first error. A crash before the report is written can leave only the job log.
+
 Failed runs of the full suite keep screenshots, traces and error descriptions under `test-results/`. Open a trace with `npx playwright show-trace path/to/trace.zip`. GitHub Actions retains these diagnostics for seven days on failed runs. Run only the synthetic fixtures in public CI.
 
 Browser tests use synthetic save records with independently specified byte positions. All scenarios run in Chromium, Firefox, WebKit and the Pixel 7 and iPhone 13 profiles. The suite exercises both the local preview and direct offline downloads. Phone profiles simulate browser behavior. Physical device and in-game acceptance are separate checks.
 
 ## Publish a release and update GitHub Pages
 
-A release gives players the offline HTML file. The **Publish Pages** workflow updates the website in a separate step. For version 2.0.3, use the same commit, tag and asset throughout.
+A release gives players the offline HTML file. The **Publish Pages** workflow updates the website in a separate step. For version 2.1.0, use the same commit, tag and asset throughout.
 
 1. After both pull request jobs pass, merge the reviewed changes into `main`. Wait for the **Check editor** push run on that exact merge or squash commit. The Windows job runs on pull requests and manual checks only. Start with a clean checkout of that commit on `main`. Run `npm ci`, `npm run browsers` and `npm run check` with Node.js 24.
-2. Copy `dist/Settlers-II-Gold-editor.html` to `dist/Settlers-II-Editor-v2.0.3.html`. Open the copy offline and try the example. Keep the generated `dist` directory out of Git. The local build writes `dist/standalone.json` to catch stale files before generating the site. Upload only the versioned HTML to the release.
-3. If `v2.0.3` already exists, verify that it points to the checked commit. Otherwise create and push the annotated tag with `git tag -a v2.0.3 -m "Settlers II Savegame Editor 2.0.3"` and `git push origin v2.0.3`.
-4. In **Releases**, start a release for `v2.0.3` or edit its existing draft. Paste the contents of [the release notes](.github/release-notes/v2.0.3.md) into the description, attach `Settlers-II-Editor-v2.0.3.html` and publish the release. A draft or a tag alone cannot be deployed.
-5. Set the Pages source to **GitHub Actions**. In **Actions**, select **Publish Pages**, then **Run workflow**. Choose branch `main` and enter `v2.0.3` as the tag. The workflow resolves the tag and checks the latest **Check editor** push to `main` for that exact SHA. A pull request check or a manual run cannot satisfy this step. If the check is pending, wait for it to pass, then launch **Publish Pages** again. The workflow rebuilds that commit with the locked dependencies and compares the SHA-256 of the standalone HTML with the downloaded attachment. A mismatch stops the workflow before upload. If the attachment is wrong, rebuild from the tagged commit and compare the files before correcting the release. Never move a published tag.
-6. After deployment, open the [French editor](https://hylmarj.github.io/settlers2-savegame-editor/fr/), its [guide with three French screenshots](https://hylmarj.github.io/settlers2-savegame-editor/fr/guide/) and the [sitemap](https://hylmarj.github.io/settlers2-savegame-editor/sitemap.xml). See [how the site is built](docs/architecture.md#build-the-public-site) for local checks and optional search verification.
+2. Copy `dist/Settlers-II-Gold-editor.html` to `dist/Settlers-II-Editor-v2.1.0.html`. Open the copy offline and try the example. Keep the generated `dist` directory out of Git. The local build writes `dist/standalone.json` to catch stale files before generating the site. Upload only the versioned HTML to the release.
+3. If `v2.1.0` already exists, verify that it points to the checked commit. Otherwise create and push the annotated tag with `git tag -a v2.1.0 -m "Settlers II Savegame Editor 2.1.0"` and `git push origin v2.1.0`.
+4. In **Releases**, start a release for `v2.1.0` or edit its existing draft. Paste the contents of [the release notes](.github/release-notes/v2.1.0.md) into the description, attach `Settlers-II-Editor-v2.1.0.html` and publish the release. A draft or a tag alone cannot be deployed.
+5. Set the Pages source to **GitHub Actions**. In **Actions**, select **Publish Pages**, then **Run workflow**. Choose branch `main` and enter `v2.1.0` as the tag. The workflow resolves the tag and checks the latest **Check editor** push to `main` for that exact SHA. A pull request check or a manual run cannot satisfy this step. If the check is pending, wait for it to pass, then launch **Publish Pages** again. The workflow rebuilds that commit with the locked dependencies and compares the SHA-256 of the standalone HTML with the downloaded attachment. A mismatch stops the workflow before upload. If the attachment is wrong, rebuild from the tagged commit and compare the files before correcting the release. Never move a published tag.
+6. After deployment, open the [French editor](https://hylmarj.github.io/settlers2-savegame-editor/fr/), its [guide with four French screenshots](https://hylmarj.github.io/settlers2-savegame-editor/fr/guide/) and the [sitemap](https://hylmarj.github.io/settlers2-savegame-editor/sitemap.xml). See [how the site is built](docs/architecture.md#build-the-public-site) for local checks and optional search verification.
 
 ### How the site checks the editor
 
@@ -185,7 +236,7 @@ Running `node scripts/site.mjs` alone requires the standalone HTML and its build
 
 ## Scope and license
 
-This unofficial fan utility edits DOS 1.51 transport files and the three RttR layouts above. It does not convert between games, extract archives, or modify units deployed in military buildings. The project includes original illustrations and synthetic test data. It contains no game installation, proprietary game artwork or personal saved games.
+This unofficial fan utility edits DOS 1.51 transport files and the three RttR layouts above. It does not convert between games or extract archives. Soldiers away on duty cannot be edited. The game controls staffing after loading. The project includes original illustrations and synthetic test data. It contains no game installation, proprietary game artwork or personal saved games.
 
 Copyright (c) 2026 hylmarj. The original editor code, illustrations and documentation are available under the [MIT License](LICENSE). The bundled Preact library has its own [MIT notice](docs/notices/Preact.txt). The [bzip2 license](third-party/bzip2/LICENSE) covers the embedded compression module. The standalone HTML retains all three notices. The project license grants no rights to the game, its trademarks or its assets.
 

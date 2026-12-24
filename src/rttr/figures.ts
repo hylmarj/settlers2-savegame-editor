@@ -3,61 +3,66 @@ import { requireData } from './Cursor';
 
 /** Advance past a mobile object's position, current move and pause state.
  * @param g - Graph being read, positioned at the base node.
- * @returns Nothing. The next byte belongs to the derived class.
+ * @returns Node type and coordinates read before any nested timer definition.
  */
 export function movement(g: GraphPort) {
-  g.r.skip(7);
+  const node = g.r.byte();
+  const x = g.r.word(),
+    y = g.r.word();
+  g.r.skip(2);
   g.event();
   g.r.skip(9);
+  return { node, x, y };
 }
 
 /** Consume route state shared by soldiers, workers and carriers.
  * @param g - Current figure at its node header.
- * @returns The figure state that selects optional fields below.
+ * @returns Position, state, job and actual player recorded by this figure.
  */
 function figureBase(g: GraphPort) {
-  movement(g);
+  const position = movement(g);
   const { r } = g;
   const state = r.byte();
   // Traveling, returning, wandering and working select distinct pointer layouts.
   requireData(state <= 3);
-  r.skip(2);
+  const job = r.byte();
+  const owner = r.byte();
   g.object(56);
   // Route position, direction and ship flag precede the optional armor flag.
   r.skip(g.modern ? 5 : 4);
   if (state < 2) g.object();
   r.skip(1);
   if (state === 2) r.skip(16);
-  return state;
+  return { ...position, state, job, owner };
 }
 
 /** Follow a deployed soldier's references, leaving the garrison unchanged.
  * @param g - Current graph and cursor.
  * @param kind - Concrete soldier wire type.
  * @param state - Common movement state.
- * @returns Nothing. The caller verifies the object's safety word.
+ * @returns The home object ID if present and the current duty of a defender.
  */
 function soldier(g: GraphPort, kind: number, state: number) {
-  if (state !== 1 && state !== 2) g.object();
+  const home = state === 1 || state === 2 ? 0 : g.object();
   g.r.skip(1);
   // Passive troops store only a healing timer after their hit points.
   if (kind === 12) {
     g.event();
-    return;
+    return { home, task: 0 };
   }
   const task = g.r.byte();
   g.object();
   g.r.skip(4);
   if (kind === 11) {
     if (task !== 0) g.object(10);
-    return;
+    return { home, task };
   }
   // Neither an idle soldier nor one returning home keeps a target.
-  if (task < 2) return;
+  if (task < 2) return { home, task: 0 };
   if (kind === 9) {
     g.object(10);
     g.object();
-    return;
+    return { home, task: 0 };
   }
   g.object();
   g.r.skip(1);
@@ -67,6 +72,7 @@ function soldier(g: GraphPort, kind: number, state: number) {
   // The blocking timer exists only while an attacker waits at the enemy flag.
   if (task === 7) g.event();
   g.r.skip(12);
+  return { home, task: 0 };
 }
 
 /** Read the workplace reference and role-specific continuation.
@@ -166,13 +172,13 @@ const specialists: Readonly<Record<number, (g: GraphPort) => void>> = {
 /** Consume a complete figure definition, following nested references in wire order.
  * @param g - Current graph and cursor.
  * @param kind - Type read from the reference or supplied by the owning object.
- * @returns Nothing. All inventory changes are confined to storage buildings.
+ * @returns Actual identity, position and assignment for soldiers, nothing for civilians.
  */
 export function readFigure(g: GraphPort, kind: number) {
   requireData(kind >= 9 && kind <= 73);
-  const state = figureBase(g);
-  if (kind <= 12) return soldier(g, kind, state);
+  const figure = figureBase(g);
+  if (kind <= 12) return { ...figure, ...soldier(g, kind, figure.state) };
   const special = specialists[kind];
   if (special) return special(g);
-  worker(g, kind, state);
+  worker(g, kind, figure.state);
 }
