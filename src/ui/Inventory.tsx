@@ -1,3 +1,4 @@
+import { reserveIncrease } from '../domain/reserveIncrease';
 import { inventoryLabels, inventoryGroups, minimumReason } from './inventoryLabels';
 import { useContext } from 'preact/hooks';
 import { Locale } from '../i18n/locale';
@@ -29,6 +30,8 @@ function Field({ doc, item }: EditorProps & { item: StockKey }) {
   const limit = limitFor(item);
   const value = session.value(selected.id, item);
   const invalid = value === null;
+  const reserve = selected.hqReserve?.[item];
+  const extra = reserveIncrease(selected, item, value);
   const originalId = 'original-' + item;
   const hintId = 'hint-' + item;
   return (
@@ -43,6 +46,12 @@ function Field({ doc, item }: EditorProps & { item: StockKey }) {
           {free !== undefined && free !== original && (
             <span class="availability">
               {labels.available} {count(t, free + (value ?? original) - original)}
+            </span>
+          )}
+          {reserve && (
+            <span class="availability" data-testid={'reserve-' + item}>
+              {t.reserve} {reserve.assigned}
+              {extra > 0 && ' → ' + (reserve.assigned + extra)} / {reserve.target}
             </span>
           )}
           {floor > 0 && (
@@ -93,6 +102,7 @@ export function Inventory(props: EditorProps) {
   const groups = inventoryGroups(props.doc.selected.stock);
   const labels = inventoryLabels(t, props.doc.edition);
   const rttr = props.doc.edition === 'rttr';
+  const armyHint = props.doc.selected.hqReserve ? t.guardHint : t.armyHint;
   const { army, initialArmy, large } = summarizeStock(props.doc.session, props.doc.selected);
   return (
     <>
@@ -104,7 +114,7 @@ export function Inventory(props: EditorProps) {
             {army !== initialArmy && <> → {army === null ? t.fix : count(t, army)}</>}
           </strong>
         </div>
-        <p>{numbers(t, rttr ? t.rttrHint : t.armyHint, { limit: RANK_LIMIT })}</p>
+        <p>{numbers(t, rttr ? t.rttrHint : armyHint, { limit: RANK_LIMIT })}</p>
         {large && (
           <p data-testid="large" class="notice">
             {t.large}

@@ -1,3 +1,4 @@
+import type { MilitaryChange } from '../model/MilitaryChange';
 import type { World } from '../model/World';
 import type { Change } from '../model/Change';
 
@@ -9,7 +10,8 @@ export interface EditableSave {
   readonly world: World;
   /** Rebuild a copy from this document's original bytes.
    * @param changes - Complete set of edits for one download.
+   * @param military - Independent post edits included in the same transaction.
    * @returns A verified file in the source format.
    */
-  export(changes: readonly Change[]): Uint8Array;
+  export(changes: readonly Change[], military?: readonly MilitaryChange[]): Uint8Array;
 }

@@ -177,7 +177,7 @@ it.describe('RttR inventory review @patch201 @patch202', () => {
     await editor.control('building').selectOption('3');
     await editor.enter('boards', 28);
     await expect(editor.control('review-players')).toHaveText(
-      'Before saving, check whose inventories you changed (Player 1 · Kai).',
+      'Before saving, check which players are affected (Player 1 · Kai).',
     );
     await editor.expectScope(2, 2, 1);
     await editor.language('es');
@@ -195,7 +195,7 @@ it.describe('RttR inventory review @patch201 @patch202', () => {
     await editor.enter('boards', 29);
     const reminder = editor.control('review-players');
     await expect(reminder).toHaveText(
-      'Before saving, check whose inventories you changed (Player 1 · Kai and Player 2 · Ada).',
+      'Before saving, check which players are affected (Player 1 · Kai and Player 2 · Ada).',
     );
     await expect(editor.control('opponent')).toHaveCount(0);
     await editor.language('cs');

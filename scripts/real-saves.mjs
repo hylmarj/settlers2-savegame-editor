@@ -57,7 +57,7 @@ function findActive(bytes) {
     const at = start + 28 * building;
     assert(at + 28 <= base - 34 && [22, 23, 24].includes(bytes[at]));
     assert.equal(bytes.readUInt16LE(at + 16), slot);
-    active.set(slot, { address, owner: bytes[at + 3] });
+    active.set(slot, { address, owner: bytes[at + 3], structure: at });
   }
   assert.equal(active.size, expected);
   return active;
@@ -74,7 +74,7 @@ async function inspect(page, bytes, edit) {
   const active = findActive(bytes);
   const expected = Buffer.from(bytes);
   assert.equal(await page.locator('.directory button').count(), active.size);
-  for (const [slot, { address, owner }] of active) {
+  for (const [slot, { address, owner, structure }] of active) {
     await page.getByTestId('row-' + slot).click();
     assert.equal(await page.getByTestId('player').inputValue(), String(owner));
     assert.equal(await page.getByTestId('building').inputValue(), String(slot));
@@ -91,6 +91,13 @@ async function inspect(page, bytes, edit) {
       const value = target === current ? target + 500 : target;
       if (edit) {
         expected.writeUInt16LE(value, address + offset);
+        // Each nonzero HQ rank edit also supplies any missing guards.
+        // Use the physical rank offset here, independent of application code.
+        if (bytes[structure] === 24 && offset >= 106 && offset <= 114) {
+          const guard = structure + 20 + (offset - 106) / 2;
+          const quota = bytes[guard] >>> 4;
+          if ((bytes[guard] & 15) < quota) expected[guard] = 17 * quota;
+        }
         patch[key] = String(value);
       }
     }

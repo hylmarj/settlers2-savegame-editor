@@ -2,6 +2,63 @@ import type { Dictionary } from './Dictionary';
 
 /** Spanish interface text. Quantities use the active locale, while input fields keep plain digits. */
 export const es = {
+  posts: {
+    stores: 'Almacenes',
+    military: 'Edificios militares',
+    barracks: 'Barracón',
+    guardhouse: 'Casa de guardia',
+    watchtower: 'Torre de vigilancia',
+    fortress: 'Fortaleza',
+    allPlayers: 'Todos los jugadores',
+    allTypes: 'Todos los tipos',
+    vacant: 'Plazas libres',
+    empty: 'Sin monedas',
+    blocked: 'Entregas desactivadas',
+    edited: 'Modificados',
+    clear: 'Quitar filtros',
+    garrison: 'Guarnición',
+    present: 'Dentro',
+    reserved: 'Plazas reservadas',
+    incoming: 'Refuerzos en camino',
+    deployed: 'En misión',
+    defenders: 'Defensores',
+    armor: 'Armaduras',
+    delivery: 'Entrega de monedas',
+    orders: 'Monedas pedidas',
+    on: 'Activada',
+    off: 'Desactivada',
+    unknown: 'Desconocido',
+    none: 'Esta partida no tiene edificios militares.',
+    noMatch: 'Ningún edificio coincide con estos filtros.',
+    outside: 'El edificio seleccionado ya no coincide con los filtros.',
+    detail: 'Detalles del edificio',
+    restore: 'Restaurar edificio',
+    gold: 'En Gold deja al menos un soldado en cada edificio ocupado. Al desactivar las entregas se cancelan los pedidos pendientes de envío. Las monedas que ya están en camino llegarán a su destino.',
+    cancelOrders:
+      'Si desactivas las entregas, se cancelarán los pedidos pendientes de envío ({count}).',
+    restoreOrders:
+      'Si reactivas las entregas en este borrador, recuperarás los pedidos cancelados ({count}).',
+    troopLimit:
+      'Máximo en el edificio {limit} / {capacity}. La partida guardada marca las demás plazas como reservadas.',
+    coinLimit:
+      'Máximo en el edificio {limit} / {capacity}. Cada moneda pedida necesita un espacio libre cuando llega.',
+    orderSpace:
+      'Reduce el número de monedas a un máximo de {limit} para recuperar los pedidos originales.',
+    rules:
+      'En RttR debe quedar al menos un soldado en cada edificio ocupado. Solo puedes editar soldados sanos sin misión. Una moneda en camino ocupa una plaza y bloquea el control de entregas hasta que llegue.',
+    rankLimit:
+      'Se ha alcanzado el límite de todos los rangos permitidos. Revisa los ajustes militares del juego.',
+    locked:
+      'Algunos controles están bloqueados por pedidos, el estado de los soldados o eventos en curso.',
+    add: 'Añadir soldado',
+    remove: 'Retirar soldado',
+    rank: 'Rango',
+    soldier: 'Soldado',
+    help: 'Al abrir la partida verás los almacenes. Pasa a Edificios militares y filtra el mapa por jugador, tipo o estado. Las plazas libres ya descuentan las reservas. Los dos mapas comparten el historial de cambios. Todo se descarga en un solo archivo.',
+    reassign:
+      'Al cargar la partida, el juego puede enviar soldados de vuelta al almacén según los ajustes militares.',
+    alt: 'Una fortaleza con dos soldados y tres monedas en RttR.',
+  },
   locale: 'es',
   languageName: 'Español',
   language: 'Idioma',
@@ -11,7 +68,7 @@ export const es = {
   report: 'Informar de un error',
   pageTitle: 'Editor de partidas de The Settlers II | Gold Edition y RttR',
   description:
-    'Edita recursos y soldados de The Settlers II Gold Edition y Return to the Roots. Abre un archivo DAT o SAV, revisa los cambios y descarga la copia.',
+    'Edita recursos, guarniciones y monedas en The Settlers II Gold Edition y Return to the Roots. Abre un archivo DAT o SAV y descarga la copia sin conexión.',
   guideTitle: '¿Cómo se edita una partida de The Settlers II Gold Edition o Return to the Roots?',
   back: 'Abrir el editor',
   screenshot:
@@ -32,6 +89,8 @@ export const es = {
   history: {
     title: 'Historial de versiones',
     current:
+      'Filtra los edificios militares en el mapa de Gold y RttR. Si el estado del edificio lo permite, cambia la guarnición, los rangos de los soldados, las monedas y su entrega.',
+    storageHelp:
       'La ayuda de RttR explica qué edificio puede abrirse si pierdes tu último almacén. Las guías en ruso, polaco y francés usan los mismos nombres para los ayudantes que el inventario.',
     warehouseNames:
       'En partidas individuales de RttR, el editor da prioridad a tu cuartel general. El segundo y el cuarto rango se llaman ahora Cadetes y Tenientes.',
@@ -79,7 +138,7 @@ export const es = {
   help: 'Ayuda',
   close: 'Cerrar',
   tagline:
-    'Elige un cuartel general, un almacén o un puerto en el mapa. Edita los recursos y los soldados, y en RttR también el número de trabajadores de cada oficio.',
+    'Los almacenes y los edificios militares tienen mapas separados. Edita recursos, guarniciones y monedas. En RttR también puedes ajustar el número de trabajadores de cada oficio.',
   local: 'Tus archivos se quedan en tu dispositivo',
   unofficial: 'Proyecto no oficial de aficionados',
   open: 'Abrir partida',
@@ -105,6 +164,8 @@ export const es = {
   slot: 'Posición',
   helpRttr:
     'El editor admite archivos .sav de RttR con versión interna 9, 14 o 15. En los puertos, almacenes y cuarteles generales también puedes cambiar el número de trabajadores de cada oficio. Los recursos y oficios adicionales dependen de los complementos activos.',
+  helpHeadquarters:
+    'En ambos juegos, si un jugador tiene varios cuarteles generales, cada uno tiene su propio número y sus propias existencias. Comprueba el jugador y las coordenadas. Descarga todos los cambios en un solo archivo.',
   helpNoStorage:
     'Si ya no tienes cuartel general, almacén ni puerto, el editor puede seleccionar un edificio de otro jugador. Comprueba a quién pertenece antes de cambiar las existencias.',
   helpOwner:
@@ -112,7 +173,7 @@ export const es = {
   helpChanges:
     'Deshacer revierte el último cambio, aunque hayas cambiado de jugador o de edificio. Restaurar cantidades iniciales solo afecta al inventario seleccionado.',
   helpCounts:
-    'En Gold, la segunda página del libro del cuartel general muestra la población y la tercera, las reservas. En RttR puede haber existencias ya reservadas. El editor conserva esas reservas.',
+    'En Gold, la segunda página del libro del cuartel general muestra la población y la tercera, las reservas. Al cambiar a una cantidad positiva de soldados disponibles, el editor también completa la reserva de ese rango en el cuartel general. Al reanudar la partida, los soldados pueden salir hacia otros edificios. En RttR puede haber existencias ya reservadas. El editor conserva esas reservas.',
   helpExport:
     'Revisa la carpeta de descargas antes de confirmar. En Gold, usa el nombre exacto que figura en Nombre del archivo para DOS, aunque el navegador haya añadido (1) o (2). En RttR, conserva el nuevo archivo .sav junto al original.',
   overview: 'Mapa y edificios',
@@ -138,6 +199,10 @@ export const es = {
   changes: 'Cambios',
   overviewShort: 'Mapa',
   large: 'El ejército puede superar la capacidad del juego. Haz primero una prueba con una copia.',
+  reserve: 'Reserva',
+  reserveAdded: 'Reserva del cuartel general +{count}',
+  guardHint:
+    'Indica de 0 a {limit} soldados disponibles por rango. Al cambiar una cantidad a un valor positivo, el editor también completa la reserva de ese rango en el cuartel general. El resumen muestra esos defensores por separado.',
   armyHint:
     'De 0 a {limit} por rango. En el cuartel general, algunos soldados pueden pasar a la reserva.',
   stockHint: 'De 0 a {limit} por recurso. Usa números enteros sin espacios.',

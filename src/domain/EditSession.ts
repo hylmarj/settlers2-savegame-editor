@@ -1,3 +1,7 @@
+import type { MilitaryBuilding } from '../model/MilitaryBuilding';
+import type { MilitaryChange } from '../model/MilitaryChange';
+import { PostLedger } from './PostLedger';
+import { postDifference, revisePost } from './postRules';
 import type { Building } from '../model/Building';
 import type { Change } from '../model/Change';
 import type { Inventory } from '../model/Inventory';
@@ -31,7 +35,8 @@ export class EditSession {
   /** Latest revision by storage slot. Map insertion order determines review order. */
   private readonly drafts = new Map<number, InventoryDraft>();
   /** Earlier revisions from all players. Each committed edit retains one building. */
-  private readonly history: InventoryDraft[] = [];
+  private readonly history: (InventoryDraft | { post: MilitaryBuilding })[] = [];
+  private readonly ledger: PostLedger;
   /** Open gesture and its starting revision, kept separate until commit or undo. */
   private typing: TypingGesture | undefined;
   /** Combined review rows, invalidated whenever a draft is replaced. */
@@ -44,9 +49,11 @@ export class EditSession {
    *
    * @param buildings - Buildings in review order. Keep the original references
    * for summary queries. The session takes a snapshot of their quantities.
+   * @param posts - Verified posts kept in a separate address space.
    * @throws RangeError if two buildings claim the same storage record.
    */
-  constructor(buildings: readonly Building[]) {
+  constructor(buildings: readonly Building[], posts: readonly MilitaryBuilding[] = []) {
+    this.ledger = new PostLedger(posts);
     for (const building of buildings) {
       if (this.drafts.has(building.id)) throw new RangeError('Duplicate storage record');
       this.sources.set(building.id, building);
@@ -200,10 +207,32 @@ export class EditSession {
     this.record(current, current.reset());
   }
 
+  /** Access current garrison values without exposing the ledger writer.
+   * @returns Read-only lookup and change set for the military view.
+   */
+  get military(): Pick<PostLedger, 'posts' | 'original' | 'get' | 'changes'> {
+    return this.ledger;
+  }
+
+  /** Add a validated military action to the same history as inventory edits.
+   * @param id - Stable military id, independent of the inventory number.
+   * @param target - Requested values or omit to restore the imported post.
+   * @returns Nothing. Rejected actions and no-ops consume no history slot.
+   */
+  updatePost(id: number, target?: Omit<MilitaryChange, 'id'>): void {
+    const current = this.ledger.get(id);
+    const next = target ? revisePost(current, { ...target, id }) : this.ledger.original(id);
+    if (!postDifference(current, next)) return;
+    this.commit();
+    this.remember({ post: current });
+    this.ledger.replace(next);
+    this.cachedFingerprint = undefined;
+  }
+
   /**
    * Undo the active gesture first, otherwise the most recent committed action.
    *
-   * @returns The affected storage record so the UI can select it, or undefined
+   * @returns The storage number or a tagged military address, or undefined
    * if no action is available.
    * @example
    * const session = new EditSession(game.world.buildings);
@@ -213,10 +242,15 @@ export class EditSession {
    * const restoredId = session.undo(); // The empty field reverts to its original count.
    * const empty = session.undo(); // undefined because the history is exhausted.
    */
-  undo(): number | undefined {
+  undo(): number | { post: number } | undefined {
     const previous = this.typing?.before ?? this.history.pop();
     if (!previous) return undefined;
     this.typing = undefined;
+    if ('post' in previous) {
+      this.ledger.replace(previous.post);
+      this.cachedFingerprint = undefined;
+      return { post: previous.post.id };
+    }
     this.replace(previous);
     return previous.id;
   }
@@ -234,7 +268,7 @@ export class EditSession {
    * @returns True for any changed quantity or invalid input.
    */
   get dirty(): boolean {
-    return this.entries.length > 0;
+    return this.entries.length > 0 || this.ledger.changes.length > 0;
   }
 
   /**
@@ -290,9 +324,10 @@ export class EditSession {
    * const changedSinceDownload = downloaded !== session.fingerprint();
    */
   fingerprint(): string {
-    this.cachedFingerprint ??= JSON.stringify(
+    this.cachedFingerprint ??= JSON.stringify([
       this.entries.map(({ id, item, value }) => [id, item, value ?? this.text(id, item)]),
-    );
+      this.ledger.changes,
+    ]);
     return this.cachedFingerprint;
   }
 
@@ -329,7 +364,7 @@ export class EditSession {
    * @param previous - Revision to restore on undo.
    * @returns Nothing. Older revisions beyond the limit are discarded.
    */
-  private remember(previous: InventoryDraft): void {
+  private remember(previous: InventoryDraft | { post: MilitaryBuilding }): void {
     this.history.push(previous);
     if (this.history.length > HISTORY_LIMIT) this.history.shift();
   }

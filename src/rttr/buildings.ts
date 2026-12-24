@@ -1,20 +1,17 @@
+import type { MilitaryRecord } from './MilitaryRecord';
 import type { GraphPort } from './GraphPort';
 import { requireData } from './Cursor';
 import type { StorageRecord } from './StorageRecord';
 import type { OwnedPoint } from '../model/OwnedPoint';
 import type { Inventory } from '../model/Inventory';
 import type { StockKey } from '../model/StockKey';
-import { armorRanks } from './layout';
+import { postTypes, soldierRanks } from './layout';
 
 // Building type and serialized class are independent fields. An unfinished
 // site always uses class 8, even when its finished form would house troops.
 const specializedKinds: Readonly<Partial<Record<number, number>>> = {
   0: 2, // Headquarters.
-  1: 3, // Barracks.
-  2: 3, // Guardhouse.
-  4: 3, // Watchtower.
   7: 70, // Temple.
-  9: 3, // Fortress.
   29: 4, // Storehouse.
   36: 6, // Shipyard.
   39: 7, // Harbor.
@@ -32,7 +29,8 @@ function buildingType(g: GraphPort, kind: number): number {
   const type = g.r.byte();
   requireData(type < 40 && type !== 30);
   requireData(g.modern || !expansionTypes.includes(type));
-  requireData(kind === 8 || kind === (specializedKinds[type] ?? 5));
+  const expected = postTypes.has(type) ? 3 : (specializedKinds[type] ?? 5);
+  requireData(kind === 8 || kind === expected);
   return type;
 }
 
@@ -62,40 +60,59 @@ function production(g: GraphPort, kind: number, type: number) {
   g.r.skip(kind === 5 ? 12 : 13);
 }
 
-/** Read soldiers in transit and defensive assignments shared by all military bases.
+/** Follow references shared by warehouses and military posts.
+ * Aggressors target the post but do not occupy a place in it.
  * @param g - Current graph and snapshot version.
- * @returns Nothing. The next field depends on the building type.
+ * @returns The external assignments needed for the occupancy calculation.
  */
 function assignments(g: GraphPort) {
-  g.list();
+  const leaving = g.list().length;
   g.event();
   // Version 9 writes the obsolete four-byte age immediately after the leaving flag.
   g.r.skip(g.modern ? 1 : 5);
-  g.list();
-  g.list(10);
-  g.list(9);
-  g.object(11);
+  const deployed = g.list().length;
+  const attackers = g.list(10).length;
+  const interceptors = g.list(9).length;
+  const defender = g.object(11);
+  return { deployed, defender, busy: leaving + attackers + interceptors > 0 };
 }
 
-/** Traverse a garrison without exposing deployed troops as warehouse stock.
- * @param g - Current military building after its assignments.
- * @returns Nothing. Coin and armor events remain untouched.
+/** Record the exact limits of each variable-length collection. An order can
+ * introduce its own object, and therefore cannot be skipped by multiplying its count.
+ * @param g - Graph at the fields particular to a military building.
+ * @returns Locations of the coin fields, passive soldiers and their assignments.
  */
 function garrison(g: GraphPort) {
-  g.r.skip(10);
+  const { r } = g;
+  const header = r.skip(10);
   g.event();
+  const promotion = r.position;
   g.event();
-  g.list(12);
-  g.list(57);
-  g.list(12);
-  g.list(10);
+  const promotionBytes = r.position - promotion;
+  const incoming = g.list(12).length;
+  const incomingCoins = g.list(57).length;
+  const start = r.position;
+  const residents = g.list(12);
+  const end = r.position;
+  const distant = g.list(10).length;
+  const equipment = r.take(g.modern ? 7 : 0);
   if (g.modern) {
-    // Five troop limits, the armor count and its acceptance flag precede the armor timers.
-    g.r.skip(7);
     g.event();
     g.event();
     g.list(57);
   }
+  return {
+    header,
+    promotion,
+    promotionBytes,
+    incoming,
+    incomingCoins,
+    start,
+    residents,
+    end,
+    distant,
+    equipment,
+  };
 }
 
 /** Skip expeditions, sea connections and passengers without including them in stock.
@@ -156,8 +173,8 @@ function stockData(g: GraphPort, keys: readonly (StockKey | null)[]) {
     }
   }
   if (g.modern) {
-    const armor = armorRanks.map(() => r.int());
-    armorRanks.forEach((key, i) => {
+    const armor = soldierRanks.map(() => r.int());
+    soldierRanks.forEach((key, i) => {
       const visible = armor[i]!;
       const real = r.int();
       requireData(visible <= stock[key]! && real <= available[key]!);
@@ -178,6 +195,7 @@ function stockData(g: GraphPort, keys: readonly (StockKey | null)[]) {
  * @param id - Stable game object ID.
  * @param point - Position and owner decoded from the road node.
  * @param keys - Serialized goods and job table.
+ * @param military - Separate destination for military posts when building a full graph.
  * @returns A storage record only for completed headquarters, storehouses and harbors.
  */
 export function readBuilding(
@@ -186,6 +204,7 @@ export function readBuilding(
   id: number,
   point: OwnedPoint,
   keys: readonly (StockKey | null)[],
+  military?: Map<number, MilitaryRecord>,
 ): StorageRecord | undefined {
   const type = buildingType(g, kind);
   g.r.skip(10);
@@ -201,9 +220,10 @@ export function readBuilding(
     production(g, kind, type);
     return;
   }
-  assignments(g);
+  const orders = assignments(g);
   if (kind === 3) {
-    garrison(g);
+    const post = garrison(g);
+    military?.set(id, { ...point, ...orders, ...post, id, kind: type });
     return;
   }
   const start = stockStart(g);

@@ -144,6 +144,8 @@ export function rttrFixture(
     wine?: boolean;
     leather?: boolean;
     harborQueues?: boolean;
+    /** Replace Kai's second warehouse (object 4) with another headquarters. */
+    secondHeadquarters?: boolean;
     empty?: boolean;
     industry?: boolean;
     mutate?: (raw: Buffer, locations: number[], totals: number[]) => void;
@@ -164,7 +166,10 @@ export function rttrFixture(
   const names = ['Kai', 'Ada', 'Bo'].slice(0, active.length);
   const slots = sites
     .filter(() => !empty)
-    .map(([id, kind, owner]) => [id, kind, active[owner]!] as const);
+    .map(
+      ([id, kind, owner]) =>
+        [id, options.secondHeadquarters && id === 4 ? 2 : kind, active[owner]!] as const,
+    );
   const map = [
     Buffer.from('VER\0'),
     int(version),

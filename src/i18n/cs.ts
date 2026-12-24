@@ -2,6 +2,59 @@ import type { Dictionary } from './Dictionary';
 
 /** Complete Czech catalog. Missing and excess keys fail the TypeScript build. */
 export const cs = {
+  posts: {
+    stores: 'Sklady',
+    military: 'Vojenské budovy',
+    barracks: 'Kasárny',
+    guardhouse: 'Strážnice',
+    watchtower: 'Strážní věž',
+    fortress: 'Pevnost',
+    allPlayers: 'Všichni hráči',
+    allTypes: 'Všechny typy',
+    vacant: 'Volná místa',
+    empty: 'Bez mincí',
+    blocked: 'Příjem vypnutý',
+    edited: 'Upravené',
+    clear: 'Zrušit filtry',
+    garrison: 'Posádka',
+    present: 'Uvnitř',
+    reserved: 'Rezervovaná místa',
+    incoming: 'Posily na cestě',
+    deployed: 'Na výpravě',
+    defenders: 'Obránci',
+    armor: 'Zbroje',
+    delivery: 'Příjem mincí',
+    orders: 'Objednané mince',
+    on: 'Zapnuto',
+    off: 'Vypnuto',
+    unknown: 'Neznámé',
+    none: 'V této pozici nejsou žádné vojenské budovy.',
+    noMatch: 'Filtrům neodpovídá žádná budova.',
+    outside: 'Vybraná budova už neodpovídá filtrům.',
+    detail: 'Detail budovy',
+    restore: 'Obnovit budovu',
+    gold: 'V Goldu ponech v každé obsazené budově alespoň jednoho vojáka. Vypnutím příjmu zrušíš objednávky dosud neodeslaných mincí. Mince na cestě dorazí.',
+    cancelOrders: 'Vypnutím příjmu zrušíš objednávky neodeslaných mincí ({count}).',
+    restoreOrders:
+      'Když v této rozpracované pozici příjem znovu zapneš, obnovíš zrušené objednávky ({count}).',
+    troopLimit:
+      'V budově můžeš nastavit nejvýše {limit} / {capacity}. Ostatní místa jsou v uložené pozici rezervovaná.',
+    coinLimit:
+      'V budově můžeš nastavit nejvýše {limit} / {capacity}. Každá objednaná mince potřebuje při doručení volné místo.',
+    orderSpace: 'Pro obnovení původních objednávek sniž počet mincí nejvýše na {limit}.',
+    rules:
+      'V obsazené budově v RttR musí zůstat alespoň jeden voják. Upravovat můžeš jen zdravé vojáky bez aktivního úkolu. Objednaná mince zabírá místo a do jejího doručení nelze přepnout příjem.',
+    rankLimit: 'Všechny povolené hodnosti už dosáhly limitu. Zkontroluj vojenské nastavení ve hře.',
+    locked:
+      'Některé volby jsou zamčené kvůli probíhajícím objednávkám, stavu vojáků nebo herním událostem.',
+    add: 'Přidat vojáka',
+    remove: 'Odebrat vojáka',
+    rank: 'Hodnost',
+    soldier: 'Voják',
+    help: 'Začínáš ve skladech. Přepni na Vojenské budovy a filtruj mapu podle hráče, typu nebo stavu. Volná místa už zohledňují rezervace. Obě mapy sdílejí historii změn a vše stáhneš v jednom souboru.',
+    reassign: 'Po načtení může hra podle vojenského nastavení poslat část posádky zpět do skladu.',
+    alt: 'Pevnost se dvěma vojáky a třemi mincemi v RttR.',
+  },
   locale: 'cs',
   languageName: 'Čeština',
   language: 'Jazyk',
@@ -11,7 +64,7 @@ export const cs = {
   report: 'Nahlásit chybu',
   pageTitle: 'Editor uložených pozic The Settlers II | Gold Edition a RttR',
   description:
-    'Uprav zásoby a vojáky v The Settlers II Gold Edition i Return to the Roots. Otevři DAT nebo SAV, zkontroluj změny a stáhni kopii. Funguje i bez internetu.',
+    'Uprav zásoby, vojáky a mince v The Settlers II Gold Edition i Return to the Roots. Otevři DAT nebo SAV a stáhni upravenou kopii i bez internetu.',
   guideTitle: 'Jak upravit uloženou pozici The Settlers II Gold Edition nebo Return to the Roots?',
   back: 'Otevřít editor',
   screenshot: 'Mapa, vybrané velitelství, zásoby a přehled změn v editoru',
@@ -30,6 +83,8 @@ export const cs = {
   history: {
     title: 'Historie verzí',
     current:
+      'V Goldu i RttR můžeš filtrovat vojenské budovy na mapě. Kde to stav hry dovolí, upravíš posádku, hodnosti vojáků, počet mincí i jejich příjem.',
+    storageHelp:
       'Nápověda pro RttR vysvětluje, kterou budovu může editor vybrat po ztrátě posledního skladu. V ruském, polském a francouzském průvodci jsme sjednotili názvy pomocníků s inventářem.',
     warehouseNames:
       'V RttR se při hře pro jednoho přednostně otevře tvoje velitelství. Upravili jsme názvy hodností, profesí a zboží podle skladů ve hře.',
@@ -77,7 +132,7 @@ export const cs = {
   help: 'Návod',
   close: 'Zavřít',
   tagline:
-    'Na mapě vyber velitelství, sklad nebo přístav. Uprav zásoby a vojáky, v RttR i počty civilistů podle profese.',
+    'Sklady a vojenské budovy mají vlastní mapu. Uprav zásoby, posádky a mince. V RttR můžeš měnit i počty civilistů podle profese.',
   local: 'Soubory zůstávají u tebe',
   unofficial: 'Neoficiální fanouškovský projekt',
   open: 'Otevřít pozici',
@@ -102,6 +157,8 @@ export const cs = {
   slot: 'Slot',
   helpRttr:
     'RttR používá soubory .sav. Editor podporuje vnitřní verze 9, 14 a 15. V přístavu, skladu i velitelství můžeš měnit také počty civilistů podle profese. Další zboží a profese závisí na zapnutých rozšířeních.',
+  helpHeadquarters:
+    'V obou hrách může mít hráč více velitelství. Každé má vlastní číslo a zásoby. Zkontroluj hráče a souřadnice. Úpravy všech velitelství stáhneš v jednom souboru.',
   helpNoStorage:
     'Když už nemáš velitelství, sklad ani přístav, editor může vybrat budovu jiného hráče. Před úpravou zkontroluj, komu patří.',
   helpOwner:
@@ -109,7 +166,7 @@ export const cs = {
   helpChanges:
     'Tlačítkem Zpět vrátíš poslední úpravu i po změně hráče nebo budovy. Tlačítkem Obnovit původní počty vrátíš původní stav jen ve vybrané budově.',
   helpCounts:
-    'V Gold otevři ve velitelství knihu. Na druhé straně najdeš lidi, na třetí zálohu. V RttR už může být část zásob rezervovaná. Editor tyto rezervace zachová.',
+    'V Gold otevři ve velitelství knihu. Na druhé straně najdeš lidi, na třetí zálohu. Při změně na kladný počet volných vojáků editor doplní i chybějící obránce dané hodnosti. Po spuštění hry mohou vojáci odejít do jiných budov. V RttR už může být část zásob rezervovaná. Editor tyto rezervace zachová.',
   helpExport:
     'Stažení potvrď až po kontrole souboru ve složce se staženými soubory. V Gold použij přesně název uvedený u položky Název souboru pro DOS, i když prohlížeč přidal (1) nebo (2). V RttR ponech upravený .sav vedle originálu.',
   overview: 'Mapa a přehled budov',
@@ -135,6 +192,10 @@ export const cs = {
   changes: 'Změny',
   overviewShort: 'Mapa',
   large: 'Velká armáda může překročit kapacitu hry. Nejdřív ji vyzkoušej v kopii pozice.',
+  reserve: 'Záloha',
+  reserveAdded: 'Obranná záloha +{count}',
+  guardHint:
+    'Zadej 0 až {limit} dostupných vojáků od každé hodnosti. Když počet změníš na kladnou hodnotu, editor navíc doplní chybějící obránce stejné hodnosti. V přehledu je uvidíš zvlášť.',
   armyHint: '0 až {limit} od každé hodnosti. Velitelství může doplnit obrannou zálohu.',
   stockHint: '0 až {limit} od každého druhu. Zadávej celá čísla bez mezer.',
   demo: 'Ukázka',

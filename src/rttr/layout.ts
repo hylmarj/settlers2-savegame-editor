@@ -1,3 +1,4 @@
+import type { PostType } from '../model/MilitaryBuilding';
 import type { StockKey } from '../model/StockKey';
 import type { Container } from './Container';
 
@@ -74,8 +75,39 @@ const jobs = {
   31: 'charcoalBurners',
 } as const satisfies Record<number, StockKey>;
 
-/** The separate ArmoredSoldier arrays use rank indices 0 to 4, in this order. */
-export const armorRanks = Object.freeze([jobs[21], jobs[22], jobs[23], jobs[24], jobs[25]]);
+/** Wire-specific capacity limits for one kind of finished military building. */
+export type PostLayout = Readonly<{
+  /** Shared building label used by the map, roster and filters. */
+  type: PostType;
+  /** Expected zero-based size written independently of the type code. */
+  size: number;
+  /** Upper bound on residents plus the places occupied by assignments. */
+  capacity: number;
+  /** Space shared by stored coins and shipments already ordered. */
+  coinCapacity: number;
+}>;
+
+/** Military buildings use a sparse type code and a second, dense size field.
+ * Both are independent of the order in which the UI displays these buildings.
+ */
+export const postTypes: ReadonlyMap<number, PostLayout> = new Map<number, PostLayout>([
+  [1, { type: 'barracks', size: 0, capacity: 2, coinCapacity: 1 }],
+  [2, { type: 'guardhouse', size: 1, capacity: 3, coinCapacity: 2 }],
+  [4, { type: 'watchtower', size: 2, capacity: 6, coinCapacity: 4 }],
+  [9, { type: 'fortress', size: 3, capacity: 9, coinCapacity: 6 }],
+]);
+
+/** The object ID, job, home reference, hit points and safety word are present in
+ * both generations. Version 14 introduced the optional armor state byte.
+ * @param modern - Whether the snapshot uses the version 14 or 15 figure layout.
+ * @returns Wire size of one idle resident with no nested events or objects.
+ */
+export function passiveBytes(modern: boolean) {
+  return modern ? 48 : 47;
+}
+
+/** Armored subsets and military rosters both index jobs 21 to 25 in this order. */
+export const soldierRanks = Object.freeze([jobs[21], jobs[22], jobs[23], jobs[24], jobs[25]]);
 
 const wine = {
   goods: { 35: 'grapes', 36: 'wine' },

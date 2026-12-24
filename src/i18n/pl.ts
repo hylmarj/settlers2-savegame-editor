@@ -2,6 +2,62 @@ import type { Dictionary } from './Dictionary';
 
 /** Polish labels. Batch messages keep variable counts separate from inflected nouns. */
 export const pl = {
+  posts: {
+    stores: 'Magazyny',
+    military: 'Budynki wojskowe',
+    barracks: 'Koszary',
+    guardhouse: 'Strażnica',
+    watchtower: 'Wieża strażnicza',
+    fortress: 'Forteca',
+    allPlayers: 'Wszyscy gracze',
+    allTypes: 'Wszystkie typy',
+    vacant: 'Wolne miejsca',
+    empty: 'Bez monet',
+    blocked: 'Dostawy wyłączone',
+    edited: 'Zmienione',
+    clear: 'Wyczyść filtry',
+    garrison: 'Załoga',
+    present: 'W budynku',
+    reserved: 'Zarezerwowane miejsca',
+    incoming: 'Posiłki w drodze',
+    deployed: 'Na misji',
+    defenders: 'Obrońcy',
+    armor: 'Zbroje',
+    delivery: 'Dostawy monet',
+    orders: 'Zamówione monety',
+    on: 'Włączone',
+    off: 'Wyłączone',
+    unknown: 'Nieznane',
+    none: 'W tym zapisie nie ma budynków wojskowych.',
+    noMatch: 'Żaden budynek nie spełnia tych kryteriów.',
+    outside: 'Wybrany budynek już nie spełnia kryteriów.',
+    detail: 'Szczegóły budynku',
+    restore: 'Przywróć budynek',
+    gold: 'W Gold zostaw co najmniej jednego żołnierza w każdym obsadzonym budynku. Wyłączenie dostaw anuluje zamówienia na niewysłane monety. Monety w drodze nadal dotrą do celu.',
+    cancelOrders: 'Wyłączenie dostaw anuluje zamówienia na niewysłane monety ({count}).',
+    restoreOrders:
+      'Ponowne włączenie dostaw w tej wersji roboczej przywróci anulowane zamówienia ({count}).',
+    troopLimit:
+      'Maksymalna obsada na miejscu {limit} / {capacity}. Pozostałe miejsca są zarezerwowane w zapisie gry.',
+    coinLimit:
+      'Maksymalny zapas na miejscu {limit} / {capacity}. Każda zamówiona moneta potrzebuje wolnego miejsca w chwili dostawy.',
+    orderSpace:
+      'Aby przywrócić pierwotne zamówienia, zmniejsz liczbę monet do maksymalnie {limit}.',
+    rules:
+      'W RttR w obsadzonym budynku musi zostać co najmniej jeden żołnierz. Możesz zmieniać tylko zdrowych żołnierzy bez przydzielonych zadań. Zamówiona moneta zajmuje miejsce i blokuje przełącznik dostaw aż do przybycia.',
+    rankLimit:
+      'Osiągnięto limity dla wszystkich dozwolonych stopni. Sprawdź ustawienia wojska w grze.',
+    locked:
+      'Niektóre opcje są zablokowane ze względu na zamówienia, stan żołnierzy lub zdarzenia w grze.',
+    add: 'Dodaj żołnierza',
+    remove: 'Usuń żołnierza',
+    rank: 'Stopień',
+    soldier: 'Żołnierz',
+    help: 'Na początku widzisz magazyny. Przejdź do budynków wojskowych i filtruj mapę według gracza, typu lub stanu budynku. Liczba wolnych miejsc uwzględnia rezerwacje. Obie mapy mają wspólną historię zmian. Wszystkie zmiany pobierzesz w jednym pliku.',
+    reassign:
+      'Po wczytaniu gry część załogi może wrócić do magazynu zgodnie z ustawieniami wojska.',
+    alt: 'Twierdza z dwoma żołnierzami i trzema monetami w RttR.',
+  },
   locale: 'pl',
   languageName: 'Polski',
   language: 'Język',
@@ -11,7 +67,7 @@ export const pl = {
   report: 'Zgłoś błąd',
   pageTitle: 'The Settlers II | Edytor zapisów gry Gold Edition i RttR',
   description:
-    'Zmień zapasy i liczbę żołnierzy w The Settlers II Gold Edition i Return to the Roots. Otwórz plik DAT lub SAV, sprawdź zmiany i pobierz kopię.',
+    'Zmieniaj zapasy, załogi i monety w The Settlers II Gold Edition i Return to the Roots. Otwórz plik DAT lub SAV i pobierz zmienioną kopię bez dostępu do sieci.',
   guideTitle: 'Jak zmienić zapis gry The Settlers II Gold Edition lub Return to the Roots?',
   back: 'Otwórz edytor',
   screenshot: 'Mapa dróg i budynków, pola do edycji zapasów i żołnierzy oraz lista zmian.',
@@ -30,6 +86,8 @@ export const pl = {
   history: {
     title: 'Historia wersji',
     current:
+      'W Gold i RttR możesz filtrować budynki wojskowe na mapie. Jeśli stan budynku na to pozwala, zmienisz skład załogi, stopnie żołnierzy, liczbę monet i ich dostawy.',
+    storageHelp:
       'Pomoc do RttR wyjaśnia, który budynek może się otworzyć po utracie ostatniego magazynu. W polskim, rosyjskim i francuskim poradniku nazwy osadników są teraz takie same jak w wykazie zapasów.',
     warehouseNames:
       'W grze jednoosobowej RttR edytor otwiera najpierw twoją kwaterę główną. Nazwy stopni, zawodów i towarów odpowiadają teraz terminologii magazynu.',
@@ -77,7 +135,7 @@ export const pl = {
   help: 'Pomoc',
   close: 'Zamknij',
   tagline:
-    'Wybierz sztab, magazyn lub port na mapie. Zmień zapasy i liczbę żołnierzy, a w RttR także liczbę pracowników poszczególnych zawodów.',
+    'Magazyny i budynki wojskowe mają osobne mapy. Zmieniaj zapasy, skład załóg i liczbę monet. W RttR możesz też zmienić liczbę pracowników w każdym zawodzie.',
   local: 'Pliki zostają na Twoim urządzeniu',
   unofficial: 'Nieoficjalny projekt fanów gry',
   open: 'Otwórz zapis',
@@ -102,6 +160,8 @@ export const pl = {
   slot: 'Zapis',
   helpRttr:
     'Edytor obsługuje pliki .sav z RttR w wersji wewnętrznej 9, 14 lub 15. W portach, magazynach i sztabach możesz też zmieniać liczbę pracowników według zawodu. Dodatkowe towary i zawody zależą od włączonych dodatków.',
+  helpHeadquarters:
+    'W obu grach gracz może mieć kilka kwater głównych. Każda ma własny numer i zapasy. Sprawdź gracza i współrzędne. Pobierz wszystkie zmiany w jednym pliku.',
   helpNoStorage:
     'Jeśli nie masz już sztabu, magazynu ani portu, edytor może wybrać budynek innego gracza. Przed zmianą zapasów sprawdź, do kogo należy.',
   helpOwner:
@@ -109,7 +169,7 @@ export const pl = {
   helpChanges:
     'Przycisk Cofnij odwraca ostatnią zmianę nawet po wybraniu innego gracza lub budynku. Przycisk Przywróć stan początkowy działa tylko w wybranym budynku.',
   helpCounts:
-    'W Gold na drugiej stronie księgi w sztabie znajdziesz listę ludzi, a na trzeciej rezerwę. W RttR część zapasów może już być zarezerwowana. Edytor zachowuje te rezerwacje.',
+    'W Gold na drugiej stronie księgi w sztabie znajdziesz listę ludzi, a na trzeciej rezerwę. Gdy zmienisz liczbę dostępnych żołnierzy na wartość dodatnią, edytor uzupełni też rezerwę tego stopnia w sztabie. Po wznowieniu gry żołnierze mogą wyruszyć do innych budynków. W RttR część zapasów może już być zarezerwowana. Edytor zachowuje te rezerwacje.',
   helpExport:
     'Sprawdź folder pobranych plików przed potwierdzeniem. W Gold użyj dokładnej nazwy z pola Nazwa pliku dla DOS, nawet jeśli przeglądarka dopisała (1) lub (2). W RttR zachowaj nowy plik .sav obok oryginału.',
   overview: 'Mapa i budynki',
@@ -136,6 +196,10 @@ export const pl = {
   changes: 'Zmiany',
   overviewShort: 'Mapa',
   large: 'Tak duża armia może przekroczyć limit gry. Najpierw sprawdź zmiany na kopii zapisu.',
+  reserve: 'Rezerwa',
+  reserveAdded: 'Rezerwa sztabu +{count}',
+  guardHint:
+    'Podaj od 0 do {limit} dostępnych żołnierzy każdego stopnia. Gdy zmienisz liczbę na wartość dodatnią, edytor uzupełni też rezerwę tego stopnia w sztabie. Podsumowanie pokaże tych obrońców osobno.',
   armyHint:
     'Od 0 do {limit} dla każdego stopnia. Część żołnierzy w sztabie może trafić do rezerwy.',
   stockHint: 'Od 0 do {limit} dla każdego towaru. Wpisuj liczby całkowite bez spacji.',

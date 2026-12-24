@@ -112,6 +112,7 @@ it.describe('Translation and layout', () => {
       await expect(help).toContainText(target);
       await expect(help).toContainText('.sav');
       await expect(help).toContainText(dictionaries[locale].helpNoStorage);
+      await expect(help).toContainText(dictionaries[locale].helpHeadquarters);
       await expect(help).toContainText('(2)');
       const history = editor.control('history');
       const summary = history.locator('summary');
@@ -119,6 +120,7 @@ it.describe('Translation and layout', () => {
       await summary.click();
       await expect(history.locator('dt')).toHaveText([
         metadata.version,
+        '2.0.3',
         '2.0.2',
         '2.0.1',
         '2.0.0',
@@ -135,6 +137,7 @@ it.describe('Translation and layout', () => {
       const notes = dictionaries[locale].history;
       await expect(history.locator('dd')).toHaveText([
         notes.current,
+        notes.storageHelp,
         notes.warehouseNames,
         notes.review,
         notes.dualFormat,
@@ -226,14 +229,19 @@ it.describe('Translation and layout', () => {
     }
   });
 
-  it('updates all 36 accessible field names in each locale', async ({ loaded }) => {
-    for (const locale of languages) {
+  // Each browser checks the full list in every language. A separate context
+  // per locale keeps the 36 accessibility queries within one test budget.
+  for (const [index, locale] of languages.entries()) {
+    it(`updates all 36 accessible field names when switching to ${locale}`, async ({ loaded }) => {
+      // Preserve the previous language transition, including a return to English.
+      const previous = languages[(index + languages.length - 1) % languages.length]!;
+      if (previous !== 'en') await loaded.language(previous);
       await loaded.language(locale);
       for (const [item, , labels] of inventoryContract) {
         await expect(loaded.quantity(item)).toHaveAccessibleName(labels[locale]);
       }
-    }
-  });
+    });
+  }
 
   it('translates a live workspace while preserving edits, invalid input and history @smoke', async ({
     loaded,

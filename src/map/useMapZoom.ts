@@ -42,7 +42,7 @@ function panCenter(view: HTMLElement): Point {
  * Zoom towards the selected marker, or the area currently being explored.
  * Selecting another building reveals it only if necessary. Directly assigning
  * scroll offsets lets the browser clamp both axes without scrolling the page.
- * @param label - Stable position of the selected storage record in SVG units.
+ * @param label - Stable position of the selected building in SVG units.
  * @returns Viewport ref, current magnification and a bounded scale command.
  * @example const { viewport, scale, zoomTo } = useMapZoom(selectedPosition);
  */

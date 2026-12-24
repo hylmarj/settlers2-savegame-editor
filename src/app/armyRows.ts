@@ -18,8 +18,16 @@ import type { EditorDocument } from './EditorDocument';
  */
 export function armyRows(doc: EditorDocument, owners: ReadonlySet<number>): readonly ArmyRow[] {
   const rows: ArmyRow[] = [];
+  const shifts = new Map<number, number>();
+  const posts = doc.session.military;
+  for (const { id, ranks } of posts.changes) {
+    if (!ranks) continue;
+    const { owner, present } = posts.original(id);
+    shifts.set(owner, (shifts.get(owner) ?? 0) + posts.get(id).present! - present!);
+  }
   for (const owner of owners) {
-    const delta = armyChange(doc.session, doc.index.forOwner(owner));
+    const stored = armyChange(doc.session, doc.index.forOwner(owner));
+    const delta = stored === null ? null : stored + (shifts.get(owner) ?? 0);
     if (delta !== 0)
       rows.push({ owner, delta, warn: delta !== null && delta > ARMY_WARNING_THRESHOLD });
   }

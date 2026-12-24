@@ -1,3 +1,4 @@
+import type { MilitaryBuilding } from './MilitaryBuilding';
 import type { Building } from './Building';
 import type { Flag } from './Flag';
 import type { PlayerController } from './PlayerController';
@@ -14,6 +15,8 @@ export interface World {
   readonly roads: readonly Road[];
   /** Editable buildings identified by their storage records. */
   readonly buildings: readonly Building[];
+  /** Military posts have their own identifier space and never supply warehouse stock. */
+  readonly military?: readonly MilitaryBuilding[];
   /** Number of occupied inventory records excluded from editing. */
   readonly skipped: number;
   /** Lobby labels in slot order when the game stores names. */

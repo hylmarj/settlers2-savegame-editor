@@ -5,7 +5,7 @@ import { count, numbers } from '../i18n/numbers';
 import type { ArmyChangesProps } from './ArmyChangesProps';
 
 /**
- * Show signed changes across each player's storage buildings. The review
+ * Show signed changes across each player's storage and garrisons. The review
  * warns about growth spread over several inventories, even when none of the
  * individual buildings would show its own warning. The advisory never blocks
  * an otherwise valid export.

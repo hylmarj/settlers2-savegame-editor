@@ -1,4 +1,5 @@
-import { armorRanks } from './layout';
+import type { MilitaryPatch } from './MilitaryPatch';
+import { soldierRanks } from './layout';
 import type { Change } from '../model/Change';
 import { limitFor } from '../model/limits';
 import { SaveError } from '../core/SaveError';
@@ -9,23 +10,26 @@ import type { snapshot } from './snapshot';
  */
 export class StockPatch {
   private readonly writes = new Map<number, number>();
-  private readonly deltas = new Map<number, number>();
+  private readonly deltas: Map<number, number>;
   private readonly view: DataView;
   /** Build a complete write set before allocating an output buffer.
    * @param data - Parsed, trusted addresses from this snapshot only.
    * @param raw - Original uncompressed game data.
    * @param changes - At most one edit per inventory and key.
+   * @param military - Validated military deltas sharing these player totals.
    * @throws SaveError for empty or unsafe batches.
    */
   constructor(
     private readonly data: ReturnType<typeof snapshot>,
     private readonly raw: Uint8Array,
     changes: readonly Change[],
+    military?: MilitaryPatch,
   ) {
+    this.deltas = new Map(military?.deltas);
     this.view = new DataView(raw.buffer, raw.byteOffset, raw.byteLength);
     const seen = new Set<number>();
     for (const change of changes) this.plan(change, seen);
-    if (!this.writes.size) throw new SaveError('invalidChange');
+    if (!this.writes.size && !military?.edits.changed) throw new SaveError('invalidChange');
     for (const [offset, delta] of this.deltas) this.adjust(offset, delta);
     if (data.version >= 14) this.checkArmor();
   }
@@ -37,7 +41,7 @@ export class StockPatch {
   private checkArmor() {
     for (const start of this.data.totals.values()) {
       const armor = start + this.data.keys.length * 4;
-      for (const [index, rank] of armorRanks.entries()) {
+      for (const [index, rank] of soldierRanks.entries()) {
         const next = this.writes.get(start + this.data.keys.indexOf(rank) * 4);
         if (next !== undefined && next < this.view.getUint32(armor + index * 4))
           throw new SaveError('invalidChange');

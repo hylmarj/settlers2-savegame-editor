@@ -1,3 +1,4 @@
+import { PostEdits, type postGroups } from './PostEdits';
 import type { Entry } from '../domain/Entry';
 import { useCallback, useContext } from 'preact/hooks';
 import { Locale } from '../i18n/locale';
@@ -14,14 +15,21 @@ import { ExportPanel } from './ExportPanel';
 /**
  * Derive visible scope from the same revisions as the downloadable bytes.
  * Checking the backup box never asserts that the user reviewed future edits.
- * @param props - Active file or the demo document.
+ * @param props - Open document, military change groups and the count shared with navigation.
  * @returns History actions, affected players and buildings, and export controls.
  */
-export function Review({ doc }: EditorProps) {
+export function Review({
+  doc,
+  posts,
+  fieldCount,
+}: EditorProps & { posts: ReturnType<typeof postGroups>; fieldCount: number }) {
   const { session, index } = doc;
   const t = useContext(Locale);
   const changed = index.world.buildings.filter((b) => session.entriesFor(b.id).length > 0);
-  const owners = new Set(changed.map((b) => b.owner));
+  const owners = new Set([...changed.map((b) => b.owner), ...posts.map(({ post }) => post.owner)]);
+  const canReset = doc.militaryMode
+    ? posts.some((row) => row.post.id === doc.post?.id)
+    : session.entriesFor(doc.selected.id).length > 0;
   const notice = ownerNotice(doc, owners, t);
   const armies = armyRows(doc, owners);
   const armyWarning = armies.some((row) => row.warn)
@@ -47,7 +55,7 @@ export function Review({ doc }: EditorProps) {
       <div class="scope" data-testid="review-scope">
         <div class="bar">
           <h2>{t.changes}</h2>
-          <b class="count">{count(t, session.entries.length)}</b>
+          <b class="count">{count(t, fieldCount)}</b>
           {armyWarning && (
             <span id="army-growth" class="army-indicator" data-testid="army-growth-indicator">
               {armyWarning}
@@ -56,7 +64,7 @@ export function Review({ doc }: EditorProps) {
         </div>
         <div>
           <span>{t.editedBuildings}</span>
-          <b>{changed.length}</b>
+          <b>{changed.length + posts.length}</b>
         </div>
         <div>
           <span>{t.editedPlayers}</span>
@@ -68,17 +76,14 @@ export function Review({ doc }: EditorProps) {
           <Glyph name="back" />
           {t.undo}
         </button>
-        <button
-          data-testid="reset"
-          disabled={!session.entriesFor(doc.selected.id).length}
-          onClick={() => doc.reset()}
-        >
-          {t.restore}
+        <button data-testid="reset" disabled={!canReset} onClick={() => doc.reset()}>
+          {doc.militaryMode ? t.posts.restore : t.restore}
         </button>
       </div>
       <div data-testid="changes" class="entries">
         <ArmyChanges index={index} rows={armies} />
         <Edits doc={doc} buildings={changed} select={reveal} />
+        <PostEdits doc={doc} groups={posts} />
       </div>
       {notice && (
         <p class="notice" data-testid={notice.id}>

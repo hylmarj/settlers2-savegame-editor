@@ -1,4 +1,103 @@
-# Version 2.0.3 verification
+# Version 2.1.0 verification
+
+The comparison baseline is [version 2.0.3](https://github.com/hylmarj/settlers2-savegame-editor/releases/tag/v2.0.3), Git tree `9e7534b3c438002812bc5aece2540b577f5f321a`. Results for that release are archived below. Local checks do not replace the required GitHub Actions runs on the pull request and merged commit.
+
+## Local checks for 2.1.0
+
+The release candidate was built on Linux with Node.js 24.24.0 and Playwright 1.66.1. The source archive was unpacked into an empty directory. A clean install from the lockfile and a production build reproduced the offline HTML and the complete generated site byte for byte.
+
+| Check | Result |
+| --- | --- |
+| Offline editor | SHA-256 `d239ea4acf713e178c0d44cc07207836b42d3696c0e9fc1ed97867243a842e53` |
+| Jest | 1,749 tests in 59 suites. All 3,215 statements, 2,846 lines, 1,634 branches and 617 functions covered in the configured scope. |
+| CRAP | 614 functions checked. Highest score 15, limit 30. |
+| Tooling | TypeScript, ESLint, Prettier, API generation, 50 publication tests, 20 documentation tests and 8 risk analysis tests passed. |
+| Rosters | 2,537 nonempty garrisons for DOS 1.51 and each of RttR snapshots 9, 14 and 15. All 10,148 synthetic exports were reopened and restored. In Gold the test also compared every byte of the modified and restored files. |
+| Playwright | 165 targeted scenarios passed on Linux across Chromium, Firefox, WebKit and the Android and iOS profiles. After final copy edits, 55 of these passed again on the packaged build. No retries. The full 750 cases and Windows still require CI. |
+| Real DOS files | All four inputs passed the offline storage checks in Chromium 161, Firefox 162 and WebKit 27.2. The three dedicated HQ cases were repeated in each engine on the packaged HTML. All nine downloads matched the input to the respective DOSBox check. |
+
+### Counting available troops and reserved places
+
+In Gold, a short HQ reserve can account for an apparent loss of one soldier when the game resumes. The [reserve tests](../tests/unit/core/goldReserve.test.ts) exercise all 256 packed values for every rank. An independent check compared all output bytes, including unchanged targets and unrelated buildings. In the native game two same-player headquarters kept 100 and 200 available soldiers of each rank respectively, including after a further save and reload. A separate position sent privates from headquarters to a fortress after play resumed. No editor can promise constant inventory while the simulation runs.
+
+A watchtower with four residents, two claims and one shipment allowed four residents and three coins locally. One more soldier arrived. The remaining claim stayed recorded even though no corresponding soldier was identified. A second tower without claims accepted six soldiers and four coins. The [technical notes](gold-military.md) distinguish observed counts from inferred assignments.
+
+The 165 focused cases included 75 military and HQ checks, 45 responsive layout checks and 45 guide and navigation checks. The final rerun included the 15 new offline cases and 40 static guide checks. Each group ran on five browser profiles. The 735-case run on the earlier candidate predates this correction and is not included in the new totals.
+
+### Native RttR checks
+
+The follow-up check ran 18 native simulations for 1,000 frames each. It compared 123 changed military records, 540 paired inventory rows and 324 player totals. The saved state was checked after reloading both before and after the simulation. The observed soldier and coin limits were 2 and 1, 3 and 2, 6 and 4, and 9 and 6. The test covered a native watchtower continuation as well as native snapshot 9 and 14 cases. An older cross-version sample using an unknown add-on could not be opened by the legacy snapshot 14 executable even before editing. The snapshot 14 comparison used a game created with that same executable.
+
+The three desktop browsers produced identical SAV bytes for a mixed edit with 100 privates, 200 generals and 100 coins at one headquarters. The engine read those values on load. Later, the simulation moved troops out of an overstaffed guardhouse. Headquarters reserve refresh and real deployments belong to the game. The RttR writer did not change in this correction.
+
+### Earlier engine checks on the same release line
+
+One private game contained 16 posts across two players. The offline editor produced a combined warehouse and military change, then a smaller garrison in a second download. Chromium, Firefox and WebKit produced identical bytes for each step. The [native probe](native-military/README.md) loaded each of the six downloads, saved and reloaded the position, advanced 1,000 game frames, then saved and reloaded it again. The inspection covers identities, homes, ranks, health, event links, stock and player totals. The simulation runs without an interactive client or newly attached AI controllers.
+
+A separate stress check changed all 16 posts, then reduced each to one general. Each copy ran for 5,000 frames. A delivery check started with no coins in the post and a coin available at headquarters. With deliveries enabled, the engine ordered a coin and promoted a private. With deliveries disabled, the private kept the original rank. When checking an export, inspect it immediately after loading. Promotions, reassignment and active orders can legitimately change the position once play resumes.
+
+Separate native checks exercised snapshots 9, 14 and 15 across the four building types. The published probe targets the snapshot 15 API. The exhaustive roster test above uses the TypeScript codec. Only selected game states ran in the engine.
+
+### Multiple headquarters
+
+Both native engines created extra headquarters on unclaimed land. Chromium, Firefox and WebKit opened each resulting save offline, applied different board counts at the same player's headquarters, downloaded the result and reopened it. For each game the three downloads were byte-identical.
+
+- **RttR**. The engine at `ae98f3f4` loaded a single-player game and initialized building quality. [Cheats::placeCheatBuilding](https://github.com/Return-To-The-Roots/s25client/blob/ae98f3f488e688a8d0826e9306087fd374a3c23e/libs/s25main/Cheats.cpp) placed two extra headquarters. The engine saved and reloaded all three, then ran 1,000 frames. A separate run loaded the browser export. The three stocks of 123, 234 and 345 boards survived immediate and post-simulation reloads. The second player had a separate headquarters. Synthetic tests also exercised multiple headquarters in compressed and raw snapshots 9, 14 and 15. The [optional probe](native-military/README.md#reproduce-a-save-with-multiple-headquarters) repeated the placements and verified the warehouse and player deltas. Native placement was tested on this engine revision.
+- **Gold**. [WINTER](https://settlers2.net/guides/cheats/) placed another headquarters in an unlimited game. Both same-player inventories went from 216 and 44 boards to 271 and 432. The other player retained 123. A paused load and save in DOS 1.51 preserved all three quantities. After the simulation ran the counts were 273, 432 and 124 respectively. A further native reload preserved those updated amounts. A separate test changed only the second headquarters, including its coins and generals. See the [link and inventory checks](gold-military.md#multiple-headquarters-in-gold).
+
+## Gold Edition military and storage checks
+
+Four private DOS files were examined with a separate table reader and the TypeScript decoder. Counts below cover all players, in file order within each sample. The four type columns refer to completed posts.
+
+| Storage buildings | Barracks | Guardhouses | Watchtowers | Fortresses | Inside | Places claimed beyond residents | Coins inside | Coins ordered |
+| ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 2 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 14 | 15 | 38 | 12 | 6 | 78 | 2 | 4 | 62 |
+| 6 | 6 | 38 | 6 | 4 | 138 | 54 | 3 | 26 |
+| 5 | 2 | 33 | 6 | 11 | 68 | 37 | 16 | 19 |
+
+All 177 garrison records had matching structure links, entrance owners, soldier capacities and rank sums. Of 107 coin orders, 20 referenced shipments. Every referenced goods record contained a coin. The [Gold format notes](gold-military.md) describe the delivery bit, owner counters and the scheduler. Among these 177 posts, 170 allowed changes to residents, ranks and coin stock. Six were empty and one was in a transitional state. Of the 170 occupied and verified posts, 19 had requests routed through a harbor. Those switches stayed locked. An independent comparison checked all bytes in 608 single-post exports, including changes to each available delivery switch.
+
+The two versions agreed on the map and all 972 storage values across 27 inventories, including eight headquarters. Six storage batches per save covered zero, one, 9,999, varied amounts and individual changes to the first and last fields. Of 24 exports compared to 2.0.3, 17 were identical. Seven differed only at 43 independently predicted low nibbles of HQ reserve bytes across those runs. All 240 per-rank checks preserved the upper nibble. Reopening each export also confirmed 1,062 unchanged post records across the six batches.
+
+### Running Gold Edition 1.51 in DOSBox
+
+Only two input slots had complete companion files. The engine ran on separate disposable copies. The three browsers produced identical mixed storage and military downloads for each of these slots. The game loaded each edited file and saved to another slot while paused. An independent reader confirmed all post counts, ranks, orders and coins before the game advanced. Both games then ran, saved, reloaded and saved again. The observations after resuming include normal production and troop movements.
+
+- **54 posts**. The editor changed boards, cancelled a direct request, kept a dispatched shipment, adjusted a fortress roster and added coins. Two guardhouses started with three residents each and one new coin per guardhouse. At (52, 29) three privates became two privates and a private first class. At (55, 109) the five rank counts changed from `1,1,0,0,1` to `0,1,1,0,1`. Both coins were spent. The owner totals changed with the promotions.
+- **52 posts**. One general in the fortress at (18, 90) was joined by a soldier of each lower rank. All five appeared in the paused save. After play resumed only the general stayed, consistent with the player's interior staffing setting. A second fortress accepted a separate stock and delivery change.
+- **Full garrisons**. Two further copies filled all 100 eligible buildings with generals up to their unreserved capacity and raised the coin stock to the available limit. The paused game saved the expected 143 and 199 residents across all posts, with 109 and 141 coins. Both copies also completed a run, save and reload. These are sample checks, not a guarantee about every mission, transport route or later battle.
+
+## Reproduce the military checks
+
+Use Node.js 24 and run the commands below from the repository root. Browser tests use synthetic positions. Private saves and game assets must stay outside the repository.
+
+```sh
+npm ci
+npm run browsers
+npm test -- 'goldMilitary|goldHeadquarters|goldReserve|reserve.test|watchtowerLimits|rttrMilitary'
+npm run test:rosters
+npm run build
+npx playwright test -g "@military" --workers=1
+npm run check
+```
+
+The [Gold fixture](../tests/fixtures/goldMilitary.ts) has four types, nonmatching structure and inventory numbers, a captured fortress and an outstanding order. The [RttR suite](../tests/unit/rttrMilitary.test.ts) checks snapshot versions, compression, reserved places, rank restrictions, ownership totals and event references. See [RttR military records](rttr-military.md) for the engine-specific checks.
+
+## Manual military acceptance
+
+1. **Both views.** Start in Storage. Edit one warehouse, switch views, filter by player and type and select a post on the map. Compare the list, map and details. Combine state filters and clear them. Change language and check that the original draft and selection survive. Repeat at a narrow width.
+2. **Gold.** Compare all four building types against the running game, including an empty post and a captured building if available. Record soldiers by rank, owner, location, stock, orders and actual delivery setting. Change a rank, adjust the size of an eligible post, add a coin and switch off deliveries. Check that direct waiting orders are withdrawn and that dispatched shipments remain. Include a storage change. Load the exported TRANS with its original companion files and verify both maps before resuming.
+3. **RttR.** Use the same game build before and after the edit. Record owner, coordinates, rank counts, orders, stock and player totals before advancing the simulation. Check that an incoming shipment reduces coin space and locks the delivery setting. Include a post with active soldiers that must remain protected.
+4. **RttR export.** On an eligible post, change coin stock and delivery policy. Try adding, removing and changing the rank of a resident. Keep at least one resident. Undo across both views and check the owner totals again. Export a combined storage and military edit. Reopen the result in the editor and game, advance the simulation, save and reload. Record subsequent reassignments and promotions separately from the initial load.
+5. **Multiple headquarters.** Where supported, create another headquarters in the game and save. Give each headquarters a different board count. Confirm all coordinates in the review, reopen the download and compare another player's stock.
+6. **Available soldiers.** Set a positive count at a Gold headquarters with an unfilled reserve and check its separate defender change. Compare the in-game book before and after resuming. Try zero, an unchanged rank and a second headquarters.
+7. **Watchtowers.** Compare a tower with no claims to one with two reserved places and one dispatched coin. Check both the displayed capacities and the selectable limits. Switching off deliveries must leave room for the travelling coin.
+8. Keep the original, the edited copy and the game-resaved copy separate. Record the engine revision and any unexpected changes before drawing conclusions about compatibility.
+
+---
+
+# Archived verification for version 2.0.3
 
 The baseline is [the published 2.0.2 commit](https://github.com/hylmarj/settlers2-savegame-editor/commit/e22ab7a9ffb6423f82fd47b91ba80405d7443b77). These checks ran on Linux with Node.js 24.24.0 and Playwright 1.66.1. The repository still requires the full CI run and the Windows WebKit job before merging.
 

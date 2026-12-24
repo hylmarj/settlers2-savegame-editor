@@ -1,8 +1,12 @@
 import { describe, expect, it } from '@jest/globals';
 import { BuildingIndex } from '../../../src/app/BuildingIndex';
+import { EditorDocument } from '../../../src/app/EditorDocument';
 import { demoWorld } from '../../../src/app/Demo';
 import { cs } from '../../../src/i18n/cs';
 import { en } from '../../../src/i18n/en';
+import { dictionaries, languages } from '../../../src/i18n/locale';
+import { openSave } from '../../../src/core/openSave';
+import { goldHeadquartersFixture } from '../../fixtures/goldHeadquarters';
 
 describe('BuildingIndex', () => {
   const example = demoWorld();
@@ -56,6 +60,55 @@ describe('BuildingIndex', () => {
     expect(reordered.title(8, en)).toBe('Warehouse 1');
     expect(reordered.ownerLabel(3, en)).toBe('Player 4 · Opponent');
   });
+
+  it('numbers Gold headquarters by inventory slot when the structures are in reverse order', () => {
+    const game = openSave(goldHeadquartersFixture().bytes);
+    const doc = EditorDocument.fromGame(game, 'TRANS900.DAT');
+    expect(doc.selected.id).toBe(0);
+    expect(doc.index.description(0, en)).toBe('Player 1 · You · Headquarters 1 (18, 18)');
+    expect(doc.index.description(2, en)).toBe('Player 1 · You · Headquarters 2 (66, 50)');
+    expect(doc.index.number(2)).toBe(2);
+    doc.choose(2);
+    doc.showMilitary(true);
+    expect(doc.post?.id).toBe(2);
+    doc.showMilitary(false);
+    expect(doc.selected.stock.boards).toBe(25);
+  });
+
+  it.each(languages)(
+    'distinguishes two RttR headquarters only for the owner with both in %s',
+    (language) => {
+      const t = dictionaries[language];
+      const world = {
+        ...example,
+        names: [' ', 'Ada'],
+        controllers: ['computer', 'human'] as const,
+        buildings: [
+          { ...index.get(1), id: 8, x: 30, y: 40 },
+          index.get(5),
+          index.get(0),
+          index.get(1),
+        ],
+      };
+      const doc = EditorDocument.fromGame(
+        { edition: 'rttr', world, export: () => new Uint8Array() },
+        'Lobby.sav',
+      );
+      expect(doc.selected.id).toBe(1);
+      expect(doc.index.title(0, t)).toBe(t.hq);
+      expect(doc.index.description(0, t)).toBe(t.player + ' 1 · ' + t.hq + ' (14, 30)');
+      expect(doc.index.forOwner(1).map((b) => doc.index.title(b.id, t))).toEqual([
+        t.hq + ' 1',
+        t.hq + ' 2',
+        t.harbor + ' 1',
+      ]);
+      expect(doc.index.description(8, t)).toBe(t.player + ' 2 · Ada · ' + t.hq + ' 2 (30, 40)');
+      doc.choose(8);
+      doc.selectOwner(0);
+      doc.selectOwner(1);
+      expect(doc.selected.id).toBe(8);
+    },
+  );
 
   it.each([
     {

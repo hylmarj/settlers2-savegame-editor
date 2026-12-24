@@ -94,9 +94,24 @@ ambiguous locations. Other buildings remain editable. An export that targets
 even one skipped slot fails as a whole. A broken table boundary or a file
 without any verified storage also prevents editing.
 
-## Editing quantities
+One player can own several headquarters, including a new headquarters
+placed outside the original territory. Resolve each inventory separately.
+A disconnected road network is valid. Two structures that claim the same
+inventory cannot both pass the reciprocal link check.
 
-The only writable values are 16-bit words. [stockOffsets.ts](../src/core/stockOffsets.ts)
+### Military buildings
+
+The [DOS military codec](gold-military.md) also uses the structure table.
+A completed military building links to a separate 13-byte garrison record.
+The editor checks its current owner against the entrance flag and verifies
+coin orders against physical shipments. Military edits can change the
+resident rank bytes and their sum, coin stock, delivery bit, waiting orders,
+their allocation metadata and current player counters. The writer preserves
+staffing policy, deployment claims, training clocks and coins in transit.
+
+## Editing storage quantities
+
+Storage edits change individual 16-bit words. [stockOffsets.ts](../src/core/stockOffsets.ts)
 maps stable keys to their byte displacements. The base address for a quantity is
 the first inventory body byte plus 141 times the slot index.
 
@@ -115,8 +130,11 @@ For example, the generals in inventory 3 occupy the word at
 
 The ceilings are editor policy. Existing values above them survive unrelated
 edits. The game's own total population capacity is outside this check.
-Military reserves and garrisons are separate. The game may move available
-soldiers into reserve after loading.
+The five rank words count available soldiers. For a changed positive rank
+at a verified headquarters, the writer also fills a shortfall in the
+[separate defence reserve](gold-military.md#gold-hq-reserves-and-free-soldiers).
+Zero, unchanged ranks and other inventories leave the reserve bytes alone.
+Military posts use a separate table.
 
 ## Export contract
 
@@ -124,7 +142,7 @@ soldiers into reserve after loading.
 that unchanged snapshot and takes the complete list of edits. Duplicate
 targets, impossible counts, unverified records and all-no-op batches fail.
 Each candidate must parse successfully. The verifier checks the length,
-every changed byte, every building identity and all inventory values before
+every byte against the edit plan, building identities, post revisions and storage values before
 returning the copy. Only a fresh call to `open` starts a new baseline.
 
 The synthetic [fixture](../tests/fixtures/createSave.ts) deliberately uses

@@ -16,6 +16,7 @@ it('mounts the English editor inside the application shell shipped to Vite', asy
     'map/map',
     'styles/editor',
     'styles/army',
+    'styles/posts',
   ]) {
     jest.doMock('../../../src/' + sheet + '.css', () => ({}));
   }

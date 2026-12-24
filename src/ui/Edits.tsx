@@ -1,8 +1,9 @@
+import { reserveIncrease } from '../domain/reserveIncrease';
 import { inventoryLabels } from './inventoryLabels';
 import { memo } from 'preact/compat';
 import { useContext, useState } from 'preact/hooks';
 import { Locale } from '../i18n/locale';
-import { count } from '../i18n/numbers';
+import { count, numbers } from '../i18n/numbers';
 import type { EditorProps } from './EditorProps';
 import type { Building } from '../model/Building';
 import type { EditGroupProps } from './EditGroupProps';
@@ -15,7 +16,14 @@ import { itemIds } from '../model/items';
  * @param props - Detected edition, building label, immutable entries and selection command.
  * @returns Group summary and, when expanded, its individual change buttons.
  */
-function EditGroup({ label, entries, select, expandedByDefault, id, edition }: EditGroupProps) {
+function EditGroup({
+  label,
+  entries,
+  select,
+  expandedByDefault,
+  building,
+  edition,
+}: EditGroupProps) {
   const t = useContext(Locale);
   const labels = inventoryLabels(t, edition);
   const [manual, setManual] = useState<boolean>();
@@ -26,7 +34,7 @@ function EditGroup({ label, entries, select, expandedByDefault, id, edition }: E
     <section class="edit-group">
       <button
         class="edit-toggle"
-        data-testid={'edits-' + id}
+        data-testid={'edits-' + building.id}
         aria-expanded={expanded}
         aria-label={t.reviewGroup + ' ' + label + ', ' + status}
         onClick={() => setManual(!expanded)}
@@ -35,14 +43,20 @@ function EditGroup({ label, entries, select, expandedByDefault, id, edition }: E
         <b>{status}</b>
       </button>
       {expanded &&
-        entries.map((entry) => (
-          <button key={entry.item} class="change" onClick={() => select(entry)}>
-            <span>{labels[entry.item]}</span>
-            <b>
-              {count(t, entry.before)} → {entry.value === null ? t.fix : count(t, entry.value)}
-            </b>
-          </button>
-        ))}
+        entries.map((entry) => {
+          const guards = reserveIncrease(building, entry.item, entry.value);
+          return (
+            <button key={entry.item} class="change" onClick={() => select(entry)}>
+              <span>{labels[entry.item]}</span>
+              <b>
+                {count(t, entry.before)} → {entry.value === null ? t.fix : count(t, entry.value)}
+              </b>
+              {guards > 0 && (
+                <small class="entry-reserve">{numbers(t, t.reserveAdded, { count: guards })}</small>
+              )}
+            </button>
+          );
+        })}
     </section>
   );
 }
@@ -64,16 +78,16 @@ export function Edits({
   const small = doc.session.entries.length <= itemIds.length;
   return (
     <>
-      {!buildings.length && <p>{t.blank}</p>}
-      {buildings.map(({ id }) => (
+      {!doc.session.dirty && <p>{t.blank}</p>}
+      {buildings.map((building) => (
         <Group
-          key={id}
-          id={id}
+          key={building.id}
+          building={building}
           edition={doc.edition}
           select={select}
-          label={doc.index.description(id, t)}
-          entries={doc.session.entriesFor(id)}
-          expandedByDefault={small || id === doc.selected.id}
+          label={doc.index.description(building.id, t)}
+          entries={doc.session.entriesFor(building.id)}
+          expandedByDefault={small || building.id === doc.selected.id}
         />
       ))}
     </>

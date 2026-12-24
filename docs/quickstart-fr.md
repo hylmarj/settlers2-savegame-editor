@@ -31,29 +31,51 @@ Pour `Island.sav`, l'éditeur propose le nom `Island-edited.sav`. Conservez les 
 
 À la reprise de la partie, RttR 0.9.5 augmente ou diminue progressivement le nombre d'assistants dans chaque entrepôt pour le ramener à 100.
 
+Dans les deux jeux, si un joueur possède plusieurs quartiers généraux, chacun a son numéro et ses réserves. Vérifiez le joueur et les coordonnées. Un seul fichier contient toutes les modifications.
+
+## Bâtiments militaires
+
+La partie s'ouvre sur les entrepôts. Passez aux bâtiments militaires et filtrez la carte par joueur, type ou état. Les places réservées sont déjà déduites. Les deux cartes partagent le même historique. Toutes les modifications sont enregistrées dans un seul fichier.
+
+Dans Gold, laissez au moins un soldat dans chaque bâtiment occupé. La désactivation des livraisons annule les commandes en attente. Les pièces déjà en route arriveront à destination.
+
+Certaines commandes sont bloquées en raison des livraisons, de l'état des soldats ou des événements en cours. Selon les réglages militaires, le jeu peut renvoyer des soldats à l'entrepôt après le chargement.
+
+Dans RttR, laissez au moins un soldat dans chaque bâtiment occupé. Seuls les soldats en bonne santé et sans mission sont modifiables. Une pièce en route occupe une place et bloque le bouton des livraisons jusqu'à son arrivée.
+
+**Capacité de la tour de garde.** Dans les deux jeux, la tour peut accueillir 6 soldats et contenir 4 pièces. Avec deux places réservées et une pièce en route, la tour peut contenir au maximum 4 soldats (4/6) et 3 pièces (3/4). Sans réservation ni commande, les limites passent à 6/6 et 4/4. Certaines options peuvent rester verrouillées.
+
+![Une forteresse avec deux soldats et trois pièces dans RttR.](images/military-fr.jpg)
+
 ## Gold Edition pour DOS 1.51 (.DAT)
 
 1. Choisissez **Ouvrir une sauvegarde**. Sélectionnez `TRANS900.DAT` pour le premier emplacement ou `TRANS901.DAT` pour le deuxième. Vous pouvez aussi cliquer sur **Ouvrir un dossier**, choisir `SAVE` puis une partie dans la liste.
 2. Sélectionnez un numéro sur la carte ou une ligne de la liste. Par convention, le joueur 1 porte la mention **Vous** et les autres la mention **Adversaire**. Vérifiez le joueur et les coordonnées. Les couleurs servent à distinguer les joueurs sans tenir compte des alliances.
-3. Saisissez des nombres entiers sans espaces. Dans chaque bâtiment, vous pouvez indiquer de 0 à 30 000 unités par marchandise et de 0 à 9 999 soldats par grade. Commencez par de petites quantités. Le jeu peut déplacer des soldats vers la réserve du quartier général au chargement.
+3. Saisissez des nombres entiers sans espaces. Dans chaque bâtiment de stockage, vous pouvez indiquer de 0 à 30 000 unités par marchandise et de 0 à 9 999 soldats par grade. Commencez par de petites quantités.
 4. Dans **Modifications**, dépliez les bâtiments et contrôlez les valeurs. Confirmez que vous avez fait une sauvegarde et téléchargez le fichier. Vérifiez sa présence avant de cliquer sur **Confirmer le téléchargement**. S'il manque, choisissez **Télécharger à nouveau**.
 5. Comparez **Fichier source** et **Nom du fichier DOS**. Les fichiers `TRANS901(1).DAT` et `TRANS901.DAT` peuvent correspondre à deux parties différentes. Remplacez uniquement le fichier TRANS correspondant dans le dossier de travail. Utilisez le nom DOS affiché par l'éditeur, même si le navigateur a ajouté `(2)`. Conservez les fichiers associés à cette partie.
 6. Appuyez sur F1 dans le jeu et ouvrez le même emplacement. Vérifiez le bâtiment choisi, la réserve et les autres joueurs. Enregistrez dans un emplacement libre, rechargez et comparez les bâtiments par joueur et coordonnées. Les numéros sur la carte peuvent changer. En cas de doute, restaurez tout le dossier de sauvegarde.
+
+### Soldats disponibles et défenseurs du quartier général
+
+Dans Gold, le livre du quartier général indique les soldats disponibles en deuxième page et la réserve en troisième page. Si vous modifiez l'effectif d'un grade en saisissant un nombre positif, l'éditeur complète aussi la réserve de ce grade jusqu'à l'effectif prévu dans le jeu. S'il manque un défenseur et que vous saisissez 100, vous aurez 100 soldats disponibles et un défenseur de plus. Saisir 0 ou laisser un grade inchangé préserve sa réserve.
+
+La rubrique **Modifications** indique séparément les défenseurs ajoutés. Ils comptent dans la variation de l'effectif du joueur. L'alerte du bâtiment se fonde sur les cinq champs de l'inventaire. À la reprise de la partie, le jeu peut envoyer des soldats dans d'autres bâtiments.
 
 ![Carte, quartier général sélectionné, stocks et liste des modifications](images/editor-fr.jpg)
 
 ## Modifier plusieurs bâtiments
 
 - Agrandissez la carte jusqu'à 400 %. Déplacez-la avec le doigt ou les touches fléchées quand la carte a le focus. Après les commandes de zoom, utilisez **Aller aux stocks** pour atteindre directement le premier grade militaire.
-- **Définir** remplace chaque valeur du groupe choisi. **Ajouter** augmente chacune de la quantité indiquée. Ajouter 10 soldats à chacun des cinq grades apporte 50 soldats. Vérifiez le bâtiment et le résultat prévu avant de cliquer sur **Appliquer**.
+- **Définir** remplace chaque valeur du groupe choisi. **Ajouter** augmente chacune de la quantité indiquée. En ajoutant 10 soldats à chacun des cinq grades, vous obtenez 50 soldats disponibles de plus. Dans Gold, les éventuels défenseurs supplémentaires du quartier général s'y ajoutent. Vérifiez le bâtiment et le résultat prévu avant de cliquer sur **Appliquer**.
 - **Annuler** rétablit la dernière modification, même après un changement de joueur ou de bâtiment. **Rétablir les quantités initiales** concerne uniquement le bâtiment sélectionné. **Aller à la première quantité incorrecte** fonctionne aussi dans un groupe replié.
 - Après une nouvelle modification, téléchargez et confirmez une nouvelle copie avant de fermer l'éditeur.
 
 ## Alertes militaires
 
-Une alerte apparaît si le nombre de soldats d'un bâtiment augmente et dépasse 1 000 après modification. Passer de 990 à 1 010 déclenche cette alerte. Passer de 1 200 à 1 100 ne la déclenche pas.
+Une alerte apparaît si le nombre de soldats d'un bâtiment de stockage augmente et dépasse 1 000 après modification. Passer de 990 à 1 010 déclenche cette alerte. Passer de 1 200 à 1 100 ne la déclenche pas.
 
-Une autre alerte signale un gain net de plus de 1 000 soldats pour un joueur, tous bâtiments confondus. Ajouter 600 soldats dans deux entrepôts du même joueur donne **+1 200**. Transférer 600 soldats de l'un à l'autre laisse le total inchangé. Ces seuils sont des précautions. Les limites exactes du jeu restent inconnues. Le téléchargement reste possible.
+Une autre alerte signale un gain net de plus de 1 000 soldats pour un joueur, tous bâtiments confondus. Ajouter 600 soldats dans chacun des deux entrepôts du même joueur donne **+1 200**. Transférer 600 soldats de l'un à l'autre laisse le total inchangé. Ces seuils sont des précautions. Les limites exactes du jeu restent inconnues. Le téléchargement reste possible.
 
 ## Si un fichier ne s'ouvre pas
 

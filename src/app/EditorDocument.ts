@@ -1,3 +1,6 @@
+import type { MilitaryChange } from '../model/MilitaryChange';
+import type { MilitaryBuilding } from '../model/MilitaryBuilding';
+import { matchesPost, type PostFilters } from './PostFilters';
 import { SaveError } from '../core/SaveError';
 import type { SaveErrorCode } from '../core/SaveErrorCode';
 import type { EditableSave } from '../core/EditableSave';
@@ -47,6 +50,9 @@ export class EditorDocument {
   private readonly recent = new Map<number, number>();
   /** Original building whose draft receives the next inventory command. */
   private current: Building;
+  private postId: number | undefined;
+  private onMilitaryMap = false;
+  private filters: PostFilters = {};
   /** Acknowledgement of an existing SAVE backup, independent of download receipt. */
   private backup = false;
   /** Dispatched fingerprint awaiting receipt. Different export contents invalidate it. */
@@ -80,7 +86,11 @@ export class EditorDocument {
       this.edition === 'rttr' && human !== undefined
         ? (this.index.forOwner(human)[0] ?? first)
         : first;
-    this.edits = new EditSession(this.index.world.buildings);
+    this.edits = new EditSession(this.index.world.buildings, world.military);
+    // A player can keep a garrison even after losing every warehouse.
+    this.postId = (
+      world.military?.find((p) => p.owner === (human ?? this.current.owner)) ?? world.military?.[0]
+    )?.id;
   }
 
   /**
@@ -143,6 +153,91 @@ export class EditorDocument {
     return this.current;
   }
 
+  /** Read the active map without discarding either selection.
+   * @returns True while the military directory is open.
+   */
+  get militaryMode(): boolean {
+    return this.onMilitaryMap;
+  }
+
+  /** Switch workspaces without recording navigation as an edit.
+   * @param military - True to browse military buildings.
+   * @returns Nothing. Both directories keep their selection.
+   */
+  showMilitary(military: boolean): void {
+    this.edits.commit();
+    this.onMilitaryMap = military;
+    this.signal.emit();
+  }
+
+  /** Read the current post, including an edited post that just left a filter.
+   * @returns The selected revision or undefined if the search was empty.
+   */
+  get post(): MilitaryBuilding | undefined {
+    return this.postId === undefined ? undefined : this.edits.military.get(this.postId);
+  }
+
+  /** Read the current military query.
+   * @returns Immutable filter values shared by the controls and directory.
+   */
+  get postFilters(): PostFilters {
+    return this.filters;
+  }
+
+  /** Find the matching military records in file order.
+   * @returns Revisions to show on both the map and in the list.
+   */
+  get visiblePosts(): readonly MilitaryBuilding[] {
+    const ledger = this.edits.military;
+    return ledger.posts
+      .map((p) => ledger.get(p.id))
+      .filter((p) => matchesPost(p, p !== ledger.original(p.id), this.filters));
+  }
+
+  /** Reconcile the selection on explicit filter changes only. Editing a
+   * matching post must never shift controls to a neighbour under the pointer.
+   * @param query - Complete replacement query. An empty object clears it.
+   * @returns Nothing. The first match is selected if needed.
+   */
+  filterPosts(query: PostFilters): void {
+    this.filters = Object.freeze({ ...query });
+    const rows = this.visiblePosts;
+    if (!rows.some((p) => p.id === this.postId)) this.postId = rows[0]?.id;
+    this.signal.emit();
+  }
+
+  /** Reveal a marker from the directory or the combined review.
+   * @param id - Post to reveal, clearing a conflicting filter if needed.
+   * @returns Nothing. The warehouse selection is retained.
+   */
+  choosePost(id: number): void {
+    this.selectPost(id);
+    this.signal.emit();
+  }
+
+  /** Submit one validated edit in the current military building.
+   * @param target - Changed fields. Rank counts form one atomic edit.
+   * @returns Nothing. No operation is possible without a selected post.
+   */
+  editPost(target: Omit<MilitaryChange, 'id'>): void {
+    if (!this.onMilitaryMap || this.postId === undefined) return;
+    this.edits.updatePost(this.postId, target);
+    this.inventoryChanged();
+  }
+
+  /** Apply a military selection before notifying observers.
+   * @param id - Valid post in this document's original save.
+   * @returns Nothing. An unknown id fails before navigation changes.
+   */
+  private selectPost(id: number): void {
+    const ledger = this.edits.military;
+    const post = ledger.get(id);
+    this.edits.commit();
+    if (!matchesPost(post, post !== ledger.original(id), this.filters)) this.filters = {};
+    this.onMilitaryMap = true;
+    this.postId = id;
+  }
+
   /**
    * Record a field edit against the active storage record.
    * @param item - Inventory entry in the selected building.
@@ -195,7 +290,8 @@ export class EditorDocument {
    */
   undo(): void {
     const id = this.edits.undo();
-    if (id !== undefined) this.select(this.index.get(id));
+    if (typeof id === 'number') this.select(this.index.get(id));
+    else if (id) this.selectPost(id.post);
     this.inventoryChanged();
   }
 
@@ -204,7 +300,8 @@ export class EditorDocument {
    * @returns Nothing. Other buildings keep their pending changes.
    */
   reset(): void {
-    this.edits.reset(this.current.id);
+    if (!this.onMilitaryMap) this.edits.reset(this.current.id);
+    else if (this.postId !== undefined) this.edits.updatePost(this.postId);
     this.inventoryChanged();
   }
 
@@ -273,7 +370,9 @@ export class EditorDocument {
       this.lastFailure = undefined;
       try {
         const revision = this.edits.fingerprint();
-        const bytes = game.export(this.edits.changes());
+        const military = this.edits.military.changes;
+        const stock = this.edits.changes();
+        const bytes = military.length ? game.export(stock, military) : game.export(stock);
         download(bytes, this.exportName);
         if (revision === this.edits.fingerprint() && revision !== this.lastConfirmed) {
           this.pending = revision;
@@ -340,6 +439,7 @@ export class EditorDocument {
    * @returns Nothing. The selection becomes the player's most recent choice.
    */
   private select(building: Building): void {
+    this.onMilitaryMap = false;
     this.current = building;
     this.recent.set(building.owner, building.id);
   }

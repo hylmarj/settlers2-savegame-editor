@@ -34,15 +34,37 @@ Pro soubor `Island.sav` editor navrhne název `Island-edited.sav`. Ponech si oba
 
 Po spuštění simulace v RttR 0.9.5 hra v každém skladu postupně zvyšuje nebo snižuje počet pomocníků směrem ke 100.
 
+V obou hrách může mít hráč více velitelství. Každé má vlastní číslo a zásoby. Zkontroluj hráče a souřadnice. Úpravy všech velitelství stáhneš v jednom souboru.
+
+## Vojenské budovy
+
+Začínáš ve skladech. Přepni na Vojenské budovy a filtruj mapu podle hráče, typu nebo stavu. Volná místa už zohledňují rezervace. Obě mapy sdílejí historii změn a vše stáhneš v jednom souboru.
+
+V Goldu ponech v každé obsazené budově alespoň jednoho vojáka. Vypnutím příjmu zrušíš objednávky dosud neodeslaných mincí. Mince na cestě dorazí.
+
+Některé volby jsou zamčené kvůli probíhajícím objednávkám, stavu vojáků nebo herním událostem. Po načtení může hra podle vojenského nastavení poslat část posádky zpět do skladu.
+
+V obsazené budově v RttR musí zůstat alespoň jeden voják. Upravovat můžeš jen zdravé vojáky bez aktivního úkolu. Objednaná mince zabírá místo a do jejího doručení nelze přepnout příjem.
+
+**Kolik se vejde do strážní věže?** V obou hrách má věž místo pro 6 vojáků a 4 mince. Když jsou dvě místa rezervovaná a jedna mince už je na cestě, můžeš mít přímo ve věži nejvýš 4 vojáky (4/6) a 3 mince (3/4). Bez rezervací a objednávek je limit 6/6 a 4/4. Některé volby přesto můžou zůstat zamčené.
+
+![Pevnost se dvěma vojáky a třemi mincemi v RttR.](images/military-cs.jpg)
+
 ## Gold Edition pro DOS 1.51 (.DAT)
 
 1. Ulož hru, ukonči ji a zkopíruj celou složku `SAVE` na bezpečné místo.
 2. Klikni na **Otevřít pozici**. Pro první slot vyber `TRANS900.DAT`, pro druhý `TRANS901.DAT`. Můžeš také kliknout na **Otevřít složku**, zvolit `SAVE` a vybrat slot ze seznamu.
 3. Na mapě klikni na číslo budovy nebo ji vyber v seznamu. Zkontroluj hráče a souřadnice. Barvy v editoru nemusí odpovídat barvám ve hře. Hráče 1 editor označuje jako tebe, ostatní jako soupeře. Spojenectví nerozlišuje.
-4. Uprav počty a klidně přepni na další sklad. U zboží lze zadat 0 až 30 000 kusů od druhu a u vojáků 0 až 9 999 od hodnosti. Zadávej celá čísla bez mezer. Limity určuje editor. Hra může při příliš vysokém počtu postav narazit na vlastní omezení.
-5. V přehledu **Změny** rozbal budovy a zkontroluj, komu se co změní. Tlačítko **Přejít na první chybný údaj** tě zavede přímo k poli, i když je skupina změn sbalená. Potvrď zálohu a stáhni kopii. Upravuješ zásoby v budově, nikoli jednotky v terénu. Část vojáků se může po načtení přesunout do zálohy velitelství.
+4. Uprav počty a klidně přepni na další sklad. Ve skladech lze u zboží zadat 0 až 30 000 kusů od druhu a u vojáků 0 až 9 999 od hodnosti. Zadávej celá čísla bez mezer. Limity určuje editor. Hra může při příliš vysokém počtu postav narazit na vlastní omezení.
+5. V přehledu **Změny** rozbal budovy a zkontroluj, komu se co změní. Tlačítko **Přejít na první chybný údaj** tě zavede přímo k poli, i když je skupina změn sbalená. Potvrď zálohu a stáhni kopii.
 6. Ověř, že máš soubor ve stažených souborech. Teprve potom klikni na **Potvrdit stažení kopie**. Když soubor chybí, klikni na **Stáhnout znovu**. Když další pokus selže, zobrazí se jen chyba. Předchozí potvrzení platí pro stejný obsah. Po změně počtů si stáhni a potvrď novou kopii.
 7. V záhlaví vidíš původní jméno vybraného souboru. Použij přesně ten název, který u stažení vidíš v řádku **Název souboru pro DOS**. To platí i v případě, že prohlížeč k názvu přidal třeba `(2)`. Pozor, `TRANS901(1).DAT` a `TRANS901.DAT` můžou obsahovat úplně jiné pozice. Ověř si správnou složku a teprve tam nahraď odpovídající TRANS pod názvem pro DOS. Ponech ostatní soubory ze stejného okamžiku uložení. Ve hře stiskni F1 a načti stejný slot. Pokud něco nesedí, po ukončení hry vrať celou zálohu.
+
+### Volní vojáci a obránci velitelství
+
+V Goldu otevři knihu ve velitelství. Na druhé stránce najdeš volné vojáky a na třetí zálohu. Když u některé hodnosti změníš počet na kladné číslo, editor u ní zároveň doplní chybějící obránce do zálohy. Když chybí jeden obránce a zadáš 100, budeš mít 100 volných vojáků a k tomu jednoho nového obránce. Při zadání nuly zůstane záloha beze změny. Totéž platí pro hodnosti, které jsi neupravil.
+
+V přehledu **Změny** uvidíš doplněné obránce zvlášť. Započítají se do přírůstku vojáků za hráče. Upozornění u samotné budovy vychází z pěti polí s počty vojáků. Jakmile budeš pokračovat ve hře, můžou vojáci vyrazit do dalších budov.
 
 ### Jak ověřit upravenou pozici ve hře
 
@@ -61,7 +83,7 @@ Když přidáš do dvou skladů stejného hráče po 600 vojácích, přehled uk
 Editor rozlišuje dvě upozornění.
 
 - **Za hráče** se upozornění zobrazí, když čistý přírůstek ve všech jeho budovách dohromady přesáhne 1 000 vojáků. Při přírůstku přesně 1 000 se nezobrazí. Text **Nárůst armády > 1 000** uvidíš v záhlaví přehledu i na tlačítku pro stažení. Podrobnosti o jednotlivých hráčích najdeš v seznamu změn.
-- **V jedné budově** se upozornění zobrazí, když se počet vojáků oproti původnímu stavu zvýší a nový součet všech hodností v budově přesáhne 1 000. Zvýšení z 990 na 1 010 upozornění vyvolá. Snížení z 1 200 na 1 100 ho nevyvolá.
+- **U jedné skladovací budovy** se upozornění zobrazí, když se počet vojáků oproti původnímu stavu zvýší a nový součet všech hodností v budově přesáhne 1 000. Zvýšení z 990 na 1 010 upozornění vyvolá. Snížení z 1 200 na 1 100 ho nevyvolá.
 
 Upozornění nebrání stažení. Skutečná hranice, při které by se hra mohla chovat nestabilně, není ověřená.
 
@@ -70,7 +92,7 @@ Upozornění nebrání stažení. Skutečná hranice, při které by se hra mohl
 - Značky na mapě mají v přístupném názvu i zobrazené číslo. U každého pole je pro čtečku k dispozici původní počet. Pokud je nový údaj chybný, předchází původnímu počtu vysvětlení chyby.
 - Po ovládání přiblížení mapy přejdi klávesou Tab na tlačítko **Přejít na úpravu zásob**. Enter tě přesune na první vojenskou hodnost ve vybrané budově. Dalším stiskem Tab místo Enter můžeš pokračovat v procházení mapy.
 - Tlačítko **Zpět** vrací poslední úpravu i po změně hráče. Klávesová zkratka Ctrl+Z v poli používá vlastní historii prohlížeče. Při změně budovy dostaneš nová pole.
-- **Obnovit původní počty** se týká vybrané budovy. I tuto akci lze vrátit. Hromadné přičtení 10 vojáků ke každé z pěti hodností přidá celkem 50 vojáků. Po úspěšném přičtení uvidíš název budovy, původní součet i výsledek. Pole s částkou se vyprázdní. Když editor přičtení odmítne, zůstane částka v poli k opravě.
+- **Obnovit původní počty** se týká vybrané budovy. I tuto akci lze vrátit. Když ke každé z pěti hodností přičteš 10, přibude 50 volných vojáků. V Goldu se k nim můžou přidat ještě obránci velitelství. Po úspěšném přičtení uvidíš název budovy, původní součet i výsledek. Pole s částkou se vyprázdní. Když editor přičtení odmítne, zůstane částka v poli k opravě.
 - Mapu můžeš zvětšit až na 400 %. Po přiblížení ji posouvej prstem nebo šipkami, když má mapa fokus. Po otočení displeje zůstane vybraná budova vidět i v seznamu. Pokud si mapu ručně posuneš jinam, editor tě nevrátí zpátky.
 - Při zavírání v editoru nebo výměně souboru musíš nepotvrzené úpravy výslovně zahodit. Při zavření karty rozhoduje o zobrazení varování prohlížeč. Editor rozpracované změny na disk průběžně neukládá.
 
