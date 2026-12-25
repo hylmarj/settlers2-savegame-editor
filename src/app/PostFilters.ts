@@ -12,7 +12,7 @@ export interface PostFilters {
   readonly vacant?: boolean;
   /** Include only posts with no coins on site. */
   readonly empty?: boolean;
-  /** Include posts where deliveries are known to be disabled. */
+  /** Match disabled coin deliveries regardless of the armor delivery setting. */
   readonly blocked?: boolean;
   /** Include only posts that differ from their imported state. */
   readonly edited?: boolean;

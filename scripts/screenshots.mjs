@@ -36,6 +36,7 @@ async function capture(page, language, screen) {
     screen === 'rttr' ? (rttrItemOverrides[language].boards ?? t.items.boards) : t.items.boards;
   if (screen === 'military') {
     assert.ok((await label.innerText()).startsWith(t.posts.fortress));
+    assert.equal(await page.getByTestId('filter-blocked').innerText(), t.posts.blocked);
     assert.equal(await page.getByTestId('post-coins').inputValue(), '3');
     assert.equal(await page.getByTestId('post-total').innerText(), '2 / 9');
   } else assert.equal((await label.innerText()).trim(), screen === 'welcome' ? t.example : boards);

@@ -50,7 +50,7 @@ export const cs = {
     allTypes: 'Všechny typy',
     vacant: 'Volná místa',
     empty: 'Bez mincí',
-    blocked: 'Příjem vypnutý',
+    blocked: 'Příjem mincí vypnutý',
     edited: 'Upravené',
     clear: 'Zrušit filtry',
     garrison: 'Posádka',

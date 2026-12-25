@@ -51,7 +51,7 @@ export const uk = {
     allTypes: 'Усі типи',
     vacant: 'Вільні місця',
     empty: 'Без монет',
-    blocked: 'Доставку вимкнено',
+    blocked: 'Доставку монет вимкнено',
     edited: 'Змінені',
     clear: 'Скинути фільтри',
     garrison: 'Гарнізон',

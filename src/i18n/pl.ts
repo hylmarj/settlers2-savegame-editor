@@ -51,7 +51,7 @@ export const pl = {
     allTypes: 'Wszystkie typy',
     vacant: 'Wolne miejsca',
     empty: 'Bez monet',
-    blocked: 'Dostawy wyłączone',
+    blocked: 'Dostawy monet wyłączone',
     edited: 'Zmienione',
     clear: 'Wyczyść filtry',
     garrison: 'Załoga',

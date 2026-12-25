@@ -48,7 +48,7 @@ In Gold, a storage edit changes the inventory of the selected building. The edit
 
 ### Find a garrison
 
-The editor opens in **Storage** with headquarters, warehouses and harbors. Select **Military buildings** above the map to see only completed posts. Choose a player or building type, then combine **Free places**, **No coins**, **Deliveries off** and **Edited**. The map and list show the same results. Select a marker or row to check the owner and coordinates.
+The editor opens in **Storage** with headquarters, warehouses and harbors. Select **Military buildings** above the map to see only completed posts. Choose a player or building type, then combine **Free places**, **No coins**, **Coin deliveries off** and **Edited**. The coin filter ignores the armor delivery setting. The map and list show the same results. Select a marker or row to check the owner and coordinates.
 
 | Building | Soldier capacity in both games | Coin capacity in both games |
 | --- | ---: | ---: |

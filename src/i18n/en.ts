@@ -55,7 +55,7 @@ export const en = {
     allTypes: 'All types',
     vacant: 'Free places',
     empty: 'No coins',
-    blocked: 'Deliveries off',
+    blocked: 'Coin deliveries off',
     edited: 'Edited',
     clear: 'Clear filters',
     garrison: 'Garrison',
