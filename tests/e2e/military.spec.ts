@@ -270,7 +270,7 @@ it.describe('Offline military buildings @military', () => {
     await editor.expectScope(0, 0, 0);
     await expect(editor.control('ordered-coins')).toHaveText('1');
   });
-  it('keeps the Gold rank names and coin switch localized at 320 pixels', async ({
+  it('keeps the Gold rank names, coin switch and coin filter localized at 320 pixels', async ({
     editor,
     page,
   }) => {
@@ -278,19 +278,25 @@ it.describe('Offline military buildings @military', () => {
     await openPosts(editor, goldMilitaryFixture().bytes);
     await editor.control('post-5').click();
     // Independent labels for DOS soldier row 1. Several RttR catalogs use a different rank.
-    for (const [language, rank, delivery] of [
-      ['cs', 'Svobodníci', 'Příjem mincí'],
-      ['de', 'Obergefreite', 'Münzzufuhr'],
-      ['fr', 'Soldats de première classe', 'Livraison de pièces'],
-      ['pl', 'Starsi szeregowi', 'Dostawy monet'],
-      ['ru', 'Ефрейторы', 'Доставка монет'],
-      ['uk', 'Старші солдати', 'Доставка монет'],
-      ['es', 'Soldados de primera', 'Entrega de monedas'],
-      ['en', 'Privates first class', 'Coin deliveries'],
+    for (const [language, rank, delivery, filter] of [
+      ['cs', 'Svobodníci', 'Příjem mincí', 'Příjem mincí vypnutý'],
+      ['de', 'Obergefreite', 'Münzzufuhr', 'Münzzufuhr aus'],
+      [
+        'fr',
+        'Soldats de première classe',
+        'Livraison de pièces',
+        'Livraisons de pièces désactivées',
+      ],
+      ['pl', 'Starsi szeregowi', 'Dostawy monet', 'Dostawy monet wyłączone'],
+      ['ru', 'Ефрейторы', 'Доставка монет', 'Доставка монет отключена'],
+      ['uk', 'Старші солдати', 'Доставка монет', 'Доставку монет вимкнено'],
+      ['es', 'Soldados de primera', 'Entrega de monedas', 'Entregas de monedas desactivadas'],
+      ['en', 'Privates first class', 'Coin deliveries', 'Coin deliveries off'],
     ] as const) {
       await editor.language(language);
       await expect(editor.control('post-rank-0').locator('option:checked')).toHaveText(rank);
       await expect(editor.control('post-delivery')).toHaveAccessibleName(delivery);
+      await expect(editor.control('filter-blocked')).toHaveAccessibleName(filter);
       await expectOptionsToFit(page, 'post-rank-0');
       await expectPageToFit(page);
     }

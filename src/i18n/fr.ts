@@ -52,7 +52,7 @@ export const fr = {
     allTypes: 'Tous les types',
     vacant: 'Places libres',
     empty: 'Sans pièces',
-    blocked: 'Livraisons désactivées',
+    blocked: 'Livraisons de pièces désactivées',
     edited: 'Modifiés',
     clear: 'Effacer les filtres',
     garrison: 'Garnison',

@@ -143,6 +143,33 @@ it.describe('Offline military batches @military', () => {
     ]);
   });
 
+  it('filters by coin deliveries even when armor deliveries use the opposite setting', async ({
+    editor,
+  }) => {
+    await editor.load('Deliveries.sav', militaryFixture({ leather: true }).bytes);
+    await editor.control('mode-military').click();
+    await editor.control('post-owner').selectOption('0');
+    await editor.control('post-21').click();
+    await expect(editor.control('post-delivery')).toBeChecked();
+    await expect(editor.control('post-armor-delivery')).not.toBeChecked();
+    await editor.control('post-22').click();
+    await editor.control('post-delivery').uncheck();
+    await editor.control('post-armor-delivery').check();
+
+    const filter = editor.control('filter-blocked');
+    await expect(filter).toHaveAccessibleName('Coin deliveries off');
+    await filter.click();
+    await expect(editor.control('post-21')).toHaveCount(0);
+    await expect(editor.control('post-22')).toBeVisible();
+    await propose(editor, 'disableArmor');
+    await counts(editor, 1, 1);
+    await editor.control('batch-apply').click();
+    await expect(editor.control('post-armor-delivery')).not.toBeChecked();
+    await editor.control('undo').click();
+    await expect(editor.control('post-armor-delivery')).toBeChecked();
+    await expect(editor.control('post-delivery')).not.toBeChecked();
+  });
+
   it('combines individual armor, coin and filtered armor edits in one RttR download', async ({
     editor,
   }) => {

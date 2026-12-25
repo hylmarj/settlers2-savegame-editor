@@ -52,7 +52,7 @@ export const es = {
     allTypes: 'Todos los tipos',
     vacant: 'Plazas libres',
     empty: 'Sin monedas',
-    blocked: 'Entregas desactivadas',
+    blocked: 'Entregas de monedas desactivadas',
     edited: 'Modificados',
     clear: 'Quitar filtros',
     garrison: 'Guarnición',

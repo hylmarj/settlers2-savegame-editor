@@ -42,6 +42,23 @@ function guardhouse(overrides: Partial<MilitaryBuilding> = {}): MilitaryBuilding
   };
 }
 
+describe('Coin delivery filter', () => {
+  it.each([
+    [false, true, true],
+    [false, false, true],
+    [true, true, false],
+    [true, false, false],
+    [null, true, false],
+    [null, false, false],
+  ] as const)(
+    'matches a post with coin deliveries %s and armor deliveries %s only when coins are disabled',
+    (acceptsCoins, acceptsArmor, expected) => {
+      const post = guardhouse({ acceptsCoins, acceptsArmor });
+      expect(matchesPost(post, false, { blocked: true })).toBe(expected);
+    },
+  );
+});
+
 describe('Military capacity', () => {
   it.each([
     [{}, 0],
