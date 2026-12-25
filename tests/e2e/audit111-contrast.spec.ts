@@ -1,54 +1,8 @@
-import { expect, type Locator } from '@playwright/test';
+import { expect } from '@playwright/test';
+import { renderedContrast } from './support/renderedContrast';
 import { it } from './support/scenarios';
 
 it.use({ localFile: true });
-
-/**
- * Estimate contrast from the rendered text and background of a populated selector.
- * Some native themes paint a light control even when computed CSS reports dark green.
- * The sample omits the border, focus outline and arrow. The 1st and 99th percentiles
- * suppress isolated pixels without making an assumption about the colour scheme.
- * @param control - Visible player or building selector containing the fixture label.
- * @returns Ratio of light to dark relative luminance, with the standard 0.05 offset.
- * @example const ratio = await renderedContrast(loaded.control('player'));
- */
-async function renderedContrast(control: Locator): Promise<number> {
-  const png = await control.screenshot({ scale: 'css', animations: 'disabled' });
-  return control.evaluate(
-    async (_, source) => {
-      const image = new Image();
-      image.src = source;
-      await image.decode();
-      const canvas = document.createElement('canvas');
-      const width = (canvas.width = image.naturalWidth);
-      const height = (canvas.height = image.naturalHeight);
-      const context = canvas.getContext('2d')!;
-      context.drawImage(image, 0, 0);
-      const pixels = context.getImageData(
-        Math.floor(width * 0.08),
-        Math.floor(height * 0.225),
-        Math.floor(width * 0.72),
-        Math.floor(height * 0.55),
-      ).data;
-      const linear = Array.from({ length: 256 }, (_, byte) => {
-        const level = byte / 255;
-        return level <= 0.04045 ? level / 12.92 : ((level + 0.055) / 1.055) ** 2.4;
-      });
-      const samples: number[] = [];
-      for (let i = 0; i < pixels.length; i += 4) {
-        samples.push(
-          0.2126 * linear[pixels[i]!]! +
-            0.7152 * linear[pixels[i + 1]!]! +
-            0.0722 * linear[pixels[i + 2]!]!,
-        );
-      }
-      samples.sort((a, b) => a - b);
-      const margin = Math.floor(samples.length / 100);
-      return (samples[samples.length - 1 - margin]! + 0.05) / (samples[margin]! + 0.05);
-    },
-    'data:image/png;base64,' + png.toString('base64'),
-  );
-}
 
 for (const [locale, home, opponent, headquarters] of [
   ['en', 'Player 1 · You', 'Player 2 · Opponent', 'Headquarters'],
@@ -79,3 +33,30 @@ for (const [locale, home, opponent, headquarters] of [
     }
   });
 }
+
+it('measures a short native label independently of empty space and rejects faint text', async ({
+  page,
+}) => {
+  // Keep the caption, colours and native arrow identical while the field grows.
+  await page.setViewportSize({ width: 1100, height: 480 });
+  await page.setContent(`
+    <style>
+      select { width: 180px; height: 42px; padding: 9px 10px; border: 2px solid black;
+               color: #163d34; background: #fffcf4; font: 500 16px system-ui; }
+    </style>
+    <select><option>Hráč 1 · Ty</option></select>
+  `);
+  const control = page.getByRole('combobox');
+  expect(await renderedContrast(control)).toBeGreaterThanOrEqual(4.5);
+  await control.evaluate((element) => {
+    element.style.width = '900px';
+  });
+  expect(await renderedContrast(control)).toBeGreaterThanOrEqual(4.5);
+  // A strong outline must never compensate for low contrast or missing text.
+  await page.addStyleTag({ content: 'select, option { color: #999; }' });
+  const faint = await renderedContrast(control);
+  expect(faint).toBeLessThan(4.5);
+  await page.addStyleTag({ content: 'select, option { color: #fffcf4; }' });
+  // WebKit can paint a slight gradient even with no visible letters.
+  expect(await renderedContrast(control)).toBeLessThan(faint);
+});

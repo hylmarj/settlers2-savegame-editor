@@ -147,7 +147,7 @@ function article(t, root, guide, links) {
   <h2>2. ${escape(t.choose)}</h2><p>${escape(t.chooseText)}</p>
   ${
     guide
-      ? `<p>${escape(t.helpHeadquarters)}</p><h3>Gold Edition</h3><p>${escape(t.helpOwner)}</p><p>${escape(t.helpGoldScope)}</p>
+      ? `<p>${escape(t.helpHeadquarters)}</p><h3>Gold Edition</h3><p>${escape(t.helpOwner)}</p><p>${escape(t.helpGoldScope)}</p><p>${escape(t.helpWorkers)}</p>
     <img src="${root}images/${illustration(t.locale, 'editor')}" alt="${escape(t.screenshot)}">
     <dl><dt>${escape(t.goods)}</dt><dd>${escape(goods)}</dd>
     <dt>${escape(t.soldiers)}</dt><dd>${escape(army)}</dd></dl>
@@ -158,6 +158,7 @@ function article(t, root, guide, links) {
     <img src="${root}images/${illustration(t.locale, 'rttr')}" alt="${escape(details.screenshot)}">
     <p>${escape(details.minimum)}</p><p>${escape(details.owners)}</p><p>${escape(t.helpNoStorage)}</p>
     <h3>${escape(t.posts.military)}</h3>
+    <p>${escape(t.postBatch.help)}</p><p>${escape(t.postBatch.protected)}</p>
     <p>${escape(t.posts.help)}</p><p>${escape(t.posts.rules)}</p><p>${escape(t.posts.gold)}</p><p>${escape(t.posts.locked)} ${escape(t.posts.reassign)}</p>
     <img src="${root}images/${illustration(t.locale, 'military')}" alt="${escape(t.posts.alt)}">`
       : ''

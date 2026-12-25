@@ -45,9 +45,21 @@ Dans RttR, laissez au moins un soldat dans chaque bâtiment occupé. Seuls les s
 
 **Capacité de la tour de garde.** Dans les deux jeux, la tour peut accueillir 6 soldats et contenir 4 pièces. Avec deux places réservées et une pièce en route, la tour peut contenir au maximum 4 soldats (4/6) et 3 pièces (3/4). Sans réservation ni commande, les limites passent à 6/6 et 4/4. Certaines options peuvent rester verrouillées.
 
+### Modifications groupées
+
+Choisissez un joueur et une opération. Seuls les bâtiments correspondant aux filtres de la carte sont inclus. Si vous choisissez tous les joueurs, vos adversaires sont inclus. Vérifiez le nombre de bâtiments et de soldats avant de confirmer.
+
+Un poste de garde abrite un soldat et dispose de deux places libres. Complétez la garnison avec deux généraux pour conserver le soldat. Si vous changez uniquement le grade du soldat initial, vous aurez un seul général. Une seule annulation rétablit toutes les garnisons du lot.
+
+Les bâtiments avec restrictions sont ignorés. Avec Leather Economy, la réserve est distincte des armures portées.
+
+**Armures en réserve** · Le jeu équipe les soldats. Les soldats en armure gardent leur grade et ne peuvent pas être retirés. Une commande réserve une place et bloque le réglage de livraison des armures jusqu'à son arrivée.
+
 ![Une forteresse avec deux soldats et trois pièces dans RttR.](images/military-fr.jpg)
 
 ## Gold Edition pour DOS 1.51 (.DAT)
+
+Dans Gold, les métiers civils regroupent 24 professions et les mules. Seuls les effectifs disponibles dans ce bâtiment changent. Les ouvriers en activité gardent leur poste. Les quantités peuvent évoluer dès la reprise de la partie.
 
 Dans Gold, le changement de stock concerne le bâtiment sélectionné sans recalculer toutes les statistiques globales du joueur.
 

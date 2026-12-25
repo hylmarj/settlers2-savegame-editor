@@ -3,8 +3,8 @@ import type { ExtraKey } from '../model/StockKey';
 import type { Language } from './Language';
 
 /**
- * Only the RttR inventory uses these labels. Keep the two processing stages
- * separate for grapes and hides, since different professions consume each good.
+ * Gold uses the shared civilian names. RttR also uses the production chains
+ * for grapes and hides, with distinct names for each processing stage.
  */
 export const rttr = {
   en: {

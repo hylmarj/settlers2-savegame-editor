@@ -38,16 +38,16 @@ async function openIsland(
   await screen.findByTestId('editor');
 }
 
-/** The profession preview uses this term even when the file has no optional jobs. */
+/** The worker preview counts categories, including pack donkeys and any optional jobs. */
 const professionTerm = {
-  en: 'professions',
-  cs: 'profesí',
-  de: 'Berufe',
-  es: 'oficios',
-  fr: 'métiers',
-  ru: 'профессий',
-  uk: 'професій',
-  pl: 'zawodów',
+  en: 'categories',
+  cs: 'skupin',
+  de: 'Gruppen',
+  es: 'categorías',
+  fr: 'catégories',
+  ru: 'категорий',
+  uk: 'категорій',
+  pl: 'kategorii',
 } as const satisfies Record<Language, string>;
 
 // These products and ranks share editor keys but have different wire positions

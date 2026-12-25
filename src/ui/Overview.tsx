@@ -195,7 +195,7 @@ export function Location({ doc, fieldCount }: EditorProps & { fieldCount: number
   const t = useContext(Locale);
   const { index, selected } = doc;
   return (
-    <nav class="location" data-edition={doc.edition} aria-label={t.current}>
+    <nav class="location" aria-label={t.current}>
       <label>
         {t.player}
         <select
@@ -233,7 +233,7 @@ export function Location({ doc, fieldCount }: EditorProps & { fieldCount: number
           ['overview', t.overviewShort],
           ['army', t.soldiers],
           ['goods', t.goods],
-          ...(doc.edition === 'rttr' ? [['workers', inventoryLabels(t, doc.edition).workers]] : []),
+          ['workers', inventoryLabels(t, doc.edition).workers],
           ['review', t.changes + ' (' + count(t, fieldCount) + ')'],
         ].map(([id, label]) => (
           <a key={id} href={'#' + id}>

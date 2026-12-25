@@ -166,6 +166,8 @@ it.describe('Storage and army', () => {
     await loaded.batch('all', 'set', 30000);
     for (const good of goods) await expect(loaded.quantity(good)).toHaveValue('30000');
     await expect(loaded.quantity('generals')).toHaveValue('10');
+    await expect(loaded.quantity('helpers')).toHaveValue('31');
+    await expect(loaded.quantity('packDonkeys')).toHaveValue('8');
 
     await loaded.enter('generals', 9999);
     await loaded.batch('army', 'add', 1);

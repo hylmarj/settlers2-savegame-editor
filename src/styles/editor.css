@@ -209,6 +209,8 @@
 .location :focus-visible {
   outline-color: #fed886;
 }
+/* Both games offer five shortcuts. A dedicated row keeps the worker link
+   visible without shrinking the owner and building selectors. */
 .shortcuts {
   display: flex;
   flex-wrap: wrap;
@@ -616,24 +618,6 @@
     overflow: visible;
   }
 }
-/* Only the four Gold shortcuts fit alongside both selectors on a wide
-   desktop. RttR keeps the second row for the link to civilian workers. */
-@media (min-width: 1121px) {
-  .workspace:has(.location[data-edition='gold']) {
-    --nav: 104px;
-  }
-  :root:has(.location[data-edition='gold']) {
-    scroll-padding-top: 108px;
-  }
-  .location[data-edition='gold'] {
-    grid-template-columns: minmax(14rem, 1fr) minmax(18rem, 1.3fr) minmax(0, max-content);
-    gap: 16px;
-    padding: 11px 20px 15px;
-  }
-  .location[data-edition='gold'] .shortcuts {
-    grid-column: auto;
-  }
-}
 @media (max-width: 940px) {
   .columns {
     grid-template-columns: minmax(0, 1fr);
@@ -850,8 +834,7 @@
   .location {
     position: static;
   }
-  :root,
-  :root:has(.location[data-edition='gold']) {
+  :root {
     scroll-padding-top: 8px;
   }
 }

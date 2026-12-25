@@ -23,6 +23,45 @@ export function coinLimit(post: MilitaryBuilding): number {
 }
 
 /**
+ * Keep a shelf free for each armor order. Missing capacities grant no space.
+ * @param post - Current garrison and verified equipment reservations.
+ * @returns Largest safe on-site stock of spare suits.
+ */
+export function armorLimit(post: MilitaryBuilding): number {
+  if (post.armorCapacity === undefined || post.incomingArmor === undefined) return 0;
+  return Math.max(0, post.armorCapacity - post.incomingArmor);
+}
+
+/**
+ * Keep armor permissions independent from coin and troop permissions. Do
+ * not add equipment properties to a Gold or pre-leather snapshot.
+ * @param post - Existing revision and read permissions.
+ * @param change - Requested quantities or delivery switch.
+ * @returns Equipment fields supplied by this command only.
+ * @throws RangeError when a field is protected or an order would lose its place.
+ */
+function equipmentUpdate(post: MilitaryBuilding, change: MilitaryChange) {
+  const { armor, acceptsArmor } = change;
+  if (
+    armor !== undefined &&
+    (!post.editableArmor ||
+      !Number.isInteger(armor) ||
+      armor < (post.minimumArmor ?? 0) ||
+      armor > armorLimit(post))
+  )
+    throw new RangeError('Invalid armor stock');
+  if (
+    acceptsArmor !== undefined &&
+    (!post.editableArmorDelivery || typeof acceptsArmor !== 'boolean')
+  )
+    throw new RangeError('Protected armor orders');
+  return {
+    ...(armor !== undefined && { armor }),
+    ...(acceptsArmor !== undefined && { acceptsArmor }),
+  };
+}
+
+/**
  * A Gold delivery switch can cancel requests waiting at the entrance. Goods
  * on the road still need a free slot. Keep this calculation independent of
  * the order in which the user changes stock and the delivery switch.
@@ -69,7 +108,7 @@ function checkTroops(post: MilitaryBuilding, counts: readonly number[]): number 
   for (const [index, count] of counts.entries()) {
     if (
       !Number.isInteger(count) ||
-      count < 0 ||
+      count < (post.armoredRanks?.[index] ?? 0) ||
       count > (post.rankLimits?.[index] ?? post.capacity)
     )
       throw new RangeError('Invalid rank count');
@@ -106,6 +145,7 @@ export function revisePost(post: MilitaryBuilding, change: MilitaryChange): Mili
   const present = ranks === undefined ? post.present : checkTroops(post, ranks);
   return Object.freeze({
     ...post,
+    ...equipmentUpdate(post, change),
     coins: target,
     incomingCoins,
     acceptsCoins: acceptsCoins ?? post.acceptsCoins,
@@ -128,11 +168,15 @@ export function postDifference(
   const delivery = after.acceptsCoins !== before.acceptsCoins;
   const troops =
     after.ranks !== before.ranks && after.ranks!.some((n, i) => n !== before.ranks![i]);
-  if (!coins && !delivery && !troops) return;
+  const armor = after.armor !== before.armor;
+  const armorDelivery = after.acceptsArmor !== before.acceptsArmor;
+  if (!coins && !delivery && !troops && !armor && !armorDelivery) return;
   return Object.freeze({
     id: before.id,
     ...(coins && { coins: after.coins! }),
     ...(delivery && { acceptsCoins: after.acceptsCoins! }),
+    ...(armor && { armor: after.armor! }),
+    ...(armorDelivery && { acceptsArmor: after.acceptsArmor! }),
     ...(troops && { ranks: after.ranks! }),
   });
 }

@@ -50,11 +50,13 @@ jobs:
       # Only synthetic Playwright fixtures run in CI. Keep diagnostics away
       # from the release assets and retain them briefly for failed runs.
       - name: Save Playwright failure diagnostics
-        if: failure() && hashFiles('test-results/**/trace.zip', 'test-results/**/test-failed-*.png', 'test-results/**/error-context.md') != ''
+        if: failure() && hashFiles('playwright-report/checks.txt', 'playwright-report/summary.txt', 'test-results/**/trace.zip', 'test-results/**/test-failed-*.png', 'test-results/**/error-context.md') != ''
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: playwright-failures-${{ github.run_attempt }}
           path: |
+            playwright-report/checks.txt
+            playwright-report/summary.txt
             test-results/**/trace.zip
             test-results/**/test-failed-*.png
             test-results/**/error-context.md
@@ -66,7 +68,7 @@ jobs:
   windows-webkit:
     if: github.event_name == 'pull_request' || github.event_name == 'workflow_dispatch'
     runs-on: windows-2025
-    timeout-minutes: 15
+    timeout-minutes: 30
     steps:
       - name: Check out source
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -82,28 +84,44 @@ jobs:
       - name: Install locked dependencies
         run: npm.cmd ci
 
-      - name: Install WebKit and system dependencies
-        run: npx.cmd playwright install --with-deps webkit
+      - name: Install WebKit, Firefox and system dependencies
+        run: npx.cmd playwright install --with-deps webkit firefox
 
       - name: Build the standalone editor
+        id: build
         run: npm.cmd run build
 
       - name: Run ten rounds of save selection on Windows
-        run: npm.cmd run test:webkit -- "--reporter=list,json"
+        env:
+          PLAYWRIGHT_JSON_OUTPUT_FILE: playwright-report/webkit.json
+        run: npm.cmd run test:webkit
 
-      - name: Check file selection and immediate drops on desktop and emulated iOS
-        run: npx.cmd playwright test tests/e2e/opening.spec.ts tests/e2e/interface.spec.ts tests/e2e/rttr.spec.ts --project=webkit --project=ios
+      - name: Summarize failed offline tests
+        if: failure() && hashFiles('playwright-report/webkit.json') != ''
+        env:
+          PLAYWRIGHT_JSON_OUTPUT_FILE: playwright-report/webkit.json
+        run: node scripts/playwright-summary.mjs
+
+      # Playwright matches the project and spec filename at the start of the title path.
+      # Call Node directly so cmd.exe never interprets the regex metacharacters.
+      - name: Check WebKit file handling, layout and Firefox contrast on Windows
+        if: ${{ !cancelled() && steps.build.outcome == 'success' }}
+        run: >-
+          node ./node_modules/@playwright/test/cli.js test --project=webkit --project=ios --project=firefox
+          --grep '^(?:(?:webkit|ios) (?:opening|interface|rttr)|firefox audit111-contrast)\.spec\.ts\b'
 
       - name: Summarize failed browser tests
         if: failure() && hashFiles(env.PLAYWRIGHT_JSON_OUTPUT_FILE) != ''
         run: node scripts/playwright-summary.mjs
 
-      - name: Save WebKit failure diagnostics
+      - name: Save Windows browser failure diagnostics
         if: failure()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: windows-webkit-failures-${{ github.run_attempt }}
           path: |
+            playwright-report/webkit-summary.txt
+            playwright-report/summary.txt
             test-results/**/trace.zip
             test-results/**/test-failed-*.png
             test-results/**/error-context.md

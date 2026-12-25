@@ -10,6 +10,20 @@ import { expectPageToFit, expectOptionsToFit } from './support/layout';
 import { expectedWatchtowerCopy } from './support/expectedWatchtowerCopy';
 
 /**
+ * Check storage before entering the military workspace. The combined export
+ * scenario can now edit boards without an extra trip to the military map.
+ * @param editor - Fresh standalone application under test.
+ * @param gold - Optional DOS fixture or a copy downloaded earlier in the test.
+ * @returns A promise resolved with storage selected and military pins absent.
+ */
+async function openStorage(editor: EditorPage, gold?: Uint8Array) {
+  if (gold) await editor.load('TRANS900.DAT', gold);
+  else await editor.load('Orders.sav', militaryFixture({ packed: false }).bytes);
+  await expect(editor.control('mode-storage')).toHaveAttribute('aria-pressed', 'true');
+  await expect(editor.control(gold ? 'marker-5' : 'marker-21')).toHaveCount(0);
+}
+
+/**
  * Start in storage and switch explicitly, even on mobile. No example save or
  * network service participates in the offline workflow.
  * @param editor - Fresh standalone application under test.
@@ -17,48 +31,161 @@ import { expectedWatchtowerCopy } from './support/expectedWatchtowerCopy';
  * @returns A promise resolved when all four posts are loaded on the separate map.
  */
 async function openPosts(editor: EditorPage, gold?: Uint8Array) {
-  if (gold) await editor.load('TRANS900.DAT', gold);
-  else await editor.load('Orders.sav', militaryFixture({ packed: false }).bytes);
-  await expect(editor.control('mode-storage')).toHaveAttribute('aria-pressed', 'true');
-  await expect(editor.control(gold ? 'marker-5' : 'marker-21')).toHaveCount(0);
+  await openStorage(editor, gold);
   await editor.control('mode-military').click();
   await expect(editor.control('post-results')).toHaveText('4 / 4');
 }
 
 it.describe('Offline military buildings @military', () => {
   it.use({ localFile: true });
-  it('downloads one copy with inventory, garrison, coin and delivery changes', async ({
-    editor,
-  }) => {
-    await openPosts(editor);
-    await editor.control('mode-storage').click();
-    await editor.enter('boards', 48);
-    await editor.control('mode-military').click();
-    await editor.control('post-24').click();
-    await editor.control('post-coins').selectOption('3');
-    await editor.control('post-delivery').uncheck();
-    await editor.control('post-add').selectOption('4');
-    await editor.control('post-rank-0').selectOption('1');
-    await editor.expectScope(6, 2, 2);
-    const download = await editor.requestDownload();
-    expect(download.suggestedFilename()).toBe('Orders-edited.sav');
-    const copy = await readFile((await download.path())!);
-    const saved = openSave(copy);
-    expect(saved.world.military?.find((post) => post.id === 24)).toMatchObject({
-      coins: 3,
-      acceptsCoins: false,
-      present: 2,
-      ranks: [0, 1, 0, 0, 1],
+  // Each round trip opens two documents, crosses both maps and verifies
+  // a native download. Allow 60 s for both documents together. Single imports,
+  // assertions, browser actions and the zero-retry policy keep their defaults.
+  it.describe('Export and reimport', () => {
+    it.describe.configure({ timeout: 60_000 });
+    it('downloads one copy with inventory, garrison, coin and delivery changes', async ({
+      editor,
+    }) => {
+      await openStorage(editor);
+      await editor.enter('boards', 48);
+      await editor.control('mode-military').click();
+      await expect(editor.control('post-results')).toHaveText('4 / 4');
+      await editor.control('post-24').click();
+      await editor.control('post-coins').selectOption('3');
+      await editor.control('post-delivery').uncheck();
+      await editor.control('post-add').selectOption('4');
+      await editor.control('post-rank-0').selectOption('1');
+      await editor.expectScope(6, 2, 2);
+      const download = await editor.requestDownload();
+      expect(download.suggestedFilename()).toBe('Orders-edited.sav');
+      const copy = await readFile((await download.path())!);
+      const saved = openSave(copy);
+      expect(saved.world.military?.find((post) => post.id === 24)).toMatchObject({
+        coins: 3,
+        acceptsCoins: false,
+        present: 2,
+        ranks: [0, 1, 0, 0, 1],
+      });
+      await editor.confirmCopy();
+      await editor.load('copy.sav', copy);
+      await expect(editor.quantity('boards')).toHaveValue('48');
+      await editor.control('mode-military').click();
+      await editor.control('post-24').click();
+      await expect(editor.control('post-total')).toHaveText('2 / 9');
+      await expect(editor.control('coin-total')).toHaveText('3 / 6');
+      await expect(editor.control('post-delivery')).not.toBeChecked();
     });
-    await editor.confirmCopy();
-    await editor.load('copy.sav', copy);
-    await expect(editor.quantity('boards')).toHaveValue('48');
-    await editor.control('mode-military').click();
-    await editor.control('post-24').click();
-    await expect(editor.control('post-total')).toHaveText('2 / 9');
-    await expect(editor.control('coin-total')).toHaveText('3 / 6');
-    await expect(editor.control('post-delivery')).not.toBeChecked();
+    it('writes one Gold file with the exact headquarters, watchtower and player changes', async ({
+      editor,
+    }) => {
+      const { bytes } = goldMilitaryFixture();
+      await editor.load('TRANS900(2).DAT', bytes);
+      await editor.enter('boards', 48);
+      await editor.control('mode-military').click();
+      await editor.control('marker-5').click();
+      await editor.control('post-rank-0').selectOption('0');
+      await editor.control('post-add').selectOption('4');
+      await editor.control('post-coins').selectOption('3');
+      await editor.control('post-delivery').check();
+      await editor.expectScope(6, 2, 1);
+      const copy = await editor.download(expectedWatchtowerCopy(bytes));
+      await openPosts(editor, copy);
+      await editor.control('post-5').click();
+      await expect(editor.control('post-total')).toHaveText('5 / 6');
+      await expect(editor.control('post-ranks').locator('b')).toHaveText(['1', '0', '0', '2', '2']);
+      await expect(editor.control('coin-total')).toHaveText('3 / 4');
+      await expect(editor.control('post-delivery')).toBeChecked();
+      await editor.control('mode-storage').click();
+      await expect(editor.quantity('boards')).toHaveValue('48');
+    });
+    it('keeps two RttR headquarters and a guardhouse separate through undo and reimport', async ({
+      editor,
+    }) => {
+      const { bytes } = militaryFixture({ secondHeadquarters: true });
+      await editor.load('Twin.sav', bytes);
+      await expect(editor.control('building')).toHaveValue('1');
+      await editor.enter('boards', 51);
+      await editor.control('row-4').click();
+      await editor.enter('boards', 8);
+      await editor.control('mode-military').click();
+      await editor.control('post-22').click();
+      await editor.control('post-coins').selectOption('2');
+      await editor.control('post-add').selectOption('4');
+
+      // Undo must follow the latest action even when the other map is open.
+      await editor.control('mode-storage').click();
+      await editor.control('undo').click();
+      await expect(editor.control('post-total')).toHaveText('1 / 3');
+      await expect(editor.control('post-coins')).toHaveValue('2');
+      await editor.control('post-add').selectOption('3');
+      await editor.expectScope(4, 3, 1);
+      await expect(editor.control('edits-1')).toContainText('Headquarters 1');
+      await expect(editor.control('edits-4')).toContainText('Headquarters 2');
+
+      const download = await editor.requestDownload();
+      const copy = await readFile((await download.path())!);
+      await editor.confirmCopy();
+      await editor.load('Twin-edited.sav', copy);
+      // The third HQ belongs to the computer and must retain its original stock.
+      await expect(editor.control('building')).toHaveValue('1');
+      await expect(editor.quantity('boards')).toHaveValue('51');
+      for (const [id, boards] of [
+        [4, 8],
+        [6, 20],
+      ] as const) {
+        await editor.control(`row-${id}`).click();
+        await expect(editor.quantity('boards')).toHaveValue(String(boards));
+      }
+      await editor.control('mode-military').click();
+      await editor.control('post-22').click();
+      await expect(editor.control('post-ranks').locator('b')).toHaveText(['1', '0', '0', '1', '0']);
+      await expect(editor.control('coin-total')).toHaveText('2 / 2');
+    });
+
+    it('keeps both Gold headquarters separate from a post sharing the second inventory id', async ({
+      editor,
+      page,
+    }) => {
+      const { bytes, inventories, guardhouse, player } = goldHeadquartersFixture();
+      await editor.load('TRANS900(2).DAT', bytes);
+      await expect(editor.control('building').locator('option')).toHaveText([
+        '1 · Headquarters 1 (18, 18)',
+        '2 · Headquarters 2 (66, 50)',
+      ]);
+      await expect(editor.control('row-0').locator('strong')).toHaveText('Headquarters 1');
+      await expect(editor.control('row-2').locator('strong')).toHaveText('Headquarters 2');
+      await editor.enter('boards', 101);
+      await editor.control('marker-2').click();
+      await expect(editor.control('bulk-target')).toContainText('Headquarters 2 (66, 50)');
+      await editor.enter('boards', 202);
+      await editor.control('mode-military').click();
+      await editor.control('post-coins').selectOption('1');
+      await editor.expectScope(3, 3, 1);
+      await editor.language('cs');
+      await expect(editor.control('edits-0')).toContainText('Velitelství 1 (18, 18)');
+      await expect(editor.control('edits-2')).toContainText('Velitelství 2 (66, 50)');
+      await expect(editor.control('review-post-2')).toContainText('Strážnice (46, 36)');
+      await editor.control('mode-storage').click();
+      await expect(editor.control('building')).toHaveValue('2');
+      await expect(editor.control('marker-2')).toHaveAccessibleName(/Velitelství 2/);
+      await expect(page.locator('a[href="#review"]')).toHaveText('Změny (3)');
+
+      const expected = Buffer.from(bytes);
+      expected.writeUInt16LE(101, inventories + 2);
+      expected.writeUInt16LE(202, inventories + 2 * 141 + 2);
+      expected[guardhouse + 16] = 1;
+      expected.writeUInt16LE(5, player + 226);
+      expected.writeUInt16LE(241, player + 258);
+      const copy = await editor.download(expected);
+      await editor.load('TRANS900.DAT', copy);
+      await expect(editor.quantity('boards')).toHaveValue('101');
+      await editor.control('row-2').click();
+      await expect(editor.quantity('boards')).toHaveValue('202');
+      await editor.control('mode-military').click();
+      await expect(editor.control('post-coins')).toHaveValue('1');
+    });
   });
+
   it('keeps focus on a changed post and undoes changes across the two maps', async ({ editor }) => {
     await openPosts(editor);
     await editor.control('filter-empty').click();
@@ -105,114 +232,6 @@ it.describe('Offline military buildings @military', () => {
     await expect(editor.control('opponent')).toBeVisible();
     await editor.control('mode-storage').click();
     await expect(editor.quantity('privates')).toBeEditable();
-  });
-  it('writes one Gold file with the exact headquarters, watchtower and player changes', async ({
-    editor,
-  }) => {
-    const { bytes } = goldMilitaryFixture();
-    await editor.load('TRANS900(2).DAT', bytes);
-    await editor.enter('boards', 48);
-    await editor.control('mode-military').click();
-    await editor.control('marker-5').click();
-    await editor.control('post-rank-0').selectOption('0');
-    await editor.control('post-add').selectOption('4');
-    await editor.control('post-coins').selectOption('3');
-    await editor.control('post-delivery').check();
-    await editor.expectScope(6, 2, 1);
-    const copy = await editor.download(expectedWatchtowerCopy(bytes));
-    await openPosts(editor, copy);
-    await editor.control('post-5').click();
-    await expect(editor.control('post-total')).toHaveText('5 / 6');
-    await expect(editor.control('post-ranks').locator('b')).toHaveText(['1', '0', '0', '2', '2']);
-    await expect(editor.control('coin-total')).toHaveText('3 / 4');
-    await expect(editor.control('post-delivery')).toBeChecked();
-    await editor.control('mode-storage').click();
-    await expect(editor.quantity('boards')).toHaveValue('48');
-  });
-  it('keeps two RttR headquarters and a guardhouse separate through undo and reimport', async ({
-    editor,
-  }) => {
-    const { bytes } = militaryFixture({ secondHeadquarters: true });
-    await editor.load('Twin.sav', bytes);
-    await expect(editor.control('building')).toHaveValue('1');
-    await editor.enter('boards', 51);
-    await editor.control('row-4').click();
-    await editor.enter('boards', 8);
-    await editor.control('mode-military').click();
-    await editor.control('post-22').click();
-    await editor.control('post-coins').selectOption('2');
-    await editor.control('post-add').selectOption('4');
-
-    // Undo must follow the latest action even when the other map is open.
-    await editor.control('mode-storage').click();
-    await editor.control('undo').click();
-    await expect(editor.control('post-total')).toHaveText('1 / 3');
-    await expect(editor.control('post-coins')).toHaveValue('2');
-    await editor.control('post-add').selectOption('3');
-    await editor.expectScope(4, 3, 1);
-    await expect(editor.control('edits-1')).toContainText('Headquarters 1');
-    await expect(editor.control('edits-4')).toContainText('Headquarters 2');
-
-    const download = await editor.requestDownload();
-    const copy = await readFile((await download.path())!);
-    await editor.confirmCopy();
-    await editor.load('Twin-edited.sav', copy);
-    // The third HQ belongs to the computer and must retain its original stock.
-    for (const [id, boards] of [
-      [1, 51],
-      [4, 8],
-      [6, 20],
-    ] as const) {
-      await editor.control(`row-${id}`).click();
-      await expect(editor.quantity('boards')).toHaveValue(String(boards));
-    }
-    await editor.control('mode-military').click();
-    await editor.control('post-22').click();
-    await expect(editor.control('post-ranks').locator('b')).toHaveText(['1', '0', '0', '1', '0']);
-    await expect(editor.control('coin-total')).toHaveText('2 / 2');
-  });
-
-  it('keeps both Gold headquarters separate from a post sharing the second inventory id', async ({
-    editor,
-    page,
-  }) => {
-    const { bytes, inventories, guardhouse, player } = goldHeadquartersFixture();
-    await editor.load('TRANS900(2).DAT', bytes);
-    await expect(editor.control('building').locator('option')).toHaveText([
-      '1 · Headquarters 1 (18, 18)',
-      '2 · Headquarters 2 (66, 50)',
-    ]);
-    await expect(editor.control('row-0').locator('strong')).toHaveText('Headquarters 1');
-    await expect(editor.control('row-2').locator('strong')).toHaveText('Headquarters 2');
-    await editor.enter('boards', 101);
-    await editor.control('marker-2').click();
-    await expect(editor.control('bulk-target')).toContainText('Headquarters 2 (66, 50)');
-    await editor.enter('boards', 202);
-    await editor.control('mode-military').click();
-    await editor.control('post-coins').selectOption('1');
-    await editor.expectScope(3, 3, 1);
-    await editor.language('cs');
-    await expect(editor.control('edits-0')).toContainText('Velitelství 1 (18, 18)');
-    await expect(editor.control('edits-2')).toContainText('Velitelství 2 (66, 50)');
-    await expect(editor.control('review-post-2')).toContainText('Strážnice (46, 36)');
-    await editor.control('mode-storage').click();
-    await expect(editor.control('building')).toHaveValue('2');
-    await expect(editor.control('marker-2')).toHaveAccessibleName(/Velitelství 2/);
-    await expect(page.locator('a[href="#review"]')).toHaveText('Změny (3)');
-
-    const expected = Buffer.from(bytes);
-    expected.writeUInt16LE(101, inventories + 2);
-    expected.writeUInt16LE(202, inventories + 2 * 141 + 2);
-    expected[guardhouse + 16] = 1;
-    expected.writeUInt16LE(5, player + 226);
-    expected.writeUInt16LE(241, player + 258);
-    const copy = await editor.download(expected);
-    await editor.load('TRANS900.DAT', copy);
-    await expect(editor.quantity('boards')).toHaveValue('101');
-    await editor.control('row-2').click();
-    await expect(editor.quantity('boards')).toHaveValue('202');
-    await editor.control('mode-military').click();
-    await expect(editor.control('post-coins')).toHaveValue('1');
   });
   it('shows a Gold post with an unrecognized delivery flag without offering edits', async ({
     editor,

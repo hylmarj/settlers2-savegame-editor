@@ -1,4 +1,40 @@
-# Version 2.1.1 verification
+# Version 2.2.0 verification
+
+The baseline is [2.1.1](https://github.com/hylmarj/settlers2-savegame-editor/releases/tag/v2.1.1), Git tree `aaadd28a0e55de5f183d7dd17888e44c6a30b851`. These results are local to Linux with Node.js 24.24.0 and Playwright 1.66.1. Check the pull request and the merged commit in GitHub Actions before release.
+
+## Local checks for 2.2.0
+
+| Check | Result |
+| --- | --- |
+| Offline editor | SHA-256 `bd190f36036a2f3cbea85ef8d6d9276034646f549b7a5c3696640dd3978b896b` |
+| Jest | 1,925 tests passed in 63 suites. Statements (3,488), branches (1,875), functions (681) and lines (3,078) reached 100% in the configured scope. |
+| CRAP | 678 measured functions. Maximum 14. The gate now rejects scores above 15. Boundary tests exercise 15 and 16. |
+| Tooling | TypeScript, ESLint, Prettier, TypeDoc, 62 publication and CI checks, 20 documentation tests and 10 risk tests passed. |
+| Military operations | 10,148 synthetic garrison round trips across Gold and RttR 9, 14 and 15. The separate batch matrix checked 106,574 previews. |
+| Playwright | 825 tests passed without skips or retries, 165 in each of Chromium, Firefox, WebKit and the Android and iOS profiles. The separate offline WebKit check passed all 30 cases on Linux. |
+| Guides | Eight languages, four illustrations per language. The tests compare the selected files and image digests. The localized changelog and separate Czech release instructions were exercised offline at 320 and 1,280 CSS pixels in Chromium, Firefox and WebKit. |
+
+## Windows test report and contrast regression
+
+The first 2.2.0 package stopped after one failed check on Windows. The current configurations limit Windows to one worker and set no failure count limit. Both keep retries at zero. The application and download names are unchanged.
+
+- In a Linux Firefox reproduction, increasing a native selector from 180 to 550 CSS pixels changed the old measurement from 11.70 to 3.23 with the same Czech caption and colours. The test now reads the painted pixels in the caption area after fonts load. A separate control checks narrow and wide fields, faint text and invisible text. The application threshold remains 4.5.
+- In an isolated checkout, the test driver deliberately failed a pre-build check and two out of six Firefox cases. The last case ran. The driver reported both failed stages, listed both browser failures, and exited with status 1. Separate checks exercised timeouts, an interrupted worker and cases that never started.
+- PowerShell 7 on Linux exercised the incremental patch over the first staged 2.2.0 package and the full patch over 2.1.1 in disposable repositories. Both paths produced the same staged files. This did not push a branch. Native Windows rendering still needs the Windows job in GitHub Actions.
+
+## Comparing bulk edits with the old writer
+
+The comparison took a fresh copy of the input for each operation. Each nonempty batch from the new document was replayed as individual post edits in 2.1.1. The check compared every byte, opened the result, inspected the changed fields, undid the entire batch in one step and rejected the old preview. All 140 pairs of exports matched, covering 3,215 post changes in total. This checks compatibility of shared operations. The independent matrix checks the selection and quantities.
+
+## Game files
+
+- **Gold Edition 1.51.** In each of three browser engines, the offline editor exercised all 3,355 inventory fields in 55 buildings across eight saves. A separate table reader and the [reference inventory](../tests/fixtures/goldWords.ts) determined expected values. Each of the 24 downloads matched the full expected file and reopened successfully. Run `npm run test:saves -- /path/to/copies` after building to exercise your own saves.
+- **DOSBox.** Distinct values identified all 25 civilian slots in the personnel display. The test edited 125 counts at a headquarters and four warehouses. All 125 matched before starting the game. After loading, playing, saving in another slot and reloading, 124 still matched and the pack donkey count at headquarters had risen from 160 to 162. The game continues to recruit and dispatch units.
+- **Combined Gold edits.** A second test used the offline HTML and the owner filter on a game with 40 posts belonging to the selected player. No verified post had room to recruit. The conversion promoted 101 residents in 36 posts to give 126 generals. A total of 71 coins went to 35 posts, and six delivery switches changed. The same file set 126 builders and 147 pack donkeys at headquarters. After the simulation saved to a new slot, the file still held 126 generals and 126 builders. The total resident count rose from 126 to 127, coins from 81 to 82 and donkeys from 147 to 149. DOS 1.51 reopened that slot successfully.
+- **Return to the Roots.** The original snapshot 15 game had Leather Economy disabled. The [native probe](native-military/README.md) used the engine to enable it on a separate copy. Nine cases passed two native reloads and 1,000 game frames each. A derived snapshot 14 variant passed the combined case. See [RttR military verification](rttr-military.md) for the conversion and limitations. Across three browser engines, nine offline downloads matched the corresponding reference outputs for stocked posts, incoming armor and equipped soldiers. The game library also loaded and simulated these edits.
+- **Scope.** The mobile projects emulate browsers. Physical phones and Windows are separate checks. No personal saves, commercial game assets or engine binaries are included.
+
+## Archived verification for 2.1.1
 
 The baseline is [version 2.1.0](https://github.com/hylmarj/settlers2-savegame-editor/releases/tag/v2.1.0), Git tree `8f7920d80b51bba922b51c48ba32609fe30e9f15`. The update changes the workspace and release history. Both save formats use the same readers and writers as 2.1.0.
 
@@ -435,7 +471,7 @@ A further run on Playwright 1.56.1 exposed an intermittent directory upload time
 
 ## Reproducing the checks
 
-Use Node.js 24 and the lockfile. Run `npm ci`, `npm run browsers` and `npm run check`. On Linux CI the workflow installs browser system libraries as well. The standard suite uses two workers on Linux and one on Windows, with zero retries. Windows stops on the first failure to limit worker restarts. The warning cases have a separate 60-second allowance for a complete sequence of edits to nine buildings. Individual visibility checks retain the five-second timeout. The CI job limit is 35 minutes including dependency installation.
+Use Node.js 24 and the lockfile. Run `npm ci`, `npm run browsers` and `npm run check`. On Linux CI the workflow installs browser system libraries as well. The standard suite uses two workers on Linux and one on Windows, with zero retries. Both Playwright configurations continue after test failures. See the [complete browser report](../README.md#read-a-complete-browser-test-report) for all failed or unexecuted cases. The warning cases have a separate 60-second allowance for a complete sequence of edits to nine buildings. Individual visibility checks retain the five-second timeout. The CI job limit is 35 minutes including dependency installation.
 
 Version 1.2.0 runs 105 scenarios per profile. Version 1.1.6 had 91, including two offline language scenarios and one directory layout scenario added after version 1.1.5. The original 1.1.4 run below predates the two checks for timestamps in the same displayed second and across a second boundary. Both checks use explicit browser File timestamps, alongside the selection from disk. The unit suite includes separate regressions for file size and timestamp changes. See the [README](../README.md) for the focused command and trace viewer.
 

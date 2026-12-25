@@ -13,7 +13,7 @@ describe('Multiple Gold headquarters for one player', () => {
     { target: 'first HQ', ids: [0] },
     { target: 'second HQ', ids: [2] },
     { target: 'both HQs in reverse order', ids: [2, 0] },
-  ])('updates $target independently at all 36 inventory offsets', ({ ids }) => {
+  ])('updates $target independently at all 61 inventory offsets', ({ ids }) => {
     const source = goldHeadquartersFixture().bytes;
     const game = SaveGame.open(source);
     expect(game.world.skipped).toBe(0);

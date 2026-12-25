@@ -2,7 +2,7 @@ import type { Building } from '../model/Building';
 import type { Change } from '../model/Change';
 import { limitFor } from '../model/limits';
 import type { World } from '../model/World';
-import { itemIds } from '../model/items';
+import { goldStockKeys } from './stockOffsets';
 import type { StorageIndex } from './StorageIndex';
 import { SaveError } from './SaveError';
 import { DosEdits } from './DosEdits';
@@ -82,7 +82,7 @@ export class PatchPlan {
   private verifyBuilding(before: Building, after: Building | undefined): void {
     if (!after || identity.some((key) => before[key] !== after[key]))
       throw new SaveError('verification');
-    for (const item of itemIds) {
+    for (const item of goldStockKeys) {
       const expected = this.edits.get(this.storage.address(before.id, item)) ?? before.stock[item];
       if (after.stock[item] !== expected) throw new SaveError('verification');
     }

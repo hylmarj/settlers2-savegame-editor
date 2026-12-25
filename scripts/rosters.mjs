@@ -7,3 +7,6 @@ for (const version of [9, 14, 15]) {
   console.log(`Snapshot ${version} passed ${count} garrison round trips.`);
 }
 console.log(`Gold Edition passed ${module.verifyGold()} garrison round trips.`);
+
+const batches = await runnerImport('./tests/matrix/postBatches.ts', { configFile: false });
+console.log(`Military batches passed ${batches.module.verifyBatches()} roster previews.`);

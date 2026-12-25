@@ -54,8 +54,9 @@ it.describe('Offline Return to the Roots files', () => {
       await expect(editor.quantity('boards')).toHaveValue('120');
       await editor.load();
       await expect(editor.control('edition')).toHaveText('Gold Edition');
-      await expect(editor.quantity('builders')).toHaveCount(0);
-      await expect(editor.page.locator('a[href="#workers"]')).toHaveCount(0);
+      await expect(editor.quantity('builders')).toHaveValue('4');
+      await expect(editor.quantity('charcoalBurners')).toHaveCount(0);
+      await expect(editor.page.locator('a[href="#workers"]')).toHaveCount(1);
       await expect(editor.quantity('boards')).toHaveValue('22');
     });
   }
@@ -74,14 +75,14 @@ it('reaches civilian workers on a narrow screen and translates both previews', a
   await expect(editor.page.locator('#workers h2')).toBeInViewport({ ratio: 1 });
   await expectPageToFit(editor.page);
   await editor.planBatch('workers', 'set', 12);
-  await expect(editor.control('bulk-preview')).toContainText('métiers');
+  await expect(editor.control('bulk-preview')).toContainText('catégories');
   await editor.language('cs');
   await expect(editor.control('bulk-preview')).toContainText(
-    'U každé z 26 profesí nastavíš počet na 12.',
+    'U každé z 26 skupin včetně přepravních oslů nastavíš počet na 12.',
   );
   await editor.control('operation').selectOption('add');
   await expect(editor.control('bulk-preview')).toContainText(
-    'U každé z 26 profesí zvýšíš počet o 12. Celkem přibude 312.',
+    'U každé z 26 skupin včetně přepravních oslů zvýšíš počet o 12. Celkem přibude 312.',
   );
   await expect(editor.quantity('ham')).toHaveAccessibleName('Maso');
   await expect(editor.quantity('pigs')).toHaveAccessibleName('Vepř');

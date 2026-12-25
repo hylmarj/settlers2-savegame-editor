@@ -2,6 +2,43 @@ import type { Dictionary } from './Dictionary';
 
 /** Complete Czech catalog. Missing and excess keys fail the TypeScript build. */
 export const cs = {
+  postBatch: {
+    title: 'Hromadné úpravy',
+    choose: 'Vyber možnost',
+    action: 'Operace',
+    scope: 'Vyber hráče a operaci. Zahrnou se jen budovy odpovídající filtrům na mapě.',
+    everyone: 'Všichni vyfiltrovaní hráči včetně soupeřů',
+    selected: 'Vybráno',
+    changed: 'Změní se',
+    restricted: 'S omezením',
+    unchanged: 'Beze změny',
+    affected: 'počet změn',
+    switches: 'Přepínače příjmu',
+    safe: 'Editor respektuje rezervace a chrání vybavené vojáky. Tlačítkem Zpět vrátíš celou úpravu najednou.',
+    apply: 'Potvrdit úpravy',
+    stock: 'Zásoba zbrojí',
+    orders: 'Objednané zbroje',
+    equipped: 'Vojáci ve zbroji',
+    limit: 'Limit zásoby',
+    delivery: 'Příjem zbrojí',
+    protected: 'Zbroj přiděluje hra. Vojákům ve zbroji nelze změnit hodnost ani je odebrat.',
+    addCoin: 'Přidat jednu minci',
+    fillCoins: 'Doplnit mince na maximum',
+    clearCoins: 'Odebrat všechny mince',
+    enableCoins: 'Povolit příjem mincí',
+    disableCoins: 'Zakázat příjem mincí',
+    addSoldier: 'Přidat jednoho vojáka',
+    fillRanks: 'Doplnit volná místa',
+    generals: 'Změnit všechny na generály',
+    privates: 'Změnit všechny na vojíny',
+    oneDefender: 'Ponechat jednoho obránce',
+    addArmor: 'Přidat jednu zbroj',
+    fillArmor: 'Doplnit zbroje na maximum',
+    clearArmor: 'Odebrat všechny zbroje ze zásoby',
+    enableArmor: 'Povolit příjem zbrojí',
+    disableArmor: 'Zakázat příjem zbrojí',
+    help: 'V hromadných úpravách vyber hráče a zkontroluj náhled. Doplnění volných míst zachová stávající hodnosti. Změna všech vojáků na generály nebo vojíny zachová počet vojáků. Budovy s omezením se přeskočí. S doplňkem Leather Economy se zásoba zbrojí počítá zvlášť od zbrojí, které vojáci nosí.',
+  },
   posts: {
     stores: 'Sklady',
     military: 'Vojenské budovy',
@@ -35,7 +72,7 @@ export const cs = {
     lockOrders: 'U této budovy se nepodařilo ověřit objednávky mincí.',
     lockDelivery: 'Dokud je mince objednaná, nelze přepnout její příjem.',
     lockReserved: 'Dokud jsou některá místa rezervovaná, nelze posádku upravit.',
-    lockArmor: 'Kvůli zbroji uložené v budově nelze posádku upravit.',
+    lockArmor: 'Objednaná zbroj zabírá místo. Dokud nedorazí, nelze přepnout příjem zbrojí.',
     none: 'V této pozici nejsou žádné vojenské budovy.',
     noMatch: 'Filtrům neodpovídá žádná budova.',
     outside: 'Vybraná budova už neodpovídá filtrům.',
@@ -91,6 +128,8 @@ export const cs = {
   history: {
     title: 'Historie verzí',
     current:
+      'Vojenské budovy můžeš upravovat hromadně podle filtrů. V RttR přibyla správa zbrojí, v Goldu úprava profesí a přepravních oslů.',
+    emptyMap:
       'Když není vybraná žádná vojenská budova, přímo na mapě uvidíš důvod. Přehled změn využije celou šířku. Pokyny k mapě a filtrům zůstávají v návodu.',
     military:
       'V Goldu i RttR můžeš filtrovat vojenské budovy na mapě. Kde to stav hry dovolí, upravíš posádku, hodnosti vojáků, počet mincí i jejich příjem.',
@@ -128,10 +167,11 @@ export const cs = {
   zoomOut: 'Oddálit mapu',
   zoomReset: 'Celá mapa',
   addArmy: 'Počet vojáků v každé z {count} hodností zvýšíš o {amount}. Celkem přibude {delta}.',
-  addWorkers: 'U každé z {count} profesí zvýšíš počet o {amount}. Celkem přibude {delta}.',
+  addWorkers:
+    'U každé z {count} skupin včetně přepravních oslů zvýšíš počet o {amount}. Celkem přibude {delta}.',
   addGoods: 'U každého z {count} druhů zboží zvýšíš počet o {amount}. Celkem přibude {delta}.',
   setArmy: 'U každé z {count} hodností nastavíš počet na {amount}.',
-  setWorkers: 'U každé z {count} profesí nastavíš počet na {amount}.',
+  setWorkers: 'U každé z {count} skupin včetně přepravních oslů nastavíš počet na {amount}.',
   setGoods: 'U každého z {count} druhů zboží nastavíš počet na {amount}.',
   unknownTotal: 'Neúplný součet',
   editedBuildings: 'Upravené budovy',
@@ -142,7 +182,7 @@ export const cs = {
   help: 'Návod',
   close: 'Zavřít',
   tagline:
-    'Sklady a vojenské budovy mají vlastní mapu. Uprav zásoby, posádky a mince. V RttR můžeš měnit i počty civilistů podle profese.',
+    'V obou hrách můžeš upravit zásoby, pracovníky, vojáky i mince. Pomocí filtrů upravíš několik posádek najednou.',
   local: 'Soubory zůstávají u tebe',
   unofficial: 'Neoficiální fanouškovský projekt',
   open: 'Otevřít pozici',
@@ -175,6 +215,8 @@ export const cs = {
     'V Gold tě editor označuje jako hráče 1 a ostatní jako soupeře. Před úpravou zkontroluj hráče a souřadnice. Barvy rozlišují hráče bez ohledu na spojenectví.',
   helpChanges:
     'Tlačítkem Zpět vrátíš poslední úpravu i po změně hráče nebo budovy. Tlačítkem Obnovit původní počty vrátíš původní stav jen ve vybrané budově.',
+  helpWorkers:
+    'V Goldu najdeš v části Civilní profese 24 profesí a přepravní osly. Změny se týkají jen volných pracovníků a oslů ve vybrané budově.',
   helpGoldScope:
     'Úprava zásob v Gold mění stav vybrané budovy a nepřepočítává všechny souhrnné statistiky hráče.',
   helpCounts:

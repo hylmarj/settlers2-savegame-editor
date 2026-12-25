@@ -140,9 +140,9 @@ describe('Return to the Roots documents', () => {
     session.reset(3);
     expect(session.dirty).toBe(false);
     const old = new EditSession(openSave(createSave()).world.buildings);
-    expect(old.value(0, 'helpers')).toBeNull();
-    expect(old.apply(0, ['helpers'], 'set', '4')).toBe('invalid');
-    expect(() => old.edit(0, 'helpers', '1')).toThrow(RangeError);
+    expect(old.value(0, 'tanners')).toBeNull();
+    expect(old.apply(0, ['tanners'], 'set', '4')).toBe('invalid');
+    expect(() => old.edit(0, 'tanners', '1')).toThrow(RangeError);
   });
   it('preserves six-digit imported stock without raising the editing limit', () => {
     const game = openSave(

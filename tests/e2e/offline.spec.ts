@@ -8,7 +8,7 @@ it.use({ localFile: true });
 it.describe('Downloaded HTML', () => {
   it('decodes the inventory artwork without external files', async ({ loaded }) => {
     const images = loaded.control('editor').locator('img');
-    await expect.poll(() => images.count()).toBeGreaterThanOrEqual(36);
+    await expect.poll(() => images.count()).toBeGreaterThanOrEqual(61);
     await images.evaluateAll((nodes) =>
       Promise.all(
         nodes.map((node) => {
@@ -17,6 +17,47 @@ it.describe('Downloaded HTML', () => {
         }),
       ),
     );
+  });
+
+  it('edits Gold workers and pack donkeys across three storage types offline', async ({
+    loaded,
+  }) => {
+    await loaded.page.setViewportSize({ width: 320, height: 760 });
+    const shortcut = loaded.page.locator('a[href="#workers"]');
+    await expect(shortcut).toHaveAccessibleName('Civilian workers');
+    await shortcut.click();
+    await expect(loaded.page.locator('#workers h2')).toBeInViewport({ ratio: 1 });
+    await expect(loaded.page.locator('#workers input')).toHaveCount(25);
+    await expect(loaded.quantity('builders')).toHaveValue('4');
+    await loaded.enter('helpers', 101);
+    await loaded.selectMarker(3);
+    await loaded.batch('workers', 'set', 513);
+    await loaded.expectScope(26, 2, 1);
+    await expect(loaded.quantity('packDonkeys')).toHaveValue('513');
+    await expect(loaded.quantity('generals')).toHaveValue('1');
+    await loaded.control('undo').click();
+    await loaded.expectScope(1, 1, 1);
+    await expect(loaded.quantity('packDonkeys')).toHaveValue('0');
+    await loaded.enter('scouts', 17);
+    await loaded.enter('shipwrights', 23);
+    await loaded.selectMarker(5);
+    await loaded.enter('packDonkeys', 257);
+    await loaded.expectScope(4, 3, 2);
+    const copy = await loaded.download(
+      editedSave(
+        [0, 'helpers', 101],
+        [3, 'scouts', 17],
+        [3, 'shipwrights', 23],
+        [5, 'packDonkeys', 257],
+      ),
+    );
+    await loaded.load('TRANS901.DAT', copy);
+    await expect(loaded.quantity('helpers')).toHaveValue('101');
+    await loaded.selectMarker(3);
+    await expect(loaded.quantity('scouts')).toHaveValue('17');
+    await expect(loaded.quantity('shipwrights')).toHaveValue('23');
+    await loaded.selectMarker(5);
+    await expect(loaded.quantity('packDonkeys')).toHaveValue('257');
   });
 
   for (const [from, to] of [

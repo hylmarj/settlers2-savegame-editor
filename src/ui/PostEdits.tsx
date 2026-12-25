@@ -14,12 +14,15 @@ export function postGroups(doc: EditorProps['doc']) {
   return ledger.changes.map(({ id }) => {
     const before = ledger.original(id);
     const post = ledger.get(id);
-    const fields = (['coins', 'delivery', ...ranks] as const).filter((key) => {
-      if (key === 'coins') return before.coins !== post.coins;
-      if (key === 'delivery') return before.acceptsCoins !== post.acceptsCoins;
-      const i = ranks.indexOf(key);
-      return before.ranks?.[i] !== post.ranks?.[i];
-    });
+    const fields = (['coins', 'delivery', 'armor', 'armorDelivery', ...ranks] as const).filter(
+      (key) => {
+        if (key === 'coins' || key === 'armor') return before[key] !== post[key];
+        if (key === 'armorDelivery') return before.acceptsArmor !== post.acceptsArmor;
+        if (key === 'delivery') return before.acceptsCoins !== post.acceptsCoins;
+        const i = ranks.indexOf(key);
+        return before.ranks?.[i] !== post.ranks?.[i];
+      },
+    );
     return { before, post, fields };
   });
 }
@@ -69,13 +72,23 @@ export function PostEdits({
                   )}
                 </div>
               );
-            const index = key === 'coins' ? -1 : ranks.indexOf(key);
+            if (key === 'armorDelivery')
+              return (
+                <div key={key} class="change">
+                  <span>{t.postBatch.delivery}</span>
+                  <b>
+                    {before.acceptsArmor ? t.posts.on : t.posts.off} →{' '}
+                    {post.acceptsArmor ? t.posts.on : t.posts.off}
+                  </b>
+                </div>
+              );
+            const stock = key === 'coins' || key === 'armor';
             return (
               <div key={key} class="change">
                 <span>{labels[key]}</span>
                 <b>
-                  {index < 0 ? before.coins : before.ranks![index]} →{' '}
-                  {index < 0 ? post.coins : post.ranks![index]}
+                  {stock ? before[key] : before.ranks![ranks.indexOf(key)]} →{' '}
+                  {stock ? post[key] : post.ranks![ranks.indexOf(key)]}
                 </b>
               </div>
             );

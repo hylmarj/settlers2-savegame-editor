@@ -1,3 +1,4 @@
+import { ArmorPanel } from './ArmorPanel';
 import { useContext } from 'preact/hooks';
 import { numbers } from '../i18n/numbers';
 import { Locale } from '../i18n/locale';
@@ -147,7 +148,12 @@ function Roster({ doc, post }: PostProps) {
   const t = useContext(Locale);
   const labels = inventoryLabels(t, doc.edition);
   if (!post.ranks) return <p>{t.posts.unknown}</p>;
-  const roster = post.ranks.flatMap((count, i) => Array<number>(count).fill(i));
+  const roster = post.ranks.flatMap((count, rank) =>
+    Array.from({ length: count }, (_, index) => ({
+      rank,
+      equipped: index >= count - (post.armoredRanks?.[rank] ?? 0),
+    })),
+  );
   return (
     <>
       <div class="post-ranks" data-testid="post-ranks">
@@ -161,9 +167,25 @@ function Roster({ doc, post }: PostProps) {
       </div>
       {post.editableRanks && (
         <div class="soldier-list">
-          {roster.map((rank, slot) => (
-            <Soldier key={slot} doc={doc} post={post} rank={rank} slot={slot} />
-          ))}
+          {roster.map(({ rank, equipped }, slot) =>
+            equipped ? (
+              <div
+                class="post-soldier equipped-soldier"
+                data-testid={'equipped-' + slot}
+                key={slot}
+              >
+                <img src={icon('armor')} alt="" />
+                <span>
+                  {t.posts.soldier} {slot + 1}
+                </span>
+                <b>
+                  {labels[ranks[rank]!]} · {t.posts.armor}
+                </b>
+              </div>
+            ) : (
+              <Soldier key={slot} doc={doc} post={post} rank={rank} slot={slot} />
+            ),
+          )}
           {post.editableCount &&
             vacancies(post)! > 0 &&
             (post.ranks.some((n, i) => n < (post.rankLimits?.[i] ?? post.capacity)) ? (
@@ -234,7 +256,7 @@ export function PostDetails({ doc, post }: PostProps) {
           ))}
         </dl>
         <div class="post-claims">
-          {(['incoming', 'deployed', 'defenders', 'armor'] as const).map((key) =>
+          {(['incoming', 'deployed', 'defenders'] as const).map((key) =>
             post[key] ? (
               <span key={key}>
                 {p[key]} <b>{post[key]}</b>
@@ -254,6 +276,7 @@ export function PostDetails({ doc, post }: PostProps) {
         {post.editableRanks && <p class="post-advice">{p.reassign}</p>}
       </section>
       <CoinPanel doc={doc} post={post} />
+      {post.armorCapacity !== undefined && <ArmorPanel doc={doc} post={post} />}
       {lock && (
         <p class="notice post-lock" data-testid="post-lock">
           <Glyph name="lock" />

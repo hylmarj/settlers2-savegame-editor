@@ -84,8 +84,9 @@ links still count as two structures if their positions coincide. A mismatch
 in either check stops the import.
 
 The editor counts an occupied inventory as skipped if its link fails the
-checks above or if all 36 editable quantities are 65535. Such an empty
-record contributes neither to the linked count nor to collision detection.
+checks above or if all 31 base goods and five soldier words are 65535.
+Stale worker counts cannot restore this record. It contributes neither to
+the linked count nor to collision detection.
 A valid building on the same tile remains eligible. The editor groups the
 remaining buildings by their wrapped map tile. When several buildings claim
 one tile, the editor skips every claimant, even if they belong to the same
@@ -121,9 +122,10 @@ the first inventory body byte plus 141 times the slot index.
 | Byte range in one inventory | Content | Editor behavior |
 | --- | --- | --- |
 | 0 through 61 | 31 goods | Editable up to 30,000 each |
-| 62 through 105 | Civilian occupations | Preserved |
+| 62 through 105 | 22 civilian occupations | Editable up to 30,000 each |
 | 106 through 115 | Five military ranks | Editable up to 9,999 each |
-| 116 through 137 | Other personnel, animals and control data | Preserved |
+| 116 through 121 | Scouts, shipwrights and pack donkeys | Editable up to 30,000 each |
+| 122 through 137 | Uninterpreted fields | Preserved |
 | 138 through 140 | Building reference and final byte | Preserved |
 
 For example, the generals in inventory 3 occupy the word at
@@ -138,6 +140,35 @@ at a verified headquarters, the writer also fills a shortfall in the
 [separate defence reserve](gold-military.md#gold-hq-reserves-and-free-soldiers).
 Zero, unchanged ranks and other inventories leave the reserve bytes alone.
 Military posts use a separate table.
+
+### Civilian workers and pack donkeys
+
+Each verified HQ, warehouse and harbor has the same 25 civilian words.
+Their order on disk differs from both the DOS personnel window and the
+RttR job list. A marker check in English DOS 1.51 used the zero-based
+word number as the quantity. For instance, the scout icon showed 58,
+the shipwright showed 59 and the pack donkey showed 60.
+
+| First byte | Jobs, one little-endian word each |
+| --- | --- |
+| 62 | Helper, woodcutter, fisher, forester, carpenter |
+| 72 | Stonemason, hunter, farmer, miller, baker |
+| 82 | Butcher, miner, brewer, pig breeder, donkey breeder |
+| 92 | Iron founder, minter, metalworker, armorer, builder |
+| 102 | Leveler, geologist |
+| 116 | Scout, shipwright, pack donkey |
+
+The five ranks occupy the intervening bytes 106 through 115. A civilian
+batch skips those words. The pack donkey is an available animal. The
+donkey breeder is a worker at byte 90, and pigs are a separate good at
+byte 6. Changing these quantities does not move people already on roads,
+change workers assigned to buildings or rewrite player-wide statistics.
+Helper recruitment, deliveries and assignments can change the displayed
+counts when play resumes.
+
+The [independent DOS reference](../tests/fixtures/goldWords.ts) lists the
+positions in personnel window order. Its tests check each word against a
+full expected export, including all surrounding records.
 
 ## Export contract
 

@@ -48,9 +48,21 @@ En RttR debe quedar al menos un soldado en cada edificio ocupado. Solo puedes ed
 
 **Capacidad de la torre de vigilancia.** En ambos juegos caben 6 soldados y 4 monedas. Si hay dos plazas reservadas y una moneda en camino, en la torre puede haber como máximo 4 soldados (4/6) y 3 monedas (3/4). Sin reservas ni pedidos, los límites son 6/6 y 4/4. Algunos controles pueden seguir bloqueados.
 
+### Edición en lote
+
+Elige un jugador y una acción. Solo se incluyen los edificios que coinciden con los filtros del mapa. Si eliges a todos los jugadores, incluyes a tus rivales. Revisa cuántos edificios y soldados se verán afectados antes de confirmar.
+
+En una casa de guardia hay un soldado y dos plazas libres. Si cubres las plazas con generales, tendrás un soldado y dos generales. Si solo cambias el rango del soldado original, tendrás un general. Deshacer revierte todo el lote.
+
+Se omiten los edificios con restricciones. Con Leather Economy, las armaduras de reserva se cuentan aparte de las que llevan los soldados.
+
+**Armaduras de reserva** · El juego equipa a los soldados. Los que llevan armadura conservan su rango y no se pueden retirar. El pedido reserva espacio y bloquea el ajuste de entrega de armaduras hasta que llegue.
+
 ![Una fortaleza con dos soldados y tres monedas en RttR.](images/military-es.jpg)
 
 ## Gold Edition para DOS 1.51 (.DAT)
+
+En Gold puedes cambiar las cantidades disponibles de 24 oficios y de burros de carga en el edificio elegido. Quienes ya tienen un puesto lo conservan. Las cantidades pueden variar al reanudar la partida.
 
 En Gold, la edición de existencias modifica el edificio seleccionado sin recalcular todas las estadísticas globales del jugador.
 

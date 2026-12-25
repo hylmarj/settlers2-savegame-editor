@@ -72,8 +72,14 @@ describe('SaveGame.open', () => {
       logs: 12,
       boards: 22,
       stones: 34,
+      helpers: 31,
+      builders: 4,
+      geologists: 0,
       privates: 22,
       generals: 0,
+      scouts: 2,
+      shipwrights: 0,
+      packDonkeys: 8,
     });
     expect(new Set(Object.values(world.buildings[3]?.stock ?? {}))).toEqual(new Set([0]));
   });

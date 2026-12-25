@@ -85,20 +85,22 @@ export type PostLayout = Readonly<{
   capacity: number;
   /** Space shared by stored coins and shipments already ordered. */
   coinCapacity: number;
+  /** Leather Economy storage only. Equipped pieces do not use these slots. */
+  armorCapacity: number;
 }>;
 
 /** Military buildings use a sparse type code and a second, dense size field.
  * Both are independent of the order in which the UI displays these buildings.
  */
 export const postTypes: ReadonlyMap<number, PostLayout> = new Map<number, PostLayout>([
-  [1, { type: 'barracks', size: 0, capacity: 2, coinCapacity: 1 }],
-  [2, { type: 'guardhouse', size: 1, capacity: 3, coinCapacity: 2 }],
-  [4, { type: 'watchtower', size: 2, capacity: 6, coinCapacity: 4 }],
-  [9, { type: 'fortress', size: 3, capacity: 9, coinCapacity: 6 }],
+  [1, { type: 'barracks', size: 0, capacity: 2, coinCapacity: 1, armorCapacity: 1 }],
+  [2, { type: 'guardhouse', size: 1, capacity: 3, coinCapacity: 2, armorCapacity: 2 }],
+  [4, { type: 'watchtower', size: 2, capacity: 6, coinCapacity: 4, armorCapacity: 4 }],
+  [9, { type: 'fortress', size: 3, capacity: 9, coinCapacity: 6, armorCapacity: 6 }],
 ]);
 
 /** The object ID, job, home reference, hit points and safety word are present in
- * both generations. Version 14 introduced the optional armor state byte.
+ * both generations. The supported modern layouts include an armor byte.
  * @param modern - Whether the snapshot uses the version 14 or 15 figure layout.
  * @returns Wire size of one idle resident with no nested events or objects.
  */
