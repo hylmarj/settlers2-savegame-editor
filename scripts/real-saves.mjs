@@ -8,7 +8,8 @@ import assert from 'node:assert/strict';
 import { readFile, readdir } from 'node:fs/promises';
 import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
-import { inventoryContract } from '../tests/fixtures/inventoryContract.ts';
+import { goldContract, goldMarker } from '../tests/fixtures/goldWords.ts';
+import { rttrVocabulary } from '../tests/fixtures/rttrVocabulary.ts';
 import { chromium, firefox, webkit } from '@playwright/test';
 
 const [html, directory] = process.argv.slice(2);
@@ -19,6 +20,7 @@ const fileNames = (await readdir(directory)).filter((name) =>
 assert(fileNames.length > 0, 'No TRANS files found.');
 
 // Keep the expected offsets independent of the application and its display order.
+const inventoryContract = goldContract(rttrVocabulary);
 const offsets = new Map(inventoryContract.map(([key, offset]) => [key, offset]));
 
 /**
@@ -83,12 +85,10 @@ async function inspect(page, bytes, edit) {
       .locator('.field input')
       .evaluateAll((fields) => Object.fromEntries(fields.map((f) => [f.id, f.value])));
     assert.equal(Object.keys(values).length, offsets.size);
-    let index = 0;
     for (const [key, offset] of offsets) {
       const current = bytes.readUInt16LE(address + offset);
       assert.equal(values[key], String(current), key + ' at slot ' + slot);
-      const target = 1000 + slot * 40 + index++;
-      const value = target === current ? target + 500 : target;
+      const value = goldMarker(slot, offset, current);
       if (edit) {
         expected.writeUInt16LE(value, address + offset);
         // Each nonzero HQ rank edit also supplies any missing guards.

@@ -8,6 +8,9 @@ import type { BulkError } from '../domain/BulkError';
 import type { BulkMode } from '../domain/BulkMode';
 import { EditSession } from '../domain/EditSession';
 import type { SessionView } from '../domain/SessionView';
+import type { PostOperation } from '../domain/PostOperation';
+import type { PostBatchPreview } from '../domain/PostBatchPreview';
+import { preparePostBatch } from '../domain/preparePostBatch';
 import { canonicalName, editedSavName } from '../files/selection';
 import { download } from '../files/transfer';
 import { TransferError } from '../files/TransferError';
@@ -53,6 +56,8 @@ export class EditorDocument {
   private postId: number | undefined;
   private onMilitaryMap = false;
   private filters: PostFilters = {};
+  /** Only summaries issued for this document and revision can authorize edits. */
+  private previews: WeakMap<PostBatchPreview, readonly MilitaryChange[]> | undefined;
   /** Acknowledgement of an existing SAVE backup, independent of download receipt. */
   private backup = false;
   /** Dispatched fingerprint awaiting receipt. Different export contents invalidate it. */
@@ -166,6 +171,7 @@ export class EditorDocument {
    */
   showMilitary(military: boolean): void {
     this.edits.commit();
+    this.previews = undefined;
     this.onMilitaryMap = military;
     this.signal.emit();
   }
@@ -200,10 +206,47 @@ export class EditorDocument {
    * @returns Nothing. The first match is selected if needed.
    */
   filterPosts(query: PostFilters): void {
+    this.previews = undefined;
     this.filters = Object.freeze({ ...query });
     const rows = this.visiblePosts;
     if (!rows.some((p) => p.id === this.postId)) this.postId = rows[0]?.id;
     this.signal.emit();
+  }
+
+  /**
+   * Freeze a proposed action before any of its targets can leave the filter.
+   * The UI receives only the summary. A copy, an old preview or a preview
+   * from a different save cannot be used to confirm a batch.
+   * @param owner - A player slot, or 'all' to include every visible owner.
+   * @param operation - Action to attempt at each matching post.
+   * @param rank - Requested recruitment rank for addSoldier or fillRanks.
+   * @returns Read-only counts. The storage workspace has no military targets.
+   * @example const summary = doc.previewPosts(0, 'fillRanks', 4);
+   */
+  previewPosts(
+    owner: PostBatchPreview['owner'],
+    operation: PostOperation,
+    rank?: number,
+  ): PostBatchPreview {
+    const rows = this.onMilitaryMap ? this.visiblePosts : [];
+    const { preview, changes } = preparePostBatch(rows, owner, operation, rank);
+    this.previews ??= new WeakMap();
+    this.previews.set(preview, changes);
+    return preview;
+  }
+
+  /**
+   * Commit exactly the posts summarized in the preview as one undo step.
+   * @param preview - Summary obtained from previewPosts on this document.
+   * @returns True after a change. Empty, foreign or obsolete previews do nothing.
+   * @example if (summary.changed) doc.applyPosts(summary);
+   */
+  applyPosts(preview: PostBatchPreview): boolean {
+    const changes = this.previews?.get(preview);
+    if (!changes?.length) return false;
+    this.edits.updatePosts(changes);
+    this.inventoryChanged();
+    return true;
   }
 
   /** Reveal a marker from the directory or the combined review.
@@ -233,7 +276,10 @@ export class EditorDocument {
     const ledger = this.edits.military;
     const post = ledger.get(id);
     this.edits.commit();
-    if (!matchesPost(post, post !== ledger.original(id), this.filters)) this.filters = {};
+    if (!matchesPost(post, post !== ledger.original(id), this.filters)) {
+      this.previews = undefined;
+      this.filters = {};
+    }
     this.onMilitaryMap = true;
     this.postId = id;
   }
@@ -439,6 +485,7 @@ export class EditorDocument {
    * @returns Nothing. The selection becomes the player's most recent choice.
    */
   private select(building: Building): void {
+    this.previews = undefined;
     this.onMilitaryMap = false;
     this.current = building;
     this.recent.set(building.owner, building.id);
@@ -450,6 +497,7 @@ export class EditorDocument {
    * @returns Nothing. Observers see one consistent revision.
    */
   private inventoryChanged(): void {
+    this.previews = undefined;
     this.lastFailure = undefined;
     if (this.pending !== undefined && this.pending !== this.edits.fingerprint()) {
       this.pending = undefined;

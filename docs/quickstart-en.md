@@ -45,9 +45,21 @@ In RttR, keep at least one soldier in each occupied post. Only healthy, idle sol
 
 **Watchtower limits.** In both games a watchtower holds 6 soldiers and 4 coins. If two places are reserved and one coin is in transit, the most you can keep inside is 4 soldiers (4/6) and 3 coins (3/4). With no reservations or orders, the limits are 6/6 and 4/4. Some controls may still be locked.
 
+### Bulk edits
+
+Select a player and an action. Only buildings matching the map filters are included. Choosing all players includes opponents. Check the building and soldier counts before you confirm.
+
+A guardhouse has one private and two free places. Filling them with generals gives you the private and two generals. Converting the original garrison gives you one general. Undo reverses the entire batch.
+
+Restricted buildings are skipped. With Leather Economy, spare armor is separate from armor worn by soldiers.
+
+**Spare armor** · The game equips soldiers. Soldiers wearing armor keep their rank and cannot be removed. An incoming order reserves space and locks the armor delivery switch.
+
 ![A fortress with two soldiers and three coins in RttR.](images/military.png)
 
 ## Gold Edition for DOS 1.51 (.DAT)
+
+In Gold, Civilian workers includes 24 professions and pack donkeys. Only idle workers in the selected building change. Assigned workers stay at their jobs. Counts can change once the game resumes.
 
 Editing stock in Gold changes the selected building without recalculating all player statistics.
 

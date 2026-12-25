@@ -11,11 +11,19 @@ import { batch, click, control, downloadCopy, openFixture } from './fixture';
  * or a change to any other building fails the same test.
  */
 it.each([
+  { group: 'all', offsets: Array.from({ length: 31 }, (_, word) => word * 2) },
   { group: 'building', offsets: [0, 2, 4] },
   { group: 'food', offsets: [6, 8, 10, 12, 14, 16, 18, 20] },
   { group: 'mining', offsets: [22, 24, 26, 28, 30] },
   { group: 'tools', offsets: [32, 34, 36, 38, 40, 42, 44, 46, 48, 50, 52, 54] },
   { group: 'equipment', offsets: [56, 58, 60] },
+  {
+    group: 'workers',
+    offsets: [
+      62, 64, 66, 68, 70, 72, 74, 76, 78, 80, 82, 84, 86, 88, 90, 92, 94, 96, 98, 100, 102, 104,
+      116, 118, 120,
+    ],
+  },
   { group: 'army', offsets: [106, 108, 110, 112, 114] },
 ] as const)('writes only the $group words of the chosen warehouse', async ({ group, offsets }) => {
   const { download } = await openFixture();

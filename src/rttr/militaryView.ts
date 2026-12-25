@@ -1,4 +1,5 @@
 import { requireData } from './Cursor';
+import type { Container } from './Container';
 import type { Graph } from './Graph';
 import type { MilitaryRecord, MilitarySite, SoldierRecord } from './MilitaryRecord';
 import { passiveBytes, postTypes } from './layout';
@@ -8,7 +9,7 @@ import { passiveBytes, postTypes } from './layout';
  * @param graph - Completed graph, including later backlinks to this soldier.
  * @param post - Home building and list boundaries.
  * @param soldier - Resolved inline definition, including ID and safety word.
- * @returns True only for healthy residents with no external links or armor.
+ * @returns True only for healthy residents with no external links or pending movement.
  */
 function independent(graph: Graph, post: MilitaryRecord, soldier: SoldierRecord) {
   const { start, end, job, shared } = soldier;
@@ -18,20 +19,22 @@ function independent(graph: Graph, post: MilitaryRecord, soldier: SoldierRecord)
   return (
     body.getUint8(length - 7) === job - 18 &&
     graph.r.bytes.subarray(start + 11, start + 24).every((b) => b === 0) &&
-    graph.r.bytes.subarray(start + 27, end - 11).every((b) => b === 0) &&
+    graph.r.bytes.subarray(start + 27, start + 35).every((b) => b === 0) &&
+    body.getUint8(length - 12) === 0 &&
     body.getUint32(length - 6) === 0
   );
 }
 
 /** An automatic promotion updates the soldier's player inventory. Verify
- * the actual owner, location and home even for wounded or armored figures
- * whose records cannot be rewritten. Inline timers can shift these fields.
+ * the owner, location, home and equipment even for wounded figures. Inline
+ * timers can shift these fields.
  * @param post - Registered military building owning the list.
  * @param soldier - Resolved figure read in graph order, regardless of record size.
  * @returns Whether the figure belongs to this post and is stationed here.
  */
 function stationed(post: MilitaryRecord, soldier: SoldierRecord) {
   return (
+    soldier.armorFlag <= 1 &&
     soldier.node === 9 &&
     soldier.state === 3 &&
     soldier.x === post.x &&
@@ -44,20 +47,22 @@ function stationed(post: MilitaryRecord, soldier: SoldierRecord) {
 /** Count residents without making assumptions about first-definition order.
  * @param graph - All figures, including records declared through another object.
  * @param post - Passive list to resolve after the entire graph is available.
- * @returns The five rank counts, identity check and independent roster eligibility.
+ * @returns Rank counts, equipped IDs, identity check and independent roster eligibility.
  */
 function roster(graph: Graph, post: MilitaryRecord) {
   const ranks = [0, 0, 0, 0, 0];
+  const protectedIds = ranks.map((): number[] => []);
   let verified = true;
   let safe = post.end - post.start === 1 + post.residents.length * passiveBytes(graph.modern);
   for (const id of post.residents) {
     const soldier = graph.soldiers.get(id);
     requireData(soldier !== undefined && soldier.job >= 21 && soldier.job <= 25);
     ranks[soldier.job - 21]!++;
+    if (soldier.armorFlag === 1) protectedIds[soldier.job - 21]!.push(id);
     if (!stationed(post, soldier)) verified = false;
     if (!independent(graph, post, soldier)) safe = false;
   }
-  return { ranks: Object.freeze(ranks), verified, safe };
+  return { ranks: Object.freeze(ranks), protectedIds, verified, safe };
 }
 
 /** The stable engine only reserves a defender's place while waiting or
@@ -92,31 +97,52 @@ function commissioned(data: Uint8Array, record: MilitaryRecord, maxRank: number)
   );
 }
 
+/** A disabled add-on can still have a delivery flag in the modern layout.
+ * Stock or equipped soldiers in such a game are inconsistent with the lobby.
+ * @param record - Original post with armor deliveries and inventory.
+ * @param enabled - Whether the snapshot and lobby support armor.
+ * @param equipped - Counts of equipped residents grouped by rank.
+ * @returns Whether armor state is consistent enough for military edits.
+ */
+function validEquipment(record: MilitaryRecord, enabled: boolean, equipped: readonly number[]) {
+  const stock = (record.equipment[5] ?? 0) + record.incomingArmor;
+  if (!enabled) return stock === 0 && !equipped.some(Boolean);
+  return record.equipment[6]! <= 1 && stock <= postTypes.get(record.kind)!.armorCapacity;
+}
+
 /** Decode the four fixed capacities, player settings and all occupied places.
  * The wire size is a second, independent discriminator for the post type.
  * @param graph - Complete map, assignment graph and soldier index.
  * @param record - Private wire offsets for one registered military building.
- * @param maxRank - Highest rank allowed by the lobby.
+ * @param options - Lobby rank ceiling and Leather Economy setting.
  * @returns Public inventory and the private record used for export.
  */
-export function militarySite(graph: Graph, record: MilitaryRecord, maxRank: number): MilitarySite {
+export function militarySite(
+  graph: Graph,
+  record: MilitaryRecord,
+  options: Container['options'],
+): MilitarySite {
+  const { maxRank } = options;
+  const leather = graph.modern && options.leather;
   const { header, id, x, y, owner, incoming, incomingCoins, deployed, distant, equipment } = record;
   const data = graph.r.bytes;
-  const { type, capacity, coinCapacity } = postTypes.get(record.kind)!;
+  const { type, capacity, coinCapacity, armorCapacity } = postTypes.get(record.kind)!;
   const coins = data[header + 1]!;
   const present = record.residents.length;
   const defenders = atFlag(graph, record.defender);
   const reserved = incoming + deployed + distant + defenders;
-  const { ranks, verified, safe } = roster(graph, record);
+  const { ranks, verified, safe, protectedIds } = roster(graph, record);
+  const armoredRanks = Object.freeze(protectedIds.map((ids) => ids.length));
   const rankLimits = Object.freeze(
     ranks.map((_, rank) => (rank > maxRank ? 0 : (equipment[rank] ?? capacity))),
   );
-  const active = verified && commissioned(data, record, maxRank);
-  const armor = equipment[5] ?? 0;
+  const active =
+    verified &&
+    commissioned(data, record, maxRank) &&
+    validEquipment(record, leather, armoredRanks);
   const editableRanks =
     active &&
     safe &&
-    armor === 0 &&
     !record.busy &&
     !record.defender &&
     !reserved &&
@@ -140,7 +166,16 @@ export function militarySite(graph: Graph, record: MilitaryRecord, maxRank: numb
     incoming,
     deployed,
     defenders,
-    armor,
+    ...(leather && {
+      armor: equipment[5]!,
+      armorCapacity,
+      minimumArmor: 0,
+      incomingArmor: record.incomingArmor,
+      acceptsArmor: equipment[6] === 1,
+      editableArmor: active,
+      editableArmorDelivery: active && !record.incomingArmor,
+      armoredRanks,
+    }),
     rankLimits,
     minimumCoins: 0,
     editableRanks,
@@ -148,5 +183,5 @@ export function militarySite(graph: Graph, record: MilitaryRecord, maxRank: numb
     editableCoins: active,
     editableDelivery: active && !incomingCoins,
   });
-  return { record, building };
+  return { record, building, protectedIds };
 }

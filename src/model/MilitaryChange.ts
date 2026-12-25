@@ -9,6 +9,10 @@ export interface MilitaryChange {
   readonly coins?: number;
   /** New state of the delivery switch. */
   readonly acceptsCoins?: boolean;
+  /** New stock of spare armor. Equipped suits never count towards this field. */
+  readonly armor?: number;
+  /** Whether to request more armor when space becomes available. */
+  readonly acceptsArmor?: boolean;
   /** Absolute totals by rank for soldiers inside the building. */
   readonly ranks?: readonly number[];
 }

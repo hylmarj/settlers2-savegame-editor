@@ -2,6 +2,45 @@ import type { Dictionary } from './Dictionary';
 
 /** German interface and help for both editions. Keep filenames unchanged throughout. */
 export const de = {
+  postBatch: {
+    title: 'Sammelbearbeitung',
+    choose: 'Bitte auswählen',
+    action: 'Vorgang',
+    scope:
+      'Wähle einen Spieler und einen Vorgang. Es zählen nur Gebäude, die den Kartenfiltern entsprechen.',
+    everyone: 'Alle gefilterten Spieler einschließlich Gegner',
+    selected: 'Ausgewählt',
+    changed: 'Änderungen',
+    restricted: 'Gesperrt',
+    unchanged: 'Unverändert',
+    affected: 'betroffen',
+    switches: 'Lieferschalter',
+    safe: 'Reservierte Plätze und geschützte Soldaten bleiben erhalten. Rückgängig hebt den gesamten Vorgang auf.',
+    apply: 'Änderungen anwenden',
+    stock: 'Rüstungsvorrat',
+    orders: 'Bestellte Rüstungen',
+    equipped: 'Gerüstete Soldaten',
+    limit: 'Vorratsgrenze',
+    delivery: 'Rüstungslieferungen',
+    protected:
+      'Das Spiel rüstet Soldaten aus. Gerüstete Soldaten behalten ihren Rang und können nicht entfernt werden.',
+    addCoin: 'Eine Münze hinzufügen',
+    fillCoins: 'Münzen auffüllen',
+    clearCoins: 'Alle Münzen entfernen',
+    enableCoins: 'Münzlieferungen erlauben',
+    disableCoins: 'Münzlieferungen sperren',
+    addSoldier: 'Einen Soldaten hinzufügen',
+    fillRanks: 'Freie Plätze besetzen',
+    generals: 'Alle zu Generälen machen',
+    privates: 'Alle auf den niedrigsten Rang setzen',
+    oneDefender: 'Einen Verteidiger behalten',
+    addArmor: 'Eine Rüstung hinzufügen',
+    fillArmor: 'Rüstungen auffüllen',
+    clearArmor: 'Rüstungsvorrat leeren',
+    enableArmor: 'Rüstungslieferungen erlauben',
+    disableArmor: 'Rüstungslieferungen sperren',
+    help: 'Wähle in der Sammelbearbeitung einen Spieler und prüfe die Vorschau. Beim Besetzen freier Plätze bleiben die bisherigen Ränge erhalten. Ein Rangwechsel aller Soldaten ändert die Truppenstärke nicht. Gesperrte Gebäude werden übersprungen. Mit der Lederwirtschaft werden gelagerte und getragene Rüstungen getrennt gezählt.',
+  },
   posts: {
     stores: 'Lager',
     military: 'Militärgebäude',
@@ -37,7 +76,8 @@ export const de = {
     lockDelivery:
       'Solange eine Münzbestellung offen ist, lässt sich die Münzzufuhr nicht umstellen.',
     lockReserved: 'Solange Plätze reserviert sind, lässt sich die Besatzung nicht ändern.',
-    lockArmor: 'Die hier gelagerten Rüstungen verhindern Änderungen an der Besatzung.',
+    lockArmor:
+      'Eine bestellte Rüstung belegt einen Platz. Bis zur Lieferung ist der Schalter gesperrt.',
     none: 'Dieser Spielstand enthält keine Militärgebäude.',
     noMatch: 'Keine Gebäude entsprechen den Filtern.',
     outside: 'Das ausgewählte Gebäude passt nicht mehr zu den Filtern.',
@@ -98,6 +138,8 @@ export const de = {
   history: {
     title: 'Versionsverlauf',
     current:
+      'Bearbeite gefilterte Militärgebäude gemeinsam. Verwalte Rüstungen in RttR sowie Arbeitskräfte und Packesel in Gold.',
+    emptyMap:
       'Wenn kein Militärgebäude ausgewählt ist, zeigt die Karte den Grund an. Die Änderungsübersicht nutzt die gesamte Breite. Hinweise zur Karte und zu den Filtern findest du weiterhin in der Hilfe.',
     military:
       'In Gold und RttR kannst du Militärgebäude auf der Karte filtern. Je nach Spielstand kannst du Besatzungen, Dienstgrade, Münzvorräte und Münzzufuhr ändern.',
@@ -137,11 +179,11 @@ export const de = {
   addArmy:
     'Erhöhe die Zahl der Soldaten in jedem der {count} Dienstgrade um {amount}. Insgesamt kommen {delta} hinzu.',
   addWorkers:
-    'Füge in jedem der {count} Berufe {amount} Arbeitskräfte hinzu. Insgesamt kommen {delta} hinzu.',
+    'Erhöhe jede der {count} Gruppen einschließlich Esel um {amount}. Insgesamt kommen {delta} hinzu.',
   addGoods:
     'Erhöhe bei allen {count} Warenarten den Bestand um jeweils {amount}. Insgesamt kommen {delta} hinzu.',
   setArmy: 'Setze die Zahl der Soldaten in jedem der {count} Dienstgrade auf {amount}.',
-  setWorkers: 'Setze die Zahl der Arbeitskräfte in jedem der {count} Berufe auf {amount}.',
+  setWorkers: 'Setze jede der {count} Gruppen einschließlich Esel auf {amount}.',
   setGoods: 'Setze bei allen {count} Warenarten den Bestand auf jeweils {amount}.',
   unknownTotal: 'Unvollständig',
   editedBuildings: 'Geänderte Gebäude',
@@ -152,7 +194,7 @@ export const de = {
   help: 'Hilfe',
   close: 'Schließen',
   tagline:
-    'Lager und Militärgebäude haben eigene Karten. Ändere Vorräte, Besatzungen und Münzen. In RttR kannst du auch die Zahl der Siedler je Beruf anpassen.',
+    'Bearbeite Waren, Arbeitskräfte, Soldaten und Münzen in beiden Spielen. Mit Filtern kannst du mehrere Besatzungen gleichzeitig anpassen.',
   local: 'Deine Dateien bleiben auf deinem Gerät',
   unofficial: 'Inoffizielles Fanprojekt',
   open: 'Spielstand öffnen',
@@ -186,6 +228,8 @@ export const de = {
     'In Gold bist du Spieler 1. Alle anderen gelten als Gegner. Prüfe vor dem Bearbeiten Spieler und Koordinaten. Die Farben unterscheiden die Spieler unabhängig von Bündnissen.',
   helpChanges:
     'Mit Rückgängig nimmst du die letzte Änderung zurück, auch nach einem Wechsel des Spielers oder Gebäudes. Wenn du den Bestand zurücksetzt, betrifft das nur das ausgewählte Gebäude.',
+  helpWorkers:
+    'In Gold umfasst die Gruppe Zivile Berufe 24 Berufe und Esel. Nur verfügbare Arbeitskräfte im gewählten Gebäude werden geändert.',
   helpGoldScope:
     'In Gold änderst du die Bestände des ausgewählten Gebäudes. Dabei werden nicht alle Gesamtstatistiken des Spielers neu berechnet.',
   helpCounts:

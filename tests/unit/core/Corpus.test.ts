@@ -42,7 +42,7 @@ function editsFor({ rows, bytes }: Sample, seed: number) {
     for (const [index, [item, offset]] of inventoryContract.entries()) {
       if (seed !== 0 && (seed + index + id) % 3 === 0) continue;
       const at = start + offset;
-      let value = (seed + 100 * id + index) % (offset < 106 ? 30001 : 10000);
+      let value = (seed + 100 * id + index) % (offset >= 106 && offset <= 114 ? 10000 : 30001);
       const old = bytes.readUInt16LE(at);
       if (value === old) value = old === 0 ? 1 : 0;
       expected.writeUInt16LE(value, at);

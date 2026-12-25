@@ -552,3 +552,106 @@
   border-inline-start: 3px solid #bc892e;
   border-radius: 4px;
 }
+
+/* The disclosure fits the filter column on desktop and a phone in portrait.
+   Keep the full action description in the preview when a select must truncate. */
+.post-batch {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  margin: 14px 0 15px;
+  border: 1px solid var(--edge);
+  border-radius: 12px;
+  background: #f5f1e6;
+}
+.post-batch > button {
+  width: 100%;
+  justify-content: flex-start;
+  box-shadow: none;
+  background: transparent;
+  border: 0;
+  border-radius: 11px;
+  text-align: left;
+}
+.post-batch > button span {
+  margin-left: auto;
+  font-size: 1.15rem;
+}
+.post-batch > button[aria-expanded='true'] {
+  background: var(--ink);
+  color: #ffebbe;
+}
+.batch-form {
+  padding: 14px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px;
+}
+.batch-inputs,
+.batch-preview dl {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 164px), 1fr));
+  gap: 10px;
+}
+.batch-inputs label,
+.batch-preview dt,
+.batch-form small {
+  color: var(--muted);
+  font-size: 0.84rem;
+  font-weight: 600;
+}
+.batch-inputs label {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 5px;
+}
+.batch-inputs select {
+  width: 100%;
+  min-width: 0;
+  text-overflow: ellipsis;
+  background-color: #fffefa;
+  color: var(--ink);
+  font-weight: 550;
+  font-size: 0.95rem;
+}
+.batch-preview {
+  border-top: 1px solid var(--edge);
+  padding-top: 12px;
+  font-variant-numeric: tabular-nums;
+}
+.batch-preview dl {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 104px), 1fr));
+  gap: 6px;
+  margin: 12px 0;
+}
+.batch-preview dl > div {
+  background: #fffdf6;
+  padding: 8px;
+  border-radius: 8px;
+}
+.batch-preview dl > div:nth-child(2) {
+  background: #dcece0;
+}
+.batch-preview dd {
+  margin: 3px 0 0;
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--ink);
+}
+.batch-target {
+  color: #82430b;
+  font-weight: 650;
+  margin: 4px 0;
+}
+.batch-result {
+  margin: 0 0 4px;
+  font-size: 0.94rem;
+}
+.batch-preview button {
+  margin-top: 12px;
+  max-width: 100%;
+  white-space: normal;
+}
+.equipped-soldier b {
+  color: var(--ink);
+  font-size: 0.9rem;
+}

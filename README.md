@@ -6,8 +6,8 @@ Open a save from **The Settlers II Gold Edition (DOS 1.51)** or **Return to the 
 
 | Game | Open | Storage | Military buildings | Download |
 | --- | --- | --- | --- | --- |
-| Gold Edition | `TRANS900.DAT` or the matching slot | 31 goods and five soldier ranks | Coins, deliveries and all five ranks at established posts, subject to reservations | Canonical DOS inventory file |
-| Return to the Roots | `.sav` with snapshot version 9, 14 or 15 | The same goods and ranks, civilian professions and active production chains | Coins, deliveries, soldier counts and ranks where the game state permits | One SAV with its original compression mode |
+| Gold Edition | `TRANS900.DAT` or the matching slot | 31 goods, 24 civilian professions, pack donkeys and five soldier ranks | Coins, deliveries and all five ranks at established posts, subject to reservations | Canonical DOS inventory file |
+| Return to the Roots | `.sav` with snapshot version 9, 14 or 15 | The same goods and ranks, civilian professions and active production chains | Coins, deliveries, garrisons and spare armor with Leather Economy | One SAV with its original compression mode |
 
 **Back up your entire SAVE folder before editing.** To try the editor without a save, select **Try an example**. Downloads are disabled in the example.
 
@@ -68,6 +68,22 @@ A change can move a building out of a filter. The details stay on the building y
 
 ![Military buildings with a separate map and garrison details](docs/images/military.png)
 
+### Bulk edits on the military map
+
+1. Filter the map by owner, building type or status. Open **Bulk edits**. A player filter locks the target to that player. Otherwise choose a player explicitly. **All players** can include opponents and still respects the other filters.
+2. Select an action. **Fill free places** with generals keeps existing ranks. **Make all soldiers generals** changes the ranks of the present soldiers without recruiting. For example, a guardhouse with a single private and two open places ends with a private and two generals after filling. Converting that original garrison gives just one general.
+3. Check how many buildings will change, are protected or already meet the target. The quantity counts soldiers, goods or delivery switches. A restricted conversion skips the entire post. Keeping one defender leaves the sole armored soldier, or the strongest resident if none wears armor. If two soldiers wear armor, that building is skipped. Confirm once. **Undo** reverses the batch as a single step, keeping earlier changes intact.
+
+| Target | Commands |
+| --- | --- |
+| Coins | Add one, fill, empty, allow or stop deliveries |
+| Garrison | Add one soldier, fill places with a selected rank, change all to the highest or lowest rank, keep one defender (the sole armored soldier, otherwise the strongest) |
+| Spare armor | Add one, fill, empty, allow or stop deliveries |
+
+**Leather Economy.** When this add-on is active in a supported RttR snapshot, the armor panel below coins shows spare suits, orders, equipped soldiers and free capacity for stock. Barracks, guardhouses, watchtowers and fortresses hold 1, 2, 4 and 6 spare suits. With one suit on order, a fortress can store five more on site. The delivery switch stays locked while an order is pending. The game equips soldiers. A soldier wearing armor keeps their identity and rank. Other eligible soldiers in the same post remain editable.
+
+**Civilian workers in Gold.** Use the worker shortcut to change idle workers or pack donkeys in any verified headquarters, warehouse or harbor. The workers group covers 25 counts. All goods still covers only goods. The game can assign workers and produce new donkeys as soon as play resumes.
+
 ### Return to the Roots
 
 1. Save, quit and back up your original. Open or drop the `.sav` file. The file banner should say **Return to the Roots**. A folder can contain both DOS and RttR files.
@@ -99,9 +115,9 @@ An in-game check of version 1.1.3 confirmed edits at headquarters and additional
 | --- | --- |
 | 31 goods, including tools, equipment and boats | 0 to 30,000 |
 | Five military ranks, from private to general | 0 to 9,999 |
-| RttR civilian professions and pack donkeys | 0 to 30,000 |
+| Civilian professions and pack donkeys in both games | 0 to 30,000 |
 | RttR grapes, wine, hides, leather and armor when enabled | 0 to 30,000 |
-| Gold civilian workers, HQ reserve targets, active missions, expedition cargo and storage policies | Preserved |
+| HQ reserve targets, active missions, expedition cargo and storage policies | Preserved |
 
 These limits apply to new edits. In RttR, use the displayed minimum when it exceeds zero. You can keep an original amount above the upper limit. The game has its own population constraints. Start small and keep your backup.
 
@@ -144,7 +160,7 @@ npm run check
 | `npm test` | Jest unit tests and component interactions |
 | `npm run coverage` | HTML report at `coverage/lcov-report/index.html` plus JSON and LCOV |
 | `npm run risk` | Runs fresh coverage and writes scores to `coverage/crap.json` |
-| `npm run test:rosters` | Check 10,148 garrison round trips across Gold and three RttR layouts |
+| `npm run test:rosters` | Check 10,148 garrison round trips and 106,574 bulk previews |
 | `npm run test:pages` | Check release tags, main push results and the HTML digest before publishing |
 | `npm run test:risk` | Isolated checks for the scoring and failure rules |
 | `npm run test:e2e` | Production build followed by Playwright |
@@ -155,6 +171,19 @@ npm run check
 | `npm run build` | Type check, standalone HTML in `dist` and the multilingual Pages site in `dist/site` |
 | `npm run preview` | Serve the generated site locally after a build |
 | `npm run check` | Formatting, lint, coverage, risk, roster round trips, build, documentation and browser tests |
+
+#### Read a complete browser test report
+
+The full check runs independent stages even after failures in lint, Jest or documentation. It prints each stage's status and saves it to `playwright-report/checks.txt`. A failed build prevents the browser stage from testing stale HTML. Any failed stage makes the whole command fail.
+
+Both Playwright commands run all selected cases after an assertion failure or test timeout. They use zero retries and return a nonzero exit code if any test fails. The standard suite uses one worker on Windows and two on other platforms.
+
+- After `npm run check`, `npm run test:e2e` or `npm run e2e`, open `playwright-report/summary.txt`.
+- After `npm run test:webkit`, open `playwright-report/webkit-summary.txt`.
+
+The report lists each failure, timeout, interruption, skipped case and case that did not run. It includes the browser profile, test location, title, first error excerpt when available and errors outside tests. In PowerShell, use `Get-Content -Encoding UTF8 .\playwright-report\summary.txt`. Save a copy before rerunning even a single case. A filtered run replaces the previous report. Check the timestamp and selected count before sharing it.
+
+If an earlier build step fails, Playwright never starts and the previous report may remain. A process crash can prevent a final report. In either case, check the terminal output.
 
 #### Check military buildings
 
@@ -187,9 +216,9 @@ npx playwright test tests/e2e/interface.spec.ts tests/e2e/offline.spec.ts tests/
 
 Build once with `npm run build` after installing dependencies or changing the application. Then run `npm run test:webkit` from the project root. In PowerShell, use `npm.cmd run test:webkit`. Wait for any other browser run to finish first.
 
-The focused run uses one worker and one WebKit instance for 30 isolated tests. It opens the local HTML without starting a preview server. Each test still gets a fresh browser context. The first failure stops the run and returns a nonzero exit code. Check `playwright-report/webkit/` for the trace, screenshot and, for the disk case, `selected-files.json`. A process that cannot start may leave only terminal output. Save diagnostics before repeating the same command.
+The focused run uses one worker for 30 isolated tests. It opens the local HTML without starting a preview server. Each test gets a fresh browser context. Check `playwright-report/webkit/` for the trace, screenshot and, for the disk case, `selected-files.json`. Save diagnostics before repeating the same command.
 
-The full suite also runs these three cases over HTTP. On Windows it uses one worker and stops on the first failure to avoid restarting a failing worker repeatedly. Other platforms use two workers. On pull requests and manual runs, the `windows-webkit` job checks the 30 offline cases on Windows, then runs the opening and interface suites over HTTP in desktop WebKit and the iPhone 13 profile.
+The full suite also runs these three cases over HTTP. On pull requests and manual runs, the `windows-webkit` job checks the 30 offline cases on Windows, then runs the opening, interface and RttR suites over HTTP in desktop WebKit and the iPhone 13 profile. The same HTTP run checks selected inventory label contrast in Firefox with Windows fonts. A failure in the offline batch does not cancel the HTTP batch.
 
 #### Check a drop at startup
 
@@ -213,7 +242,7 @@ npx playwright test tests/e2e/interface.spec.ts -g "keeps both screens usable at
 npx playwright test -g "army warning outside|army advisory and download|skips all 200|indistinguishable|one millisecond separates|finishes the offline folder picker|uses the selected slot"
 ```
 
-When a browser test fails in Actions, open the run summary and look for **Playwright failures**. If the runner produced a JSON report, the summary lists up to 25 failures with the profile, test, source location and first error. A crash before the report is written can leave only the job log.
+When a browser test fails in Actions, open the run summary and look for **Playwright failures**. If the runner produced a JSON report, the summary lists up to 25 failures with the profile, test, source location and first error. The failure artifact includes the complete text report when available. A crash before the report is written can leave only the job log.
 
 Failed runs of the full suite keep screenshots, traces and error descriptions under `test-results/`. Open a trace with `npx playwright show-trace path/to/trace.zip`. GitHub Actions retains these diagnostics for seven days on failed runs. Run only the synthetic fixtures in public CI.
 
@@ -221,13 +250,13 @@ Browser tests use synthetic save records with independently specified byte posit
 
 ## Publish a release and update GitHub Pages
 
-A release gives players the offline HTML file. The **Publish Pages** workflow updates the website in a separate step. For version 2.1.1, use the same commit, tag and asset throughout.
+A release gives players the offline HTML file. The **Publish Pages** workflow updates the website in a separate step. For version 2.2.0, use the same commit, tag and asset throughout.
 
 1. After both pull request jobs pass, merge the reviewed changes into `main`. Wait for the **Check editor** push run on that exact merge or squash commit. The Windows job runs on pull requests and manual checks only. Start with a clean checkout of that commit on `main`. Run `npm ci`, `npm run browsers` and `npm run check` with Node.js 24.
-2. Copy `dist/Settlers-II-Gold-editor.html` to `dist/Settlers-II-Editor-v2.1.1.html`. Open the copy offline and try the example. Keep the generated `dist` directory out of Git. The local build writes `dist/standalone.json` to catch stale files before generating the site. Upload only the versioned HTML to the release.
-3. If `v2.1.1` already exists, verify that it points to the checked commit. Otherwise create and push the annotated tag with `git tag -a v2.1.1 -m "Settlers II Savegame Editor 2.1.1"` and `git push origin v2.1.1`.
-4. In **Releases**, start a release for `v2.1.1` or edit its existing draft. Paste the contents of [the release notes](.github/release-notes/v2.1.1.md) into the description, attach `Settlers-II-Editor-v2.1.1.html` and publish the release. A draft or a tag alone cannot be deployed.
-5. Set the Pages source to **GitHub Actions**. In **Actions**, select **Publish Pages**, then **Run workflow**. Choose branch `main` and enter `v2.1.1` as the tag. The workflow resolves the tag and checks the latest **Check editor** push to `main` for that exact SHA. A pull request check or a manual run cannot satisfy this step. If the check is pending, wait for it to pass, then launch **Publish Pages** again. The workflow rebuilds that commit with the locked dependencies and compares the SHA-256 of the standalone HTML with the downloaded attachment. A mismatch stops the workflow before upload. If the attachment is wrong, rebuild from the tagged commit and compare the files before correcting the release. Never move a published tag.
+2. Copy `dist/Settlers-II-Gold-editor.html` to `dist/Settlers-II-Editor-v2.2.0.html`. Open the copy offline and try the example. Keep the generated `dist` directory out of Git. The local build writes `dist/standalone.json` to catch stale files before generating the site. Upload only the versioned HTML to the release.
+3. If `v2.2.0` already exists, verify that it points to the checked commit. Otherwise create and push the annotated tag with `git tag -a v2.2.0 -m "Settlers II Savegame Editor 2.2.0"` and `git push origin v2.2.0`.
+4. In **Releases**, start a release for `v2.2.0` or edit its existing draft. Paste the contents of [the release notes](.github/release-notes/v2.2.0.md) into the description, attach `Settlers-II-Editor-v2.2.0.html` and publish the release. A draft or a tag alone cannot be deployed.
+5. Set the Pages source to **GitHub Actions**. In **Actions**, select **Publish Pages**, then **Run workflow**. Choose branch `main` and enter `v2.2.0` as the tag. The workflow resolves the tag and checks the latest **Check editor** push to `main` for that exact SHA. A pull request check or a manual run cannot satisfy this step. If the check is pending, wait for it to pass, then launch **Publish Pages** again. The workflow rebuilds that commit with the locked dependencies and compares the SHA-256 of the standalone HTML with the downloaded attachment. A mismatch stops the workflow before upload. If the attachment is wrong, rebuild from the tagged commit and compare the files before correcting the release. Never move a published tag.
 6. After deployment, open the [French editor](https://hylmarj.github.io/settlers2-savegame-editor/fr/), its [guide with four French screenshots](https://hylmarj.github.io/settlers2-savegame-editor/fr/guide/) and the [sitemap](https://hylmarj.github.io/settlers2-savegame-editor/sitemap.xml). See [how the site is built](docs/architecture.md#build-the-public-site) for local checks and optional search verification.
 
 ### How the site checks the editor

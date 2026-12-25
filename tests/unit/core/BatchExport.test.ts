@@ -3,6 +3,7 @@ import { SaveGame } from '../../../src/core/SaveGame';
 import type { Change } from '../../../src/model/Change';
 import { createDenseSave, denseInventoryStart } from '../../fixtures/createDenseSave';
 import { createSave } from '../../fixtures/createSave';
+import { goldMarker } from '../../fixtures/goldWords';
 import { inventoryContract } from '../../fixtures/inventoryContract';
 import { expectBytes, slot } from './saveAssertions';
 
@@ -43,7 +44,7 @@ function sampleBatch(seed: number) {
     fields[i] = field;
     const { id, item, offset } = field;
     const address = slot(id, offset);
-    const range = offset < 106 ? 30001 : 10000;
+    const range = offset >= 106 && offset <= 114 ? 10000 : 30001;
     let value = draw(range);
     if (value === view.getUint16(address, true)) value = (value + 1) % range;
     view.setUint16(address, value, true);
@@ -63,7 +64,7 @@ describe('Batch export', () => {
     expectBytes(source, createSave());
   });
 
-  it('updates all 7,200 fields across eight players with no free storage slots', () => {
+  it('updates all 12,200 fields across eight players with no free storage slots', () => {
     const source = createDenseSave();
     const game = SaveGame.open(source);
     const expected = source.slice();
@@ -75,11 +76,13 @@ describe('Batch export', () => {
     const changes: Change[] = [];
     for (let id = 0; id < 200; id++) {
       for (const [item, offset] of inventoryContract) {
-        const value = 500 + changes.length;
+        const at = denseInventoryStart + id * 141 + offset;
+        const value = goldMarker(id, offset, view.getUint16(at, true));
         changes.push({ id, item, value });
-        view.setUint16(denseInventoryStart + id * 141 + offset, value, true);
+        view.setUint16(at, value, true);
       }
     }
+    expect(new Set(changes.map(({ value }) => value)).size).toBe(12200);
     expectBytes(game.export(changes), expected);
     expectBytes(source, createDenseSave());
   });

@@ -1,3 +1,4 @@
+import { PostBatch } from './PostBatch';
 import { useContext, useLayoutEffect, useMemo, useRef } from 'preact/hooks';
 import type { EditorProps } from './EditorProps';
 import type { PostType } from '../model/MilitaryBuilding';
@@ -131,6 +132,7 @@ export function PostOverview({ doc }: EditorProps) {
         </p>
       )}
       {ledger.posts.length > 0 && <Filters doc={doc} />}
+      {ledger.posts.length > 0 && <PostBatch key={query.owner ?? 'choose'} doc={doc} />}
       {rows.length === 0 ? (
         status !== 'unverified' && (
           <p class="post-empty" data-testid="post-empty">

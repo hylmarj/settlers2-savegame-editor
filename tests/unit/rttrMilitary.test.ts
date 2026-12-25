@@ -1,28 +1,18 @@
 import { inspectMilitary as inspect } from '../fixtures/inspectMilitary';
+import { verifyTimers } from '../fixtures/verifyMilitaryTimers';
 import { Container } from '../../src/rttr/Container';
 import { describe, expect, it, jest } from '@jest/globals';
 import type { MilitaryChange } from '../../src/model/MilitaryChange';
 import { MilitaryEvents } from '../../src/rttr/MilitaryEvents';
 import { RttrSave } from '../../src/rttr/RttrSave';
 import { SnapshotEdits } from '../../src/rttr/SnapshotEdits';
-import { militaryFixture } from '../fixtures/rttrMilitary';
+import { alterBarracks, militaryFixture } from '../fixtures/rttrMilitary';
 
 const variants = ([9, 14, 15] as const).flatMap((version) =>
   [false, true].map((packed) => ({ version, packed })),
 );
 const original = [1, 0, 0, 0, 0];
 const general = [0, 0, 0, 0, 1];
-
-/** Modify one garrison's wire values before the reader has seen it.
- * @param offset - Byte offset relative to the barracks' military header.
- * @param value - Independent replacement byte.
- * @returns A complete uncompressed save with the mutation.
- */
-function altered(offset: number, value: number) {
-  const { raw, offsets, encode } = militaryFixture();
-  raw[offsets[0]! + offset] = value;
-  return encode(raw);
-}
 
 /** Insert a single definition in a typed list or defender field and advance
  * the two unrelated counters tracked by the game. Use ID 35 in every case.
@@ -150,7 +140,7 @@ describe('Return to the Roots military registers', () => {
     ['missing home building', 61, 0],
     ['wrong node class', 25, 8],
   ] as const)('locks all controls during %s', (_reason, offset, value) => {
-    const game = new RttrSave(altered(offset, value));
+    const game = new RttrSave(alterBarracks(offset, value));
     expect(game.world.military![0]).toMatchObject({
       editableCoins: false,
       editableRanks: false,
@@ -163,12 +153,10 @@ describe('Return to the Roots military registers', () => {
   });
   it.each([
     ['injury', 62, 2],
-    ['armor', 56, 1],
     ['pending departure', 36, 1],
-    ['armor stock', 75, 1],
     ['restricted privates', 70, 0],
   ] as const)('keeps soldiers with %s visible but protected', (_reason, offset, value) => {
-    const game = new RttrSave(altered(offset, value));
+    const game = new RttrSave(alterBarracks(offset, value));
     expect(game.world.military![0]).toMatchObject({
       ranks: original,
       editableRanks: false,
@@ -228,7 +216,7 @@ describe('Return to the Roots military registers', () => {
   ])(
     'rejects a damaged owner, position or profession at byte %i with value %i',
     (offset, value) => {
-      expect(() => new RttrSave(altered(offset!, value!))).toThrow('inconsistent');
+      expect(() => new RttrSave(alterBarracks(offset!, value!))).toThrow('inconsistent');
     },
   );
 });
@@ -303,22 +291,13 @@ describe('Military export transactions', () => {
     const { bytes } = militaryFixture();
     const disabled = new RttrSave(bytes).export([], [{ id: 22, acceptsCoins: false }]);
     const both = new RttrSave(disabled).export([], [{ id: 22, acceptsCoins: true, coins: 1 }]);
-    const { data, raw } = inspect(both);
+    const result = inspect(both);
+    const { data } = result;
     const { header, promotion } = data.military.get(22)!.record;
-    for (const [at, id, delay, kind] of [
+    verifyTimers(result, 22, [
       [header + 10, 10, 200, 1],
       [promotion, 11, 100, 2],
-    ] as const) {
-      expect([0, 4, 8, 12, 16].map((diff) => raw.readUInt32BE(at + diff))).toEqual([
-        id,
-        22,
-        200,
-        delay,
-        kind,
-      ]);
-      expect(raw.readUInt16BE(at + 20)).toBe(65535 ^ id);
-      expect(raw.readUInt32BE(data.timers.links.get(id)!)).toBe(id);
-    }
+    ]);
     const more = new RttrSave(both).export([], [{ id: 22, coins: 2 }]);
     expect(inspect(more).data.timers.next).toBe(12);
     const none = inspect(new RttrSave(more).export([], [{ id: 22, coins: 0 }]));
@@ -388,7 +367,7 @@ describe('Military export transactions', () => {
     },
   );
   it('rejects a rank distribution that exceeds its per-rank allocation', () => {
-    const game = new RttrSave(altered(74, 0));
+    const game = new RttrSave(alterBarracks(74, 0));
     expect(game.world.military![0]!.editableRanks).toBe(true);
     expect(() => game.export([], [{ id: 21, ranks: general }])).toThrow('invalidChange');
   });

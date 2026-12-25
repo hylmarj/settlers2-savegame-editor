@@ -2,6 +2,9 @@ import type { snapshot } from './snapshot';
 import type { MilitaryRecord } from './MilitaryRecord';
 import { requireEdit, type SnapshotEdits } from './SnapshotEdits';
 
+/** Military search and use event IDs from nobMilitary::handleEvent. */
+export type MilitaryTimer = 1 | 2 | 3 | 4;
+
 /** Balance the event-manager directory with the timer pointers stored by posts.
  * The first occurrence defines the timer. The manager holds its four-byte ID.
  */
@@ -24,12 +27,12 @@ export class MilitaryEvents {
    * bound of the engine's own range without consuming the game's random generator.
    * @param at - Address of the null event pointer.
    * @param home - Owner of the new timer.
-   * @param kind - Coin search (1) or promotion (2).
+   * @param kind - Coin search (1), promotion (2), armor search (3) or equipment (4).
    * @returns Nothing. The manager link is deferred until the queue is complete.
    */
-  private schedule(at: number, home: number, kind: 1 | 2) {
+  private schedule(at: number, home: number, kind: MilitaryTimer) {
     const id = this.timers.next + this.added.length;
-    const delay = kind === 1 ? 200 : 100;
+    const delay = kind === 1 || kind === 3 ? 200 : 100;
     requireEdit(
       this.timers.next > this.timers.highest && id < 0xffffffff && this.frame + delay <= 0xffffffff,
     );
@@ -43,13 +46,12 @@ export class MilitaryEvents {
   /** Verify both ends of a military timer before relying on or deleting it.
    * A valid event has exactly one inline definition and one manager link.
    * @param post - Home building owning the event.
-   * @param kind - Coin search (1) or promotion (2).
+   * @param at - Offset of the timer in the building definition.
+   * @param size - Bytes consumed by the pointer and any inline definition.
+   * @param kind - Coin search (1), promotion (2), armor search (3) or equipment (4).
    * @returns Address of the matching manager link, or undefined for no timer.
    */
-  private link(post: MilitaryRecord, kind: 1 | 2) {
-    const order = post.header + 10;
-    const at = kind === 1 ? order : post.promotion;
-    const size = kind === 1 ? post.promotion - order : post.promotionBytes;
+  private link(post: MilitaryRecord, at: number, size: number, kind: MilitaryTimer) {
     const id = this.view.getUint32(at);
     if (!id) return;
     const link = this.timers.links.get(id);
@@ -57,22 +59,33 @@ export class MilitaryEvents {
     requireEdit(this.view.getUint32(at + 4) === post.id && this.view.getUint32(at + 16) === kind);
     return link;
   }
-  /** Keep existing timers when possible. A queued order remains independent
-   * of promotions, including while deliveries are disabled.
+  /** Keep existing deadlines when possible. A queued search checks the
+   * policy again when it fires. A use event can consume real inventory.
    * @param post - Target post and original event offsets.
    * @param search - Whether enabling deliveries or releasing space warrants a search.
-   * @param promote - Whether the new state has a coin and a promotable soldier.
-   * @param empty - Whether the new balance has no coins left.
-   * @returns Nothing. New timers and any mandatory cancellation join the transaction.
+   * @param use - Whether the new state has supplies and an eligible soldier.
+   * @param cancel - Whether the pending promotion or equipment event must be removed.
+   * @param item - Supply whose independent timer pair is being reconciled.
+   * @returns Nothing. Both ends of any changed timer join the same transaction.
    */
-  update(post: MilitaryRecord, search: boolean, promote: boolean, empty: boolean) {
-    const order = this.link(post, 1);
-    const promotion = this.link(post, 2);
-    if (search && order === undefined) this.schedule(post.header + 10, post.id, 1);
-    if (promote && promotion === undefined) this.schedule(post.promotion, post.id, 2);
-    if (empty && promotion !== undefined) {
-      this.edits.replace(post.promotion, 22, new Uint8Array(4));
-      this.edits.replace(promotion, 4, new Uint8Array(0));
+  update(
+    post: MilitaryRecord,
+    search: boolean,
+    use: boolean,
+    cancel: boolean,
+    item: 'coins' | 'armor' = 'coins',
+  ) {
+    const [orderAt, useAt, useBytes, orderKind, useKind] =
+      item === 'coins'
+        ? ([post.header + 10, post.promotion, post.promotionBytes, 1, 2] as const)
+        : ([post.armorOrder, post.armorUpgrade, post.armorUpgradeBytes, 3, 4] as const);
+    const order = this.link(post, orderAt, useAt - orderAt, orderKind);
+    const queued = this.link(post, useAt, useBytes, useKind);
+    if (search && order === undefined) this.schedule(orderAt, post.id, orderKind);
+    if (use && queued === undefined) this.schedule(useAt, post.id, useKind);
+    if (cancel && queued !== undefined) {
+      this.edits.replace(useAt, 22, new Uint8Array(4));
+      this.edits.replace(queued, 4, new Uint8Array(0));
       this.removed++;
     }
   }

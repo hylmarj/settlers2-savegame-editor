@@ -15,9 +15,13 @@ export default defineConfig({
   outputDir: resolve('playwright-report/webkit'),
   forbidOnly: true,
   workers: 1,
-  maxFailures: 1,
+  maxFailures: 0,
   retries: 0,
-  reporter: 'list',
+  reporter: [
+    ['list'],
+    ['../../scripts/playwright-local.mjs', { fileName: 'webkit-summary.txt' }],
+    ...(process.env.PLAYWRIGHT_JSON_OUTPUT_FILE ? [['json'] as const] : []),
+  ],
   use: {
     trace: 'retain-on-failure',
     screenshot: 'only-on-failure',

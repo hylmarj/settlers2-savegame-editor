@@ -107,8 +107,14 @@ function writeBuildings(
     view.setUint16(stock + 106, privates, true);
     view.setUint16(stock + 114, generals, true);
     view.setUint16(stock + 138, bid, true);
-    data.fill(0x51, stock + 62, stock + 106);
-    data.fill(0x39, stock + 116, stock + 138);
+    // Match the sample settlement without deriving offsets from the codec.
+    if (id === 0 && kind === 24) {
+      view.setUint16(stock + 62, 31, true);
+      view.setUint16(stock + 100, 4, true);
+      view.setUint16(stock + 116, 2, true);
+      view.setUint16(stock + 120, 8, true);
+    }
+    data.fill(0x39, stock + 122, stock + 138);
   }
   data.fill(0xcd, data.length - 128);
 }

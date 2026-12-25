@@ -2,6 +2,45 @@ import type { Dictionary } from './Dictionary';
 
 /** French controls, validation and help. DOS filenames stay literal on French systems. */
 export const fr = {
+  postBatch: {
+    title: 'Modifications groupées',
+    choose: 'Choisir une option',
+    action: 'Opération',
+    scope:
+      'Choisissez un joueur et une opération. Seuls les bâtiments correspondant aux filtres de la carte sont inclus.',
+    everyone: 'Tous les joueurs filtrés, adversaires compris',
+    selected: 'Sélection',
+    changed: 'À modifier',
+    restricted: 'Avec restriction',
+    unchanged: 'Sans changement',
+    affected: 'nombre concerné',
+    switches: 'Réglages de livraison',
+    safe: 'Les places réservées et les soldats protégés sont préservés. Annuler rétablit tout le lot.',
+    apply: 'Appliquer les modifications',
+    stock: 'Armures en réserve',
+    orders: 'Armures commandées',
+    equipped: 'Soldats en armure',
+    limit: 'Limite de réserve',
+    delivery: 'Livraison des armures',
+    protected:
+      'Le jeu équipe les soldats. Les soldats en armure gardent leur grade et ne peuvent pas être retirés.',
+    addCoin: 'Ajouter une pièce',
+    fillCoins: 'Faire le plein de pièces',
+    clearCoins: 'Retirer toutes les pièces',
+    enableCoins: 'Autoriser les livraisons de pièces',
+    disableCoins: 'Bloquer les livraisons de pièces',
+    addSoldier: 'Ajouter un soldat',
+    fillRanks: 'Remplir les places libres',
+    generals: 'Promouvoir tous les soldats au grade de général',
+    privates: 'Ramener tous les soldats au premier grade',
+    oneDefender: 'Garder un défenseur',
+    addArmor: 'Ajouter une armure',
+    fillArmor: "Faire le plein d'armures",
+    clearArmor: "Vider la réserve d'armures",
+    enableArmor: "Autoriser les livraisons d'armures",
+    disableArmor: "Bloquer les livraisons d'armures",
+    help: 'Dans les modifications groupées, choisissez un joueur et vérifiez le récapitulatif. Remplir les places libres conserve les grades actuels. Changer tous les grades conserve les effectifs. Les bâtiments avec restrictions sont ignorés. Avec Leather Economy, la réserve est distincte des armures portées.',
+  },
   posts: {
     stores: 'Entrepôts',
     military: 'Bâtiments militaires',
@@ -38,7 +77,8 @@ export const fr = {
     lockDelivery:
       "Les livraisons de pièces ne peuvent pas être modifiées tant qu'une commande est en attente.",
     lockReserved: 'Vous ne pouvez pas modifier la garnison tant que des places sont réservées.',
-    lockArmor: 'Les armures stockées ici empêchent de modifier la garnison.',
+    lockArmor:
+      "Une commande réserve une place et bloque le réglage de livraison des armures jusqu'à son arrivée.",
     none: 'Cette sauvegarde ne contient aucun bâtiment militaire.',
     noMatch: 'Aucun bâtiment ne correspond aux filtres.',
     outside: 'Le bâtiment sélectionné ne correspond plus aux filtres.',
@@ -99,6 +139,8 @@ export const fr = {
   history: {
     title: 'Historique des versions',
     current:
+      'Modifiez ensemble les bâtiments militaires filtrés. Gérez les armures dans RttR ainsi que les travailleurs et les mules dans Gold.',
+    emptyMap:
       "Si aucun bâtiment militaire n'est sélectionné, la carte indique pourquoi. Le récapitulatif des modifications occupe toute la largeur. Les instructions sur la carte et les filtres restent disponibles dans l'aide.",
     military:
       "Filtrez les bâtiments militaires sur la carte de Gold et de RttR. Si l'état du bâtiment le permet, modifiez la garnison, les grades des soldats, le stock de pièces et les livraisons.",
@@ -137,10 +179,10 @@ export const fr = {
   zoomReset: 'Voir toute la carte',
   addArmy: 'Ajoutez {amount} soldats à chacun des {count} grades, soit {delta} soldats au total.',
   addWorkers:
-    'Ajoutez {amount} travailleurs à chacun des {count} métiers, soit {delta} travailleurs au total.',
+    'Ajoutez {amount} dans chacune des {count} catégories, mules comprises, soit {delta} au total.',
   addGoods: 'Ajoutez {amount} unités à chacun des {count} articles, soit {delta} unités au total.',
   setArmy: 'Fixez à {amount} le nombre de soldats de chacun des {count} grades.',
-  setWorkers: 'Fixez à {amount} le nombre de travailleurs de chacun des {count} métiers.',
+  setWorkers: 'Fixez la quantité de chacune des {count} catégories à {amount}, mules comprises.',
   setGoods: 'Fixez à {amount} la quantité de chacun des {count} articles.',
   unknownTotal: 'Incomplet',
   editedBuildings: 'Bâtiments modifiés',
@@ -151,7 +193,7 @@ export const fr = {
   help: 'Aide',
   close: 'Fermer',
   tagline:
-    'Les entrepôts et les bâtiments militaires ont chacun leur carte. Modifiez les stocks, les garnisons et les pièces. Dans RttR, ajustez aussi les effectifs par métier.',
+    'Modifiez les stocks, les travailleurs, les soldats et les pièces dans les deux jeux. Filtrez les bâtiments pour modifier plusieurs garnisons à la fois.',
   local: 'Les fichiers restent sur votre appareil',
   unofficial: 'Projet non officiel créé par des joueurs',
   open: 'Ouvrir une sauvegarde',
@@ -184,6 +226,8 @@ export const fr = {
     'Dans Gold, le joueur 1 est indiqué comme étant vous, et les autres comme adversaires. Vérifiez le joueur et les coordonnées avant chaque modification. Les couleurs servent à distinguer les joueurs, pas les alliances.',
   helpChanges:
     'Annuler rétablit la dernière modification, même si vous avez changé de joueur ou de bâtiment. Rétablir les quantités initiales ne concerne que le bâtiment sélectionné.',
+  helpWorkers:
+    'Dans Gold, les métiers civils regroupent 24 professions et les mules. Seuls les effectifs disponibles dans ce bâtiment changent.',
   helpGoldScope:
     'Dans Gold, le changement de stock concerne le bâtiment sélectionné sans recalculer toutes les statistiques globales du joueur.',
   helpCounts:

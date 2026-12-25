@@ -23,6 +23,8 @@ export async function expectPageToFit(page: Page): Promise<void> {
       '.post-meters',
       '.post-ranks',
       '.post-filters',
+      '.batch-form',
+      '.batch-preview',
       '.post-list',
       '.snapshot > span',
       '.ranks',

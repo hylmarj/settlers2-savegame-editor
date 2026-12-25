@@ -48,9 +48,21 @@ In RttR muss mindestens ein Soldat im besetzten Gebäude bleiben. Du kannst nur 
 
 **Platz im Wachturm.** In beiden Spielen fasst ein Wachturm 6 Soldaten und 4 Münzen. Sind zwei Plätze reserviert und ist eine Münze unterwegs, können sich höchstens 4 Soldaten (4/6) und 3 Münzen (3/4) im Turm befinden. Ohne Reservierungen und Bestellungen sind es bis zu 6/6 und 4/4. Einzelne Einstellungen können trotzdem gesperrt sein.
 
+### Sammelbearbeitung
+
+Wähle einen Spieler und einen Vorgang. Es zählen nur Gebäude, die den Kartenfiltern entsprechen. Die Auswahl aller Spieler schließt Gegner ein. Prüfe vor dem Bestätigen, wie viele Gebäude und Soldaten betroffen sind.
+
+In einer Wachstube stehen ein Schütze und zwei freie Plätze zur Verfügung. Füllst du die Plätze mit Generälen, dienen dort ein Schütze und zwei Generäle. Änderst du nur den Rang des ursprünglichen Schützen, bleibt ein einzelner General. Mit einem Klick auf Rückgängig nimmst du den gesamten Vorgang zurück.
+
+Gesperrte Gebäude werden übersprungen. Mit der Lederwirtschaft werden gelagerte und getragene Rüstungen getrennt gezählt.
+
+**Rüstungsvorrat** · Das Spiel rüstet Soldaten aus. Gerüstete Soldaten behalten ihren Rang und können nicht entfernt werden. Eine bestellte Rüstung belegt einen Platz. Bis zur Lieferung ist der Schalter gesperrt.
+
 ![Eine Festung mit zwei Soldaten und drei Münzen in RttR.](images/military-de.jpg)
 
 ## Gold Edition für DOS 1.51 (.DAT)
+
+In Gold umfasst die Gruppe Zivile Berufe 24 Berufe und Esel. Nur verfügbare Arbeitskräfte im gewählten Gebäude werden geändert. Bereits eingesetzte Arbeiter behalten ihren Arbeitsplatz. Nach dem Laden können sich die Zahlen wieder ändern.
 
 In Gold änderst du die Bestände des ausgewählten Gebäudes. Dabei werden nicht alle Gesamtstatistiken des Spielers neu berechnet.
 

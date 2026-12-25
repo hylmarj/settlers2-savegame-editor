@@ -11,11 +11,13 @@
 #include "RttrForeachPt.h"
 #include "Savegame.h"
 #include "SerializedGameData.h"
+#include "addons/const_addons.h"
 #include "buildings/nobBaseWarehouse.h"
 #include "buildings/nobMilitary.h"
 #include "factories/GameCommandFactory.h"
 #include "figures/nofPassiveSoldier.h"
 #include "gameData/MilitaryConsts.h"
+#include <algorithm>
 #include <filesystem>
 #include <fstream>
 #include <iostream>
@@ -90,12 +92,19 @@ class RoundTrip
     std::string mapName;
 
 public:
-    /** Read the complete container, lobby and object graph, without invoking the editor. */
-    std::unique_ptr<Game> load(const fs::path &path)
+    /** Read the full game using its own engine. For an optional test fixture,
+     * enable the add-on in the local settings before constructing the world.
+     * @param path Trusted local input. The probe never overwrites it.
+     * @param leather Prepare a Leather Economy test game on the first load only.
+     * @returns A new game with the loaded world, players, inventory and scheduler.
+     */
+    std::unique_ptr<Game> load(const fs::path &path, bool leather = false)
     {
         Savegame file;
         if (!file.load(path.string(), SaveGameDataToLoad::All))
             throw std::runtime_error(file.getLastErrorMsg());
+        if (leather)
+            file.ggs.setSelection(AddonId::LEATHER, 1);
         mapName = file.getMapName();
         std::vector<PlayerInfo> players;
         for (unsigned i = 0; i < file.getNumPlayers(); ++i)
@@ -152,6 +161,7 @@ class Frame
     const unsigned frame;
     const std::set<const GameEvent *> events;
     std::set<unsigned> residents;
+    const bool running;
 
     /** Only report a timer after checking both ends of the building-to-scheduler link. */
     unsigned delay(const nobMilitary &building, const GameEvent *event, unsigned kind) const
@@ -163,11 +173,18 @@ class Frame
         return event->getTargetGF() - frame;
     }
 
-    /** Verify identity, home and health, then use the game's own rank and armor comparator. */
+    /** Verify the exact engine order on load. During simulation, event 4
+     * sets armor in place. A fresh suit can temporarily put two equipped
+     * residents of equal rank in reverse ID order. Reloading sorts those IDs.
+     * @param building Post observed without changing the engine container.
+     * @param owner Registered player slot.
+     * @returns Nothing. Rows retain every soldier field in engine reload order.
+     */
     void writeResidents(const nobMilitary &building, unsigned owner)
     {
         const auto id = building.getObjId();
         const auto context = " at building " + std::to_string(id);
+        std::vector<const nofPassiveSoldier *> observed;
         const nofPassiveSoldier *previous = nullptr;
         for (const auto &soldier : building.getTroops())
         {
@@ -179,21 +196,34 @@ class Frame
             require(soldier.getPlayer() == owner && soldier.getHome() == &building, "Wrong home" + context);
             require(rank < HITPOINTS.size() && hp > 0 && hp <= HITPOINTS[rank],
                     "Bad rank or health" + context);
-            require(!previous || ComparatorSoldiersByRank{}(previous, &soldier), "Unsorted roster" + context);
+            if (previous && !ComparatorSoldiersByRank{}(previous, &soldier))
+            {
+                require(running && previous->getRank() == rank && previous->hasArmor() && soldier.hasArmor(),
+                        "Unsorted roster" + context);
+            }
+            observed.push_back(&soldier);
             previous = &soldier;
-            out << "S " << id << ' ' << sid << ' ' << +rank << ' ' << +hp << ' ' << soldier.hasArmor() << ' '
-                << bool(soldier.healing_event) << '\n';
+        }
+        if (running)
+            std::sort(observed.begin(), observed.end(), ComparatorSoldiersByRank{});
+        for (const auto *soldier : observed)
+        {
+            out << "S " << id << ' ' << soldier->getObjId() << ' ' << +soldier->getRank() << ' '
+                << +soldier->getHitpoints() << ' ' << soldier->hasArmor() << ' ' << bool(soldier->healing_event)
+                << '\n';
         }
     }
 
-    /** Separate physical occupants from reservations and stored coins from shipments. */
+    /** Separate residents and stored supplies from all three kinds of incoming orders. */
     void writePost(const nobMilitary &b, unsigned owner)
     {
         const auto context = " at building " + std::to_string(b.getObjId());
         require(b.getPlayer() == owner, "Wrong owner" + context);
         require(b.getNumTroops() <= b.getMaxTroopsCt(), "Too many residents" + context);
         require(b.getNumCoins() + b.ordered_coins.size() <= b.getMaxCoinCt(), "Too many coins" + context);
-        require(b.isGoldDisabled() == b.isGoldDisabledVirtual(), "Delivery toggle mismatch" + context);
+        require(b.isGoldDisabled() == b.isGoldDisabledVirtual(), "Coin delivery toggle mismatch" + context);
+        require(b.getNumArmor() + b.ordered_armor.size() <= b.getMaxArmorCt(), "Too much armor" + context);
+        require(b.isArmorAllowed() == b.isArmorAllowedVirtual(), "Armor delivery toggle mismatch" + context);
         out << "M " << owner << ' ' << b.getObjId() << ' ' << +b.getPos().x << ' ' << +b.getPos().y << ' '
             << int(b.getBuildingType()) << ' ' << b.getMaxTroopsCt() << ' ' << b.getNumTroops() << ' '
             << b.getTotalSoldiers() << ' ' << b.ordered_troops.size() << ' ' << b.troops_on_mission.size()
@@ -204,17 +234,18 @@ class Frame
             << delay(b, b.armor_order_event, 3) << ' ' << delay(b, b.armor_upgrade_event, 4);
         for (const auto limit : b.troop_limits)
             out << ' ' << +limit;
-        out << '\n';
+        out << ' ' << b.getMaxArmorCt() << ' ' << b.ordered_armor.size() << ' ' << b.isArmorAllowed() << '\n';
         writeResidents(b, owner);
     }
 
 public:
     /** Record all active owners, including AI slots, in the engine's registration order. */
-    explicit Frame(const Game &game) : frame(game.em_->getCurrentGF()), events(scheduledEvents(*game.em_))
+    explicit Frame(const Game &game, bool simulating = false)
+        : frame(game.em_->getCurrentGF()), events(scheduledEvents(*game.em_)), running(simulating)
     {
         out << "G " << frame << ' ' << GameObject::getNumObjs() << ' ' << GameObject::getObjIDCounter() << ' '
             << events.size() << ' ' << game.em_->getEventInstanceCtr() << ' '
-            << game.ggs_.getMaxMilitaryRank() << '\n';
+            << game.ggs_.getMaxMilitaryRank() << ' ' << game.ggs_.isEnabled(AddonId::LEATHER) << '\n';
         for (unsigned owner = 0; owner < game.world_.getNumPlayers(); ++owner)
         {
             const auto &player = game.world_.getPlayer(owner);
@@ -250,9 +281,9 @@ public:
 
 /** Compare semantic observations. A newer engine may upgrade the save format on disk. */
 void checkReload(RoundTrip &engine, std::unique_ptr<Game> &game, const fs::path &directory,
-                 const std::string &name)
+                 const std::string &name, bool simulating)
 {
-    const auto before = Frame(*game).write(directory / (name + ".txt"));
+    const auto before = Frame(*game, simulating).write(directory / (name + ".txt"));
     const auto path = directory / (name + ".sav");
     engine.save(*game, path);
     game.reset();
@@ -268,25 +299,27 @@ int main(int argc, char **argv)
     try
     {
         const bool extra = argc == 4 && std::string(argv[3]) == "--add-headquarters";
-        require(argc == 3 || extra, "Usage: verify-military input.sav NEW_DIRECTORY [--add-headquarters]");
+        const bool leather = argc == 4 && std::string(argv[3]) == "--enable-leather";
+        require(argc == 3 || extra || leather,
+                "Usage: verify-military input.sav NEW_DIRECTORY [--add-headquarters|--enable-leather]");
         const fs::path source = fs::absolute(argv[1]);
         const fs::path directory = fs::absolute(argv[2]);
         require(fs::is_regular_file(source), "Missing input file");
         require(fs::create_directory(directory), "Use a fresh output directory");
         require(RTTRCONFIG.init(), "RttR configuration failed");
         RoundTrip engine;
-        auto game = engine.load(source);
+        auto game = engine.load(source, leather);
         if (extra)
             addHeadquarters(*game);
-        checkReload(engine, game, directory, "initial");
+        checkReload(engine, game, directory, "initial", false);
         game->start(true);
         for (unsigned step = 1; step <= 1000; ++step)
         {
             game->runGF();
             if (step == 1 || step == 50 || step == 100 || step == 200 || step == 400 || step == 600)
-                Frame(*game).write(directory / ("step-" + std::to_string(step) + ".txt"));
+                Frame(*game, true).write(directory / ("step-" + std::to_string(step) + ".txt"));
         }
-        checkReload(engine, game, directory, "advanced");
+        checkReload(engine, game, directory, "advanced", true);
         std::cout << "Both reloads matched. Simulated 1000 game frames.\n";
         return 0;
     }

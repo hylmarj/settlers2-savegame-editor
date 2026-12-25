@@ -5,7 +5,7 @@ import type { MilitaryBuilding } from '../model/MilitaryBuilding';
 /**
  * Explain a protected roster using only facts exposed by the decoder.
  * A reservation in Gold takes up a place but does not prevent rank edits.
- * In RttR a reservation or stored armor protects the entire roster.
+ * In RttR a reservation protects the entire roster.
  * @param post - Current post with at least one roster permission withheld.
  * @param edition - Rules that apply to the decoded post.
  * @param labels - Military messages in the current language.
@@ -20,7 +20,6 @@ function rosterLock(
   const reasons = [];
   if (edition === 'rttr') {
     if (post.reserved) reasons.push(labels.lockReserved);
-    if (post.armor) reasons.push(labels.lockArmor);
   }
   return reasons.join(' ') || labels.locked;
 }

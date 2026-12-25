@@ -48,9 +48,21 @@ W RttR w obsadzonym budynku musi zostać co najmniej jeden żołnierz. Możesz z
 
 **Pojemność wieży strażniczej.** W obu grach wieża mieści 6 żołnierzy i 4 monety. Jeśli dwa miejsca są zarezerwowane, a jedna moneta jest w drodze, w samej wieży może być najwyżej 4 żołnierzy (4/6) i 3 monety (3/4). Bez rezerwacji i zamówień limity wynoszą 6/6 i 4/4. Niektóre ustawienia mogą nadal być zablokowane.
 
+### Zmiany zbiorcze
+
+Wybierz gracza i działanie. Uwzględnione zostaną tylko budynki pasujące do filtrów mapy. Wybór wszystkich graczy obejmuje także przeciwników. Przed zatwierdzeniem sprawdź liczbę budynków i żołnierzy.
+
+W strażnicy jest jeden szeregowy i są dwa wolne miejsca. Gdy uzupełnisz skład generałami, zostanie szeregowy i dołączy dwóch generałów. Zmiana stopnia samego szeregowego da jednego generała. Jednym kliknięciem cofniesz całą operację.
+
+Budynki z ograniczeniami zostaną pominięte. Z dodatkiem Leather Economy zapas zbroi jest liczony oddzielnie od zbroi noszonych przez żołnierzy.
+
+**Zapas zbroi** · Gra przydziela zbroje. Żołnierzy w zbroi nie można usunąć ani zmienić ich stopnia. Zamówiona zbroja zajmuje miejsce i blokuje przełącznik dostaw aż do przybycia.
+
 ![Twierdza z dwoma żołnierzami i trzema monetami w RttR.](images/military-pl.jpg)
 
 ## Gold Edition dla DOS 1.51 (.DAT)
+
+W Gold możesz zmieniać liczbę wolnych pracowników z 24 zawodów oraz osłów jucznych w wybranym budynku. Pracownicy przypisani do zakładów pozostają na stanowiskach. Po wznowieniu gry liczby mogą się zmienić.
 
 W Gold edytor zmienia zapasy wybranego budynku bez ponownego przeliczania wszystkich zbiorczych statystyk gracza.
 

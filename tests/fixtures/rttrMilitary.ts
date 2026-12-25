@@ -51,11 +51,16 @@ function post(modern: boolean, index: number) {
 
 /** Attach four military posts at (3,1) through (6,1) without altering any
  * storage building. IDs 21 and 22 belong to Kai, 23 and 24 belong to Ada.
- * @param options - Snapshot version, compression and optional second HQ for the human player.
+ * @param options - Snapshot version, compression, Leather Economy and optional second HQ for the human player.
  * @returns Independent envelope, uncompressed data and the four post offsets.
  */
 export function militaryFixture(
-  options: { version?: 9 | 14 | 15; packed?: boolean; secondHeadquarters?: boolean } = {},
+  options: {
+    version?: 9 | 14 | 15;
+    packed?: boolean;
+    leather?: boolean;
+    secondHeadquarters?: boolean;
+  } = {},
 ) {
   const modern = options.version !== 9;
   const fixture = rttrFixture({ packed: false, ...options });
@@ -86,4 +91,32 @@ export function militaryFixture(
     at += building.length + 7 + 19;
   }
   return { bytes: fixture.encode(raw), raw, offsets, encode: fixture.encode };
+}
+
+/** Change one wire field before the reader sees the barracks.
+ * @param offset - Byte offset relative to the barracks' military header.
+ * @param value - Independent replacement byte.
+ * @param leather - Whether the lobby enables Leather Economy.
+ * @returns An uncompressed save with the requested field mutation.
+ */
+export function alterBarracks(offset: number, value: number, leather = true) {
+  const { raw, offsets, encode } = militaryFixture({ leather });
+  raw[offsets[0]! + offset] = value;
+  return encode(raw);
+}
+
+/** Place an ordered suit on its way from object 1 to guardhouse 22. The
+ * shipment is a full ware definition, not an integer representing a count.
+ * @returns A modern uncompressed SAV with only one free armor slot at post 22.
+ */
+export function armorDelivery() {
+  const { raw, offsets, encode } = militaryFixture();
+  const header = offsets[1]!;
+  const at = header + 85;
+  const ware = Buffer.from('000000230603000000012700000016000400010000', 'hex');
+  ware.writeUInt16BE(65535 ^ 57 ^ 35, 19);
+  raw[header + 76] = 1;
+  raw.writeUInt32BE(raw.readUInt32BE(8) + 1, 8);
+  raw.writeUInt32BE(35, 26);
+  return encode(Buffer.concat([raw.subarray(0, at), Buffer.of(1), ware, raw.subarray(at + 1)]));
 }

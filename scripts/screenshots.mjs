@@ -174,6 +174,11 @@ try {
   await post.getByTestId('post-24').click();
   await post.getByTestId('post-add').selectOption('2');
   await post.getByTestId('post-coins').selectOption('3');
+  await post.getByTestId('post-armor').selectOption('2');
+  await post.getByTestId('post-batch').click();
+  await post.getByTestId('batch-owner').selectOption('1');
+  await post.getByTestId('batch-action').selectOption('fillRanks');
+  assert.equal(await post.getByTestId('batch-units').innerText(), '12');
   for (const language of languages) {
     await post.getByTestId('language').selectOption(language);
     await post.locator(`main[lang="${language}"]`).waitFor();

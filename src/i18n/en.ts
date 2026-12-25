@@ -6,6 +6,44 @@ import type { BulkError } from '../domain/BulkError';
 
 /** English is the default and defines the key structure required of every other language. */
 export const en = {
+  postBatch: {
+    title: 'Bulk edits',
+    choose: 'Choose an option',
+    action: 'Action',
+    scope: 'Select a player and an action. Only buildings matching the map filters are included.',
+    everyone: 'All matching players, including opponents',
+    selected: 'Selected',
+    changed: 'Will change',
+    restricted: 'Restricted',
+    unchanged: 'Unchanged',
+    affected: 'affected',
+    switches: 'Delivery switches',
+    safe: 'Reserved places and protected soldiers are preserved. Undo reverses the entire batch.',
+    apply: 'Apply changes',
+    stock: 'Spare armor',
+    orders: 'Armor on order',
+    equipped: 'Wearing armor',
+    limit: 'Stock limit',
+    delivery: 'Armor deliveries',
+    protected:
+      'The game equips soldiers. Soldiers wearing armor keep their rank and cannot be removed.',
+    addCoin: 'Add one coin',
+    fillCoins: 'Fill coin stocks',
+    clearCoins: 'Empty coin stocks',
+    enableCoins: 'Allow coin deliveries',
+    disableCoins: 'Stop coin deliveries',
+    addSoldier: 'Add one soldier',
+    fillRanks: 'Fill free places',
+    generals: 'Make all soldiers generals',
+    privates: 'Make all soldiers privates',
+    oneDefender: 'Keep one defender',
+    addArmor: 'Add one suit of armor',
+    fillArmor: 'Fill armor stocks',
+    clearArmor: 'Empty armor stocks',
+    enableArmor: 'Allow armor deliveries',
+    disableArmor: 'Stop armor deliveries',
+    help: 'In Bulk edits, select a player and check the preview. Fill free places keeps current ranks. Changing everyone to generals or privates keeps the headcount. Restricted buildings are skipped. With Leather Economy, spare armor is separate from armor worn by soldiers.',
+  },
   posts: {
     stores: 'Storage',
     military: 'Military buildings',
@@ -40,7 +78,7 @@ export const en = {
     lockOrders: 'The editor cannot verify the coin orders for this post.',
     lockDelivery: 'Coin deliveries cannot be switched while an order is pending.',
     lockReserved: 'The garrison cannot be edited while places are reserved.',
-    lockArmor: 'Armor stored here prevents changes to the garrison.',
+    lockArmor: 'An incoming order reserves space and locks the armor delivery switch.',
     none: 'No military buildings in this save.',
     noMatch: 'No buildings match these filters.',
     outside: 'The selected building no longer matches the filters.',
@@ -97,6 +135,8 @@ export const en = {
   history: {
     title: 'Version history',
     current:
+      'Apply one command to filtered military buildings. Manage spare armor in RttR and edit workers and pack donkeys in Gold.',
+    emptyMap:
       'When no military building is selected, the map explains why. The change summary uses the full width. Instructions for the map and filters remain in Help.',
     military:
       'Filter military buildings on the map in Gold and RttR. Change garrisons, soldier ranks, coin stocks and deliveries where the save allows it.',
@@ -134,10 +174,11 @@ export const en = {
   zoomOut: 'Zoom out',
   zoomReset: 'Fit map',
   addArmy: 'Add {amount} to each of {count} ranks. Total increase of {delta}.',
-  addWorkers: 'Add {amount} workers to each of {count} professions. Total increase of {delta}.',
+  addWorkers:
+    'Add {amount} to each of {count} categories, including pack donkeys. Total increase of {delta}.',
   addGoods: 'Add {amount} to each of {count} items. Total increase of {delta}.',
   setArmy: 'Set each of {count} ranks to {amount}.',
-  setWorkers: 'Set the number of workers in each of {count} professions to {amount}.',
+  setWorkers: 'Set each of {count} categories, including pack donkeys, to {amount}.',
   setGoods: 'Set each of {count} items to {amount}.',
   unknownTotal: 'Incomplete',
   editedBuildings: 'Buildings changed',
@@ -148,7 +189,7 @@ export const en = {
   help: 'How to use',
   close: 'Close',
   tagline:
-    'Use separate maps for storage and military buildings. Edit stocks, garrisons and coins. In RttR you can also adjust the number of workers in each profession.',
+    'Edit goods, workers, soldiers and coins in either game. Filter military buildings to change several garrisons at once.',
   local: 'Files stay on your device',
   unofficial: 'Unofficial fan project',
   open: 'Open save',
@@ -181,6 +222,8 @@ export const en = {
     'In Gold, the editor labels player 1 as you and the others as opponents. Check the player and coordinates before editing. Colors distinguish players and do not indicate alliances.',
   helpChanges:
     'Undo reverses your most recent edit, even after you switch players or buildings. Use Restore original quantities to reset only the selected inventory.',
+  helpWorkers:
+    'In Gold, Civilian workers includes 24 professions and pack donkeys. Only idle workers in the selected building change.',
   helpGoldScope:
     'Editing stock in Gold changes the selected building without recalculating all player statistics.',
   helpCounts:

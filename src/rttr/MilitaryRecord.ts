@@ -31,12 +31,25 @@ export interface MilitaryRecord extends OwnedPoint {
   readonly distant: number;
   /** Combat, a capture or soldiers in the departure queue. */
   readonly busy: boolean;
-  /** Per-rank limits and stored armor in newer saves. */
+  /** Address just after the armor stock byte and delivery flag in modern snapshots. */
+  readonly armorOrder: number;
+  /** Address of the equipment timer, past the variable-length armor search. */
+  readonly armorUpgrade: number;
+  /** Bytes used by the equipment event pointer and any inline definition. */
+  readonly armorUpgradeBytes: number;
+  /** Pending armor orders reserve stock slots without equipping anyone yet. */
+  readonly incomingArmor: number;
+  /** Per-rank limits, stored armor and the delivery flag in newer saves. */
   readonly equipment: Uint8Array;
 }
 
 /** Record paired with its validated public view after traversing the entire graph. */
-export type MilitarySite = { record: MilitaryRecord; building: MilitaryBuilding };
+export type MilitarySite = {
+  record: MilitaryRecord;
+  building: MilitaryBuilding;
+  /** Resident IDs that must keep their current rank and armor, grouped by rank. */
+  protectedIds: readonly (readonly number[])[];
+};
 
 /** A previously resolved defender or passive soldier in the object graph. */
 export type SoldierRecord = OwnedPoint & {
@@ -46,6 +59,8 @@ export type SoldierRecord = OwnedPoint & {
   start: number;
   end: number;
   job: number;
+  /** The raw flag is checked separately from the other route fields. */
+  armorFlag: number;
   task: number;
   shared: boolean;
 };

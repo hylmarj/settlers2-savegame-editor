@@ -3,13 +3,12 @@ import type { DosEdits } from './DosEdits';
 import type { StockKey } from '../model/StockKey';
 import type { Building } from '../model/Building';
 import type { Inventory } from '../model/Inventory';
-import type { ItemId } from '../model/ItemId';
 import { itemIds } from '../model/items';
 import type { BinaryReader } from './BinaryReader';
 import { DosTables } from './DosTables';
 import type { RecordTable } from './RecordTable';
 import { SaveError } from './SaveError';
-import { stockOffsets } from './stockOffsets';
+import { goldStockKeys, stockOffsets, type GoldStockKey } from './stockOffsets';
 import type { TransportNetwork } from './TransportNetwork';
 
 const FREE = 0xffff;
@@ -91,7 +90,7 @@ export class StorageIndex {
   address(id: number, item: StockKey): number {
     if (typeof item !== 'string' || !Object.hasOwn(stockOffsets, item))
       throw new SaveError('invalidChange');
-    return this.table.at(this.get(id).id) + stockOffsets[item as ItemId];
+    return this.table.at(this.get(id).id) + stockOffsets[item as GoldStockKey];
   }
 
   /**
@@ -168,21 +167,22 @@ export class StorageIndex {
     const position = network.buildingSite(reader.word(at + 1), reader.byte(at + 3));
     if (!position) return undefined;
     const stock = this.readInventory(reader, id);
+    // Preserve the DOS blank-record guard even if the worker words contain stale data.
     if (itemIds.every((key) => stock[key] === FREE)) return undefined;
     const guards = type === 'hq' ? readReserve(reader, at) : {};
     return Object.freeze({ id, buildingId, type, ...position, stock, ...guards });
   }
 
   /**
-   * Decode the editable words while leaving worker and control bytes opaque.
+   * Read goods, workers, ranks and donkeys without interpreting bytes 122 to 137.
    * @param reader - Reader that already consumed the complete inventory table.
    * @param id - Allocated inventory index.
    * @returns Frozen quantities keyed independently of UI ordering.
    */
   private readInventory(reader: BinaryReader, id: number): Inventory {
     const at = this.table.at(id);
-    const fields = {} as Record<ItemId, number>;
-    for (const item of itemIds) fields[item] = reader.word(at + stockOffsets[item]);
+    const fields = {} as Record<GoldStockKey, number>;
+    for (const item of goldStockKeys) fields[item] = reader.word(at + stockOffsets[item]);
     return Object.freeze(fields);
   }
 }

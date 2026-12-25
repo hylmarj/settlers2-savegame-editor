@@ -177,7 +177,7 @@ function players(graph: Graph, container: Container) {
   requireData(posts.size === graph.posts.size);
   const military = new Map<number, MilitarySite>();
   for (const id of posts)
-    military.set(id, militarySite(graph, graph.posts.get(id)!, container.options.maxRank));
+    military.set(id, militarySite(graph, graph.posts.get(id)!, container.options));
   return { totals, military };
 }
 /** Index event-manager links independently of their owner fields. An

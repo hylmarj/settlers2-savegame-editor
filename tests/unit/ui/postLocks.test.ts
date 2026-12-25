@@ -7,7 +7,7 @@ import { dictionaries, languages } from '../../../src/i18n/locale';
 import { en } from '../../../src/i18n/en';
 import { postLockMessage } from '../../../src/ui/postLocks';
 import { goldMilitaryFixture, goldMilitaryLayout } from '../../fixtures/goldMilitary';
-import { militaryFixture } from '../../fixtures/rttrMilitary';
+import { armorDelivery } from '../../fixtures/rttrMilitary';
 import { choose, click, control } from './fixture';
 import { openPosts } from './openPosts';
 
@@ -33,13 +33,15 @@ describe('Military control restrictions', () => {
   });
 
   it('translates the RttR armor restriction while keeping coins editable', async () => {
-    const { raw, offsets, encode } = militaryFixture();
-    raw[offsets[0]! + 75] = 1;
-    await openPosts('rttr', encode(raw));
+    await openPosts('rttr', armorDelivery());
+    click('post-22');
     for (const language of languages) {
       choose('language', language);
-      expect(control('post-lock').textContent).toBe(dictionaries[language].posts.lockArmor);
-      expect(screen.queryByTestId('post-rank-0')).toBeNull();
+      expect(screen.getByTestId('armor-pending').textContent).toBe(
+        dictionaries[language].posts.lockArmor,
+      );
+      expect(screen.getByTestId('post-rank-0')).toBeDefined();
+      expect(screen.queryByTestId('post-armor-delivery')).toBeNull();
       expect(control('post-coins')).toBeDefined();
     }
   });

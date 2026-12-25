@@ -3,7 +3,6 @@ import { join } from 'node:path';
 import type { Locator, TestInfo } from '@playwright/test';
 import { createSave, fixtureLayout } from '../../fixtures/createSave';
 import { inventoryContract } from '../../fixtures/inventoryContract';
-import type { ItemId } from '../../../src/model/ItemId';
 
 /**
  * Create a browser upload payload in memory. An omitted byte array is a fresh
@@ -129,14 +128,16 @@ const offsets = new Map(inventoryContract.map(([key, offset]) => [key, offset]))
 
 /**
  * Build a byte-exact download oracle using the file format's fixed record size.
- * The reference includes untouched workers, free records and unrelated metadata.
+ * The reference includes unselected words, free records and unrelated metadata.
  *
  * @param edits - Tuples of storage record, inventory key and required final value.
  * @returns Expected byte sequence for a full exported save.
  * @throws RangeError if a new item has no independently reviewed byte position.
  * @example const bytes = editedSave([1, 'generals', 555], [3, 'boards', 1200]);
  */
-export function editedSave(...edits: readonly [id: number, item: ItemId, value: number][]): Buffer {
+export function editedSave(
+  ...edits: readonly [id: number, item: (typeof inventoryContract)[number][0], value: number][]
+): Buffer {
   const expected = Buffer.from(createSave());
   for (const [id, item, value] of edits) {
     const offset = offsets.get(item);

@@ -1,6 +1,6 @@
 import type { Flag } from '../model/Flag';
 import type { Inventory } from '../model/Inventory';
-import { itemIds } from '../model/items';
+import { goldStockKeys } from '../core/stockOffsets';
 import type { Road } from '../model/Road';
 import type { World } from '../model/World';
 
@@ -66,7 +66,7 @@ function stock(
   privates: number,
   generals: number,
 ): Inventory {
-  const empty = Object.fromEntries(itemIds.map((item) => [item, 0])) as Inventory;
+  const empty = Object.fromEntries(goldStockKeys.map((item) => [item, 0])) as Inventory;
   return { ...empty, logs, boards, stones, privates, generals };
 }
 
@@ -172,7 +172,15 @@ export function demoWorld(): World {
       },
     ],
     buildings: [
-      { id: 0, buildingId: 2, owner: 0, type: 'hq', x: 14, y: 30, stock: stock(12, 22, 34, 22, 0) },
+      {
+        id: 0,
+        buildingId: 2,
+        owner: 0,
+        type: 'hq',
+        x: 14,
+        y: 30,
+        stock: { ...stock(12, 22, 34, 22, 0), helpers: 31, builders: 4, scouts: 2, packDonkeys: 8 },
+      },
       { id: 1, buildingId: 1, owner: 1, type: 'hq', x: 71, y: 25, stock: stock(36, 48, 18, 12, 2) },
       {
         id: 3,

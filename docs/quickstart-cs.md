@@ -48,9 +48,21 @@ V obsazené budově v RttR musí zůstat alespoň jeden voják. Upravovat může
 
 **Kolik se vejde do strážní věže?** V obou hrách má věž místo pro 6 vojáků a 4 mince. Když jsou dvě místa rezervovaná a jedna mince už je na cestě, můžeš mít přímo ve věži nejvýš 4 vojáky (4/6) a 3 mince (3/4). Bez rezervací a objednávek je limit 6/6 a 4/4. Některé volby přesto můžou zůstat zamčené.
 
+### Hromadné úpravy
+
+Vyber hráče a operaci. Zahrnou se jen budovy odpovídající filtrům na mapě. Volba všech hráčů zahrne i soupeře. Než změnu potvrdíš, zkontroluj v náhledu počet budov a vojáků.
+
+Ve strážnici je jeden vojín a dvě volná místa. Když je doplníš generály, zůstane ti vojín a přibudou dva generálové. Když místo toho původní posádku změníš na generály, bude ve strážnici jediný generál. Tlačítkem Zpět vrátíš celou hromadnou úpravu.
+
+Budovy s omezením se přeskočí. S doplňkem Leather Economy se zásoba zbrojí počítá zvlášť od zbrojí, které vojáci nosí.
+
+**Zásoba zbrojí** · Zbroj přiděluje hra. Vojákům ve zbroji nelze změnit hodnost ani je odebrat. Objednaná zbroj zabírá místo. Dokud nedorazí, nelze přepnout příjem zbrojí.
+
 ![Pevnost se dvěma vojáky a třemi mincemi v RttR.](images/military-cs.jpg)
 
 ## Gold Edition pro DOS 1.51 (.DAT)
+
+V Goldu najdeš v části Civilní profese 24 profesí a přepravní osly. Změny se týkají jen volných pracovníků a oslů ve vybrané budově. Lidé na pracovištích tam zůstávají. Jakmile hra pokračuje, počty se mohou měnit.
 
 Úprava zásob v Gold mění stav vybrané budovy a nepřepočítává všechny souhrnné statistiky hráče.
 

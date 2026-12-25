@@ -5,12 +5,19 @@ The [probe](verify.cpp) links against the actual game library. It does not impor
 ## What this checks
 
 1. Load the complete game. Inspect every active player, warehouse and military building.
-2. Check resident IDs, owner, home, rank, hit points and sort order. Check building capacities, coin deliveries and event references against the game scheduler.
+2. Check resident IDs, owner, home, rank, hit points and sort order. Check building capacities, coin and armor deliveries and event references against the game scheduler.
 3. Save, destroy the game, load the new file and compare the observations exactly.
 4. Resume the game. Advance 1,000 game frames, recording intermediate observations so that promotions, deliveries and reassignment can be inspected.
 5. Save and reload a second time and compare the observations again.
 
 The engine may upgrade older snapshots on save. The comparison covers the fields in the observations, not binary equality of the native saves. A successful reload alone cannot tell you whether the editor changed the intended soldier. Compare the original and edited observations as described below.
+
+The probe checks the complete engine comparator on every load. While a game
+is running, the equipment event can arm a soldier in place. Two equipped
+soldiers of equal rank can then appear in reverse ID order until the next
+reload. During simulation only, the probe accepts this specific tie and
+writes the two observations in ID order. Any difference in identity, rank,
+equipment, health or home still fails the comparison.
 
 ## Build on Linux
 
@@ -55,6 +62,35 @@ node "$editor/docs/native-military/compare.mjs" "$work/before/initial.txt" "$wor
 diff -u "$work/before/initial.txt" "$work/edited/initial.txt" || test "$?" -eq 1
 ```
 
+### Exercise Leather Economy
+
+For a modern save that already uses Leather Economy, run the normal probe above.
+Otherwise, the probe can prepare a test copy using the engine's settings API.
+The following command enables the add-on only in a local test world. It leaves
+the original file untouched. Use a single-player game with occupied military
+buildings. Do not treat this as a way to convert a live game.
+
+```sh
+"$probe" /path/to/original.sav "$work/leather" --enable-leather
+```
+
+Open `$work/leather/initial.sav` in the editor. Fill the armor slots on several
+posts and disable armor deliveries on a post with no pending shipments. Run
+the normal probe on the edited download **without** the option and compare
+the two initial reports.
+
+```sh
+"$probe" /path/to/edited.sav "$work/supplied"
+node "$editor/docs/native-military/compare.mjs" "$work/leather/initial.txt" "$work/supplied/initial.txt"
+```
+
+An `M` row ends with the armor capacity, incoming armor and delivery flag.
+A pending equipment timer can spend one suit after 100 frames. Check the
+`S` rows for equipped residents. Open `$work/supplied/advanced.sav` for a
+second edit. Add a soldier to a post with room while retaining the existing
+equipped residents. Compare against the advanced report for this second edit.
+Use this version of the probe for both reports, since the columns have changed.
+
 ### Reproduce a save with multiple headquarters
 
 An optional local test enters the engine's cheat mode, finds two sites using its placement rule and creates two headquarters for player one. Start from a trusted single-player save with a human in the first slot, an existing headquarters and enough unowned land. If placement fails, use another map and a fresh output directory. Neither the original save nor the installed game is changed.
@@ -74,7 +110,7 @@ Check the IDs in the `W` rows. All three target warehouses should show their own
 
 ### Interpret the reports
 
-The [delta checker](compare.mjs) subtracts each warehouse's visible inventory, the coins inside military buildings and their resident soldiers from the owning player's totals. The remaining counts must be unchanged. It also checks the number of live objects against the change in residents, verifies that building ownership is unchanged and checks warehouse and military reservations. Use the same probe for both inputs. Comparing later simulation frames this way would mistake legitimate game activity for an editing error.
+The [delta checker](compare.mjs) subtracts each warehouse's visible inventory, the coins and spare armor inside military buildings and their resident soldiers from the owning player's totals. The remaining counts must be unchanged. It also checks the number of live objects against the change in residents, verifies that building ownership is unchanged and checks warehouse and military reservations. Use the same probe for both inputs. Comparing later simulation frames this way would mistake legitimate game activity for an editing error.
 
 The diff should show precisely the requested changes, including their effects on player totals. `initial.txt` describes the downloaded file before any simulation. `step-100.txt` describes the hundredth frame after resuming. `advanced.txt` describes the state after 1,000 frames. A soldier who left a building after loading may have been reassigned by the game according to military settings.
 

@@ -16,8 +16,8 @@ The exit codes below apply once Jest passes and the scoring step starts.
 
 | Exit code | Meaning                                                                              |
 | --------- | ------------------------------------------------------------------------------------ |
-| 0         | All reported scores are at or below 30.                                              |
-| 1         | At least one reported score exceeds 30. The full report is available.                |
+| 0         | All reported scores are at or below 15.                                              |
+| 1         | At least one reported score exceeds 15. The full report is available.                |
 | 2         | The check could not produce a verdict. Check the LCOV report, Git and tool versions. |
 
 [crap-check](https://github.com/bladerik/crap-check) calculates the score using cyclomatic complexity `CC` and the fraction `c` of the function's instrumented lines that ran. The analyzer treats nested function bodies separately. Its formula is `CC² × (1 - c)³ + CC`. For example, a function with complexity 6 scores 42 with no coverage and 6 with full coverage. Scores are rounded to one decimal place by the analyzer. The displayed coverage percentage is also rounded, so it may be too coarse to reproduce a score exactly.

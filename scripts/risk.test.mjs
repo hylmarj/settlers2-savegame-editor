@@ -59,12 +59,28 @@ describe('whole-project risk gate', () => {
   for (const [code, hits, score, exit] of [
     [branching, 1, 6, 0],
     [branching, 0, 42, 1],
-    ['function choose(a,b,c,d,e){ return a || b || c || d || e; }', 0, 30, 0],
+    ['function choose(a,b,c,d,e){ return a || b || c || d || e; }', 0, 30, 1],
+    [
+      'export function atLimit(...args){ return ' +
+        Array.from({ length: 15 }, (_, i) => 'args[' + i + ']').join(' || ') +
+        '; }',
+      1,
+      15,
+      0,
+    ],
+    [
+      'export function overLimit(...args){ return ' +
+        Array.from({ length: 16 }, (_, i) => 'args[' + i + ']').join(' || ') +
+        '; }',
+      1,
+      16,
+      1,
+    ],
   ]) {
     it('reports CRAP ' + score + ' and exits with ' + exit + ' in a ZIP extraction', (context) => {
       const result = run(context, code, coverage(hits));
       assert.equal(result.status, exit, result.stderr);
-      assert.equal(result.report.threshold, 30);
+      assert.equal(result.report.threshold, 15);
       assert.equal(result.report.checked, 1);
       assert.equal(result.report.failed, exit);
       assert.equal(result.report.functions[0].crap, score);

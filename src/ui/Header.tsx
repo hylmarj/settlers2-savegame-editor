@@ -80,10 +80,12 @@ export function Header({
           {[
             t.helpHeadquarters,
             t.helpGoldScope,
+            t.helpWorkers,
             t.helpOwner,
             t.helpRttr,
             t.helpNoStorage,
             t.posts.help,
+            t.postBatch.help,
             t.posts.rules,
             t.posts.gold,
             t.helpChanges,
@@ -97,6 +99,7 @@ export function Header({
             <dl>
               {[
                 [version, t.history.current],
+                ['2.1.1', t.history.emptyMap],
                 ['2.1.0', t.history.military],
                 ['2.0.3', t.history.storageHelp],
                 ['2.0.2', t.history.warehouseNames],

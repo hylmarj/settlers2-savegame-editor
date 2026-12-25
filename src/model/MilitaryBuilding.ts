@@ -41,8 +41,22 @@ export interface MilitaryBuilding extends OwnedPoint {
   readonly deployed?: number;
   /** Active defenders attached to the post. */
   readonly defenders?: number;
-  /** Armor pieces held for training when the add-on is active. */
+  /** Spare suits in a leather-enabled RttR post, excluding equipment already worn. */
   readonly armor?: number;
+  /** Physical shelf space, before subtracting deliveries in transit. */
+  readonly armorCapacity?: number;
+  /** Orders already allocated to this post. */
+  readonly incomingArmor?: number;
+  /** Lowest legal spare stock, including any binding equipment commitments. */
+  readonly minimumArmor?: number;
+  /** True while this post can request new armor shipments. */
+  readonly acceptsArmor?: boolean;
+  /** Permission to change the stock without disrupting the equipment scheduler. */
+  readonly editableArmor?: boolean;
+  /** Permission to switch deliveries without rerouting outstanding orders. */
+  readonly editableArmorDelivery?: boolean;
+  /** Residents wearing armor, by rank. These soldiers retain their identity and rank. */
+  readonly armoredRanks?: readonly number[];
   /** Hard lower bound, including any coin committed to a scheduled promotion. */
   readonly minimumCoins?: number;
   /** Maximum number of soldiers for each rank, including game settings. */

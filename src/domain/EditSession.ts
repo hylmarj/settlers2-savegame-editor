@@ -13,6 +13,7 @@ import type { Entry } from './Entry';
 import { InventoryDraft } from './InventoryDraft';
 import { prepareBatch } from './prepareBatch';
 import type { TypingGesture } from './TypingGesture';
+import type { UndoEntry } from './UndoEntry';
 
 const HISTORY_LIMIT = 100;
 
@@ -20,7 +21,7 @@ const HISTORY_LIMIT = 100;
  * Coordinates drafts and a chronological undo history for one save.
  *
  * The UI can switch languages, players and buildings without rebuilding the
- * session. Each revision owns just one building's changes. The session has
+ * session. One action may update several garrisons. The session has
  * no dependency on the binary layout, browser or translation catalogs.
  *
  * @example
@@ -34,8 +35,8 @@ export class EditSession {
   private readonly sources = new Map<number, Building>();
   /** Latest revision by storage slot. Map insertion order determines review order. */
   private readonly drafts = new Map<number, InventoryDraft>();
-  /** Earlier revisions from all players. Each committed edit retains one building. */
-  private readonly history: (InventoryDraft | { post: MilitaryBuilding })[] = [];
+  /** Earlier revisions from all players, grouped by the action that changed them. */
+  private readonly history: UndoEntry[] = [];
   private readonly ledger: PostLedger;
   /** Open gesture and its starting revision, kept separate until commit or undo. */
   private typing: TypingGesture | undefined;
@@ -222,18 +223,47 @@ export class EditSession {
   updatePost(id: number, target?: Omit<MilitaryChange, 'id'>): void {
     const current = this.ledger.get(id);
     const next = target ? revisePost(current, { ...target, id }) : this.ledger.original(id);
-    if (!postDifference(current, next)) return;
+    if (postDifference(current, next)) this.recordPosts([next]);
+  }
+
+  /**
+   * Validate every target against the same starting revisions. An invalid
+   * command must leave even a pending inventory typing gesture untouched.
+   * @param changes - Absolute targets, at most one per military building.
+   * @returns Nothing. A batch that changes no values consumes no history.
+   * @throws RangeError for duplicate, unknown or invalid targets.
+   */
+  updatePosts(changes: readonly MilitaryChange[]): void {
+    const seen = new Set<number>();
+    const revisions: MilitaryBuilding[] = [];
+    for (const change of changes) {
+      if (seen.has(change.id)) throw new RangeError('Duplicate military target');
+      seen.add(change.id);
+      const current = this.ledger.get(change.id);
+      const next = revisePost(current, change);
+      if (postDifference(current, next)) revisions.push(next);
+    }
+    if (revisions.length) this.recordPosts(revisions);
+  }
+
+  /**
+   * Install a validated, nonempty transaction in one chronological slot.
+   * @param revisions - Distinct successor states in directory order.
+   * @returns Nothing. The next undo restores every preceding revision.
+   */
+  private recordPosts(revisions: readonly MilitaryBuilding[]): void {
+    const posts = revisions.map(({ id }) => this.ledger.get(id));
     this.commit();
-    this.remember({ post: current });
-    this.ledger.replace(next);
+    this.remember({ posts });
+    for (const revision of revisions) this.ledger.replace(revision);
     this.cachedFingerprint = undefined;
   }
 
   /**
    * Undo the active gesture first, otherwise the most recent committed action.
    *
-   * @returns The storage number or a tagged military address, or undefined
-   * if no action is available.
+   * @returns The storage id or first restored post address for navigation.
+   * A batch restores all posts together. Returns undefined for an empty history.
    * @example
    * const session = new EditSession(game.world.buildings);
    * const id = game.world.buildings[0]!.id;
@@ -246,10 +276,10 @@ export class EditSession {
     const previous = this.typing?.before ?? this.history.pop();
     if (!previous) return undefined;
     this.typing = undefined;
-    if ('post' in previous) {
-      this.ledger.replace(previous.post);
+    if ('posts' in previous) {
+      for (const post of previous.posts) this.ledger.replace(post);
       this.cachedFingerprint = undefined;
-      return { post: previous.post.id };
+      return { post: previous.posts[0]!.id };
     }
     this.replace(previous);
     return previous.id;
@@ -364,7 +394,7 @@ export class EditSession {
    * @param previous - Revision to restore on undo.
    * @returns Nothing. Older revisions beyond the limit are discarded.
    */
-  private remember(previous: InventoryDraft | { post: MilitaryBuilding }): void {
+  private remember(previous: UndoEntry): void {
     this.history.push(previous);
     if (this.history.length > HISTORY_LIMIT) this.history.shift();
   }

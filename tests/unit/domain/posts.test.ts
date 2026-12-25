@@ -5,7 +5,13 @@ import { matchesPost } from '../../../src/app/PostFilters';
 import { armyRows } from '../../../src/app/armyRows';
 import { EditSession } from '../../../src/domain/EditSession';
 import { PostLedger } from '../../../src/domain/PostLedger';
-import { vacancies, coinLimit, canToggleDelivery, revisePost } from '../../../src/domain/postRules';
+import {
+  vacancies,
+  armorLimit,
+  coinLimit,
+  canToggleDelivery,
+  revisePost,
+} from '../../../src/domain/postRules';
 import type { MilitaryBuilding } from '../../../src/model/MilitaryBuilding';
 import type { MilitaryChange } from '../../../src/model/MilitaryChange';
 
@@ -37,6 +43,14 @@ function guardhouse(overrides: Partial<MilitaryBuilding> = {}): MilitaryBuilding
 }
 
 describe('Military capacity', () => {
+  it.each([
+    [{}, 0],
+    [{ armorCapacity: 4 }, 0],
+    [{ armorCapacity: 4, incomingArmor: 1 }, 3],
+    [{ armorCapacity: 4, incomingArmor: 5 }, 0],
+  ] as const)('reserves armor shelves for verified orders in %j', (post, expected) => {
+    expect(armorLimit(guardhouse(post))).toBe(expected);
+  });
   it.each([
     ['protected coins', { editableCoins: false }, { coins: 1 }],
     ['fractional coins', {}, { coins: 0.1 }],

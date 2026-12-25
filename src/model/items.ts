@@ -1,6 +1,6 @@
 import { sections } from './sections';
 
-/** Inventory keys in display order. The save format has a gap before soldiers. */
+/** Base goods in display order. Physical offsets belong to the save codecs. */
 export const goods = Object.freeze(Object.values(sections).flat());
 /** Soldiers from the lowest to highest rank. */
 export const ranks = ['privates', 'corporals', 'sergeants', 'officers', 'generals'] as const;

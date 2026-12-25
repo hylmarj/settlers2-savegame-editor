@@ -2,6 +2,44 @@ import type { Dictionary } from './Dictionary';
 
 /** Polish labels. Batch messages keep variable counts separate from inflected nouns. */
 export const pl = {
+  postBatch: {
+    title: 'Zmiany zbiorcze',
+    choose: 'Wybierz opcję',
+    action: 'Działanie',
+    scope:
+      'Wybierz gracza i działanie. Uwzględnione zostaną tylko budynki pasujące do filtrów mapy.',
+    everyone: 'Wszyscy pasujący gracze, w tym przeciwnicy',
+    selected: 'Wybrano',
+    changed: 'Do zmiany',
+    restricted: 'Z blokadą',
+    unchanged: 'Bez zmian',
+    affected: 'liczba zmian',
+    switches: 'Przełączniki dostaw',
+    safe: 'Zarezerwowane miejsca i chronieni żołnierze pozostaną bez zmian. Cofnij odwraca całe działanie.',
+    apply: 'Zastosuj zmiany',
+    stock: 'Zapas zbroi',
+    orders: 'Zamówione zbroje',
+    equipped: 'Żołnierze w zbroi',
+    limit: 'Limit zapasu',
+    delivery: 'Dostawy zbroi',
+    protected: 'Gra przydziela zbroje. Żołnierzy w zbroi nie można usunąć ani zmienić ich stopnia.',
+    addCoin: 'Dodaj jedną monetę',
+    fillCoins: 'Uzupełnij monety',
+    clearCoins: 'Usuń wszystkie monety',
+    enableCoins: 'Włącz dostawy monet',
+    disableCoins: 'Wyłącz dostawy monet',
+    addSoldier: 'Dodaj jednego żołnierza',
+    fillRanks: 'Obsadź wolne miejsca',
+    generals: 'Zmień wszystkich w generałów',
+    privates: 'Zmień wszystkich w szeregowych',
+    oneDefender: 'Zostaw jednego obrońcę',
+    addArmor: 'Dodaj jedną zbroję',
+    fillArmor: 'Uzupełnij zbroje',
+    clearArmor: 'Opróżnij zapas zbroi',
+    enableArmor: 'Włącz dostawy zbroi',
+    disableArmor: 'Wyłącz dostawy zbroi',
+    help: 'W zmianach zbiorczych wybierz gracza i sprawdź podgląd. Obsadzanie miejsc zachowuje obecne stopnie. Zmiana stopnia wszystkich żołnierzy zachowuje ich liczbę. Budynki z ograniczeniami zostaną pominięte. Z dodatkiem Leather Economy zapas zbroi jest liczony oddzielnie od zbroi noszonych przez żołnierzy.',
+  },
   posts: {
     stores: 'Magazyny',
     military: 'Budynki wojskowe',
@@ -36,7 +74,7 @@ export const pl = {
     lockOrders: 'Nie udało się zweryfikować zamówień monet dla tego budynku.',
     lockDelivery: 'Nie można przełączyć dostaw monet, dopóki trwa realizacja zamówienia.',
     lockReserved: 'Nie można zmienić załogi, dopóki są zarezerwowane miejsca.',
-    lockArmor: 'Zbroje przechowywane w budynku uniemożliwiają zmianę załogi.',
+    lockArmor: 'Zamówiona zbroja zajmuje miejsce i blokuje przełącznik dostaw aż do przybycia.',
     none: 'W tym zapisie nie ma budynków wojskowych.',
     noMatch: 'Żaden budynek nie spełnia tych kryteriów.',
     outside: 'Wybrany budynek już nie spełnia kryteriów.',
@@ -95,6 +133,8 @@ export const pl = {
   history: {
     title: 'Historia wersji',
     current:
+      'Zmieniaj jednocześnie budynki wojskowe według filtrów. Zarządzaj zbrojami w RttR oraz pracownikami i osłami jucznymi w Gold.',
+    emptyMap:
       'Gdy żaden budynek wojskowy nie jest wybrany, na mapie zobaczysz powód. Podsumowanie zmian zajmuje całą szerokość. Wskazówki dotyczące mapy i filtrów nadal znajdziesz w pomocy.',
     military:
       'W Gold i RttR możesz filtrować budynki wojskowe na mapie. Jeśli stan budynku na to pozwala, zmienisz skład załogi, stopnie żołnierzy, liczbę monet i ich dostawy.',
@@ -132,10 +172,10 @@ export const pl = {
   zoomReset: 'Cała mapa',
   addArmy: 'Dodaj po {amount} dla każdego z {count} stopni. Łącznie przybędzie {delta}.',
   addWorkers:
-    'Dodaj po {amount} pracowników w każdym z {count} zawodów. Łącznie przybędzie {delta}.',
+    'Dodaj po {amount} w każdej z {count} kategorii, w tym wśród osłów jucznych. Łącznie przybędzie {delta}.',
   addGoods: 'Dodaj po {amount} do każdej z {count} pozycji. Łącznie przybędzie {delta}.',
   setArmy: 'Ustaw po {amount} dla każdego z {count} stopni.',
-  setWorkers: 'Ustaw liczbę pracowników w każdym z {count} zawodów na {amount}.',
+  setWorkers: 'Ustaw po {amount} dla każdej z {count} kategorii, w tym osłów jucznych.',
   setGoods: 'Ustaw po {amount} dla każdej z {count} pozycji.',
   unknownTotal: 'Brak pełnych danych',
   editedBuildings: 'Zmienione budynki',
@@ -146,7 +186,7 @@ export const pl = {
   help: 'Pomoc',
   close: 'Zamknij',
   tagline:
-    'Magazyny i budynki wojskowe mają osobne mapy. Zmieniaj zapasy, skład załóg i liczbę monet. W RttR możesz też zmienić liczbę pracowników w każdym zawodzie.',
+    'W obu grach możesz zmieniać towary, pracowników, żołnierzy i monety. Użyj filtrów, aby zmienić kilka załóg jednocześnie.',
   local: 'Pliki zostają na Twoim urządzeniu',
   unofficial: 'Nieoficjalny projekt fanów gry',
   open: 'Otwórz zapis',
@@ -179,6 +219,8 @@ export const pl = {
     'W Gold edytor oznacza pierwszego gracza jako Ty, a pozostałych jako przeciwników. Sprawdź gracza i współrzędne przed edycją. Kolory rozróżniają graczy niezależnie od sojuszy.',
   helpChanges:
     'Przycisk Cofnij odwraca ostatnią zmianę nawet po wybraniu innego gracza lub budynku. Przycisk Przywróć stan początkowy działa tylko w wybranym budynku.',
+  helpWorkers:
+    'W Gold możesz zmieniać liczbę wolnych pracowników z 24 zawodów oraz osłów jucznych w wybranym budynku.',
   helpGoldScope:
     'W Gold edytor zmienia zapasy wybranego budynku bez ponownego przeliczania wszystkich zbiorczych statystyk gracza.',
   helpCounts:

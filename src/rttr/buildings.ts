@@ -80,7 +80,7 @@ function assignments(g: GraphPort) {
 /** Record the exact limits of each variable-length collection. An order can
  * introduce its own object, and therefore cannot be skipped by multiplying its count.
  * @param g - Graph at the fields particular to a military building.
- * @returns Locations of the coin fields, passive soldiers and their assignments.
+ * @returns Locations of coin and armor fields, passive soldiers and their assignments.
  */
 function garrison(g: GraphPort) {
   const { r } = g;
@@ -96,11 +96,13 @@ function garrison(g: GraphPort) {
   const end = r.position;
   const distant = g.list(10).length;
   const equipment = r.take(g.modern ? 7 : 0);
-  if (g.modern) {
-    g.event();
-    g.event();
-    g.list(57);
-  }
+  // An event pointer can own its definition. Record each boundary separately.
+  const armorOrder = r.position;
+  if (g.modern) g.event();
+  const armorUpgrade = r.position;
+  if (g.modern) g.event();
+  const armorUpgradeBytes = r.position - armorUpgrade;
+  const incomingArmor = g.modern ? g.list(57).length : 0;
   return {
     header,
     promotion,
@@ -112,6 +114,10 @@ function garrison(g: GraphPort) {
     end,
     distant,
     equipment,
+    armorOrder,
+    armorUpgrade,
+    armorUpgradeBytes,
+    incomingArmor,
   };
 }
 

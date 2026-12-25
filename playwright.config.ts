@@ -6,13 +6,15 @@ export default defineConfig({
   testDir: './tests/e2e',
   fullyParallel: true,
   forbidOnly: !!process.env.CI,
-  // Keep the CI console reporter and write a separate report for the Actions summary.
-  ...(process.env.PLAYWRIGHT_JSON_OUTPUT_FILE ? { reporter: [['dot'], ['json']] } : {}),
+  reporter: [
+    [process.env.CI ? 'dot' : 'list'],
+    ['./scripts/playwright-local.mjs', { fileName: 'summary.txt' }],
+    ...(process.env.PLAYWRIGHT_JSON_OUTPUT_FILE ? [['json'] as const] : []),
+  ],
   retries: 0,
-  // Keep a single browser worker on Windows. A worker that cannot start
-  // should not trigger a cascade of replacement processes under memory pressure.
+  // Limit concurrent Windows workers without discarding tests after a failure.
   workers: process.platform === 'win32' ? 1 : 2,
-  maxFailures: process.platform === 'win32' ? 1 : 0,
+  maxFailures: 0,
   use: {
     baseURL: 'http://127.0.0.1:4173/',
     trace: 'retain-on-failure',

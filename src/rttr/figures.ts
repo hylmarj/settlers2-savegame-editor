@@ -29,11 +29,12 @@ function figureBase(g: GraphPort) {
   const owner = r.byte();
   g.object(56);
   // Route position, direction and ship flag precede the optional armor flag.
-  r.skip(g.modern ? 5 : 4);
+  r.skip(4);
+  const armorFlag = g.modern ? r.byte() : 0;
   if (state < 2) g.object();
   r.skip(1);
   if (state === 2) r.skip(16);
-  return { ...position, state, job, owner };
+  return { ...position, state, job, owner, armorFlag };
 }
 
 /** Follow a deployed soldier's references, leaving the garrison unchanged.

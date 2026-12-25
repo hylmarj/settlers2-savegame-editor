@@ -6,16 +6,22 @@ import { readFileSync } from 'node:fs';
 const goods = 40;
 const inventoryLength = goods + 38 + 5;
 const coins = 28;
+const armor = 39;
 const privateJob = goods + 21;
-const widths = { G: 6, P: 1 + inventoryLength, W: 2 + 2 * inventoryLength, M: 28, S: 6 };
+const widths = { G: 7, P: 1 + inventoryLength, W: 2 + 2 * inventoryLength, M: 31, S: 6 };
 const postFields = {
   owner: 0,
   present: 6,
   occupied: 7,
   balance: 13,
   deliveries: 15,
+  armor: 16,
   search: 19,
   promotion: 20,
+  armorSearch: 21,
+  equip: 22,
+  orderedArmor: 29,
+  armorDelivery: 30,
 };
 const editableColumns = new Set([
   postFields.present,
@@ -24,6 +30,12 @@ const editableColumns = new Set([
   postFields.deliveries,
   postFields.search,
   postFields.promotion,
+]);
+const armorColumns = new Set([
+  postFields.armor,
+  postFields.armorSearch,
+  postFields.equip,
+  postFields.armorDelivery,
 ]);
 
 /**
@@ -70,6 +82,7 @@ function outside(frame) {
     const player = remaining.get(post[postFields.owner]);
     assert.ok(player, 'Unknown owner at building ' + id);
     player[coins] -= post[postFields.balance];
+    player[armor] -= post[postFields.armor];
     residents.set(id, 0);
   }
   for (const [post, , rank] of frame.S.values()) {
@@ -129,6 +142,7 @@ function compare(before, after) {
   const b = after.G.get(0);
   assert.equal(a[0], b[0], 'Game frame');
   assert.equal(a[5], b[5], 'Maximum rank');
+  assert.equal(a[6], b[6], 'Leather Economy');
   assert.equal(b[1] - a[1], after.S.size - before.S.size, 'Live object count');
   assert.ok(b[2] >= a[2] && b[4] >= a[4], 'Retired object or event IDs');
   for (const tag of ['P', 'W', 'M']) {
@@ -146,12 +160,28 @@ function compare(before, after) {
       );
     }
   }
+  let timerDelta = 0;
   for (const [id, row] of before.M) {
     const next = after.M.get(id);
-    // Allow residents, total occupied places, stored coins, coin acceptance
-    // and both coin timers to change. Other reservations have to remain intact.
+    // Armor shipments reserve storage and protect their existing destination.
+    if (row[postFields.orderedArmor]) {
+      assert.equal(
+        row[postFields.armorDelivery],
+        next[postFields.armorDelivery],
+        'Armor orders at ' + id,
+      );
+    }
+    for (const i of [
+      postFields.search,
+      postFields.promotion,
+      postFields.armorSearch,
+      postFields.equip,
+    ]) {
+      timerDelta += Number(next[i] > 0) - Number(row[i] > 0);
+      if (row[i] && next[i]) assert.equal(row[i], next[i], 'Event deadline at ' + id);
+    }
     for (let i = 0; i < row.length; i++) {
-      if (!editableColumns.has(i)) {
+      if (!editableColumns.has(i) && !(a[6] && armorColumns.has(i))) {
         assert.equal(next[i], row[i], 'Military building ' + id + ' column ' + i);
       }
     }
@@ -162,6 +192,7 @@ function compare(before, after) {
       'Reserved places at ' + id,
     );
   }
+  assert.equal(b[3] - a[3], timerDelta, 'Active scheduler entries');
   checkResidents(before, after);
   assert.deepEqual(outside(before), outside(after), 'Player totals outside edited buildings');
 }

@@ -1,11 +1,13 @@
+import type { StockKey } from '../model/StockKey';
 import type { ItemId } from '../model/ItemId';
 
 /**
  * Byte displacements from the start of one 141-byte inventory record.
  * Keys are explicit: sorting the UI or translating a caption must never
- * redefine a save offset. Bytes 62 through 105 hold civilian occupations.
+ * redefine a save offset. The rank block interrupts the civilian words.
+ * Scouts precede shipwrights here, regardless of their display order.
  */
-export const stockOffsets: Readonly<Record<ItemId, number>> = Object.freeze({
+export const stockOffsets = Object.freeze({
   logs: 0,
   boards: 2,
   stones: 4,
@@ -37,9 +39,40 @@ export const stockOffsets: Readonly<Record<ItemId, number>> = Object.freeze({
   swords: 56,
   shields: 58,
   boats: 60,
+  helpers: 62,
+  woodcutters: 64,
+  fishers: 66,
+  foresters: 68,
+  carpenters: 70,
+  stonemasons: 72,
+  hunters: 74,
+  farmers: 76,
+  millers: 78,
+  bakers: 80,
+  butchers: 82,
+  miners: 84,
+  brewers: 86,
+  pigBreeders: 88,
+  donkeyBreeders: 90,
+  ironFounders: 92,
+  minters: 94,
+  metalworkers: 96,
+  armorers: 98,
+  builders: 100,
+  levelers: 102,
+  geologists: 104,
   privates: 106,
   corporals: 108,
   sergeants: 110,
   officers: 112,
   generals: 114,
-});
+  scouts: 116,
+  shipwrights: 118,
+  packDonkeys: 120,
+} as const satisfies Record<ItemId, number> & Partial<Record<StockKey, number>>);
+
+/** Only fields with a reviewed DOS word can be decoded, changed or verified. */
+export type GoldStockKey = keyof typeof stockOffsets;
+
+/** Shared by the DOS reader and the comparison after export. */
+export const goldStockKeys = Object.freeze(Object.keys(stockOffsets) as GoldStockKey[]);

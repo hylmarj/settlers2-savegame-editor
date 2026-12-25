@@ -2,6 +2,45 @@ import type { Dictionary } from './Dictionary';
 
 /** Spanish interface text. Quantities use the active locale, while input fields keep plain digits. */
 export const es = {
+  postBatch: {
+    title: 'Edición en lote',
+    choose: 'Elige una opción',
+    action: 'Acción',
+    scope:
+      'Elige un jugador y una acción. Solo se incluyen los edificios que coinciden con los filtros del mapa.',
+    everyone: 'Todos los jugadores filtrados, incluidos los rivales',
+    selected: 'Selección',
+    changed: 'Con cambios',
+    restricted: 'Con restricciones',
+    unchanged: 'Sin cambios',
+    affected: 'cantidad afectada',
+    switches: 'Ajustes de entrega',
+    safe: 'Se respetan las plazas reservadas y los soldados protegidos. Deshacer revierte todo el lote.',
+    apply: 'Aplicar cambios',
+    stock: 'Armaduras de reserva',
+    orders: 'Armaduras pedidas',
+    equipped: 'Soldados con armadura',
+    limit: 'Límite de reserva',
+    delivery: 'Entrega de armaduras',
+    protected:
+      'El juego equipa a los soldados. Los que llevan armadura conservan su rango y no se pueden retirar.',
+    addCoin: 'Añadir una moneda',
+    fillCoins: 'Completar la reserva de monedas',
+    clearCoins: 'Retirar todas las monedas',
+    enableCoins: 'Permitir entregas de monedas',
+    disableCoins: 'Impedir entregas de monedas',
+    addSoldier: 'Añadir un soldado',
+    fillRanks: 'Cubrir plazas libres',
+    generals: 'Convertir a todos en generales',
+    privates: 'Pasar a todos al rango más bajo',
+    oneDefender: 'Conservar un defensor',
+    addArmor: 'Añadir una armadura',
+    fillArmor: 'Completar la reserva de armaduras',
+    clearArmor: 'Vaciar la reserva de armaduras',
+    enableArmor: 'Permitir entregas de armaduras',
+    disableArmor: 'Impedir entregas de armaduras',
+    help: 'Elige un jugador en Edición en lote y revisa la vista previa. Cubrir plazas libres mantiene los rangos actuales. Cambiar todos los rangos mantiene el número de soldados. Se omiten los edificios con restricciones. Con Leather Economy, las armaduras de reserva se cuentan aparte de las que llevan los soldados.',
+  },
   posts: {
     stores: 'Almacenes',
     military: 'Edificios militares',
@@ -37,7 +76,8 @@ export const es = {
     lockOrders: 'No se han podido verificar los pedidos de monedas de este edificio.',
     lockDelivery: 'No puedes cambiar la entrega de monedas mientras haya un pedido pendiente.',
     lockReserved: 'No puedes modificar la guarnición mientras haya plazas reservadas.',
-    lockArmor: 'Las armaduras almacenadas aquí impiden modificar la guarnición.',
+    lockArmor:
+      'El pedido reserva espacio y bloquea el ajuste de entrega de armaduras hasta que llegue.',
     none: 'Esta partida no tiene edificios militares.',
     noMatch: 'Ningún edificio coincide con estos filtros.',
     outside: 'El edificio seleccionado ya no coincide con los filtros.',
@@ -99,6 +139,8 @@ export const es = {
   history: {
     title: 'Historial de versiones',
     current:
+      'Edita en lote los edificios militares filtrados. Gestiona las armaduras en RttR y los trabajadores y burros de carga en Gold.',
+    emptyMap:
       'Si no hay ningún edificio militar seleccionado, el mapa indica el motivo. El resumen de cambios ocupa todo el ancho. Las instrucciones sobre el mapa y los filtros siguen en la ayuda.',
     military:
       'Filtra los edificios militares en el mapa de Gold y RttR. Si el estado del edificio lo permite, cambia la guarnición, los rangos de los soldados, las monedas y su entrega.',
@@ -136,10 +178,11 @@ export const es = {
   zoomReset: 'Ver todo el mapa',
   addArmy: 'Suma {amount} a cada uno de los {count} rangos. El total aumenta en {delta}.',
   addWorkers:
-    'Añade {amount} trabajadores a cada uno de los {count} oficios. El total aumenta en {delta}.',
+    'Añade {amount} a cada una de las {count} categorías, incluidos los burros de carga. El total aumenta en {delta}.',
   addGoods: 'Suma {amount} a cada uno de los {count} recursos. El total aumenta en {delta}.',
   setArmy: 'Fija en {amount} la cantidad de soldados de cada uno de los {count} rangos.',
-  setWorkers: 'Fija en {amount} el número de trabajadores de cada uno de los {count} oficios.',
+  setWorkers:
+    'Fija en {amount} la cantidad de cada una de las {count} categorías, incluidos los burros de carga.',
   setGoods: 'Fija en {amount} la cantidad de cada uno de los {count} recursos.',
   unknownTotal: 'Incompleto',
   editedBuildings: 'Edificios modificados',
@@ -150,7 +193,7 @@ export const es = {
   help: 'Ayuda',
   close: 'Cerrar',
   tagline:
-    'Los almacenes y los edificios militares tienen mapas separados. Edita recursos, guarniciones y monedas. En RttR también puedes ajustar el número de trabajadores de cada oficio.',
+    'Edita mercancías, trabajadores, soldados y monedas en ambos juegos. Usa filtros para cambiar varias guarniciones a la vez.',
   local: 'Tus archivos se quedan en tu dispositivo',
   unofficial: 'Proyecto no oficial de aficionados',
   open: 'Abrir partida',
@@ -184,6 +227,8 @@ export const es = {
     'En Gold, el editor te identifica como el jugador 1 y marca a los demás como rivales. Comprueba el jugador y las coordenadas antes de editar. Los colores distinguen a los jugadores independientemente de las alianzas.',
   helpChanges:
     'Deshacer revierte el último cambio, aunque hayas cambiado de jugador o de edificio. Restaurar cantidades iniciales solo afecta al inventario seleccionado.',
+  helpWorkers:
+    'En Gold puedes cambiar las cantidades disponibles de 24 oficios y de burros de carga en el edificio elegido.',
   helpGoldScope:
     'En Gold, la edición de existencias modifica el edificio seleccionado sin recalcular todas las estadísticas globales del jugador.',
   helpCounts:

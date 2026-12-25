@@ -14,7 +14,7 @@ import { altered, expectBytes, expectSaveError, slot } from './saveAssertions';
 const allItems = inventoryContract.map(([item, offset]) => ({
   item,
   offset,
-  value: offset < 106 ? 30000 : 9999,
+  value: offset >= 106 && offset <= 114 ? 9999 : 30000,
 }));
 
 describe('SaveGame.export', () => {
@@ -151,6 +151,10 @@ describe('SaveGame.export', () => {
   it.each([
     { id: 0, item: 'logs', value: -1 },
     { id: 1, item: 'stones', value: 30001 },
+    { id: 0, item: 'helpers', value: 30001 },
+    { id: 4, item: 'packDonkeys', value: -1 },
+    { id: 1, item: 'charcoalBurners', value: 1 },
+    { id: 3, item: 'wine', value: 1 },
     { id: 0, item: 'boards', value: 0.5 },
     { id: 4, item: 'coins', value: NaN },
     { id: 1, item: 'privates', value: 10000 },
