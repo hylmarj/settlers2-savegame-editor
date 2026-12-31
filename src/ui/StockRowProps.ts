@@ -12,4 +12,6 @@ export interface StockRowProps extends EditorProps {
   readonly value: number | null;
   /** Exact input, including a temporarily empty field or leading zeros. */
   readonly text: string;
+  /** Return to search when restoring the imported quantity removes this row. */
+  readonly onRestoreHidden: (() => void) | undefined;
 }

@@ -71,6 +71,33 @@ describe('Comparing one item across stores', () => {
     choose('finder-item', 'boards');
     expect(field(3).value).toBe('17');
   });
+  it.each([
+    { id: 4, hide: true, original: '0', target: 'search' },
+    { id: 4, hide: false, original: '0', target: 'quantity' },
+    { id: 3, hide: true, original: '17', target: 'quantity' },
+  ])(
+    'returns focus to $target after restoring $original with hide zeros set to $hide',
+    async ({ id, hide, original, target }) => {
+      await openFixture();
+      click('mode-find');
+      const search = control('finder-search');
+      fireEvent.input(search, { target: { value: 'boards' } });
+      fireEvent.input(field(id), { target: { value: '11' } });
+      if (hide) click('finder-hide');
+      act(() => field(id).focus());
+      fireEvent.keyDown(field(id), { key: 'Escape' });
+      expect(control('finder-total').textContent).toBe('39');
+      if (target === 'search') {
+        expect(screen.queryByTestId('finder-row-' + id)).toBeNull();
+        expect(document.activeElement).toBe(search);
+        click('finder-hide');
+      } else {
+        expect(document.activeElement).toBe(field(id));
+        expect([field(id).selectionStart, field(id).selectionEnd]).toEqual([0, original.length]);
+      }
+      expect(field(id).value).toBe(original);
+    },
+  );
   it('hides unchanged zeros and keeps any edited zero reachable', async () => {
     await openFixture();
     click('mode-find');

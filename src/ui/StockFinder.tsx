@@ -1,4 +1,4 @@
-import { useContext, useMemo, useRef, useState } from 'preact/hooks';
+import { useCallback, useContext, useMemo, useRef, useState } from 'preact/hooks';
 import { findStockItems } from '../app/stockSearch';
 import type { Language } from '../i18n/Language';
 import { Locale } from '../i18n/locale';
@@ -24,7 +24,7 @@ const frequent: readonly StockKey[] = [
 
 /**
  * Keep edited zeros visible so a pending change can always be corrected.
- * @param props - Session, filtered buildings, stock key and unchanged zero filter.
+ * @param props - Session, buildings, item, zero filter and focus destination for disappearing rows.
  * @returns The filtered rows, a total for those rows and an atomic restore action.
  */
 function Results({
@@ -32,9 +32,21 @@ function Results({
   buildings,
   item,
   hide,
-}: EditorProps & { buildings: readonly Building[]; item: StockKey; hide: boolean }) {
+  focusSearch,
+}: EditorProps & {
+  buildings: readonly Building[];
+  item: StockKey;
+  hide: boolean;
+  focusSearch: () => void;
+}) {
   const t = useContext(Locale);
   const labels = inventoryLabels(t, doc.edition);
+  /**
+   * Share the zero filter with the Escape handler so focus follows row visibility.
+   * @param building - Store whose imported count determines whether a zero is an edit.
+   * @returns True if resetting this item to zero would hide the row.
+   */
+  const hidesZero = (building: Building) => hide && building.stock[item] === 0;
   const rows = buildings
     .filter((building) => building.stock[item] !== undefined)
     .map((building) => ({
@@ -42,7 +54,7 @@ function Results({
       value: doc.session.value(building.id, item),
       text: doc.session.text(building.id, item),
     }))
-    .filter((row) => !hide || row.value !== 0 || row.building.stock[item] !== 0);
+    .filter((row) => row.value !== 0 || !hidesZero(row.building));
   const valid = rows.every((row) => row.value !== null);
   const total = valid
     ? count(
@@ -62,7 +74,13 @@ function Results({
       </div>
       <div class="find-rows">
         {rows.map((row) => (
-          <StockRow key={item + '-' + row.building.id} {...row} doc={doc} item={item} />
+          <StockRow
+            key={item + '-' + row.building.id}
+            {...row}
+            doc={doc}
+            item={item}
+            onRestoreHidden={hidesZero(row.building) ? focusSearch : undefined}
+          />
         ))}
         {!rows.length && <p class="find-empty">{t.posts.noMatch}</p>}
       </div>
@@ -104,6 +122,12 @@ export function StockFinder({ doc }: EditorProps) {
   const [scope, setScope] = useState('all');
   const [hide, setHide] = useState(false);
   const panel = useRef<HTMLElement>(null);
+  const search = useRef<HTMLInputElement>(null);
+  const focusSearch = useCallback(() => {
+    // Preserve the query until the user types a replacement.
+    search.current!.focus();
+    search.current!.select();
+  }, []);
   const stores = doc.index.forOwner(doc.selected.owner);
   const keys = useMemo(
     () =>
@@ -164,6 +188,7 @@ export function StockFinder({ doc }: EditorProps) {
         <label>
           {t.finder.search}
           <input
+            ref={search}
             data-testid="finder-search"
             type="search"
             autoComplete="off"
@@ -227,7 +252,13 @@ export function StockFinder({ doc }: EditorProps) {
             </label>
             <a href="#review">{t.changes}</a>
           </div>
-          <Results doc={doc} item={item} buildings={buildings} hide={hide} />
+          <Results
+            doc={doc}
+            item={item}
+            buildings={buildings}
+            hide={hide}
+            focusSearch={focusSearch}
+          />
         </>
       ) : (
         <p role="status" class="find-empty">

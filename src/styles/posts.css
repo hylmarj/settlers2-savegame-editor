@@ -433,8 +433,10 @@
     flex-wrap: wrap;
     align-items: end;
   }
+  /* Reserve readable menu widths before the filter group takes its
+     intrinsic width. Scale that allowance with the user's text size. */
   .post-filters label {
-    flex: 1 1 220px;
+    flex: 1 1 12rem;
   }
   .post-chips {
     flex: 1 1 max-content;

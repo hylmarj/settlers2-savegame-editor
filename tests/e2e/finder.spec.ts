@@ -3,22 +3,33 @@ import { expect } from '@playwright/test';
 import { languages } from '../../src/i18n/Language';
 import { createSave, fixtureLayout } from '../fixtures/createSave';
 import { rttrFixture } from '../fixtures/rttr';
+import type { EditorPage } from './support/EditorPage';
 import { expectOptionsToFit, expectPageToFit } from './support/layout';
 import { it } from './support/scenarios';
 
+/**
+ * Open the stock finder with the original inventory and no filters.
+ * @param editor - Isolated offline page for this scenario.
+ * @param edition - Fixture format to load through the regular file picker.
+ * @returns A promise that resolves after switching to the finder.
+ */
+async function openFinder(editor: EditorPage, edition: 'Gold' | 'RttR'): Promise<void> {
+  if (edition === 'Gold') await editor.load();
+  else await editor.load('Island.sav', rttrFixture({ packed: true, version: 15 }).bytes);
+  await editor.control('mode-find').click();
+}
+
 it.describe('Offline stock finder @finder', () => {
   it.use({ localFile: true });
-  for (const [edition, id, original] of [
-    ['Gold', 0, '22'],
-    ['RttR', 3, '20'],
+  for (const [edition, id, original, emptyId] of [
+    ['Gold', 0, '22', 4],
+    ['RttR', 3, '20', 3],
   ] as const) {
     it(`replaces the restored ${edition} quantity when typing after Escape`, async ({
       editor,
       page,
     }) => {
-      if (edition === 'Gold') await editor.load();
-      else await editor.load('Island.sav', rttrFixture({ packed: true, version: 15 }).bytes);
-      await editor.control('mode-find').click();
+      await openFinder(editor, edition);
       if (edition === 'RttR') await editor.control('finder-scope').selectOption('harbor');
       const field = editor.control(`finder-quantity-${id}`);
       await editor.control('finder-search').press('Enter');
@@ -39,6 +50,32 @@ it.describe('Offline stock finder @finder', () => {
       await editor.load(copy.suggestedFilename(), bytes);
       await editor.selectMarker(id);
       await expect(editor.quantity('boards')).toHaveValue('12');
+    });
+
+    it(`returns focus to search when Escape hides the last edited ${edition} zero`, async ({
+      editor,
+      page,
+    }) => {
+      await openFinder(editor, edition);
+      const search = editor.control('finder-search');
+      await search.fill('coins');
+      const field = editor.control(`finder-quantity-${emptyId}`);
+      await expect(field).toHaveValue('0');
+      await field.fill('11');
+      const hide = editor.control('finder-hide');
+      await hide.check();
+      await field.press('Escape');
+      await expect(field).toHaveCount(0);
+      await expect(hide).toBeChecked();
+      await expect(search).toBeFocused();
+      await expect(search).toHaveValue('coins');
+      // Type without targeting a locator. A detached row would send these keys to the body.
+      await page.keyboard.type('boards');
+      await expect(search).toHaveValue('boards');
+      await expect(editor.control('finder-item')).toHaveValue('boards');
+      await search.fill('coins');
+      await hide.uncheck();
+      await expect(field).toHaveValue('0');
     });
   }
 

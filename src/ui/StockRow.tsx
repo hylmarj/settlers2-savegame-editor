@@ -100,11 +100,14 @@ function Row(props: StockRowProps) {
           onInput={(event) => doc.editRow(id, item, event.currentTarget.value)}
           onKeyDown={(event) => {
             if (event.key === 'Escape') {
-              // Select the restored text. A later DOM value change would move the caret to the end.
+              event.preventDefault();
+              // Update the DOM before selection. A later value change would move the caret to the end.
               const field = event.currentTarget;
               field.value = String(original);
               doc.editRow(id, item, field.value);
-              field.select();
+              // Transfer focus before Preact removes the row and the browser falls back to body.
+              if (props.onRestoreHidden) props.onRestoreHidden();
+              else field.select();
             }
           }}
           onBlur={() => doc.commit()}
