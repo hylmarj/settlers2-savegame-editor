@@ -59,24 +59,24 @@ function directory(...military: MilitaryBuilding[]) {
 
 describe('Military batch commands', () => {
   it.each([
-    ['addCoin', {}, { coins: 2 }, 1],
-    ['fillCoins', {}, { coins: 4 }, 3],
-    ['clearCoins', {}, { coins: 0 }, 1],
-    ['enableCoins', { acceptsCoins: false }, { acceptsCoins: true }, 1],
-    ['disableCoins', {}, { acceptsCoins: false }, 1],
-    ['addArmor', {}, { armor: 2 }, 1],
-    ['fillArmor', {}, { armor: 5 }, 4],
-    ['clearArmor', {}, { armor: 0 }, 1],
-    ['enableArmor', { acceptsArmor: false }, { acceptsArmor: true }, 1],
-    ['disableArmor', {}, { acceptsArmor: false }, 1],
-    ['addSoldier', {}, { ranks: [2, 0, 1, 0, 1] }, 1],
-    ['fillRanks', {}, { ranks: [2, 0, 1, 0, 4] }, 4],
-    ['generals', {}, { ranks: [0, 0, 0, 0, 3] }, 3],
-    ['privates', {}, { ranks: [3, 0, 0, 0, 0] }, 1],
-    ['oneDefender', {}, { ranks: [0, 0, 1, 0, 0] }, 2],
+    ['addCoin', {}, { coins: 2 }, 1, 1, 2],
+    ['fillCoins', {}, { coins: 4 }, 3, 1, 4],
+    ['clearCoins', {}, { coins: 0 }, 1, 1, 0],
+    ['enableCoins', { acceptsCoins: false }, { acceptsCoins: true }, 1, false, true],
+    ['disableCoins', {}, { acceptsCoins: false }, 1, true, false],
+    ['addArmor', {}, { armor: 2 }, 1, 1, 2],
+    ['fillArmor', {}, { armor: 5 }, 4, 1, 5],
+    ['clearArmor', {}, { armor: 0 }, 1, 1, 0],
+    ['enableArmor', { acceptsArmor: false }, { acceptsArmor: true }, 1, false, true],
+    ['disableArmor', {}, { acceptsArmor: false }, 1, true, false],
+    ['addSoldier', {}, { ranks: [2, 0, 1, 0, 1] }, 1, 3, 4],
+    ['fillRanks', {}, { ranks: [2, 0, 1, 0, 4] }, 4, 3, 7],
+    ['generals', {}, { ranks: [0, 0, 0, 0, 3] }, 3, 0, 3],
+    ['privates', {}, { ranks: [3, 0, 0, 0, 0] }, 1, 2, 3],
+    ['oneDefender', {}, { ranks: [0, 0, 1, 0, 0] }, 2, 3, 1],
   ] as const)(
     'previews and applies %s without changing unrelated fields',
-    (action, state, target, units) => {
+    (action, state, target, units, before, after) => {
       const source = fortress(state);
       const doc = directory(source);
       const rank = action === 'addSoldier' || action === 'fillRanks' ? 4 : undefined;
@@ -85,6 +85,7 @@ describe('Military batch commands', () => {
         owner: 0,
         operation: action,
         rank,
+        rows: [{ id: 0, marker: 1, status: 'changed', before, after }],
         selected: 1,
         changed: 1,
         unchanged: 0,
@@ -93,6 +94,8 @@ describe('Military batch commands', () => {
         units,
       });
       expect(Object.isFrozen(plan)).toBe(true);
+      expect(Object.isFrozen(plan.rows)).toBe(true);
+      expect(Object.isFrozen(plan.rows[0])).toBe(true);
       expect(doc.session.canUndo).toBe(false);
       expect(doc.applyPosts(plan)).toBe(true);
       expect(doc.session.military.changes).toEqual([{ id: 0, ...target }]);
@@ -200,7 +203,9 @@ describe('Military scope and preview lifetime', () => {
     expect(doc.previewPosts(undefined as never, 'fillCoins').selected).toBe(0);
     expect(doc.previewPosts(0, 'fillCoins').selected).toBe(1);
     expect(doc.previewPosts('all', 'fillCoins').selected).toBe(2);
-    doc.applyPosts(doc.previewPosts(1, 'fillCoins'));
+    const secondPlayer = doc.previewPosts(1, 'fillCoins');
+    expect(secondPlayer.rows).toMatchObject([{ id: 1, marker: 2 }]);
+    doc.applyPosts(secondPlayer);
     expect(doc.session.military.changes).toEqual([{ id: 1, coins: 4 }]);
     doc.filterPosts({ owner: 0 });
     expect(doc.previewPosts(1, 'fillCoins').selected).toBe(0);
@@ -216,6 +221,11 @@ describe('Military scope and preview lifetime', () => {
     const plan = doc.previewPosts(0, 'fillCoins');
     expect(plan).toMatchObject({
       selected: 3,
+      rows: [
+        { id: 0, marker: 1, status: 'restricted' },
+        { id: 1, marker: 2, status: 'unchanged', before: 4, after: 4 },
+        { id: 2, marker: 3, status: 'changed', before: 1, after: 4 },
+      ],
       changed: 1,
       unchanged: 1,
       restricted: 1,

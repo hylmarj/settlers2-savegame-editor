@@ -2,6 +2,22 @@ import type { Dictionary } from './Dictionary';
 
 /** German interface and help for both editions. Keep filenames unchanged throughout. */
 export const de = {
+  finder: {
+    title: 'Bestände suchen',
+    intro: 'Vergleiche einen Bestand in allen Lagern eines Spielers.',
+    search: 'Suche',
+    placeholder: 'Ware, Beruf, Rang',
+    item: 'Eintrag',
+    all: 'Alle Gebäude',
+    hide: 'Unveränderte Nullwerte ausblenden',
+    empty: 'Keine Treffer. Kürze den Suchbegriff.',
+    restore: 'Sichtbare Mengen zurücksetzen',
+    visible: 'Angezeigte Summe',
+    help: 'Wähle unter Bestände suchen einen Spieler und suche einen Eintrag oder wähle ihn aus der Liste. Jede Zeile gehört zu einem Gebäude. Die Plustasten erhöhen die aktuelle Menge. Das Zurücksetzen betrifft nur den gewählten Eintrag in den sichtbaren Zeilen und lässt sich in einem Schritt rückgängig machen.',
+    confirm:
+      'Wähle einen Dienstgrad und bestätige die Änderung. Die Pfeiltasten allein ändern die Besatzung nicht. Prüfe vor einer Sammeländerung die Gebäude und Einschränkungen in der Vorschau. Die ganze Änderung lässt sich auf einmal rückgängig machen.',
+    alt: 'Bretter im Hauptquartier und in den Lagern des ausgewählten Spielers.',
+  },
   postBatch: {
     title: 'Sammelbearbeitung',
     choose: 'Bitte auswählen',
@@ -138,6 +154,8 @@ export const de = {
   history: {
     title: 'Versionsverlauf',
     current:
+      'Bestände lagerübergreifend suchen und bearbeiten. Änderungen an Soldaten erfordern eine Bestätigung. Sammeländerungen lassen sich für jedes Gebäude prüfen und in einem Schritt rückgängig machen.',
+    batches:
       'Bearbeite gefilterte Militärgebäude gemeinsam. Verwalte Rüstungen in RttR sowie Arbeitskräfte und Packesel in Gold.',
     emptyMap:
       'Wenn kein Militärgebäude ausgewählt ist, zeigt die Karte den Grund an. Die Änderungsübersicht nutzt die gesamte Breite. Hinweise zur Karte und zu den Filtern findest du weiterhin in der Hilfe.',

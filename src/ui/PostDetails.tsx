@@ -1,3 +1,4 @@
+import { RosterEditor } from './RosterEditor';
 import { ArmorPanel } from './ArmorPanel';
 import { useContext } from 'preact/hooks';
 import { numbers } from '../i18n/numbers';
@@ -89,56 +90,6 @@ function CoinPanel({ doc, post }: PostProps) {
   );
 }
 
-/** Edit a soldier in a single transaction. A full garrison can change rank
- * without ever exceeding capacity or passing through an empty state.
- * @param props - Selected post and an existing rank index, or an empty place.
- * @returns A rank selector with only legal changes and an optional removal.
- */
-function Soldier({ doc, post, rank, slot }: PostProps & { rank: number; slot: number }) {
-  const t = useContext(Locale);
-  const p = t.posts;
-  const labels = inventoryLabels(t, doc.edition);
-  const counts = post.ranks!;
-  const empty = rank < 0;
-  return (
-    <label class="post-soldier">
-      {empty ? <span aria-hidden="true">+</span> : <img src={icon(ranks[rank]!)} alt="" />}
-      <span>{empty ? p.add : p.soldier + ' ' + (slot + 1)}</span>
-      <select
-        aria-label={empty ? p.add : p.rank + ' · ' + p.soldier + ' ' + (slot + 1)}
-        data-testid={empty ? 'post-add' : 'post-rank-' + slot}
-        value={rank}
-        onChange={(e) => {
-          const next = [...counts];
-          const to = Number(e.currentTarget.value);
-          if (!empty) next[rank] = next[rank]! - 1;
-          if (to >= 0) next[to] = next[to]! + 1;
-          doc.editPost({ ranks: next });
-          if (empty) e.currentTarget.value = '-1';
-        }}
-      >
-        {empty && (
-          <option value="-1" disabled>
-            {p.rank}
-          </option>
-        )}
-        {ranks.map((key, i) => (
-          <option
-            key={key}
-            value={i}
-            disabled={i !== rank && counts[i]! >= (post.rankLimits?.[i] ?? post.capacity)}
-          >
-            {labels[key]}
-          </option>
-        ))}
-        {!empty && post.editableCount && post.present! > 1 && (
-          <option value="-1">{p.remove}</option>
-        )}
-      </select>
-    </label>
-  );
-}
-
 /** Show rank totals even for protected troops, but create selectors only
  * where the decoder can update the underlying garrison safely.
  * @param props - The selected military building.
@@ -148,12 +99,6 @@ function Roster({ doc, post }: PostProps) {
   const t = useContext(Locale);
   const labels = inventoryLabels(t, doc.edition);
   if (!post.ranks) return <p>{t.posts.unknown}</p>;
-  const roster = post.ranks.flatMap((count, rank) =>
-    Array.from({ length: count }, (_, index) => ({
-      rank,
-      equipped: index >= count - (post.armoredRanks?.[rank] ?? 0),
-    })),
-  );
   return (
     <>
       <div class="post-ranks" data-testid="post-ranks">
@@ -165,36 +110,7 @@ function Roster({ doc, post }: PostProps) {
           </div>
         ))}
       </div>
-      {post.editableRanks && (
-        <div class="soldier-list">
-          {roster.map(({ rank, equipped }, slot) =>
-            equipped ? (
-              <div
-                class="post-soldier equipped-soldier"
-                data-testid={'equipped-' + slot}
-                key={slot}
-              >
-                <img src={icon('armor')} alt="" />
-                <span>
-                  {t.posts.soldier} {slot + 1}
-                </span>
-                <b>
-                  {labels[ranks[rank]!]} · {t.posts.armor}
-                </b>
-              </div>
-            ) : (
-              <Soldier key={slot} doc={doc} post={post} rank={rank} slot={slot} />
-            ),
-          )}
-          {post.editableCount &&
-            vacancies(post)! > 0 &&
-            (post.ranks.some((n, i) => n < (post.rankLimits?.[i] ?? post.capacity)) ? (
-              <Soldier doc={doc} post={post} rank={-1} slot={roster.length} />
-            ) : (
-              <p class="post-advice">{t.posts.rankLimit}</p>
-            ))}
-        </div>
-      )}
+      {post.editableRanks && <RosterEditor doc={doc} post={post} />}
     </>
   );
 }

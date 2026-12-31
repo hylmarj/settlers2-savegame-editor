@@ -21,7 +21,7 @@ const HISTORY_LIMIT = 100;
  * Coordinates drafts and a chronological undo history for one save.
  *
  * The UI can switch languages, players and buildings without rebuilding the
- * session. One action may update several garrisons. The session has
+ * session. A command can affect several garrisons or inventories. The session has
  * no dependency on the binary layout, browser or translation catalogs.
  *
  * @example
@@ -120,10 +120,11 @@ export class EditSession {
    */
   edit(id: number, item: StockKey, text: string): void {
     const current = this.draft(id);
+    const next = current.withValues(new Map([[item, text]]));
     if (this.typing?.item !== item || this.typing.before.id !== id) this.commit();
     const before = this.typing?.before ?? current;
     this.typing = before.text(item) === text ? undefined : { before, item };
-    this.replace(current.withValues(new Map([[item, text]])));
+    this.replace(next);
   }
 
   /**
@@ -197,6 +198,30 @@ export class EditSession {
   }
 
   /**
+   * Restore one stock column and preserve every other draft, including invalid
+   * text. Stage all rows first so an unsupported item cannot cause a partial reset.
+   * @param ids - Visible inventory addresses. Repeated addresses count once.
+   * @param item - The single column to restore from the immutable originals.
+   * @returns Nothing. Only a nonempty change consumes a history step.
+   * @throws RangeError for an unknown building or unsupported stock key.
+   */
+  resetItem(ids: readonly number[], item: StockKey): void {
+    const before: InventoryDraft[] = [];
+    const after: InventoryDraft[] = [];
+    for (const id of new Set(ids)) {
+      const current = this.draft(id);
+      const next = current.withValues(new Map([[item, String(current.stock[item])]]));
+      if (next === current) continue;
+      before.push(current);
+      after.push(next);
+    }
+    if (!before.length) return;
+    this.commit();
+    this.remember({ stores: before });
+    for (const draft of after) this.replace(draft);
+  }
+
+  /**
    * Restore one building to the imported quantities as a single operation.
    *
    * @param id - Storage record number to reset.
@@ -263,7 +288,7 @@ export class EditSession {
    * Undo the active gesture first, otherwise the most recent committed action.
    *
    * @returns The storage id or first restored post address for navigation.
-   * A batch restores all posts together. Returns undefined for an empty history.
+   * A batch restores all affected rows together. Returns undefined for an empty history.
    * @example
    * const session = new EditSession(game.world.buildings);
    * const id = game.world.buildings[0]!.id;
@@ -280,6 +305,10 @@ export class EditSession {
       for (const post of previous.posts) this.ledger.replace(post);
       this.cachedFingerprint = undefined;
       return { post: previous.posts[0]!.id };
+    }
+    if ('stores' in previous) {
+      for (const store of previous.stores) this.replace(store);
+      return previous.stores[0]!.id;
     }
     this.replace(previous);
     return previous.id;

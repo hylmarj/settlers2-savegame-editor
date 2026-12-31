@@ -1,0 +1,45 @@
+/* Each picker keeps its original badge until the explicit action succeeds. */
+.soldier-list {
+  align-items: start;
+}
+.rank-field {
+  min-width: 0;
+  border-radius: 9px;
+}
+.rank-field[data-pending='true'] {
+  background: #e8f2e7;
+  box-shadow: 0 0 0 4px #e8f2e7;
+}
+.rank-actions,
+.rank-receipt {
+  display: flex;
+  gap: 7px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+.rank-actions {
+  margin-top: 6px;
+}
+.rank-actions button,
+.rank-receipt button {
+  min-width: 0;
+  padding: 8px 11px;
+  font-size: 0.88rem;
+}
+.rank-actions button {
+  flex: auto;
+}
+.rank-receipt:not(:empty) {
+  justify-content: space-between;
+  margin-top: 14px;
+  border-radius: 10px;
+  padding: 10px 12px;
+  color: #174736;
+  background: #e8f2e7;
+}
+.rank-receipt button {
+  max-width: 100%;
+}
+.rank-receipt button span {
+  min-width: 0;
+}

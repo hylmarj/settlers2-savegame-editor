@@ -122,6 +122,7 @@ it.describe('Translation and layout', () => {
       await summary.click();
       await expect(history.locator('dt')).toHaveText([
         metadata.version,
+        '2.2.0',
         '2.1.1',
         '2.1.0',
         '2.0.3',
@@ -141,6 +142,7 @@ it.describe('Translation and layout', () => {
       const notes = dictionaries[locale].history;
       await expect(history.locator('dd')).toHaveText([
         notes.current,
+        notes.batches,
         notes.emptyMap,
         notes.military,
         notes.storageHelp,

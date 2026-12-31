@@ -426,14 +426,29 @@
   flex-wrap: wrap;
 }
 @media (min-width: 1100px) {
+  /* Align with the controls below their labels. When a translation needs
+     more room, move the whole group to a row below both menus. */
   .post-filters {
-    grid-template-columns: minmax(220px, 1fr) minmax(220px, 0.88fr) minmax(0, 2.4fr);
+    display: flex;
+    flex-wrap: wrap;
     align-items: end;
   }
+  /* Reserve readable menu widths before the filter group takes its
+     intrinsic width. Scale that allowance with the user's text size. */
+  .post-filters label {
+    flex: 1 1 12rem;
+  }
   .post-chips {
-    grid-column: auto;
-    align-self: center;
+    flex: 1 1 max-content;
     gap: 6px;
+  }
+  .post-filters select,
+  .post-chips button {
+    min-height: max(44px, 2.75rem);
+  }
+  /* WebKit adds intrinsic space to native selects. Leave room for it. */
+  .post-filters select {
+    padding-block: 5px;
   }
   .post-chips button {
     padding-inline: 11px;

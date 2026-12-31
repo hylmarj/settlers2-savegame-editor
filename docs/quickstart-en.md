@@ -37,6 +37,8 @@ In both games, if a player already has several headquarters, each has its own nu
 
 Start in Storage. Switch to Military buildings and filter the map by player, type or status. Free places exclude reservations. Both maps share one undo history and one download.
 
+Choose a rank, then confirm the change. Arrow keys alone never edit the garrison. Check the buildings and restrictions in the bulk preview before applying. You can undo the whole batch in one step.
+
 In Gold, keep at least one soldier in each occupied post. Turning deliveries off cancels pending requests. Coins already in transit still arrive.
 
 Some controls are locked to protect active orders, soldiers or game events. After loading, the game may send troops back to storage according to your military settings.
@@ -77,6 +79,12 @@ In the Gold headquarters book, page two shows available soldiers and page three 
 **Changes** lists the extra defenders separately and counts them in the player's net increase. The building warning uses the five available counts. Once you resume play, the game can send soldiers to other buildings.
 
 ![The map, selected headquarters, inventory fields and changes in the editor](images/editor.png)
+
+## Find stock
+
+Choose a player in Find stock, then search for an item or select it from the list. Each row edits a single building. The plus buttons add to its current quantity. Restore visible quantities resets just that item in the rows shown. Undo reverses the entire reset.
+
+![Boards in the selected player's headquarters and warehouses.](images/finder.png)
 
 ## Working with several buildings
 

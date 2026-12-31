@@ -2,6 +2,22 @@ import type { Dictionary } from './Dictionary';
 
 /** French controls, validation and help. DOS filenames stay literal on French systems. */
 export const fr = {
+  finder: {
+    title: 'Chercher des stocks',
+    intro: 'Comparez une ressource dans tous les entrepôts du joueur.',
+    search: 'Rechercher',
+    placeholder: 'Bien, métier, grade',
+    item: 'Ressource',
+    all: 'Tous les bâtiments',
+    hide: 'Masquer les zéros inchangés',
+    empty: 'Aucun résultat. Essayez un nom plus court.',
+    restore: 'Rétablir les quantités visibles',
+    visible: 'Total affiché',
+    help: "Dans Chercher des stocks, choisissez un joueur et recherchez une ressource ou sélectionnez-la dans la liste. Chaque ligne correspond à un bâtiment. Les boutons plus augmentent la quantité actuelle. Le rétablissement concerne uniquement la ressource choisie dans les lignes visibles. Vous pouvez l'annuler en une seule fois.",
+    confirm:
+      'Choisissez un grade et confirmez la modification. Les flèches seules ne modifient pas la garnison. Vérifiez les bâtiments et les restrictions avant de valider une modification groupée. Vous pouvez annuler le tout en une seule fois.',
+    alt: 'Planches du quartier général et des entrepôts du joueur sélectionné.',
+  },
   postBatch: {
     title: 'Modifications groupées',
     choose: 'Choisir une option',
@@ -139,6 +155,8 @@ export const fr = {
   history: {
     title: 'Historique des versions',
     current:
+      'Recherchez et modifiez les stocks dans plusieurs entrepôts. Les changements de soldats demandent confirmation. Vous pouvez vérifier chaque bâtiment avant une modification groupée et tout annuler en une fois.',
+    batches:
       'Modifiez ensemble les bâtiments militaires filtrés. Gérez les armures dans RttR ainsi que les travailleurs et les mules dans Gold.',
     emptyMap:
       "Si aucun bâtiment militaire n'est sélectionné, la carte indique pourquoi. Le récapitulatif des modifications occupe toute la largeur. Les instructions sur la carte et les filtres restent disponibles dans l'aide.",

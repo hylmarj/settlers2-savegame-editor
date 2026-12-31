@@ -1,6 +1,19 @@
 /** Language-independent test hooks. A spelling change fails TypeScript before a browser launches. */
 export type Control =
   | 'mode-storage'
+  | 'mode-find'
+  | 'finder'
+  | 'finder-player'
+  | 'finder-scope'
+  | 'finder-search'
+  | 'finder-item'
+  | 'finder-hide'
+  | 'finder-restore'
+  | 'finder-total'
+  | `finder-quantity-${number}`
+  | `finder-row-${number}`
+  | `finder-add-${number}-${number}`
+  | `finder-chip-${string}`
   | 'mode-military'
   | 'post-owner'
   | 'post-type'
@@ -29,6 +42,9 @@ export type Control =
   | 'batch-changed'
   | 'batch-units'
   | 'batch-apply'
+  | 'batch-receipt'
+  | 'batch-undo'
+  | `batch-row-${number}`
   | 'armor-panel'
   | 'armor-total'
   | 'ordered-armor'
@@ -39,6 +55,10 @@ export type Control =
   | 'armor-pending'
   | 'post-ranks'
   | 'post-add'
+  | 'post-add-confirm'
+  | 'post-rank-confirm'
+  | 'post-rank-cancel'
+  | 'post-rank-undo'
   | 'clear-posts'
   | `filter-${'vacant' | 'empty' | 'blocked' | 'edited'}`
   | `post-${number}`

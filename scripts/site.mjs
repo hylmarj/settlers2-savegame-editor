@@ -30,6 +30,7 @@ const images = [
   ...codes.flatMap((code) => [
     illustration(code, 'welcome'),
     illustration(code, 'editor'),
+    illustration(code, 'finder'),
     illustration(code, 'rttr'),
     illustration(code, 'military'),
   ]),
@@ -152,12 +153,16 @@ function article(t, root, guide, links) {
     <dl><dt>${escape(t.goods)}</dt><dd>${escape(goods)}</dd>
     <dt>${escape(t.soldiers)}</dt><dd>${escape(army)}</dd></dl>
     <p>${escape(t.helpChanges)}</p>
+    <h3>${escape(t.finder.title)}</h3>
+    <p>${escape(t.finder.help)}</p>
+    <img src="${root}images/${illustration(t.locale, 'finder')}" alt="${escape(t.finder.alt)}">
     <h3>Return to the Roots</h3>
     <p>${escape(t.helpRttr)}</p><p>${escape(details.harbor)}</p>
     <p>${escape(details.example)}</p>
     <img src="${root}images/${illustration(t.locale, 'rttr')}" alt="${escape(details.screenshot)}">
     <p>${escape(details.minimum)}</p><p>${escape(details.owners)}</p><p>${escape(t.helpNoStorage)}</p>
     <h3>${escape(t.posts.military)}</h3>
+    <p>${escape(t.finder.confirm)}</p>
     <p>${escape(t.postBatch.help)}</p><p>${escape(t.postBatch.protected)}</p>
     <p>${escape(t.posts.help)}</p><p>${escape(t.posts.rules)}</p><p>${escape(t.posts.gold)}</p><p>${escape(t.posts.locked)} ${escape(t.posts.reassign)}</p>
     <img src="${root}images/${illustration(t.locale, 'military')}" alt="${escape(t.posts.alt)}">`

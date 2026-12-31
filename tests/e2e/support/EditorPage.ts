@@ -28,6 +28,17 @@ export class EditorPage {
   }
 
   /**
+   * Submit a single recruitment, removal or change of rank.
+   * @param field - Existing soldier row or the recruitment menu.
+   * @param value - Rank code, or -1 to remove an existing soldier.
+   * @returns A promise resolved after the explicit confirmation.
+   */
+  async editSoldier(field: 'post-add' | `post-rank-${number}`, value: string): Promise<void> {
+    await this.control(field).selectOption(value);
+    await this.control(field === 'post-add' ? 'post-add-confirm' : 'post-rank-confirm').click();
+  }
+
+  /**
    * Switch through the native picker and wait for the document language to match.
    * @param code - Language code selected independently of the visible caption.
    * @returns A promise resolved once the localized view has committed.

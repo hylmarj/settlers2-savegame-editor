@@ -1,11 +1,12 @@
 import { reserveIncrease } from '../domain/reserveIncrease';
-import { inventoryLabels, inventoryGroups, minimumReason } from './inventoryLabels';
+import { inventoryLabels, inventoryGroups } from './inventoryLabels';
 import { useContext } from 'preact/hooks';
 import { Locale } from '../i18n/locale';
 import { icon } from '../icons/icon';
 import { summarizeStock } from '../domain/summarizeStock';
 import { count, numbers } from '../i18n/numbers';
-import { limitFor, RANK_LIMIT, GOODS_LIMIT } from '../model/limits';
+import { quantityError } from './stockFields';
+import { RANK_LIMIT, GOODS_LIMIT } from '../model/limits';
 import { ranks } from '../model/items';
 import type { StockKey } from '../model/StockKey';
 import { sections } from '../model/sections';
@@ -27,7 +28,6 @@ function Field({ doc, item }: EditorProps & { item: StockKey }) {
   const floor = selected.minimum?.[item] ?? 0;
   const free = selected.available?.[item];
   const text = session.text(selected.id, item);
-  const limit = limitFor(item);
   const value = session.value(selected.id, item);
   const invalid = value === null;
   const reserve = selected.hqReserve?.[item];
@@ -82,10 +82,7 @@ function Field({ doc, item }: EditorProps & { item: StockKey }) {
       />
       {invalid && (
         <small class="validation" id={hintId}>
-          {floor > limit
-            ? numbers(t, t.keepOriginal, { original })
-            : numbers(t, t.whole, { minimum: floor, limit })}
-          {floor > 0 && ' ' + minimumReason(t, item)}
+          {quantityError(t, item, floor, original)}
         </small>
       )}
     </div>

@@ -18,13 +18,24 @@ import type { Control } from '../../e2e/support/Control';
 
 Object.defineProperty(globalThis, 'TextDecoder', { value: TextDecoder, configurable: true });
 
-/** A rank selector may disappear or change position after a soldier leaves.
+/** Dispatch only the selection event. Rank menus require a separate confirmation.
  * @param id - Stable control id before the edit.
  * @param value - Rank, amount or filter value to select.
  * @returns Nothing. Assertions read the newly rendered controls.
  */
 function select(id: Control, value: string) {
   fireEvent.change(control(id), { target: { value } });
+}
+
+/**
+ * Confirm exactly one action after choosing a rank.
+ * @param id - Recruitment menu or a specific resident.
+ * @param value - Rank index, or -1 to remove a soldier.
+ * @returns Nothing. The new distribution is immediately available for assertions.
+ */
+function editSoldier(id: 'post-add' | `post-rank-${number}`, value: string) {
+  select(id, value);
+  click(id === 'post-add' ? 'post-add-confirm' : 'post-rank-confirm');
 }
 
 describe('Gold military import feedback', () => {
@@ -72,6 +83,166 @@ describe('Gold military import feedback', () => {
   });
 });
 
+describe('Explicit garrison commands', () => {
+  it.each([
+    ['en', 'Previous rank', 'New rank'],
+    ['cs', 'Původní hodnost', 'Nová hodnost'],
+    ['ru', 'Прежнее звание', 'Новое звание'],
+    ['uk', 'Попереднє звання', 'Нове звання'],
+    ['de', 'Bisheriger Rang', 'Neuer Rang'],
+    ['pl', 'Poprzedni stopień', 'Nowy stopień'],
+    ['es', 'Rango anterior', 'Nuevo rango'],
+    ['fr', 'Grade précédent', 'Nouveau grade'],
+  ] as const)(
+    'describes both ranks before and after confirmation in %s',
+    async (language, previous, next) => {
+      await openPosts('rttr');
+      click('post-22');
+      select('post-rank-0', '1');
+      choose('language', language);
+      const message = `${previous}: ${rttrVocabulary.privates.labels[language]}. ${next}: ${rttrVocabulary.corporals.labels[language]}.`;
+      const description = control('post-rank-confirm').getAttribute('aria-describedby');
+      expect(document.getElementById(description!)?.textContent).toBe(message);
+      const status = control('post-details').querySelector('.rank-receipt')!;
+      expect(status.textContent).toBe('');
+      click('post-rank-confirm');
+      expect(document.getElementById(description!)).toBeNull();
+      expect(status.querySelector('.sr')?.textContent).toBe(message);
+      expect(status.querySelector('strong')?.getAttribute('aria-hidden')).toBe('true');
+      click('post-rank-undo');
+      expect(status.textContent).toBe('');
+    },
+  );
+
+  it.each(['gold', 'rttr'] as const)(
+    'keeps unconfirmed %s selections out of history and the exported roster',
+    async (edition) => {
+      const save = await openPosts(edition);
+      const gold = edition === 'gold';
+      const id = gold ? 5 : 22;
+      click(`post-${id}`);
+      const before = control('post-total').textContent;
+      select('post-add', '0');
+      select('post-add', '1');
+      expect(control('post-total').textContent).toBe(before);
+      expect(screen.getByTestId<HTMLButtonElement>('undo').disabled).toBe(true);
+      click('post-rank-cancel');
+      expect(document.activeElement).toBe(control('post-add'));
+      expect(screen.getByTestId<HTMLSelectElement>('post-add').value).toBe('-1');
+      select('post-coins', '1');
+      select('post-add', '4');
+      choose('language', 'cs');
+      expect(control('post-add-confirm').textContent).toBe('Přidat vojáka');
+      click('agree');
+      click('save');
+      const [bytes] = save.mock.calls[0]!;
+      const post = openSave(bytes).world.military!.find((item) => item.id === id);
+      expect(post).toMatchObject({ coins: 1, present: gold ? 4 : 1 });
+      click('post-add-confirm');
+      expect(screen.queryByTestId('prepared')).toBeNull();
+      click('post-rank-undo');
+      expect(control('post-total').textContent).toBe(before);
+      expect(document.activeElement).toBe(control('post-add'));
+      expect(screen.getByTestId<HTMLSelectElement>('post-coins').value).toBe('1');
+    },
+  );
+
+  it('confirms only the active row and returns focus after changing or removing a soldier', async () => {
+    await openPosts('rttr');
+    click('post-22');
+    editSoldier('post-add', '2');
+    select('post-rank-0', '3');
+    select('post-rank-0', '0');
+    expect(screen.queryByTestId('post-rank-confirm')).toBeNull();
+    select('post-rank-0', '4');
+    select('post-rank-1', '-1');
+    expect(screen.getByTestId<HTMLSelectElement>('post-rank-0').value).toBe('0');
+    expect(control('post-rank-confirm').textContent).toBe(en.posts.remove);
+    expect(control('post-total').textContent).toBe('2 / 3');
+    click('post-rank-confirm');
+    expect(control('post-total').textContent).toBe('1 / 3');
+    expect(document.activeElement).toBe(control('post-rank-0'));
+    click('post-rank-undo');
+    expect(document.activeElement).toBe(control('post-rank-1'));
+    editSoldier('post-rank-0', '4');
+    expect(document.activeElement).toBe(control('post-rank-1'));
+    expect(screen.getByTestId<HTMLSelectElement>('post-rank-1').value).toBe('4');
+    click('post-rank-undo');
+    expect(document.activeElement).toBe(control('post-rank-0'));
+    expect(screen.getByTestId<HTMLSelectElement>('post-rank-0').value).toBe('0');
+  });
+
+  it('hides the rank instructions when every place is taken by a protected soldier', () => {
+    const post = {
+      ...demoWorld().military![1]!,
+      ranks: [1, 1, 1, 0, 0],
+      present: 3,
+      armoredRanks: [1, 1, 1, 0, 0],
+    };
+    const world = { ...demoWorld(), military: [post] };
+    const doc = EditorDocument.fromGame(
+      { edition: 'rttr', world, export: () => new Uint8Array() },
+      'Protected.sav',
+    );
+    render(<Workspace doc={doc} controls={null} />);
+    click('mode-military');
+    expect(screen.getByTestId('equipped-0')).toBeDefined();
+    expect(document.getElementById('rank-hint')).toBeNull();
+    expect(screen.queryByTestId('post-add')).toBeNull();
+    expect(screen.queryByTestId('post-rank-0')).toBeNull();
+  });
+
+  it('translates a pending command in place and discards it when switching to another post', async () => {
+    await openPosts('rttr');
+    select('post-rank-0', '4');
+    for (const [language, expected] of [
+      ['cs', 'Změnit hodnost'],
+      ['de', 'Rang ändern'],
+      ['es', 'Cambiar rango'],
+      ['fr', 'Changer de grade'],
+      ['pl', 'Zmień stopień'],
+      ['ru', 'Изменить звание'],
+      ['uk', 'Змінити звання'],
+      ['en', 'Change rank'],
+    ] as const) {
+      choose('language', language);
+      expect(control('post-rank-confirm').textContent).toBe(expected);
+      expect(control('post-rank-cancel').textContent).toBe(dictionaries[language].cancel);
+      expect(screen.getByTestId<HTMLSelectElement>('post-rank-0').value).toBe('4');
+    }
+    click('post-22');
+    click('post-21');
+    expect(screen.getByTestId<HTMLSelectElement>('post-rank-0').value).toBe('0');
+    expect(screen.queryByTestId('post-rank-confirm')).toBeNull();
+    expect(screen.getByTestId<HTMLButtonElement>('undo').disabled).toBe(true);
+  });
+
+  it.each(['post-add-confirm', 'post-rank-undo'] as const)(
+    'rejects a stale %s when a coin command runs before the next render',
+    (action) => {
+      const doc = EditorDocument.demo(demoWorld());
+      render(<Workspace doc={doc} controls={null} />);
+      click('mode-military');
+      click('post-13');
+      select('post-add', '4');
+      if (action === 'post-rank-undo') click('post-add-confirm');
+      const before = doc.post!.present;
+      const button = control(action);
+      act(() => {
+        doc.editPost({ coins: 3 });
+        button.click();
+      });
+      expect(doc.post).toMatchObject({ present: before, coins: 3 });
+      expect(screen.queryByTestId('post-rank-undo')).toBeNull();
+      expect(screen.getByTestId<HTMLButtonElement>('post-add-confirm').disabled).toBe(true);
+      click('undo');
+      expect(doc.post!.coins).toBe(2);
+      expect(screen.queryByTestId('post-rank-undo')).toBeNull();
+      expect(screen.getByTestId<HTMLButtonElement>('post-add-confirm').disabled).toBe(true);
+    },
+  );
+});
+
 describe('Military workspace', () => {
   it('matches the five physical rank codes in every language, including after a promotion', async () => {
     await openPosts('rttr');
@@ -93,7 +264,7 @@ describe('Military workspace', () => {
       expect(labels).toEqual(expected.map((item) => item.labels[language]));
     }
     choose('language', 'fr');
-    select('post-rank-0', '4');
+    editSoldier('post-rank-0', '4');
     expect(control('changes').textContent).toContain(rttrVocabulary.generals.labels.fr);
     expect(control('changes').textContent).toContain(rttrVocabulary.privates.labels.fr);
     expect(Array.from(control('post-ranks').querySelectorAll('b'), (b) => b.textContent)).toEqual([
@@ -184,8 +355,8 @@ describe('Military workspace', () => {
     enter('boards', 48);
     click('mode-military');
     click('post-24');
-    select('post-add', '2');
-    select('post-rank-0', '1');
+    editSoldier('post-add', '2');
+    editSoldier('post-rank-0', '1');
     select('post-coins', '3');
     click('post-delivery');
     expect(control('review-post-24').textContent).toContain(en.posts.fortress);
@@ -201,7 +372,7 @@ describe('Military workspace', () => {
     });
     expect(copy.world.buildings.some((b) => b.stock.boards === 48)).toBe(true);
     click('confirm-saved');
-    select('post-rank-1', '-1');
+    editSoldier('post-rank-1', '-1');
     expect(screen.queryByTestId('confirmed')).toBeNull();
     expect(control('post-total').textContent).toBe('1 / 9');
     click('undo');
@@ -222,7 +393,7 @@ describe('Military workspace', () => {
     expect(control('post-21').getAttribute('aria-pressed')).toBe('true');
     click('filter-edited');
     expect(control('post-results').textContent).toBe('1 / 4');
-    select('post-add', '3');
+    editSoldier('post-add', '3');
     expect(screen.queryByTestId('post-add')).toBeNull();
     choose('language', 'cs');
     expect(control('post-ranks').textContent).toContain('Plukovníci');

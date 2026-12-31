@@ -1,3 +1,4 @@
+import { revealStock } from './stockFields';
 import { PostEdits, type postGroups } from './PostEdits';
 import type { Entry } from '../domain/Entry';
 import { useCallback, useContext } from 'preact/hooks';
@@ -36,20 +37,7 @@ export function Review({
     ? numbers(t, t.armyGrowthIndicator, { limit: ARMY_WARNING_THRESHOLD })
     : null;
   const firstInvalid = session.entries.find((e) => e.value === null);
-  // Switch inventories first. The next frame has the new field's DOM node.
-  const reveal = useCallback(
-    (entry: Entry) => {
-      doc.choose(entry.id);
-      requestAnimationFrame(() => {
-        if (doc.selected.id !== entry.id) return;
-        // WebKit can focus a field outside the viewport after switching inventories.
-        const field = document.getElementById(entry.item);
-        field?.focus({ preventScroll: true });
-        field?.scrollIntoView?.({ block: 'center', inline: 'nearest' });
-      });
-    },
-    [doc],
-  );
+  const reveal = useCallback((entry: Entry) => revealStock(doc, entry.id, entry.item), [doc]);
   return (
     <aside class="panel review">
       <div class="scope" data-testid="review-scope">
@@ -76,9 +64,11 @@ export function Review({
           <Glyph name="back" />
           {t.undo}
         </button>
-        <button data-testid="reset" disabled={!canReset} onClick={() => doc.reset()}>
-          {doc.militaryMode ? t.posts.restore : t.restore}
-        </button>
+        {!doc.finding && (
+          <button data-testid="reset" disabled={!canReset} onClick={() => doc.reset()}>
+            {doc.militaryMode ? t.posts.restore : t.restore}
+          </button>
+        )}
       </div>
       <div data-testid="changes" class="entries">
         <ArmyChanges index={index} rows={armies} />

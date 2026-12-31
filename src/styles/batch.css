@@ -1,0 +1,101 @@
+/* A large map can contain hundreds of posts. Keep the confirmation close
+   to the totals and let keyboard users scroll the individual outcomes. */
+.batch-rows {
+  list-style: none;
+  padding: 0 12px;
+  margin: 12px 0 0;
+  max-height: 16rem;
+  overflow: auto;
+  background: #fffdf6;
+  border: 1px solid var(--edge);
+  border-radius: 10px;
+  font-size: 0.9rem;
+  scrollbar-width: thin;
+}
+.batch-rows li {
+  display: grid;
+  grid-template-columns: auto minmax(0, 0.85fr) minmax(0, 1fr);
+  align-items: center;
+  gap: 4px 12px;
+  padding: 10px 0;
+}
+.batch-rows li + li {
+  border-top: 1px solid var(--edge);
+}
+.batch-rows .pin {
+  min-width: 30px;
+  width: auto;
+  padding-inline: 5px;
+  font-variant-numeric: tabular-nums;
+  border-radius: 1rem;
+}
+.batch-place small {
+  display: block;
+  font-weight: 450;
+}
+.batch-outcome {
+  display: flex;
+  align-items: baseline;
+  justify-content: flex-end;
+  gap: 6px;
+  color: var(--muted);
+}
+.batch-outcome .glyph {
+  align-self: flex-start;
+  margin-top: 1px;
+}
+.batch-rows [data-status='restricted'] .batch-outcome {
+  color: #85400c;
+}
+.batch-rows [data-status='changed'] .batch-outcome {
+  color: var(--accent);
+  font-weight: 680;
+}
+.batch-preview dl > div:nth-child(3) {
+  background: #f9edd4;
+}
+.batch-preview .primary {
+  white-space: normal;
+  text-align: start;
+}
+.batch-receipt {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 14px;
+  background: #e3efe3;
+  border-top: 1px solid #bfd5c3;
+  border-radius: 0 0 11px 11px;
+}
+.batch-receipt p {
+  color: var(--accent);
+  font-size: 0.91rem;
+  font-variant-numeric: tabular-nums;
+}
+.batch-receipt button {
+  max-width: 100%;
+}
+.batch-receipt button span,
+.batch-preview button span,
+.batch-outcome > span {
+  min-width: 0;
+}
+@media (max-width: 630px) {
+  .batch-rows li {
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 4px 8px;
+  }
+  .batch-rows .pin {
+    align-self: start;
+    grid-row: span 2;
+  }
+  .batch-outcome {
+    justify-content: flex-start;
+  }
+  .batch-receipt button,
+  .batch-preview .primary {
+    width: 100%;
+  }
+}

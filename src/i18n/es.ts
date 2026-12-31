@@ -2,6 +2,22 @@ import type { Dictionary } from './Dictionary';
 
 /** Spanish interface text. Quantities use the active locale, while input fields keep plain digits. */
 export const es = {
+  finder: {
+    title: 'Buscar existencias',
+    intro: 'Compara un artículo en todos los almacenes de un jugador.',
+    search: 'Buscar',
+    placeholder: 'Bien, oficio, rango',
+    item: 'Artículo',
+    all: 'Todos los edificios',
+    hide: 'Ocultar ceros sin cambios',
+    empty: 'Sin resultados. Prueba con un nombre más corto.',
+    restore: 'Restaurar cantidades visibles',
+    visible: 'Total mostrado',
+    help: 'En Buscar existencias, elige un jugador y busca un artículo o selecciónalo en la lista. Cada fila corresponde a un edificio. Los botones con el signo más aumentan la cantidad actual. Solo se restauran las cantidades del artículo elegido en las filas visibles. Puedes deshacer la restauración en un paso.',
+    confirm:
+      'Elige un rango y confirma el cambio. Las flechas por sí solas no modifican la guarnición. Revisa los edificios y las restricciones antes de aplicar cambios en grupo. Puedes deshacer todo el grupo en un paso.',
+    alt: 'Tablas en el cuartel general y los almacenes del jugador seleccionado.',
+  },
   postBatch: {
     title: 'Edición en lote',
     choose: 'Elige una opción',
@@ -139,6 +155,8 @@ export const es = {
   history: {
     title: 'Historial de versiones',
     current:
+      'Busca y modifica existencias en varios almacenes. Los cambios de soldados requieren confirmación. Puedes revisar cada edificio antes de aplicar cambios en grupo y deshacerlos en un paso.',
+    batches:
       'Edita en lote los edificios militares filtrados. Gestiona las armaduras en RttR y los trabajadores y burros de carga en Gold.',
     emptyMap:
       'Si no hay ningún edificio militar seleccionado, el mapa indica el motivo. El resumen de cambios ocupa todo el ancho. Las instrucciones sobre el mapa y los filtros siguen en la ayuda.',

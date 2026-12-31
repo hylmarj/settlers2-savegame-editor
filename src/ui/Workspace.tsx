@@ -1,3 +1,4 @@
+import { StockFinder } from './StockFinder';
 import { PostOverview } from './PostOverview';
 import { PostDetails } from './PostDetails';
 import { Glyph } from './Glyph';
@@ -51,7 +52,7 @@ export function Workspace({ doc, controls }: { doc: EditorDocument; controls: Co
       <div class="switch-map" role="group" aria-label={t.buildings}>
         <button
           data-testid="mode-storage"
-          aria-pressed={!doc.militaryMode}
+          aria-pressed={!doc.militaryMode && !doc.finding}
           onClick={() => doc.showMilitary(false)}
         >
           <Glyph name="store" />
@@ -69,17 +70,25 @@ export function Workspace({ doc, controls }: { doc: EditorDocument; controls: Co
             <b>{doc.session.military.posts.length}</b>
           )}
         </button>
+        <button data-testid="mode-find" aria-pressed={doc.finding} onClick={() => doc.findStock()}>
+          <Glyph name="search" />
+          {t.finder.title}
+        </button>
       </div>
       {doc.militaryMode ? (
         <PostOverview doc={doc} />
       ) : (
-        <>
-          <Overview doc={doc} />
-          <Location doc={doc} fieldCount={fieldCount} />
-        </>
+        !doc.finding && (
+          <>
+            <Overview doc={doc} />
+            <Location doc={doc} fieldCount={fieldCount} />
+          </>
+        )
       )}
       <div class="columns">
-        {doc.militaryMode ? (
+        {doc.finding ? (
+          <StockFinder doc={doc} />
+        ) : doc.militaryMode ? (
           doc.post && <PostDetails key={'post-' + doc.post.id} doc={doc} post={doc.post} />
         ) : (
           <div class="inventory">

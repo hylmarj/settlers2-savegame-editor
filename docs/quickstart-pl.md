@@ -40,6 +40,8 @@ W obu grach gracz może mieć kilka kwater głównych. Każda ma własny numer i
 
 Na początku widzisz magazyny. Przejdź do budynków wojskowych i filtruj mapę według gracza, typu lub stanu budynku. Liczba wolnych miejsc uwzględnia rezerwacje. Obie mapy mają wspólną historię zmian. Wszystkie zmiany pobierzesz w jednym pliku.
 
+Wybierz stopień i zatwierdź zmianę. Same strzałki nie zmieniają załogi. Przed zmianą zbiorczą sprawdź budynki i ograniczenia w podglądzie. Całą operację można cofnąć jednym kliknięciem.
+
 W Gold zostaw co najmniej jednego żołnierza w każdym obsadzonym budynku. Wyłączenie dostaw anuluje zamówienia na niewysłane monety. Monety w drodze nadal dotrą do celu.
 
 Niektóre opcje są zablokowane ze względu na zamówienia, stan żołnierzy lub zdarzenia w grze. Po wczytaniu gry część załogi może wrócić do magazynu zgodnie z ustawieniami wojska.
@@ -88,6 +90,12 @@ Utwórz dwie kopie robocze tego samego zapisu. W pierwszej dodaj jedną deskę d
 Wczytaj każdą kopię osobno klawiszem F1. Sprawdź magazyn, sztab i zapasy przeciwnika. Poszukaj generała także w rezerwie i garnizonach. Zapisz grę na wolnym miejscu, wczytaj ją ponownie i otwórz nowy plik TRANS w edytorze. Rozpoznawaj magazyny po graczu i współrzędnych, bo numery na mapie mogą się zmienić. Zanotuj wyniki w [tabeli kontrolnej](verification.md#dos-151-acceptance-record). Jeśli nie potrafisz wyjaśnić rozbieżności, przywróć kopię zapasową.
 
 ![Mapa dróg i budynków, pola do edycji zapasów i żołnierzy oraz lista zmian.](images/editor-pl.jpg)
+
+## Znajdź zapasy
+
+W sekcji Znajdź zapasy wybierz gracza i wyszukaj pozycję lub wybierz ją z listy. Każdy wiersz odpowiada jednemu budynkowi. Przyciski z plusem zwiększają bieżącą ilość. Przywracanie dotyczy tylko tej pozycji w widocznych wierszach. Całą operację można cofnąć jednym kliknięciem.
+
+![Deski w kwaterze głównej i magazynach wybranego gracza.](images/finder-pl.jpg)
 
 ## Kiedy pojawia się ostrzeżenie o wielkości armii
 

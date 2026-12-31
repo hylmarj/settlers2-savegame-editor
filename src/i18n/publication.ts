@@ -26,7 +26,7 @@ export function directory(code: Language): string {
  */
 export function illustration(
   language: Language,
-  screen: 'welcome' | 'editor' | 'rttr' | 'military',
+  screen: 'welcome' | 'editor' | 'finder' | 'rttr' | 'military',
 ): string {
   return language === 'en' ? screen + '.png' : screen + '-' + language + '.jpg';
 }
