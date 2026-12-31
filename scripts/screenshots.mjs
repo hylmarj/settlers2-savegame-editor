@@ -17,19 +17,21 @@ import { pathToFileURL } from 'node:url';
  * replacing an image without changing its filename will fail the test.
  * @param {import('playwright').Page} page Packaged editor opened from disk.
  * @param {string} language Code from the language picker.
- * @param {'editor'|'welcome'|'rttr'|'military'} screen Name of the illustrated step.
+ * @param {'editor'|'finder'|'welcome'|'rttr'|'military'} screen Name of the illustrated step.
  * @returns {Promise<string>} SHA-256 digest of the bytes committed with the guide.
  */
 async function capture(page, language, screen) {
   const t = (await import(`../src/i18n/${language}.ts`))[language];
   assert.equal(await page.locator('html').getAttribute('lang'), language);
   assert.equal(await page.getByTestId('language').inputValue(), language);
-  const label =
-    screen === 'military'
-      ? page.locator('.post-heading h2')
-      : screen === 'welcome'
-        ? page.getByTestId('demo')
-        : page.locator('label[for="boards"]');
+  const labels = {
+    welcome: page.getByTestId('demo'),
+    editor: page.locator('label[for="boards"]'),
+    finder: page.getByTestId('mode-find'),
+    rttr: page.locator('label[for="boards"]'),
+    military: page.locator('.post-heading h2'),
+  };
+  const label = labels[screen];
   await label.waitFor({ state: 'visible' });
   // A harbor and a DOS headquarters can use different names in one language.
   const boards =
@@ -39,6 +41,23 @@ async function capture(page, language, screen) {
     assert.equal(await page.getByTestId('filter-blocked').innerText(), t.posts.blocked);
     assert.equal(await page.getByTestId('post-coins').inputValue(), '3');
     assert.equal(await page.getByTestId('post-total').innerText(), '2 / 9');
+  } else if (screen === 'finder') {
+    assert.equal((await label.innerText()).trim(), t.finder.title);
+    assert.equal(await label.getAttribute('aria-pressed'), 'true');
+    assert.equal(await page.getByTestId('finder-item').inputValue(), 'boards');
+    assert.equal(
+      await page.getByTestId('finder-item').locator('option:checked').innerText(),
+      boards,
+    );
+    // Keep both warehouses, including the empty one, and exclude the opponent.
+    const quantities = await page
+      .locator('[data-testid^="finder-quantity-"]')
+      .evaluateAll((fields) => fields.map((field) => [field.dataset.testid, field.value]));
+    assert.deepEqual(quantities, [
+      ['finder-quantity-0', '240'],
+      ['finder-quantity-3', '17'],
+      ['finder-quantity-4', '0'],
+    ]);
   } else assert.equal((await label.innerText()).trim(), screen === 'welcome' ? t.example : boards);
   await page.evaluate(() => Promise.all(Array.from(document.images, (image) => image.decode())));
   const clip = screen === 'rttr' ? await frameHarbor(page, language) : undefined;
@@ -155,6 +174,13 @@ try {
     await page.locator(`main[lang="${language}"]`).waitFor();
     captures[language].editor = await capture(page, language, 'editor');
   }
+  // Reuse the same draft to illustrate a cross-building view of the edited boards.
+  await page.getByTestId('mode-find').click();
+  for (const language of languages) {
+    await picker.selectOption(language);
+    await page.locator(`main[lang="${language}"]`).waitFor();
+    captures[language].finder = await capture(page, language, 'finder');
+  }
   await page.close();
   const harbor = await openEditor(browser);
   await prepareHarbor(harbor);
@@ -174,6 +200,7 @@ try {
   await post.getByTestId('mode-military').click();
   await post.getByTestId('post-24').click();
   await post.getByTestId('post-add').selectOption('2');
+  await post.getByTestId('post-add-confirm').click();
   await post.getByTestId('post-coins').selectOption('3');
   await post.getByTestId('post-armor').selectOption('2');
   await post.getByTestId('post-batch').click();

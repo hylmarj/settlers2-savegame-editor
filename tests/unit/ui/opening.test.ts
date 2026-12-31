@@ -155,6 +155,22 @@ describe('Opening a position', () => {
 });
 
 describe('Choosing a save slot', () => {
+  it('focuses the first available slot once for each new list', async () => {
+    const { read } = mount();
+    pick('file', 'TRANS901.DAT', 'TRANS900.DAT');
+    const first = await screen.findByTestId('slot-TRANS900.DAT');
+    expect(document.activeElement).toBe(first);
+    const second = control('slot-TRANS901.DAT');
+    second.focus();
+    choose('language', 'cs');
+    expect(document.activeElement).toBe(second);
+
+    pick('file', 'TRANS903.DAT', 'TRANS902.DAT');
+    const next = await screen.findByTestId('slot-TRANS902.DAT');
+    expect(document.activeElement).toBe(next);
+    expect(read).not.toHaveBeenCalled();
+  });
+
   it.each(['lastModified', 'size'] as const)(
     'keeps ambiguous copies hidden until a fresh selection reports a different %s',
     async (property) => {
@@ -204,6 +220,7 @@ describe('Choosing a save slot', () => {
     const warning = await screen.findByRole('alert');
     expect(warning.textContent).toContain('S900, S902');
     expect(screen.queryAllByTestId(/^slot-/)).toHaveLength(1);
+    expect(document.activeElement).toBe(control('slot-S901'));
     expect(read).not.toHaveBeenCalled();
     click('slot-S901');
     expect((await screen.findByTestId('filename')).textContent).toBe('S901');

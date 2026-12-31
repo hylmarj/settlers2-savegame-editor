@@ -1,7 +1,8 @@
+import type { PostBatchRow } from './PostBatchRow';
 import type { MilitaryBuilding } from '../model/MilitaryBuilding';
 import type { MilitaryChange } from '../model/MilitaryChange';
 import type { PostBatchPreview } from './PostBatchPreview';
-import type { PostOperation } from './PostOperation';
+import { postMeasure, type PostMeasure, type PostOperation } from './PostOperation';
 import { armorLimit, coinLimit, postDifference, revisePost, vacancies } from './postRules';
 
 /**
@@ -84,6 +85,17 @@ const commands: Record<
   disableArmor: ({ id }) => ({ id, acceptsArmor: false }),
 };
 
+// Only a successfully validated revision reaches these readers.
+const measure: Record<PostMeasure, (post: MilitaryBuilding) => number | boolean> = {
+  coins: (post) => post.coins!,
+  acceptsCoins: (post) => post.acceptsCoins!,
+  armor: (post) => post.armor!,
+  acceptsArmor: (post) => post.acceptsArmor!,
+  present: (post) => post.present!,
+  generals: (post) => post.ranks![4]!,
+  privates: (post) => post.ranks![0]!,
+};
+
 /**
  * Validate each proposed target against the same constraints as a single edit.
  * A protected post is skipped. Programming errors must still reach the caller.
@@ -142,30 +154,42 @@ export function preparePostBatch(
 ) {
   if (!Object.hasOwn(commands, operation)) throw new RangeError('Unknown military action');
   const changes: MilitaryChange[] = [];
-  let selected = 0;
+  const rows: PostBatchRow[] = [];
+  const read = measure[postMeasure[operation]];
   let restricted = 0;
   let reserved: number | null = 0;
   let units = 0;
-  for (const post of posts) {
+  for (const [index, post] of posts.entries()) {
     if (owner !== 'all' && post.owner !== owner) continue;
-    selected++;
+    const point = { id: post.id, marker: index + 1 };
     reserved = reserved === null || post.reserved === null ? null : reserved + post.reserved;
     const next = eligible(post, commands[operation](post, rank));
     if (!next) {
+      rows.push(Object.freeze({ ...point, status: 'restricted' }));
       restricted++;
       continue;
     }
     const change = postDifference(post, next);
+    rows.push(
+      Object.freeze({
+        ...point,
+        status: change ? 'changed' : 'unchanged',
+        before: read(post),
+        after: read(next),
+      }),
+    );
     if (!change) continue;
     changes.push(change);
     units += affected(post, change);
   }
+  const selected = rows.length;
   const changed = changes.length;
   const unchanged = selected - changed - restricted;
   const preview: PostBatchPreview = Object.freeze({
     owner,
     operation,
     rank,
+    rows: Object.freeze(rows),
     selected,
     changed,
     restricted,

@@ -2,6 +2,22 @@ import type { Dictionary } from './Dictionary';
 
 /** Complete Czech catalog. Missing and excess keys fail the TypeScript build. */
 export const cs = {
+  finder: {
+    title: 'Najít zásoby',
+    intro: 'Porovnej jednu položku ve všech skladech vybraného hráče.',
+    search: 'Hledat',
+    placeholder: 'Zboží, profese, hodnost',
+    item: 'Položka',
+    all: 'Všechny budovy',
+    hide: 'Skrýt nezměněné nuly',
+    empty: 'Žádná shoda. Zkus kratší název.',
+    restore: 'Obnovit zobrazené počty',
+    visible: 'Celkem v přehledu',
+    help: 'V části Najít zásoby vyber hráče a položku vyhledej nebo zvol ze seznamu. Každý řádek upravuje jednu budovu. Tlačítka s plusem přičítají k aktuálnímu počtu. Obnovit zobrazené počty vrátí původní hodnoty jen u této položky ve viditelných řádcích. Celou obnovu vrátíš jedním krokem zpět.',
+    confirm:
+      'Vyber hodnost a změnu potvrď. Samotné šipky posádku nezmění. Před hromadnou úpravou zkontroluj budovy a jejich omezení v náhledu. Celou dávku vrátíš jedním krokem zpět.',
+    alt: 'Prkna ve velitelství a skladech vybraného hráče.',
+  },
   postBatch: {
     title: 'Hromadné úpravy',
     choose: 'Vyber možnost',
@@ -128,6 +144,8 @@ export const cs = {
   history: {
     title: 'Historie verzí',
     current:
+      'Vyhledej a uprav položku napříč sklady. Změny vojáků se potvrzují samostatně. V náhledu hromadné úpravy uvidíš každou budovu a celou dávku můžeš vrátit jedním krokem.',
+    batches:
       'Vojenské budovy můžeš upravovat hromadně podle filtrů. V RttR přibyla správa zbrojí, v Goldu úprava profesí a přepravních oslů.',
     emptyMap:
       'Když není vybraná žádná vojenská budova, přímo na mapě uvidíš důvod. Přehled změn využije celou šířku. Pokyny k mapě a filtrům zůstávají v návodu.',

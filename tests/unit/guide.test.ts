@@ -8,7 +8,7 @@ import captures from '../../docs/images/captures.json';
 
 const docs = join(__dirname, '../../docs');
 const latestRelease = 'https://github.com/hylmarj/settlers2-savegame-editor/releases/latest';
-const steps = ['welcome', 'rttr', 'military', 'editor'] as const;
+const steps = ['welcome', 'rttr', 'military', 'editor', 'finder'] as const;
 
 describe('Illustrated quick starts', () => {
   it.each(languages)(
@@ -23,7 +23,11 @@ describe('Illustrated quick starts', () => {
         welcome: t.start,
         rttr: details.screenshot,
         editor: t.screenshot,
+        finder: t.finder.alt,
       };
+      // The finder screenshot uses the Gold demo. In Spanish its boards are
+      // Tablas, whereas the RttR harbor displays Tablones.
+      expect(t.finder.alt).toContain(t.items.boards);
       const links = Array.from(source.matchAll(/!\[([^\]]+)\]\(([^)]+)\)/g), (match) => [
         match[1],
         match[2],
@@ -43,6 +47,9 @@ describe('Illustrated quick starts', () => {
       expect(source).not.toMatch(/Settlers-II-Editor-v\d+\.\d+\.\d+\.html/);
       const prose = source.replaceAll('`', '');
       for (const note of [
+        t.finder.title,
+        t.finder.help,
+        t.finder.confirm,
         t.posts.help,
         t.posts.gold,
         t.posts.rules,

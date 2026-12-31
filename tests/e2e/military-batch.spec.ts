@@ -6,7 +6,7 @@ import type { PostOperation } from '../../src/domain/PostOperation';
 import { goldMilitaryFixture } from '../fixtures/goldMilitary';
 import { armorDelivery, militaryFixture } from '../fixtures/rttrMilitary';
 import type { EditorPage } from './support/EditorPage';
-import { expectPageToFit } from './support/layout';
+import { expectPageToFit, expectVisibleFocus } from './support/layout';
 import { it } from './support/scenarios';
 
 /**
@@ -71,6 +71,27 @@ async function reopened(editor: EditorPage) {
 
 it.describe('Offline military batches @military', () => {
   it.use({ localFile: true });
+  it('keeps a confirmed batch when Enter repeats on the undo button', async ({ editor, page }) => {
+    await editor.load('TRANS900.DAT', goldMilitaryFixture().bytes);
+    await editor.control('mode-military').click();
+    await editor.control('post-type').selectOption('watchtower');
+    await propose(editor, 'fillCoins', 'all');
+    await editor.control('batch-apply').focus();
+    const undo = editor.control('batch-undo');
+    await page.keyboard.down('Enter');
+    try {
+      await expect(undo).toBeFocused();
+      await page.keyboard.down('Enter');
+    } finally {
+      await page.keyboard.up('Enter');
+    }
+    await expect(undo).toBeFocused();
+    await expect(editor.control('coin-total')).toHaveText('4 / 4');
+    await page.keyboard.press('Enter');
+    await expect(editor.control('coin-total')).toHaveText('2 / 4');
+    await expect(undo).toHaveCount(0);
+    await expect(editor.control('post-batch')).toBeFocused();
+  });
 
   it('requires an explicit owner and scopes Gold edits to the filtered posts', async ({
     editor,
@@ -113,6 +134,29 @@ it.describe('Offline military batches @military', () => {
     await editor.control('undo').click();
     await expect(editor.control('post-results')).toHaveText('2 / 4');
     await expect(editor.control('opponent')).toHaveCount(0);
+    await editor.expectScope(1, 1, 1);
+    await editor.control('mode-storage').click();
+    await expect(editor.quantity('boards')).toHaveValue('93');
+  });
+
+  it('returns to the batch control after undoing the last two Gold matches by keyboard', async ({
+    editor,
+  }) => {
+    await editor.load('TRANS900.DAT', goldMilitaryFixture().bytes);
+    await editor.enter('boards', 93);
+    await editor.control('mode-military').click();
+    await editor.control('filter-blocked').click();
+    await propose(editor, 'enableCoins', 'all');
+    await expect(editor.control('batch-row-5')).toContainText('Coin deliveries Off → On');
+    await editor.control('batch-apply').press('Enter');
+    await expectVisibleFocus(editor.control('batch-undo'));
+    await expect(editor.control('batch-receipt')).toContainText('Buildings changed · 2 / 2');
+    await expect(editor.control('post-results')).toHaveText('0 / 4');
+    await editor.page.keyboard.press('Enter');
+    await expectVisibleFocus(editor.control('post-batch'));
+    await expect(editor.control('batch-undo')).toHaveCount(0);
+    await expect(editor.control('batch-receipt')).toHaveText('Batch undone.');
+    await expect(editor.control('post-results')).toHaveText('2 / 4');
     await editor.expectScope(1, 1, 1);
     await editor.control('mode-storage').click();
     await expect(editor.quantity('boards')).toHaveValue('93');
@@ -211,7 +255,12 @@ it.describe('Offline military batches @military', () => {
     await propose(editor, 'disableArmor', 0);
     await counts(editor, 0, 0, 1, 1);
     await expect(editor.control('batch-apply')).toBeDisabled();
+    await expect(editor.control('batch-row-21')).toContainText('Armor deliveries Off');
+    await expect(editor.control('batch-row-22')).toContainText('Armor on order 1');
+    await expect(editor.control('batch-row-22')).toContainText(dictionaries.en.posts.lockArmor);
+    await expect(editor.control('batch-row-23')).toHaveCount(0);
     await editor.control('batch-action').selectOption('fillArmor');
+    await expect(editor.control('batch-row-22')).toContainText('Spare armor 0 → 1');
     await counts(editor, 2, 2);
     await editor.control('batch-apply').click();
     await expect(editor.control('armor-total')).toHaveText('1 / 2');
@@ -266,6 +315,10 @@ it.describe('Offline military batches @military', () => {
     }
     await editor.control('batch-apply').click();
     await expect(editor.control('post-ranks').locator('b')).toHaveText(['1', '0', '1', '0', '0']);
+    await expect(editor.control('batch-receipt')).toContainText('Sergeants');
+    await expectPageToFit(editor.page);
+    await editor.control('post-coins').selectOption('1');
+    await expect(editor.control('batch-undo')).toHaveCount(0);
   });
 
   it('forgets all-player consent when a different save has the same name and player slots', async ({

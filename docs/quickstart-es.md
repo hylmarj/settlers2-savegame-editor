@@ -40,6 +40,8 @@ En ambos juegos, si un jugador tiene varios cuarteles generales, cada uno tiene 
 
 Al abrir la partida verás los almacenes. Pasa a Edificios militares y filtra el mapa por jugador, tipo o estado. Las plazas libres ya descuentan las reservas. Los dos mapas comparten el historial de cambios. Todo se descarga en un solo archivo.
 
+Elige un rango y confirma el cambio. Las flechas por sí solas no modifican la guarnición. Revisa los edificios y las restricciones antes de aplicar cambios en grupo. Puedes deshacer todo el grupo en un paso.
+
 En Gold deja al menos un soldado en cada edificio ocupado. Al desactivar las entregas se cancelan los pedidos pendientes de envío. Las monedas que ya están en camino llegarán a su destino.
 
 Algunos controles están bloqueados por pedidos, el estado de los soldados o eventos en curso. Al cargar la partida, el juego puede enviar soldados de vuelta al almacén según los ajustes militares.
@@ -90,6 +92,12 @@ Prepara dos copias de trabajo a partir de la misma copia de seguridad. En la pri
 Carga cada partida con F1 y comprueba el almacén, el cuartel general y los edificios rivales. Busca también al general en la reserva y en las guarniciones. Guarda en una posición libre, vuelve a cargarla y abre el nuevo archivo TRANS en el editor. Compara los edificios por jugador y coordenadas, ya que el número del marcador puede cambiar al guardar. Anota los resultados en la [tabla de comprobación](verification.md#dos-151-acceptance-record). Si no puedes explicar alguna diferencia, restaura la copia de seguridad completa.
 
 ![Mapa de edificios con el inventario del cuartel general, las cantidades editables y el resumen de cambios.](images/editor-es.jpg)
+
+## Buscar existencias
+
+En Buscar existencias, elige un jugador y busca un artículo o selecciónalo en la lista. Cada fila corresponde a un edificio. Los botones con el signo más aumentan la cantidad actual. Solo se restauran las cantidades del artículo elegido en las filas visibles. Puedes deshacer la restauración en un paso.
+
+![Tablas en el cuartel general y los almacenes del jugador seleccionado.](images/finder-es.jpg)
 
 ## Cuándo aparece el aviso del ejército
 

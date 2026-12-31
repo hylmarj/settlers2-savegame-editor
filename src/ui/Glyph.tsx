@@ -1,5 +1,6 @@
 /** Stroke paths share a 24 unit coordinate system and inherit the button color. */
 const paths = {
+  search: 'M17 10a7 7 0 1 1-14 0 7 7 0 0 1 14 0Zm-2 5 6 6',
   store: 'M3 21V9l9-6 9 6v12H3Zm5 0v-9h8v9M8 16h8',
   fort: 'M3 3h4v4h3V3h4v4h3V3h4v7l-2 2v9H5v-9l-2-2ZM10 21v-5a2 2 0 0 1 4 0v5',
   open: 'M12 16V3m-5 5 5-5 5 5M4 13v6q0 2 2 2h12q2 0 2-2v-6',

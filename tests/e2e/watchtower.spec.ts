@@ -48,9 +48,9 @@ it.describe('Offline Gold watchtowers @military', () => {
       const options = editor.control('post-coins').locator('option');
       await expect(options).toHaveText(Array.from({ length: coins + 1 }, (_, n) => String(n)));
       await editor.control('post-coins').selectOption(String(coins));
-      await editor.control('post-rank-0').selectOption('0');
+      await editor.editSoldier('post-rank-0', '0');
       for (let present = 4; present < soldiers; present++)
-        await editor.control('post-add').selectOption('4');
+        await editor.editSoldier('post-add', '4');
       await expect(editor.control('post-add')).toHaveCount(0);
       await expect(editor.control('post-total')).toHaveText(`${soldiers} / 6`);
 

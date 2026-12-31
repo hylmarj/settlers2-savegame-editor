@@ -54,7 +54,7 @@ export class EditorDocument {
   /** Original building whose draft receives the next inventory command. */
   private current: Building;
   private postId: number | undefined;
-  private onMilitaryMap = false;
+  private view: 'storage' | 'military' | 'find' = 'storage';
   private filters: PostFilters = {};
   /** Only summaries issued for this document and revision can authorize edits. */
   private previews: WeakMap<PostBatchPreview, readonly MilitaryChange[]> | undefined;
@@ -162,7 +162,78 @@ export class EditorDocument {
    * @returns True while the military directory is open.
    */
   get militaryMode(): boolean {
-    return this.onMilitaryMap;
+    return this.view === 'military';
+  }
+
+  /** Report whether each field belongs to its own warehouse.
+   * @returns True when the stock finder is active.
+   */
+  get finding(): boolean {
+    return this.view === 'find';
+  }
+
+  /**
+   * Compare one item within the selected player's stores. The map retains
+   * the last selection even when another row receives keyboard focus.
+   * @returns Nothing. Changing the view does not change any quantity.
+   */
+  findStock(): void {
+    this.edits.commit();
+    this.previews = undefined;
+    this.view = 'find';
+    this.signal.emit();
+  }
+
+  /**
+   * Type in a finder row without changing the map selection or the bulk target.
+   * @param id - Stable address of a warehouse owned by the active player.
+   * @param item - Stock key available in this row.
+   * @param text - Complete draft, including an unfinished quantity.
+   * @returns Nothing. Validation is shared with the single-building view.
+   * @throws RangeError if a stale row belongs to another player or view.
+   */
+  editRow(id: number, item: StockKey, text: string): void {
+    this.checkRow(id);
+    this.edits.edit(id, item, text);
+    this.inventoryChanged();
+  }
+
+  /**
+   * Apply a quick increment with the same ceiling and validation as a bulk edit.
+   * @param id - Active player's storage record.
+   * @param item - Visible field to increment.
+   * @param amount - Positive shortcut value.
+   * @returns Nothing. An invalid or overflowing addition is ignored.
+   * @throws RangeError if a stale row belongs to another player or view.
+   */
+  increment(id: number, item: StockKey, amount: number): void {
+    this.checkRow(id);
+    if (!this.edits.apply(id, [item], 'add', String(amount))) this.inventoryChanged();
+  }
+
+  /**
+   * Reset one item across the displayed stores as one reversible change.
+   * @param ids - Addresses after applying the player's filters.
+   * @param item - Visible stock column.
+   * @returns Nothing. Hidden rows and other columns are preserved.
+   * @throws RangeError if an address or item is no longer available.
+   */
+  restoreRows(ids: readonly number[], item: StockKey): void {
+    for (const id of ids) this.checkRow(id);
+    this.edits.resetItem(ids, item);
+    this.inventoryChanged();
+  }
+
+  /**
+   * Reject stale events before they can write to a different player's store.
+   * @param id - Inventory address supplied by the rendered row.
+   * @returns Nothing for a valid target.
+   * @throws RangeError outside the current finder scope.
+   */
+  private checkRow(id: number): void {
+    if (!this.finding || this.index.get(id).owner !== this.current.owner) {
+      throw new RangeError('Outside the selected stock view');
+    }
   }
 
   /** Switch workspaces without recording navigation as an edit.
@@ -172,7 +243,7 @@ export class EditorDocument {
   showMilitary(military: boolean): void {
     this.edits.commit();
     this.previews = undefined;
-    this.onMilitaryMap = military;
+    this.view = military ? 'military' : 'storage';
     this.signal.emit();
   }
 
@@ -215,12 +286,12 @@ export class EditorDocument {
 
   /**
    * Freeze a proposed action before any of its targets can leave the filter.
-   * The UI receives only the summary. A copy, an old preview or a preview
+   * The UI receives per-post results and totals. A copy, an old preview or a preview
    * from a different save cannot be used to confirm a batch.
    * @param owner - A player slot, or 'all' to include every visible owner.
    * @param operation - Action to attempt at each matching post.
    * @param rank - Requested recruitment rank for addSoldier or fillRanks.
-   * @returns Read-only counts. The storage workspace has no military targets.
+   * @returns Read-only counts and outcomes. Storage has no military targets.
    * @example const summary = doc.previewPosts(0, 'fillRanks', 4);
    */
   previewPosts(
@@ -228,7 +299,7 @@ export class EditorDocument {
     operation: PostOperation,
     rank?: number,
   ): PostBatchPreview {
-    const rows = this.onMilitaryMap ? this.visiblePosts : [];
+    const rows = this.militaryMode ? this.visiblePosts : [];
     const { preview, changes } = preparePostBatch(rows, owner, operation, rank);
     this.previews ??= new WeakMap();
     this.previews.set(preview, changes);
@@ -263,7 +334,7 @@ export class EditorDocument {
    * @returns Nothing. No operation is possible without a selected post.
    */
   editPost(target: Omit<MilitaryChange, 'id'>): void {
-    if (!this.onMilitaryMap || this.postId === undefined) return;
+    if (!this.militaryMode || this.postId === undefined) return;
     this.edits.updatePost(this.postId, target);
     this.inventoryChanged();
   }
@@ -280,7 +351,7 @@ export class EditorDocument {
       this.previews = undefined;
       this.filters = {};
     }
-    this.onMilitaryMap = true;
+    this.view = 'military';
     this.postId = id;
   }
 
@@ -327,7 +398,11 @@ export class EditorDocument {
   selectOwner(owner: number): void {
     const id = this.recent.get(owner) ?? this.index.forOwner(owner)[0]?.id;
     if (id === undefined) throw new RangeError('Unknown player');
-    this.choose(id);
+    const finder = this.finding;
+    this.edits.commit();
+    this.select(this.index.get(id));
+    if (finder) this.view = 'find';
+    this.signal.emit();
   }
 
   /**
@@ -336,8 +411,10 @@ export class EditorDocument {
    */
   undo(): void {
     const id = this.edits.undo();
-    if (typeof id === 'number') this.select(this.index.get(id));
-    else if (id) this.selectPost(id.post);
+    if (typeof id === 'number') {
+      const store = this.index.get(id);
+      if (!this.finding || this.current.owner !== store.owner) this.select(store);
+    } else if (id) this.selectPost(id.post);
     this.inventoryChanged();
   }
 
@@ -346,7 +423,8 @@ export class EditorDocument {
    * @returns Nothing. Other buildings keep their pending changes.
    */
   reset(): void {
-    if (!this.onMilitaryMap) this.edits.reset(this.current.id);
+    if (this.finding) return;
+    if (!this.militaryMode) this.edits.reset(this.current.id);
     else if (this.postId !== undefined) this.edits.updatePost(this.postId);
     this.inventoryChanged();
   }
@@ -486,7 +564,7 @@ export class EditorDocument {
    */
   private select(building: Building): void {
     this.previews = undefined;
-    this.onMilitaryMap = false;
+    this.view = 'storage';
     this.current = building;
     this.recent.set(building.owner, building.id);
   }

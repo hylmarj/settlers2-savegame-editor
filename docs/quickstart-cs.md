@@ -40,6 +40,8 @@ V obou hrách může mít hráč více velitelství. Každé má vlastní čísl
 
 Začínáš ve skladech. Přepni na Vojenské budovy a filtruj mapu podle hráče, typu nebo stavu. Volná místa už zohledňují rezervace. Obě mapy sdílejí historii změn a vše stáhneš v jednom souboru.
 
+Vyber hodnost a změnu potvrď. Samotné šipky posádku nezmění. Před hromadnou úpravou zkontroluj budovy a jejich omezení v náhledu. Celou dávku vrátíš jedním krokem zpět.
+
 V Goldu ponech v každé obsazené budově alespoň jednoho vojáka. Vypnutím příjmu zrušíš objednávky dosud neodeslaných mincí. Mince na cestě dorazí.
 
 Některé volby jsou zamčené kvůli probíhajícím objednávkám, stavu vojáků nebo herním událostem. Po načtení může hra podle vojenského nastavení poslat část posádky zpět do skladu.
@@ -87,6 +89,12 @@ Z jedné zálohy si připrav dvě samostatné pracovní kopie. V první přidej 
 Každou kopii načti ve hře přes F1. Zkontroluj vybraný sklad, velitelství a soupeře. U generála se podívej také do zálohy a posádek. Ulož hru do volného slotu, znovu ho načti a jeho TRANS otevři v editoru. Sklady porovnej podle hráče a souřadnic. Čísla značek se mohou po uložení změnit. Výsledky si poznamenej do [tabulky pro ověření hry](verification.md#dos-151-acceptance-record). Pokud rozdíl nedokážeš vysvětlit, vrať celou zálohu.
 
 ![Mapa, vybrané velitelství, zásoby a přehled změn v editoru](images/editor-cs.jpg)
+
+## Najít zásoby
+
+V části Najít zásoby vyber hráče a položku vyhledej nebo zvol ze seznamu. Každý řádek upravuje jednu budovu. Tlačítka s plusem přičítají k aktuálnímu počtu. Obnovit zobrazené počty vrátí původní hodnoty jen u této položky ve viditelných řádcích. Celou obnovu vrátíš jedním krokem zpět.
+
+![Prkna ve velitelství a skladech vybraného hráče.](images/finder-cs.jpg)
 
 ## Kontrola počtu vojáků
 

@@ -99,7 +99,15 @@ export function enter(key: StockKey, ...values: (string | number)[]): void {
  * @throws Error if the control cannot be found or the option is unavailable.
  */
 export function choose(
-  name: 'language' | 'building' | 'player' | 'scope' | 'operation',
+  name:
+    | 'language'
+    | 'building'
+    | 'player'
+    | 'scope'
+    | 'operation'
+    | 'finder-player'
+    | 'finder-scope'
+    | 'finder-item',
   value: string,
 ): void {
   const field = screen.getByTestId<HTMLSelectElement>(name);

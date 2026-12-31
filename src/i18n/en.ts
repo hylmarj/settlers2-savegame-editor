@@ -6,6 +6,22 @@ import type { BulkError } from '../domain/BulkError';
 
 /** English is the default and defines the key structure required of every other language. */
 export const en = {
+  finder: {
+    title: 'Find stock',
+    intro: "Compare one item across a player's stores.",
+    search: 'Search',
+    placeholder: 'Goods, workers, ranks',
+    item: 'Item',
+    all: 'All buildings',
+    hide: 'Hide unchanged zeros',
+    empty: 'No matches. Try a shorter name.',
+    restore: 'Restore visible quantities',
+    visible: 'Total shown',
+    help: 'Choose a player in Find stock, then search for an item or select it from the list. Each row edits a single building. The plus buttons add to its current quantity. Restore visible quantities resets just that item in the rows shown. Undo reverses the entire reset.',
+    confirm:
+      'Choose a rank, then confirm the change. Arrow keys alone never edit the garrison. Check the buildings and restrictions in the bulk preview before applying. You can undo the whole batch in one step.',
+    alt: "Boards in the selected player's headquarters and warehouses.",
+  },
   postBatch: {
     title: 'Bulk edits',
     choose: 'Choose an option',
@@ -135,6 +151,8 @@ export const en = {
   history: {
     title: 'Version history',
     current:
+      'Find and edit an item across stores. Confirm changes to soldiers explicitly, review each building in a batch and undo the batch in one step.',
+    batches:
       'Apply one command to filtered military buildings. Manage spare armor in RttR and edit workers and pack donkeys in Gold.',
     emptyMap:
       'When no military building is selected, the map explains why. The change summary uses the full width. Instructions for the map and filters remain in Help.',

@@ -2,6 +2,22 @@ import type { Dictionary } from './Dictionary';
 
 /** Polish labels. Batch messages keep variable counts separate from inflected nouns. */
 export const pl = {
+  finder: {
+    title: 'Znajdź zapasy',
+    intro: 'Porównaj tę samą pozycję we wszystkich magazynach gracza.',
+    search: 'Szukaj',
+    placeholder: 'Towar, zawód, stopień',
+    item: 'Pozycja',
+    all: 'Wszystkie budynki',
+    hide: 'Ukryj niezmienione zera',
+    empty: 'Brak wyników. Skróć zapytanie.',
+    restore: 'Przywróć widoczne ilości',
+    visible: 'Suma na liście',
+    help: 'W sekcji Znajdź zapasy wybierz gracza i wyszukaj pozycję lub wybierz ją z listy. Każdy wiersz odpowiada jednemu budynkowi. Przyciski z plusem zwiększają bieżącą ilość. Przywracanie dotyczy tylko tej pozycji w widocznych wierszach. Całą operację można cofnąć jednym kliknięciem.',
+    confirm:
+      'Wybierz stopień i zatwierdź zmianę. Same strzałki nie zmieniają załogi. Przed zmianą zbiorczą sprawdź budynki i ograniczenia w podglądzie. Całą operację można cofnąć jednym kliknięciem.',
+    alt: 'Deski w kwaterze głównej i magazynach wybranego gracza.',
+  },
   postBatch: {
     title: 'Zmiany zbiorcze',
     choose: 'Wybierz opcję',
@@ -133,6 +149,8 @@ export const pl = {
   history: {
     title: 'Historia wersji',
     current:
+      'Wyszukuj i zmieniaj zapasy w wielu magazynach. Zmiany żołnierzy wymagają zatwierdzenia. Podgląd zmian zbiorczych obejmuje każdy budynek, a całą operację można cofnąć jednym kliknięciem.',
+    batches:
       'Zmieniaj jednocześnie budynki wojskowe według filtrów. Zarządzaj zbrojami w RttR oraz pracownikami i osłami jucznymi w Gold.',
     emptyMap:
       'Gdy żaden budynek wojskowy nie jest wybrany, na mapie zobaczysz powód. Podsumowanie zmian zajmuje całą szerokość. Wskazówki dotyczące mapy i filtrów nadal znajdziesz w pomocy.',

@@ -37,6 +37,8 @@ Dans les deux jeux, si un joueur possède plusieurs quartiers généraux, chacun
 
 La partie s'ouvre sur les entrepôts. Passez aux bâtiments militaires et filtrez la carte par joueur, type ou état. Les places réservées sont déjà déduites. Les deux cartes partagent le même historique. Toutes les modifications sont enregistrées dans un seul fichier.
 
+Choisissez un grade et confirmez la modification. Les flèches seules ne modifient pas la garnison. Vérifiez les bâtiments et les restrictions avant de valider une modification groupée. Vous pouvez annuler le tout en une seule fois.
+
 Dans Gold, laissez au moins un soldat dans chaque bâtiment occupé. La désactivation des livraisons annule les commandes en attente. Les pièces déjà en route arriveront à destination.
 
 Certaines commandes sont bloquées en raison des livraisons, de l'état des soldats ou des événements en cours. Selon les réglages militaires, le jeu peut renvoyer des soldats à l'entrepôt après le chargement.
@@ -77,6 +79,12 @@ Dans Gold, le livre du quartier général indique les soldats disponibles en deu
 La rubrique **Modifications** indique séparément les défenseurs ajoutés. Ils comptent dans la variation de l'effectif du joueur. L'alerte du bâtiment se fonde sur les cinq champs de l'inventaire. À la reprise de la partie, le jeu peut envoyer des soldats dans d'autres bâtiments.
 
 ![Carte, quartier général sélectionné, stocks et liste des modifications](images/editor-fr.jpg)
+
+## Chercher des stocks
+
+Dans Chercher des stocks, choisissez un joueur et recherchez une ressource ou sélectionnez-la dans la liste. Chaque ligne correspond à un bâtiment. Les boutons plus augmentent la quantité actuelle. Le rétablissement concerne uniquement la ressource choisie dans les lignes visibles. Vous pouvez l'annuler en une seule fois.
+
+![Planches du quartier général et des entrepôts du joueur sélectionné.](images/finder-fr.jpg)
 
 ## Modifier plusieurs bâtiments
 

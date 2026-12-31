@@ -84,7 +84,9 @@ export function Header({
             t.helpOwner,
             t.helpRttr,
             t.helpNoStorage,
+            t.finder.help,
             t.posts.help,
+            t.finder.confirm,
             t.postBatch.help,
             t.posts.rules,
             t.posts.gold,
@@ -99,6 +101,7 @@ export function Header({
             <dl>
               {[
                 [version, t.history.current],
+                ['2.2.0', t.history.batches],
                 ['2.1.1', t.history.emptyMap],
                 ['2.1.0', t.history.military],
                 ['2.0.3', t.history.storageHelp],

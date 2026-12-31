@@ -40,7 +40,7 @@ function route(code: Language | 'x-default'): string {
  * controls. A different locale has the same width and could share the same alt text.
  * @param page - Loaded guide in the local Pages preview.
  * @param code - Expected language, independently selected by the test.
- * @returns A promise resolved after all four illustrations have been verified.
+ * @returns A promise resolved after all five illustrations have been verified.
  */
 async function expectIllustrations(page: Page, code: Language): Promise<void> {
   const images = await page.locator('article img').evaluateAll((nodes) =>
@@ -51,12 +51,13 @@ async function expectIllustrations(page: Page, code: Language): Promise<void> {
   );
   const directory = new URL(code === 'en' ? '../images/' : '../../images/', page.url());
   const suffix = code === 'en' ? '.png' : `-${code}.jpg`;
-  const screens = ['welcome', 'editor', 'rttr', 'military'] as const;
+  const screens = ['welcome', 'editor', 'finder', 'rttr', 'military'] as const;
   const t = dictionaries[code];
   const alternatives = {
     military: t.posts.alt,
     welcome: t.start,
     editor: t.screenshot,
+    finder: t.finder.alt,
     rttr: guideText[code].screenshot,
   };
   expect(images).toEqual(
@@ -126,8 +127,11 @@ async function expectStaticPage(page: Page, code: Language, guide: boolean): Pro
   });
   if (guide) {
     await expect(page.locator('article')).toContainText(t.helpRttr);
+    await expect(page.getByRole('heading', { name: t.finder.title, exact: true })).toBeVisible();
     const details = guideText[code];
     for (const paragraph of [
+      t.finder.help,
+      t.finder.confirm,
       details.example,
       details.minimum,
       details.owners,

@@ -104,11 +104,11 @@ jobs:
 
       # Playwright matches the project and spec filename at the start of the title path.
       # Call Node directly so cmd.exe never interprets the regex metacharacters.
-      - name: Check WebKit file handling, layout and Firefox contrast on Windows
+      - name: Check file handling, layout, stock search, rank selectors and Firefox contrast on Windows
         if: ${{ !cancelled() && steps.build.outcome == 'success' }}
         run: >-
           node ./node_modules/@playwright/test/cli.js test --project=webkit --project=ios --project=firefox
-          --grep '^(?:(?:webkit|ios) (?:opening|interface|rttr)|firefox audit111-contrast)\.spec\.ts\b'
+          --grep '^(?:(?:webkit|ios) (?:opening|interface|rttr)|firefox audit111-contrast|(?:webkit|ios|firefox) (?:finder|roster|control-alignment|military-batch))\.spec\.ts\b'
 
       - name: Summarize failed browser tests
         if: failure() && hashFiles(env.PLAYWRIGHT_JSON_OUTPUT_FILE) != ''

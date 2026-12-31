@@ -24,6 +24,18 @@ it.describe('Save selection', () => {
     await editor.selectSecondSlot();
   });
 
+  it('focuses the first sorted save and lets the keyboard open the next one', async ({
+    editor,
+    page,
+  }) => {
+    await editor.control('file').setInputFiles([upload('TRANS901.DAT'), upload('TRANS900.DAT')]);
+    await expect(editor.control('slot-TRANS900.DAT')).toBeFocused();
+    await page.keyboard.press('Tab');
+    await expect(editor.control('slot-TRANS901.DAT')).toBeFocused();
+    await page.keyboard.press('Enter');
+    await expect(editor.control('filename')).toHaveText('TRANS901.DAT');
+  });
+
   registerCopyScenarios();
 
   it('skips an unverified headquarters and preserves it when editing a verified harbor', async ({

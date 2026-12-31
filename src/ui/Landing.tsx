@@ -1,4 +1,4 @@
-import { useContext, useMemo } from 'preact/hooks';
+import { useContext, useLayoutEffect, useMemo, useRef } from 'preact/hooks';
 import type { ComponentChildren } from 'preact';
 import { Locale } from '../i18n/locale';
 import { icon } from '../icons/icon';
@@ -17,6 +17,12 @@ function Selection({ controller }: { controller: OpenController }) {
   const t = useContext(Locale);
   const { state } = controller;
   const files = useMemo(() => (state.kind === 'choose' ? snapshotFiles(state.files) : []), [state]);
+  const firstChoice = useRef<HTMLButtonElement>(null);
+  // Only a new import transfers focus. Translating an existing list must leave
+  // the user on the current control, even if the date labels have changed.
+  useLayoutEffect(() => {
+    firstChoice.current?.focus();
+  }, [state]);
   switch (state.kind) {
     case 'loading':
       return (
@@ -57,6 +63,7 @@ function Selection({ controller }: { controller: OpenController }) {
               return (
                 <button
                   key={i}
+                  ref={i === 0 ? firstChoice : null}
                   data-testid={'slot-' + file.name}
                   onClick={() => void controller.open([file], false)}
                 >

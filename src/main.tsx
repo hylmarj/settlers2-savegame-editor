@@ -6,6 +6,9 @@ import './map/map.css';
 import './styles/editor.css';
 import './styles/army.css';
 import './styles/posts.css';
+import './styles/roster.css';
+import './styles/batch.css';
+import './styles/finder.css';
 
 // The entry script is deferred until the static shell has been parsed.
 const root = document.getElementById('app')!;

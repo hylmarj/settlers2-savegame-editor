@@ -40,6 +40,8 @@ Besitzt ein Spieler mehrere Hauptquartiere, hat jedes in beiden Spielen eine eig
 
 Du beginnst bei den Lagern. Wechsle zu Militärgebäude und filtere die Karte nach Spieler, Typ oder Status. Reservierte Plätze gelten als belegt. Beide Karten haben einen gemeinsamen Verlauf. Alle Änderungen landen in einer Datei.
 
+Wähle einen Dienstgrad und bestätige die Änderung. Die Pfeiltasten allein ändern die Besatzung nicht. Prüfe vor einer Sammeländerung die Gebäude und Einschränkungen in der Vorschau. Die ganze Änderung lässt sich auf einmal rückgängig machen.
+
 In Gold muss in jedem besetzten Gebäude mindestens ein Soldat bleiben. Schaltet man die Münzzufuhr aus, entfallen offene Bestellungen. Münzen, die schon unterwegs sind, kommen noch an.
 
 Einige Optionen sind wegen Bestellungen, Soldatenzustand oder laufender Ereignisse gesperrt. Je nach Militäreinstellungen kann das Spiel nach dem Laden Soldaten ins Lager zurückschicken.
@@ -90,6 +92,12 @@ Lade die Kopien einzeln mit F1. Prüfe das Lagerhaus, das Hauptquartier und die 
 Speichere auf einem freien Platz, lade diesen Spielstand erneut und öffne seine TRANS-Datei im Editor. Vergleiche die Gebäude anhand von Spieler und Koordinaten, da sich die Nummern nach dem Speichern ändern können. Trage die Ergebnisse in die [Prüftabelle](verification.md#dos-151-acceptance-record) ein. Stelle bei ungeklärten Abweichungen die gesamte Sicherung wieder her.
 
 ![Karte mit Gebäuden, bearbeitbaren Beständen und einer Übersicht der Änderungen.](images/editor-de.jpg)
+
+## Bestände suchen
+
+Wähle unter Bestände suchen einen Spieler und suche einen Eintrag oder wähle ihn aus der Liste. Jede Zeile gehört zu einem Gebäude. Die Plustasten erhöhen die aktuelle Menge. Das Zurücksetzen betrifft nur den gewählten Eintrag in den sichtbaren Zeilen und lässt sich in einem Schritt rückgängig machen.
+
+![Bretter im Hauptquartier und in den Lagern des ausgewählten Spielers.](images/finder-de.jpg)
 
 ## Warnungen zur Truppenstärke
 

@@ -53,8 +53,8 @@ it.describe('Offline military buildings @military', () => {
       await editor.control('post-24').click();
       await editor.control('post-coins').selectOption('3');
       await editor.control('post-delivery').uncheck();
-      await editor.control('post-add').selectOption('4');
-      await editor.control('post-rank-0').selectOption('1');
+      await editor.editSoldier('post-add', '4');
+      await editor.editSoldier('post-rank-0', '1');
       await editor.expectScope(6, 2, 2);
       const download = await editor.requestDownload();
       expect(download.suggestedFilename()).toBe('Orders-edited.sav');
@@ -83,8 +83,8 @@ it.describe('Offline military buildings @military', () => {
       await editor.enter('boards', 48);
       await editor.control('mode-military').click();
       await editor.control('marker-5').click();
-      await editor.control('post-rank-0').selectOption('0');
-      await editor.control('post-add').selectOption('4');
+      await editor.editSoldier('post-rank-0', '0');
+      await editor.editSoldier('post-add', '4');
       await editor.control('post-coins').selectOption('3');
       await editor.control('post-delivery').check();
       await editor.expectScope(6, 2, 1);
@@ -110,14 +110,14 @@ it.describe('Offline military buildings @military', () => {
       await editor.control('mode-military').click();
       await editor.control('post-22').click();
       await editor.control('post-coins').selectOption('2');
-      await editor.control('post-add').selectOption('4');
+      await editor.editSoldier('post-add', '4');
 
       // Undo must follow the latest action even when the other map is open.
       await editor.control('mode-storage').click();
       await editor.control('undo').click();
       await expect(editor.control('post-total')).toHaveText('1 / 3');
       await expect(editor.control('post-coins')).toHaveValue('2');
-      await editor.control('post-add').selectOption('3');
+      await editor.editSoldier('post-add', '3');
       await editor.expectScope(4, 3, 1);
       await expect(editor.control('edits-1')).toContainText('Headquarters 1');
       await expect(editor.control('edits-4')).toContainText('Headquarters 2');
@@ -217,7 +217,7 @@ it.describe('Offline military buildings @military', () => {
     await editor.control('filter-empty').click();
     await expect(editor.control('post-empty')).toBeVisible();
     await editor.control('filter-empty').click();
-    await editor.control('post-add').selectOption('4');
+    await editor.editSoldier('post-add', '4');
     await expect(editor.control('post-total')).toHaveText('8 / 9');
     await expect(editor.control('post-add')).toHaveCount(0);
     await expect(editor.control('post-empty')).toBeVisible();
@@ -326,7 +326,7 @@ it.describe('Offline military buildings @military', () => {
     await page.setViewportSize({ width: 1100, height: 800 });
     await openPosts(editor);
     await editor.control('post-type').selectOption('watchtower');
-    await editor.control('post-add').selectOption('1');
+    await editor.editSoldier('post-add', '1');
     for (const language of ['ru', 'uk', 'es', 'de', 'fr', 'cs', 'pl', 'en'] as const) {
       await editor.language(language);
       await expectOptionsToFit(
@@ -344,7 +344,7 @@ it.describe('Offline military buildings @military', () => {
       await editor.page.setViewportSize({ width, height: 800 });
       await openPosts(editor);
       await editor.control('post-24').click();
-      await editor.control('post-add').selectOption('3');
+      await editor.editSoldier('post-add', '3');
       for (const language of ['cs', 'de', 'fr', 'pl', 'ru', 'uk', 'es', 'en'] as const) {
         await editor.language(language);
         await expectPageToFit(editor.page);

@@ -11,7 +11,7 @@ import type { MilitaryBuilding } from '../model/MilitaryBuilding';
  * @param labels - Military messages in the current language.
  * @returns Known restrictions, or a cautious message for opaque soldier states.
  */
-function rosterLock(
+export function rosterLock(
   post: MilitaryBuilding,
   edition: EditableSave['edition'],
   labels: Dictionary['posts'],

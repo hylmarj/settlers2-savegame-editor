@@ -426,13 +426,34 @@
   display: grid;
   gap: 6px;
 }
-.scope > div:not(.bar),
+/* Let the widest count size one column for all three rows. The gold
+   badge can grow past its minimum width when many fields change. */
+.scope {
+  grid-template-columns: minmax(0, 1fr) max-content;
+  align-items: center;
+  column-gap: 10px;
+  overflow-wrap: anywhere;
+}
+.scope > div {
+  display: contents;
+}
+.scope b {
+  justify-self: center;
+  font-variant-numeric: tabular-nums;
+}
+.scope .army-indicator {
+  grid-column: 1 / -1;
+  justify-self: start;
+}
 .destination {
   display: flex;
   flex-wrap: wrap;
   align-items: baseline;
   justify-content: space-between;
   gap: 4px;
+}
+.scope > div:not(.bar),
+.destination {
   font-size: 0.84rem;
   color: var(--muted);
 }

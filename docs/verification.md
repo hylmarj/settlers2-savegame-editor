@@ -1,3 +1,36 @@
+# Version 2.3.0 verification
+
+Tested locally on Linux with Node.js 24.24.0 and Playwright 1.66.1. This revision includes the coin filter wording from the development branch and the corrections made before the 2.3.0 release. Run both pull request jobs and check the merged main commit before publishing.
+
+| Check | Result |
+| --- | --- |
+| Standalone HTML | SHA-256 `ffd848eff34b03f22ed362054a729912812192fd5e9ad74565f8be7a4bcc26e8`. A clean installation reproduced the same file byte for byte. |
+| Jest | 2,069 passed in 67 suites. The configured coverage scope reached 100% for 3,878 statements, 2,152 branches, 777 functions and 3,423 lines. |
+| CRAP | 773 functions. Maximum 14, threshold 15. |
+| Tooling | TypeScript, ESLint, Prettier, 62 publishing and CI checks, 20 documentation tests and 10 risk tests passed. TypeDoc built the reference from 181 source modules. |
+| Garrison checks | 10,148 synthetic round trips across Gold and RttR snapshot versions 9, 14 and 15. The military batch matrix passed 106,574 previews. |
+| Browser suite | 915 passed, 183 per profile. No skips or retries. Chromium, Firefox, WebKit and the Pixel 7 and iPhone 13 profiles ran on Linux. The separate offline WebKit selection suite passed all 30 cases. |
+| Illustrated guides | Eight languages, five localized images per guide. The current images show the aligned counts and filters. |
+
+## Keyboard behavior and accessibility
+
+- In [Find stock](../tests/e2e/finder.spec.ts), type 200, press Escape, then type 12 without moving the caret. On the first 2.3.0 build the Gold example showed 2212 and the RttR harbor showed 2012. The regression tests check 12 both on screen and after reopening the downloaded copy. A second case hides unchanged zeros, searches for a missing item and checks the filter and visible rows when results return.
+- On a [military batch](../tests/e2e/military-batch.spec.ts), hold Enter on Apply. The watchtower keeps its four coins after focus moves to Undo. Release Enter and press it again to return to two coins. The four search and batch cases reproduced the original defects in all three desktop engines.
+- After [choosing several files](../tests/e2e/opening.spec.ts), the first available slot takes focus. Tab and Enter let the player choose the next one. A language change alone leaves the focus in place.
+- Use Tab to reach the recruit selector in the example watchtower at (58, 12). Two ArrowDown presses used to increase the roster from 4/6 to 6/6 in Firefox. With this fix the count and change history stay untouched. Only confirmation commits the edit. The [roster scenarios](../tests/e2e/roster.spec.ts) check the accessible description and the resulting status. The [component tests](../tests/unit/ui/posts.test.tsx) check both rank names in eight languages. These checks cover the accessibility tree and the rendered text. Speech output was not tested.
+
+## Layout
+
+[Control alignment](../tests/e2e/control-alignment.spec.ts) compares the center of the actual text in each review count with the total above it. The tests cover the three views, narrow and wide layouts, single and double digits, and the alignment of the two menus with all five military filter buttons. These tests failed on the original 2.3.0 build in Chromium. A separate local check with the large army warning visible covered 12 viewport widths from 320 to 1,512 CSS pixels across three views, eight languages and three desktop engines.
+
+## Stock and export compatibility
+
+The finder scenarios compare the complete Gold and compressed RttR downloads with independently prepared bytes. They also cover invalid input hidden by a player change, harbor reservations, undo after a filtered restore, unavailable add-ons and all eight interface languages at 320 CSS pixels.
+
+For a separate comparison, the original 2.3.0 storage inputs set the reference quantities in 13 stores across two real DOS saves and one RttR save. In the revised finder the same edits used Escape followed by typing. Chromium, Firefox and WebKit produced byte-identical copies for the two input methods and reopened them with the expected values. The separate DOS inventory check exercised 976 fields across all 16 inventories of the two files in each engine.
+
+No private saves are included. These checks did not launch either game or run on physical phones. Earlier engine acceptance results below belong to their original versions.
+
 # Version 2.2.0 verification
 
 The baseline is [2.1.1](https://github.com/hylmarj/settlers2-savegame-editor/releases/tag/v2.1.1), Git tree `aaadd28a0e55de5f183d7dd17888e44c6a30b851`. These results are local to Linux with Node.js 24.24.0 and Playwright 1.66.1. Check the pull request and the merged commit in GitHub Actions before release.
